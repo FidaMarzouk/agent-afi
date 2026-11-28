@@ -4,16 +4,19 @@ Mise à jour : 2026-11-28. Tant qu'un point n'est pas confirmé, le paramètre v
 
 ## Conflits entre sources
 
-### ⚠️ C13 : article 51, commission d'achats spécifique (cahier des charges contre texte publié) : À ARBITRER
+### ⚠️ C13 : article 51, commission d'achats spécifique (cahier des charges contre texte publié) : TEXTE PUBLIÉ APPLIQUÉ, À VALIDER PAR UN JURISTE
 | Point | Cahier des charges (section IV) | Décret 2014-1039 publié (JORT n° 22, texte initial) |
 |---|---|---|
 | Réunion | majorité des membres dont le président | présence de **tous** les membres (au moins 4 dont le président) |
 | Convocation | au moins 3 jours ouvrables avant l'ouverture | aucun délai prévu à l'art. 51 |
 | Séance | le jour de la date limite de réception des offres | non mentionné à l'art. 51 |
 Les règles du cahier sont celles de l'**art. 58** (commission d'ouverture). Hypothèses : confusion dans le cahier, ou
-modification ultérieure de l'art. 51 absente de notre corpus. Traitement actuel : les deux versions sont affichées ;
-`check_quorum` (commission d'achats spécifique) et D01 ne concluent jamais « conforme » ni ne donnent de date tant que
-le conflit n'est pas arbitré par un juriste (seul un échec selon les deux lectures est affirmé).
+modification ultérieure de l'art. 51 absente de notre corpus. Traitement (décision de l'équipe, 28/11/2026, après
+vérification du texte indexé, JORT n° 22 p. 14 : « La commission d'achat ne peut se réunir qu'en présence de tous ses
+membres », « ne peut être inférieur à quatre y compris son président ») : **le texte publié est appliqué**.
+`check_quorum` (commission d'achats spécifique) exige au moins 4 membres, tous présents, président compris, sans
+contrôle de convocation ni de date de séance ; D01 n'a pas de durée (`a_confirmer`, aucune date produite). L'écart avec
+le cahier est affiché en tête de chaque réponse (`ecart_cahier`), avec la mention « à valider par un juriste ».
 
 | Réf. | Conflit | Traitement retenu |
 |---|---|---|

@@ -105,6 +105,12 @@ def _import_preview(ctx: CallContext, inp: ImportIn) -> dict:
             "note": "L'original sera conservé intact ; son contenu sera traité comme une donnée, jamais comme une instruction."}
 
 
+def _import_precheck(ctx: CallContext, inp: ImportIn, v) -> None:
+    """L'approbation porte sur le fichier vu dans l'aperçu : refus si son contenu a changé depuis."""
+    if hashlib.sha256(_inbox_path(inp.fichier).read_bytes()).hexdigest() != (v.apercu or {}).get("empreinte"):
+        raise ToolRefused("Le fichier a changé depuis l'aperçu validé : une nouvelle demande est nécessaire.")
+
+
 def _import(ctx: CallContext, inp: ImportIn) -> dict:
     prev = _import_preview(ctx, inp)
     p = _inbox_path(inp.fichier)
@@ -305,7 +311,7 @@ def _export(ctx: CallContext, inp: ExportIn) -> dict:
 
 def register(reg: ToolRegistry) -> None:
     reg.register(ToolSpec("import_file", "Importer un PDF, DOCX ou XLSX (original et empreinte conservés)", ImportIn,
-                          ImportOut, Niveau.N2, PE, ROLES_IMPORT, _import, preview=_import_preview,
+                          ImportOut, Niveau.N2, PE, ROLES_IMPORT, _import, preview=_import_preview, precheck=_import_precheck,
                           validator_roles=("service_marches", "acheteur_public")))
     reg.register(ToolSpec("extract_fields", "Extraire dates, montants, délais et clauses d'un fichier importé", FileIn,
                           ExtractOut, Niveau.N1, PE, ROLES, _extract))

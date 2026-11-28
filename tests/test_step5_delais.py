@@ -63,11 +63,11 @@ def test_unit_not_in_source_gives_no_date(run, session, code):
     assert out["statut"] in ("a_confirmer", "bloque_completude")
 
 
-def test_d01_blocked_by_source_conflict_even_with_hypothesis(run):
+def test_d01_no_delay_in_published_art51_even_with_hypothesis(run):
     base = {"date_declencheur": "2026-11-23", "piece_declencheur": "Avis FICTIF : ouverture le 23/11/2026"}
     out = deadline(run, "D01", M_PS, **base, hypothese={"inclusion_jour_initial": True})
     assert out["statut"] == "a_confirmer" and out["echeance"] is None
-    assert out["avertissements"][0].startswith("CONFLIT DE SOURCES non tranché")
+    assert out["avertissements"][0].startswith("ÉCART entre le cahier des charges et le texte publié")
 
 
 def test_d04_working_days_but_initial_day_inclusion_unknown(run):

@@ -1,0 +1,416 @@
+// Interface de conversation de l'Agent IA AFI : HTML/CSS/JS sans build ni CDN.
+// Conversations gardées dans le navigateur (localStorage) ; le serveur reçoit l'historique à chaque question.
+"use strict";
+
+const $ = (s) => document.querySelector(s);
+const I18N = {
+  fr: {
+    skip: "Aller à la saisie", titre: "Agent des marchés publics", prototype: "Prototype : données FICTIVES",
+    nouvelle: "Nouvelle conversation", historique: "Conversations", utilisateur: "Utilisateur",
+    accueil: "Comment puis-je aider sur vos marchés ?",
+    accueil2: "Passation, exécution, délais, textes et pilotage. L'agent prépare ; une personne habilitée décide.",
+    deposer: "Déposez un PDF, DOCX ou XLSX", votre_question: "Votre question",
+    placeholder: "Posez votre question (français, arabe, anglais, tunisien)…", envoyer: "Envoyer",
+    note: "Dictée : reconnaissance vocale du navigateur (démo uniquement, l'audio part vers un service externe). Réponses à vérifier : « Projet à valider ».",
+    menu: "Ouvrir les conversations", joindre: "Joindre un fichier", micro: "Dicter la question",
+    sources: "Sources", calculs: "Calculs pas à pas", elements: "Détail étiqueté", manque: "Informations manquantes",
+    avert: "Avertissements", valid: "Validation requise (N2)", approuver: "Approuver", rejeter: "Rejeter",
+    pasdroit: "Votre rôle ne permet pas de valider : une personne habilitée doit le faire.", refus: "Action réservée (N3) : refusée",
+    prep: "Préparation proposée", outils: "Outils appelés", attente: "L'agent analyse…", erreur: "Erreur",
+    nouvelleconv: "Nouvelle conversation", import: "Fichier importé", horssujet: "Hors périmètre",
+    approuvee: "Approuvée et exécutée.", rejetee: "Rejetée : rien n'a été modifié.", controle: "Contrôle du dossier",
+    novoice: "La dictée n'est pas disponible dans ce navigateur.",
+    tag_legale: "légale", tag_contractuelle: "contractuelle", tag_interne: "interne", tag_recommandation: "recommandation",
+    chip_agent: "agent", chip_langue: "langue", llm: "LLM", projet: "Projet à valider", lien: "lien", art: "art.", version: "version", page: "p.",
+    sugg: [
+      "Un marché de travaux de 350 000 DT relève-t-il de la procédure simplifiée ?",
+      "L'AFI souhaite acquérir 50 ordinateurs. Aide-moi à préparer ce marché.",
+      "Le marché est réalisé à 40 % alors que 65 % du délai est écoulé. Analyse la situation.",
+      "Présente les marchés les plus critiques pour la Direction Générale.",
+    ],
+  },
+  ar: {
+    skip: "الانتقال إلى خانة الكتابة", titre: "مساعد الصفقات العمومية", prototype: "نموذج أولي: معطيات وهمية",
+    nouvelle: "محادثة جديدة", historique: "المحادثات", utilisateur: "المستخدم",
+    accueil: "كيف يمكنني مساعدتك في صفقاتك؟",
+    accueil2: "الإبرام والتنفيذ والآجال والنصوص والمتابعة. المساعد يُعِدّ والقرار لشخص مؤهل.",
+    deposer: "أفلت ملف PDF أو DOCX أو XLSX", votre_question: "سؤالك",
+    placeholder: "اكتب سؤالك (بالعربية أو الفرنسية أو الإنجليزية أو التونسية)…", envoyer: "إرسال",
+    note: "الإملاء الصوتي عبر المتصفح للعرض فقط (يُرسل الصوت إلى خدمة خارجية). الأجوبة تحتاج إلى تحقق: «مشروع للمصادقة».",
+    menu: "فتح المحادثات", joindre: "إرفاق ملف", micro: "إملاء السؤال",
+    sources: "المصادر", calculs: "الحسابات خطوة بخطوة", elements: "تفاصيل مصنفة", manque: "معلومات ناقصة",
+    avert: "تنبيهات", valid: "مصادقة مطلوبة (N2)", approuver: "مصادقة", rejeter: "رفض",
+    pasdroit: "دورك لا يسمح بالمصادقة: يجب أن يقوم بها شخص مؤهل.", refus: "إجراء محفوظ (N3): مرفوض",
+    prep: "الإعداد المقترح", outils: "الأدوات المستعملة", attente: "المساعد يحلل…", erreur: "خطأ",
+    nouvelleconv: "محادثة جديدة", import: "ملف مستورد", horssujet: "خارج الاختصاص",
+    approuvee: "تمت المصادقة والتنفيذ.", rejetee: "مرفوض: لم يتغير أي شيء.", controle: "مراقبة الملف",
+    novoice: "الإملاء الصوتي غير متوفر في هذا المتصفح.",
+    sugg: [
+      "صفقة أشغال بقيمة 350 ألف دينار، هل تخضع للإجراءات المبسطة؟",
+      "الوكالة تريد اقتناء 50 حاسوبا. ساعدني في إعداد هذه الصفقة.",
+      "الصفقة منجزة بنسبة 40 % بينما انقضى 65 % من الأجل. حلل الوضعية.",
+      "اعرض على الإدارة العامة الصفقات الحرجة.",
+    ],
+    tag_legale: "قانوني", tag_contractuelle: "تعاقدي", tag_interne: "داخلي", tag_recommandation: "توصية",
+    chip_agent: "المساعد", chip_langue: "اللغة", llm: "النموذج اللغوي", projet: "مشروع للمصادقة", lien: "الرابط", art: "الفصل", version: "النسخة", page: "ص",
+  },
+};
+const USERS_AR = {  // utilisateurs FICTIFS : libellés de l'interface arabe
+  agent_marches: "عون مصلحة الصفقات (وهمي)", acheteur: "ممثل المشتري العمومي (وهمي)",
+  tech_amenagement: "رئيس مشروع، الإدارة الفنية للتهيئة (وهمي)", financier: "عون الإدارة المالية (وهمي)",
+  dg: "الإدارة العامة (وهمي)", membre_commission: "عضو لجنة (وهمي)", secretariat: "الكتابة القارة (وهمي)",
+  admin_juridique: "المسؤول القانوني (وهمي)", invite: "مستخدم دون صلاحيات (وهمي، لاختبارات الرفض)",
+};
+const userLabel = (u) => (state.lang === "ar" ? USERS_AR[u.id] || u.libelle : `${u.libelle}${u.roles.length ? "" : " — aucun rôle"}`);
+const modelLabel = () => (state.info ? `${t("llm")} : ${state.info.llm_provider} · ${state.info.llm_model}` : "…");
+const tag = (k) => (I18N[state.lang]["tag_" + k] ?? k);
+
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* stockage indisponible */ } },
+};
+const state = {
+  lang: ["fr", "ar"].includes(new URLSearchParams(location.search).get("lang")) ? new URLSearchParams(location.search).get("lang") : store.get("afi.lang", "fr"),
+  user: store.get("afi.user", "agent_marches"),
+  users: [],
+  convs: store.get("afi.convs", []),
+  current: null,
+};
+const t = (k) => I18N[state.lang][k] ?? I18N.fr[k] ?? k;
+
+// ------------------------------------------------------------------ Markdown minimal et sûr
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function inline(s) {
+  return esc(s)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[\s(])_([^_]+)_(?=[\s.,;:)!?]|$)/g, "$1<em>$2</em>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+}
+function markdown(src) {
+  const lines = String(src ?? "").replace(/\r/g, "").split("\n");
+  const out = [];
+  let i = 0;
+  const cells = (l) => l.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+  while (i < lines.length) {
+    const l = lines[i];
+    if (/^\s*\|.*\|\s*$/.test(l) && /^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i + 1] || "")) {
+      const head = cells(l);
+      i += 2;
+      const rows = [];
+      while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) rows.push(cells(lines[i++]));
+      out.push("<table><thead><tr>" + head.map((h) => `<th scope="col">${inline(h)}</th>`).join("") + "</tr></thead><tbody>"
+        + rows.map((r) => "<tr>" + r.map((c) => `<td>${inline(c)}</td>`).join("") + "</tr>").join("") + "</tbody></table>");
+      continue;
+    }
+    let m;
+    if ((m = l.match(/^(#{1,4})\s+(.*)/))) { out.push(`<h4>${inline(m[2])}</h4>`); i++; continue; }
+    if (/^\s*([-*]|\d+[.)])\s+/.test(l)) {
+      const ordered = /^\s*\d/.test(l);
+      const items = [];
+      while (i < lines.length && /^\s*([-*]|\d+[.)])\s+/.test(lines[i])) items.push(lines[i++].replace(/^\s*([-*]|\d+[.)])\s+/, ""));
+      const tag = ordered ? "ol" : "ul";
+      out.push(`<${tag}>` + items.map((x) => `<li>${inline(x)}</li>`).join("") + `</${tag}>`);
+      continue;
+    }
+    if (!l.trim()) { i++; continue; }
+    const para = [];
+    while (i < lines.length && lines[i].trim() && !/^\s*\|/.test(lines[i]) && !/^\s*([-*]|\d+[.)])\s+/.test(lines[i]) && !/^#/.test(lines[i])) para.push(lines[i++]);
+    out.push(`<p>${para.map(inline).join("<br>")}</p>`);
+  }
+  return out.join("");
+}
+
+// ------------------------------------------------------------------ interface
+function el(tag, attrs = {}, html = "") {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (html) e.innerHTML = html;
+  return e;
+}
+function applyLang() {
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach((n) => { n.textContent = t(n.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach((n) => { n.placeholder = t(n.dataset.i18nPh); });
+  document.querySelectorAll("[data-i18n-label]").forEach((n) => { n.setAttribute("aria-label", t(n.dataset.i18nLabel)); n.title = t(n.dataset.i18nLabel); });
+  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
+  $("#voixlang").value = state.lang === "ar" ? "ar-TN" : "fr-FR";
+  document.querySelectorAll("#user option").forEach((o) => { const u = state.users.find((x) => x.id === o.value); if (u) o.textContent = userLabel(u); });
+  if (state.info) $("#modele").textContent = modelLabel();
+  const s = $("#sugg");
+  s.innerHTML = "";
+  t("sugg").forEach((q) => {
+    const b = el("button", { type: "button" });
+    b.textContent = q;
+    b.addEventListener("click", () => send(q));
+    s.append(b);
+  });
+  renderConvs();
+}
+
+function conv() {
+  if (!state.current) {
+    state.current = { id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), titre: "", messages: [] };
+    state.convs.unshift(state.current);
+  }
+  return state.current;
+}
+function save() { store.set("afi.convs", state.convs.slice(0, 30)); renderConvs(); }
+function renderConvs() {
+  const ul = $("#convs");
+  ul.innerHTML = "";
+  state.convs.forEach((c) => {
+    const li = el("li");
+    const b = el("button", { type: "button", "aria-current": String(c === state.current) });
+    b.textContent = c.titre || t("nouvelleconv");
+    b.addEventListener("click", () => { state.current = c; renderFil(); renderConvs(); $("#side").classList.remove("open"); });
+    li.append(b);
+    ul.append(li);
+  });
+}
+function renderFil() {
+  const fil = $("#fil");
+  fil.querySelectorAll(".msg").forEach((n) => n.remove());
+  const msgs = state.current?.messages || [];
+  $("#vide").hidden = msgs.length > 0;
+  msgs.forEach((m) => fil.append(m.role === "user" ? userMsg(m.contenu) : botMsg(m.data)));
+  fil.scrollTop = fil.scrollHeight;
+}
+function userMsg(text) {
+  const d = el("div", { class: "msg user" });
+  const b = el("div", { class: "bulle", dir: "auto" });
+  b.textContent = text;
+  d.append(b);
+  return d;
+}
+
+function section(title, inner, open = false) {
+  const d = el("details");
+  if (open) d.open = true;
+  d.append(el("summary", {}, esc(title)));
+  d.append(inner);
+  return d;
+}
+function sourceHtml(s) {
+  const lien = /^https?:\/\//.test(s.lien || "") ? ` — <a href="${esc(s.lien)}" target="_blank" rel="noopener noreferrer">${esc(t("lien"))}</a>` : ` — ${esc(t("lien"))} : ${esc(s.lien)}`;
+  return `<div class="src"><strong>${esc(s.texte)}</strong>, ${esc(t("art"))} ${esc(s.article)} · ${esc(t("version"))} : ${esc(s.version)}${s.page ? ` · ${esc(t("page"))} ${esc(s.page)}` : ""}${lien}</div>`;
+}
+
+function validationCard(v) {
+  const c = el("div", { class: "card", role: "group", "aria-label": t("valid") });
+  c.innerHTML = `<h3>⚠ ${esc(t("valid"))} — ${esc(v.outil)}</h3><p>${esc(v.message)}</p>`
+    + `<pre dir="ltr">${esc(JSON.stringify(v.apercu, null, 2))}</pre><span class="projet">${esc(t("projet"))}</span>`;
+  const actions = el("div", { class: "actions" });
+  const status = el("p", { role: "status" });
+  const me = state.users.find((u) => u.id === state.user);
+  const can = me && me.roles.some((r) => (v.roles_validateurs || []).includes(r));
+  if (v.statut && v.statut !== "en_attente") {
+    status.textContent = v.statut === "rejetee" ? t("rejetee") : t("approuvee");
+  } else if (can) {
+    const ok = el("button", { class: "btn primary", type: "button" }); ok.textContent = t("approuver");
+    const ko = el("button", { class: "btn danger", type: "button" }); ko.textContent = t("rejeter");
+    const decide = async (approuve) => {
+      ok.disabled = ko.disabled = true;
+      try {
+        const r = await api(`/api/validations/${encodeURIComponent(v.validation_id)}`, { user_id: state.user, approuve });
+        v.statut = r.statut;
+        status.textContent = approuve ? t("approuvee") : t("rejetee");
+        actions.remove();
+        if (r.controle) c.append(controleBlock(r.controle));
+        save();
+      } catch (e) { status.textContent = `${t("erreur")} : ${e.message}`; ok.disabled = ko.disabled = false; }
+    };
+    ok.addEventListener("click", () => decide(true));
+    ko.addEventListener("click", () => decide(false));
+    actions.append(ok, ko);
+  } else {
+    status.textContent = t("pasdroit") + ` (${(v.roles_validateurs || []).join(", ")})`;
+  }
+  c.append(actions, status);
+  return c;
+}
+function controleBlock(ctrl) {
+  const d = ctrl.donnees || {};
+  const md = [`**${t("controle")}** : ${d.resultat ?? ctrl.statut}`, ""]
+    .concat((d.anomalies || []).map((a) => `- ${a.libelle || a.message || a.code || JSON.stringify(a)}`))
+    .concat((d.avertissements || []).map((a) => `- ⚠ ${a}`));
+  const b = el("div", { class: "md" }, markdown(md.join("\n")));
+  if ((d.sources || []).length) b.append(section(t("sources"), el("div", {}, d.sources.map(sourceHtml).join(""))));
+  return b;
+}
+
+function botMsg(r) {
+  const d = el("div", { class: "msg bot" });
+  const b = el("div", { class: "bulle" });
+  if (r.erreur) { b.innerHTML = `<p role="alert">${esc(t("erreur"))} : ${esc(r.erreur)}</p>`; d.append(b); return d; }
+  if (r.attente) { b.innerHTML = `<p class="attente" role="status">${esc(t("attente"))}</p>`; d.append(b); return d; }
+  const meta = el("div", { class: "meta" });
+  if (r.etiquette) meta.innerHTML += `<span class="tag ${esc(r.etiquette)}">${esc(tag(r.etiquette))}</span>`;
+  if (r.hors_sujet) meta.innerHTML += `<span class="tag interne">${esc(t("horssujet"))}</span>`;
+  if (r.agent) meta.innerHTML += `<span class="chip">${esc(t("chip_agent"))} : ${esc(r.agent)}</span>`;
+  if (r.langue) meta.innerHTML += `<span class="chip">${esc(t("chip_langue"))} : ${esc(r.langue)}</span>`;
+  if (r.duree_ms != null) meta.innerHTML += `<span class="chip">${(r.duree_ms / 1000).toFixed(1)} s</span>`;
+  b.append(meta);
+  b.append(el("div", { class: "md", dir: "auto" }, markdown(r.reponse)));
+  if ((r.informations_manquantes || []).length)
+    b.append(el("div", { class: "box-miss" }, `<strong>${esc(t("manque"))}</strong><ul>${r.informations_manquantes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`));
+  if (r.refus_n3) {
+    const c = el("div", { class: "card refus" });
+    c.innerHTML = `<h3>⛔ ${esc(t("refus"))} : ${esc(r.refus_n3.libelle)}</h3><p><strong>${esc(t("prep"))} :</strong> ${esc(r.refus_n3.preparation_proposee)}</p><span class="projet">${esc(t("projet"))}</span>`;
+    b.append(c);
+  }
+  (r.validations || []).forEach((v) => b.append(validationCard(v)));
+  if ((r.calculs || []).length) {
+    const box = el("div", { class: "calc" });
+    r.calculs.forEach((c) => {
+      const etapes = Array.isArray(c) ? c : (c.etapes || [typeof c === "string" ? c : JSON.stringify(c)]);
+      box.innerHTML += `${c.titre ? `<strong>${esc(c.titre)}</strong>` : ""}<ol>${etapes.map((e) => `<li>${esc(e)}</li>`).join("")}</ol>`
+        + (c.resultat ? `<p>→ <strong>${esc(c.resultat)}</strong></p>` : "");
+    });
+    b.append(section(t("calculs"), box, true));
+  }
+  if ((r.elements || []).length)
+    b.append(section(t("elements"), el("div", {}, r.elements.map((e) => `<div class="elem"><span class="tag ${esc(e.etiquette)}">${esc(tag(e.etiquette))}</span> ${esc(e.texte)}${(e.sources || []).map(sourceHtml).join("")}</div>`).join(""))));
+  if ((r.sources || []).length) b.append(section(`${t("sources")} (${r.sources.length})`, el("div", {}, r.sources.map(sourceHtml).join(""))));
+  if ((r.avertissements || []).length)
+    b.append(el("div", { class: "box-warn" }, `<strong>${esc(t("avert"))}</strong><ul>${r.avertissements.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`));
+  if ((r.outils || []).length)
+    b.append(section(t("outils"), el("div", {}, `<ul>${r.outils.map((o) => `<li><code>${esc(o.outil)}</code> (${esc(o.agent)}) : ${esc(o.statut)}${o.audit_id ? ` · journal #${esc(o.audit_id)}` : ""}</li>`).join("")}</ul>`)));
+  d.append(b);
+  return d;
+}
+
+// ------------------------------------------------------------------ échanges avec l'API
+async function api(url, body, isForm = false) {
+  const res = await fetch(url, body === undefined ? {} : {
+    method: "POST",
+    headers: isForm ? {} : { "Content-Type": "application/json" },
+    body: isForm ? body : JSON.stringify(body),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : `HTTP ${res.status}`);
+  return data;
+}
+
+let busy = false;
+async function send(text) {
+  text = (text || "").trim();
+  if (!text || busy) return;
+  busy = true;
+  $("#envoyer").disabled = true;
+  const c = conv();
+  const historique = c.messages.map((m) => ({ role: m.role, contenu: m.role === "user" ? m.contenu : (m.data.reponse || "") })).slice(-12);
+  if (!c.titre) c.titre = text.slice(0, 60);
+  c.messages.push({ role: "user", contenu: text });
+  $("#saisie").value = "";
+  renderFil();
+  const wait = botMsg({ attente: true });
+  $("#fil").append(wait);
+  try {
+    const r = await api("/api/chat", { conversation_id: c.id, historique, message: text, user_id: state.user });
+    c.messages.push({ role: "assistant", data: r });
+  } catch (e) {
+    c.messages.push({ role: "assistant", data: { erreur: e.message } });
+  }
+  busy = false;
+  $("#envoyer").disabled = false;
+  save();
+  renderFil();
+  $("#saisie").focus();
+}
+
+async function upload(file) {
+  if (!file) return;
+  const c = conv();
+  if (!c.titre) c.titre = file.name;
+  c.messages.push({ role: "user", contenu: `📎 ${file.name}` });
+  renderFil();
+  const fd = new FormData();
+  fd.append("fichier", file);
+  fd.append("user_id", state.user);
+  try {
+    const r = await api("/api/upload", fd, true);
+    c.messages.push({ role: "assistant", data: {
+      reponse: `**${t("import")}** : ${r.fichier}\n\n${r.message}`, etiquette: "interne", agent: "passation",
+      validations: r.validation ? [r.validation] : [], outils: [{ outil: "import_file", agent: "passation", statut: r.statut }],
+    } });
+  } catch (e) {
+    c.messages.push({ role: "assistant", data: { erreur: e.message } });
+  }
+  save();
+  renderFil();
+}
+
+// ------------------------------------------------------------------ dictée (Web Speech API)
+function setupVoice() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const mic = $("#micro");
+  if (!SR) { mic.disabled = true; mic.title = t("novoice"); return; }
+  let rec = null;
+  mic.addEventListener("click", () => {
+    if (rec) { rec.stop(); return; }
+    rec = new SR();
+    rec.lang = $("#voixlang").value;
+    rec.interimResults = true;
+    const before = $("#saisie").value;
+    rec.onresult = (ev) => {
+      const txt = Array.from(ev.results).map((r) => r[0].transcript).join(" ");
+      $("#saisie").value = (before ? before + " " : "") + txt; // affiché avant l'envoi, jamais envoyé seul
+    };
+    rec.onend = () => { rec = null; mic.setAttribute("aria-pressed", "false"); $("#saisie").focus(); };
+    rec.onerror = () => rec && rec.stop();
+    mic.setAttribute("aria-pressed", "true");
+    rec.start();
+  });
+}
+
+// ------------------------------------------------------------------ démarrage
+async function init() {
+  applyLang();
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
+    state.lang = b.dataset.lang; store.set("afi.lang", state.lang); applyLang();
+  }));
+  $("#nouvelle").addEventListener("click", () => { state.current = null; renderFil(); renderConvs(); $("#saisie").focus(); });
+  $("#menu").addEventListener("click", () => {
+    const open = $("#side").classList.toggle("open");
+    $("#menu").setAttribute("aria-expanded", String(open));
+  });
+  $("#form").addEventListener("submit", (e) => { e.preventDefault(); send($("#saisie").value); });
+  $("#saisie").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); send($("#saisie").value); }
+  });
+  $("#saisie").addEventListener("input", (e) => { e.target.style.height = "auto"; e.target.style.height = Math.min(e.target.scrollHeight, 200) + "px"; });
+  $("#joindre").addEventListener("click", () => $("#file").click());
+  $("#file").addEventListener("change", (e) => { upload(e.target.files[0]); e.target.value = ""; });
+  const drop = $("#drop");
+  let depth = 0;
+  document.addEventListener("dragenter", (e) => { e.preventDefault(); depth++; drop.hidden = false; });
+  document.addEventListener("dragleave", () => { if (--depth <= 0) { depth = 0; drop.hidden = true; } });
+  document.addEventListener("dragover", (e) => e.preventDefault());
+  document.addEventListener("drop", (e) => { e.preventDefault(); depth = 0; drop.hidden = true; upload(e.dataTransfer.files[0]); });
+  setupVoice();
+
+  try {
+    state.users = await api("/api/users");
+    const sel = $("#user");
+    state.users.forEach((u) => {
+      const o = el("option", { value: u.id });
+      o.textContent = userLabel(u);
+      sel.append(o);
+    });
+    if (!state.users.some((u) => u.id === state.user)) state.user = state.users[0]?.id;
+    sel.value = state.user;
+    sel.addEventListener("change", () => { state.user = sel.value; store.set("afi.user", state.user); renderFil(); });
+    state.info = await api("/api/info");
+    $("#modele").textContent = modelLabel();
+  } catch (e) {
+    $("#modele").textContent = `${t("erreur")} : ${e.message}`;
+  }
+  state.current = state.convs[0] || null;
+  renderFil();
+  renderConvs();
+}
+init();

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent IA AFI</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <a class="skip" href="#saisie" data-i18n="skip">Aller à la saisie</a>
+  <div class="app">
+    <aside class="side" id="side" aria-label="Conversations">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">AFI</span>
+        <div>
+          <strong data-i18n="titre">Agent des marchés publics</strong>
+          <small class="fictif" data-i18n="prototype">Prototype : données FICTIVES</small>
+        </div>
+      </div>
+      <button class="btn primary new" id="nouvelle" type="button" data-i18n="nouvelle">Nouvelle conversation</button>
+      <h2 class="side-title" data-i18n="historique">Conversations</h2>
+      <ul class="convs" id="convs"></ul>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <button class="btn ghost icon only-mobile" id="menu" type="button" aria-controls="side" aria-expanded="false" data-i18n-label="menu">☰</button>
+        <div class="model" id="modele" title="Moteur LLM utilisé">…</div>
+        <div class="top-right">
+          <label class="user">
+            <span data-i18n="utilisateur">Utilisateur</span>
+            <select id="user"></select>
+          </label>
+          <div class="langs" role="group" aria-label="Langue de l'interface">
+            <button class="btn ghost" type="button" data-lang="fr" aria-pressed="true">FR</button>
+            <button class="btn ghost" type="button" data-lang="ar" aria-pressed="false" lang="ar">ع</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="fil" id="fil" aria-live="polite" aria-label="Fil de la conversation">
+        <div class="vide" id="vide">
+          <h1 data-i18n="accueil">Comment puis-je aider sur vos marchés ?</h1>
+          <p class="muted" data-i18n="accueil2">Passation, exécution, délais, textes et pilotage. L'agent prépare ; une personne habilitée décide.</p>
+          <div class="sugg" id="sugg"></div>
+        </div>
+      </section>
+
+      <form class="saisie" id="form" autocomplete="off">
+        <div class="drop" id="drop" hidden data-i18n="deposer">Déposez un PDF, DOCX ou XLSX</div>
+        <div class="box">
+          <button class="btn ghost icon" type="button" id="joindre" data-i18n-label="joindre">📎</button>
+          <input type="file" id="file" accept=".pdf,.docx,.xlsx" hidden>
+          <label for="saisie" class="sr" data-i18n="votre_question">Votre question</label>
+          <textarea id="saisie" rows="1" data-i18n-ph="placeholder" placeholder="Posez votre question (français, arabe, anglais, tunisien)…"></textarea>
+          <select id="voixlang" class="voixlang" aria-label="Langue de la dictée">
+            <option value="fr-FR">fr</option><option value="ar-TN">ar</option><option value="en-US">en</option>
+          </select>
+          <button class="btn ghost icon" type="button" id="micro" aria-pressed="false" data-i18n-label="micro">🎤</button>
+          <button class="btn primary" type="submit" id="envoyer" data-i18n="envoyer">Envoyer</button>
+        </div>
+        <p class="note muted" data-i18n="note">Dictée : reconnaissance vocale du navigateur (démo uniquement, l'audio part vers un service externe). Réponses à vérifier : « Projet à valider ».</p>
+      </form>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

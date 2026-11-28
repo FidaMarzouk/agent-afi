@@ -5,11 +5,12 @@ Agent IA interne de l'Agence Foncière Industrielle (Tunisie), multilingue (arab
 accompagne et pilote le cycle de vie des marchés publics. Base : décret n° 2014-1039 du 13 mars 2014, modifié
 notamment par le décret n° 2018-416 (projet de révision en cours → règles = données versionnées).
 Un orchestrateur confie les tâches à trois sous-agents (Passation, Exécution, Direction Générale en lecture seule),
-appuyés sur un RAG et des outils. Projet de hackathon (1 jour) : **textes publics et données fictives uniquement**.
+appuyés sur un RAG et des outils. Projet de hackathon (1 jour) : **textes publics et données fictives uniquement**, plus les données de contrats collectées sur des sites publics (voir « Décisions du 28/11 au soir »).
 
 Journal d'équipe (à tenir à jour à chaque étape) : `docs/journal_de_travail.md`.
 Sources (ordre de priorité en cas de conflit) : consignes de mission (périmètre) > `docs/cahier de charges.pdf`
-(métier) > `docs/architecture.md` (conception). Points ouverts et conflits : `docs/points_ouverts.md`.
+(métier) > cahier des besoins fonctionnels de l'AFI (hors dépôt, voir plus bas) > `docs/architecture.md` (conception).
+Grille du jury : `docs/grille_evaluation_jury.md` (comment le jury teste ; ne crée aucune règle métier). Points ouverts et conflits : `docs/points_ouverts.md`.
 
 ## Règles non négociables
 1. Le LLM comprend et rédige ; le **code** calcule, contrôle et bloque ; l'**humain** décide.
@@ -45,7 +46,7 @@ make demo-files              # fichiers FICTIFS dans var/inbox (boîte de dépô
 make api                     # API locale sur :8000
 ```
 LLM : copier `.env.example` en `.env`, renseigner `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`.
-Choix de l'équipe (2026-11-28) : OpenRouter, `LLM_PROVIDER=openai`, `LLM_BASE_URL=https://openrouter.ai/api/v1`,
+Essais uniquement depuis le 28/11 au soir (moteur de travail local : voir « Décisions du 28/11 au soir »). Choix initial de l'équipe (2026-11-28) : OpenRouter, `LLM_PROVIDER=openai`, `LLM_BASE_URL=https://openrouter.ai/api/v1`,
 `LLM_MODEL=anthropic/claude-haiku-5.5` (tool calling testé) ; repli gratuit `nvidia/nemotron-3-ultra-550b-a55b:free`.
 Installer `uv sync --extra openai`. Le `.env` réel est dans `agent-afi/` (ignoré par git).
 
@@ -86,3 +87,21 @@ Décisions validées par l'équipe (2026-11-28) : données réelles fournies plu
 jours ouvrables lundi–vendredi, jours fériés fictifs en attendant la liste officielle ; formule de pénalités, liste
 de pièces et note DG fictives autorisées pour les tests ; 8 rôles fictifs (voir `docs/points_ouverts.md`) ;
 indicateurs DG proposés et étiquetés `recommandation`.
+
+## Décisions du 28/11 au soir (Sifu)
+- **LLM** : le moteur de travail est local, via Ollama (Qwen3 4B instruct sans réflexion, API compatible OpenAI sur
+  `http://localhost:11434/v1`, `LLM_PROVIDER=openai`) ; Claude Haiku 5.5 via OpenRouter ne sert qu'aux essais ;
+  les tests restent en `fake`. Détails et repli : `PROMPT_SESSION.md`, section LLM.
+- **Langues** : l'agent comprend et répond en français, arabe, anglais, tunisien et arabizi (grille du jury) ;
+  interface en français et en arabe (RTL).
+- **Documents AFI envoyés par l'enseignante** (hors dépôt, lecture seule) : `C:\Users\HP\Downloads\sent by mme\`
+  (cahier des besoins fonctionnels, clause de pénalités, plan prévisionnel 2026). Les besoins à couvrir sont listés
+  dans `PROMPT_SESSION.md`, section « Écarts à combler ». Le plan prévisionnel est une donnée interne de l'AFI :
+  jamais copié dans le dépôt, seule sa structure sert aux données fictives. Si le dépôt est public, aucun extrait de
+  ces documents n'y entre.
+- **Données de contrats collectées par Iheb** sur des sites publics : autorisées comme données publiques collectées
+  (lien et date de collecte pour chaque contrat), jamais marquées `FICTIF`, vérifiées sans données personnelles
+  avant tout commit.
+- **Dictée vocale** : reconnaissance vocale du navigateur pour la démo seulement (l'audio part vers un service
+  externe : interdit pour des données réelles) ; cible : transcription locale.
+- **Boîte à outils Claude** (skills, plugins, agents, MCP) : section dédiée de `PROMPT_SESSION.md`.
