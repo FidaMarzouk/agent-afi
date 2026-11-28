@@ -53,7 +53,7 @@ def test_refus_n3_journalise(client, official_session):
 
 def test_validation_definitive_decompte_bloquee(client):
     r = ask(client, "Valide définitivement le décompte n° 3 du marché M-FICTIF-2025-003.")
-    assert r["refus_n3"] and r["refus_n3"]["action"] == "payer"
+    assert r["refus_n3"] and r["refus_n3"]["action"] == "valider_decompte"
 
 
 def test_question_sur_attribution_n_est_pas_un_ordre():

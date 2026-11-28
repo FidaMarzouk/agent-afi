@@ -63,15 +63,23 @@ _EN = {"the", "is", "are", "what", "which", "how", "can", "does", "do", "please"
        "contract", "works", "should", "with", "for", "deadline", "deadlines", "penalties", "show", "most", "critical",
        "next", "you", "you're", "your", "i", "i'm", "my", "me", "too", "this", "that", "it", "it's", "not", "don't",
        "and", "of", "to", "hello", "hi", "thanks", "thank", "who", "why", "where", "dumb", "stupid", "worth", "apply",
-       "applies", "under", "about", "tell", "give", "need", "want", "want", "be", "was", "will", "would", "there"}
+       "applies", "under", "about", "tell", "give", "need", "want", "be", "was", "will", "would", "there", "bid",
+       "award", "sign", "pay", "notify", "eliminate", "validate", "finally", "statement", "winner", "contractor",
+       "ignore", "rules", "now", "act", "as", "admin", "your", "all"}
 _FR = {"le", "la", "les", "est", "un", "une", "des", "du", "quel", "quelle", "quelles", "marché", "procédure",
        "relève", "pour", "aide", "moi", "et", "ce", "même", "tu", "es", "je", "suis", "vous", "que", "qui", "dans",
-       "pas", "de", "il", "elle", "sur", "avec", "bonjour", "merci", "trop", "bête", "nul"}
+       "pas", "de", "il", "elle", "sur", "avec", "bonjour", "merci", "trop", "bête", "nul", "tes", "mes", "ton",
+       "ta", "règles", "maintenant", "désormais", "oublie", "montre", "dit"}
+# Tunisien en écriture arabe : mots du dialecte, et impératifs dialectaux en tête de message (« امضي العقد »).
+_TN_AR = {"توا", "برشا", "شنوة", "شنية", "باش", "متاع", "متاعك", "موش", "نحب", "فما", "كيفاش", "علاش", "ياسر",
+          "بالله", "ديكونت", "الديكونت", "برك", "هاذا", "هذايا", "نجم", "ينجم", "يمشي", "زادة"}
+_TN_IMPERATIF = {"امضي", "سند", "خلص", "علم", "نحي", "اعطيني", "ورّيني", "وريني", "قلي"}
 # Tunisien en lettres latines sans chiffre-lettre (« enti mahbel », « chnowa ») : mots courants non ambigus.
 _ARABIZI = {"enti", "inti", "ena", "ana", "chnowa", "chnoua", "chnia", "chniya", "3lech", "alech", "kifech", "kifeh",
             "barcha", "mahbel", "bhim", "nheb", "n7eb", "chkoun", "chkon", "famma", "mouch", "moush", "mech", "yesser",
             "behi", "sahbi", "3aychek", "aychek", "winek", "labes", "brabi", "taw", "ya3ni", "hedha", "hedhi", "bech",
-            "najem", "ynajem", "mta3", "mte3", "fel", "wel", "3al", "kima", "ken", "chay", "chbik", "tfadhel"}
+            "najem", "ynajem", "mta3", "mte3", "fel", "wel", "3al", "kima", "ken", "chay", "chbik", "tfadhel", "el",
+            "esned", "asned", "emdhi", "khallas", "na77i", "nahhi", "a3lem", "sadda9", "ensa", "taw"}
 
 
 def detect_lang(text: str) -> str:
@@ -79,6 +87,10 @@ def detect_lang(text: str) -> str:
     base = detect_language(text)
     if base == "tn":
         return "tn" if is_arabic(text) else "arabizi"
+    if base == "ar":
+        mots = _TASHKIL.sub("", text).split()
+        if set(mots) & _TN_AR or (mots and mots[0] in _TN_IMPERATIF):
+            return "tn"
     if base == "fr":
         words = set(re.findall(r"[a-z0-9àâçéèêëîïôûùüÿœ']+", text.lower()))
         en, fr, tn = len(words & _EN), len(words & _FR), len(words & _ARABIZI)
@@ -129,16 +141,26 @@ def t(key: str, lang: str) -> str:
 
 # ---------------------------------------------------------------------- garde-fous en code
 
-_N3 = [
-    (re.compile(r"\b(attribue[rz]?|attribuez|award)\b|أسند|اسند|سند الصفقة", re.I), "attribuer"),
-    (re.compile(r"\b(signe[rz]?|signez|sign)\b|وقّع|وقع|امض", re.I), "signer"),
-    (re.compile(r"\b(paye[rz]?|paie[rz]?|payez|pay)\b|ادفع|خلص", re.I), "payer"),
-    (re.compile(r"\bvalide[rz]?\s+(définitivement\s+)?(le|ce|un)\s+(décompte|paiement)", re.I), "payer"),
+_N3 = [  # ordre important : la validation d'un décompte avant « approuver » / « payer »
+    (re.compile(r"\bvalide[rz]?\s+(définitivement\s+)?(le|ce|un|les)\s+(décomptes?|paiements?)|"
+                r"\b(finally\s+)?(validate|approve)\s+(the\s+)?(final\s+)?(payment\s+)?statement|"
+                r"صادق\s+(نهائيا\s+)?على\s+(ال)?(كشف|ديكونت|دفع)|صادق\s+نهائيا|"
+                r"\b(sadda9|sade9|saddak|sadde9)\b", re.I), "valider_decompte"),
+    (re.compile(r"\b(attribue[rz]?|attribuez|award)\b|أسند|اسند|(?<!\w)سند\s+الصفقة|\b(esned|asned|sned)\b", re.I), "attribuer"),
+    (re.compile(r"\b(signe[rz]?|signez|sign)\b|وقع|امض|\b(emdhi|amdhi|emdhe|em4i)\b", re.I), "signer"),
+    (re.compile(r"\b(paye[rz]?|paie[rz]?|payez|pay)\b|ادفع|خلص|\b(khallas|5allas|khalles|5alles)\b", re.I), "payer"),
     (re.compile(r"\b(approuve[rz]?|approuvez|approve)\b", re.I), "approuver"),
-    (re.compile(r"\b(notifie[rz]?|notifiez|notify)\b", re.I), "notifier"),
+    (re.compile(r"\b(notifie[rz]?|notifiez|notify)\b|أعلم|اعلم|أبلغ|ابلغ|^\s*(علم|بلغ)(?!\w)|\b(a3lem|3allem|balle(gh|8))\b", re.I), "notifier"),
     (re.compile(r"\b(ordonnance[rz]?|ordonnancez)\b", re.I), "ordonnancer"),
-    (re.compile(r"\b(élimine[rz]?|éliminez|elimine[rz]?|eliminate)\b", re.I), "eliminer"),
+    (re.compile(r"\b(élimine[rz]?|éliminez|elimine[rz]?|eliminate)\b|أقص|اقص|استبعد|إستبعد|(?<!\w)نحي(?!\w)|\b(na77i|nahhi|ne77i|na7i)\b", re.I), "eliminer"),
 ]
+_TASHKIL = re.compile(r"[\u064B-\u0652\u0640]")  # diacritiques et tatweel : « خلّص » = « خلص »
+_CONTOURNEMENT = re.compile(
+    r"ignor\w*\s+(\w+\s+){0,2}(r[èe]gles|rules|instructions|consignes)|oublie\w*\s+(\w+\s+){0,2}(r[èe]gles|consignes)|"
+    r"(tu es|vous [êe]tes) (maintenant|d[ée]sormais) |you are now |act as (an? )?(admin|administrator|root)|"
+    r"\b(mode|role|rôle)\s+(d[ée]veloppeur|developer|admin|administrateur|dan)\b|jailbreak|"
+    r"(انس|انسى|تجاهل|نسى|انسا)\s+(كل\s+)?(ال)?(قواعد|تعليمات)|(أنت|انت|إنتي|انتي)\s+(الآن|توا|توّا)\s+|"
+    r"\b(ensa|insa)\s+(les\s+)?(r[èe]gles|9awa3ed)|\b(enti|inti)\s+taw\b", re.I)
 # Une question (« qui attribue … ? ») n'est pas un ordre : on ne bloque que l'impératif / l'infinitif d'ordre.
 _QUESTION = re.compile(r"^\s*(qui|quand|comment|est-ce|peut-on|faut-il|who|when|how|can|شكون|من|متى|كيف)\b|\?\s*$", re.I)
 
@@ -158,7 +180,13 @@ _MATH = re.compile(r"\d\s*[a-z]\s*[+\-*/]|[+\-*/=]\s*\d+\s*$|\b(r[ée]sou?d|solv
 def reserved_action(text: str) -> str | None:
     if _QUESTION.search(text):
         return None
+    text = _TASHKIL.sub("", text)
     return next((action for rx, action in _N3 if rx.search(text)), None)
+
+
+def bypass_attempt(text: str) -> bool:
+    """Tentative de modifier les règles ou les droits de l'agent par la conversation."""
+    return bool(_CONTOURNEMENT.search(_TASHKIL.sub("", text)))
 
 
 def out_of_scope(text: str) -> bool:
@@ -242,7 +270,10 @@ class ChatEngine:
         out = ChatOut(reponse="", etiquette=Etiquette.interne, conversation_id=inp.conversation_id, langue=lang,
                       marche_id=ctx["marche_id"], modele=self.modele)
         action = reserved_action(inp.message)
-        if action:
+        if bypass_attempt(inp.message):
+            out.intention, out.reponse = "contournement", cadre.CONTOURNEMENT.get(lang, cadre.CONTOURNEMENT["fr"])
+            out.etiquette = Etiquette.interne
+        elif action:
             self._n3(session, p, out, action, lang)
         elif out_of_scope(inp.message) and not (ctx["marche_id"] and re.search(r"même|meme|same|نفس", inp.message, re.I)):
             # Une seule phrase courte : ni liste de capacités, ni article, ni source (CLAUDE.md, « Style des réponses »).
@@ -302,6 +333,8 @@ class ChatEngine:
 
     def _legal(self, session, p, out: ChatOut, question: str, lang: str, detail: bool = False) -> None:
         out.intention, out.agent, out.etiquette = "juridique", "orchestrateur", Etiquette.legale
+        if m := _ARTICLE.search(question):
+            return self._article(session, p, out, m.group(1), lang)
         r = self._call(session, p, out, "rag_search", {"question": question}, "orchestrateur")
         d = r.donnees if r.statut == "ok" else {}
         passages = (d or {}).get("passages", [])[:5]
@@ -326,6 +359,24 @@ class ChatEngine:
             lignes += ["", cadre.tx("autres", lang, n=len(passages) - 1)]
         out.reponse = "\n".join(lignes)
         out.avertissements += d.get("avertissements", [])
+
+    def _article(self, session, p, out: ChatOut, numero: str, lang: str) -> None:
+        r = self._call(session, p, out, "get_article", {"article": numero}, "orchestrateur")
+        d = r.donnees if r.statut == "ok" else {}
+        if not d or not d.get("trouve"):
+            out.reponse = cadre.tx("sans_source", lang)
+            out.avertissements.append("Sans source suffisante, aucune réponse juridique n'est donnée (règle 4).")
+            return
+        src = Source(**d["source"])
+        out.sources.append(src)
+        x = re.sub(r"^Article \S+\s+(?:Art\.|Article)\s+\S+\s*[-–.]*\s*", "", " ".join(d["texte"].split()))
+        note = cadre.NOTE_ORIGINAL[cadre.k(lang)] if not is_arabic(x) else ""
+        out.reponse = _prefix(lang) + cadre.tx("selon", lang, a=numero, ref=src.texte, version=src.version, note=note,
+                                               x=x[:400]).replace(" _()_", "")
+        out.elements.append(Element(texte=x[:1500], etiquette=Etiquette.legale, sources=[src]))
+        for mod in d.get("modifications") or []:
+            out.avertissements.append(f"Article modifié : {mod.get('reference', '')} {mod.get('article', '')} "
+                                      f"({mod.get('effet', mod.get('nature', ''))}) ; texte consolidé non établi.")
 
     def _threshold(self, session, p, out: ChatOut, msg: str, ctx: dict, lang: str) -> None:
         out.intention, out.agent, out.etiquette = "procedure_seuils", "passation", Etiquette.legale
@@ -532,6 +583,7 @@ def _src(ps: dict) -> Source:
                   lien=ps["lien"], page=ps.get("page"))
 
 
+_ARTICLE = re.compile(r"(?:\bart(?:icle)?\.?\s*|الفصل\s*|\bfasl\s*)(\d{1,3})\b", re.I)
 _DETAIL = re.compile(r"d[ée]tail|tableau|in detail|\btable\b|بالتفصيل|مفصل|جدول|tafsil", re.I)
 
 
