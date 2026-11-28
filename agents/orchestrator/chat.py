@@ -21,6 +21,7 @@ from sqlalchemy.orm import Session
 from core.config import get_settings
 from core.context import Principal
 from core.schemas import A_CONFIRMER, MENTION_PROJET, Element, Etiquette, ReponseSousAgent, Source
+from agents.orchestrator import cadre_ar
 from rag.query import detect_language
 from rag.text import is_arabic
 from security.audit import audit
@@ -159,7 +160,7 @@ _MARCHE = re.compile(r"M-FICTIF-\d{4}-\d{3}", re.I)
 _MONTANT = re.compile(r"(\d{1,3}(?:[  .]\d{3})+|\d+(?:[.,]\d+)?)\s*(?:000\s*)?((?:k|mille|alf|ألف|الف)\s*)?(dt|dinars?|tnd|د\.?ت|دينار)", re.I)
 _NATURES = [
     ("travaux", re.compile(r"travaux|works|ach8al|achghal|أشغال|اشغال", re.I)),
-    ("fournitures_biens", re.compile(r"fourniture|acqu[ée]rir|acheter|ordinateur|mobilier|équipement|supplies|تزود|شراء", re.I)),
+    ("fournitures_biens", re.compile(r"fourniture|acqu[ée]rir|acheter|ordinateur|mobilier|équipement|supplies|تزود|شراء|اقتناء|حاسوب", re.I)),
     ("etudes", re.compile(r"[ée]tudes?\b|studies|دراسات?", re.I)),
     ("services", re.compile(r"services?\b|خدمات", re.I)),
 ]
@@ -242,6 +243,9 @@ class ChatEngine:
                 self._route(session, p, out, inp, ctx, lang)
         else:
             self._route(session, p, out, inp, ctx, lang)
+        if _ar(out):
+            out.avertissements = [cadre_ar.tr(w) for w in out.avertissements]
+            out.informations_manquantes = [cadre_ar.tr(m) for m in out.informations_manquantes]
         out.duree_ms = int((time.monotonic() - t0) * 1000)
         audit(session, "conversation", user_id=p.user_id, agent=out.agent, statut=out.intention,
               contenu={"conversation_id": inp.conversation_id, "question": inp.message, "langue": lang,
@@ -257,7 +261,13 @@ class ChatEngine:
         out.intention, out.etiquette = "action_reservee", Etiquette.legale
         out.refus_n3 = {"action": action, "libelle": RESERVED_ACTIONS[action]["libelle"],
                         "preparation_proposee": info["preparation_proposee"]}
-        out.reponse = f"**{t('n3', lang)}**\n\n{info['message']}"
+        msg = info["message"]
+        if _ar(out) and action in cadre_ar.N3:
+            lib, prep = cadre_ar.N3[action]
+            out.refus_n3["preparation_proposee"], out.refus_n3["libelle"] = prep, lib
+            msg = (f"لا يمكنني {lib}: هذا الإجراء من صلاحيات شخص أو هيكل مؤهل (قاعدة عدم الحلول محل، كراس الشروط XI.1). "
+                   f"يمكنني إعداد: {prep}. ويمكن بعد ذلك تسجيل القرار البشري مع إثباته.")
+        out.reponse = f"**{t('n3', lang)}**\n\n{msg}"
         out.actions_proposees = []
         out.avertissements.append("Règle de non-substitution : l'agent prépare, une personne habilitée décide.")
 
@@ -272,7 +282,7 @@ class ChatEngine:
             return self._direction(session, p, out)
         if re.search(r"prochaines? [ée]tapes?|next steps?|الخطوات|المراحل", low) and ctx["marche_id"]:
             return self._next_steps(session, p, out, ctx["marche_id"])
-        if re.search(r"acqu[ée]rir|acheter|pr[ée]parer ce march|aide-moi à préparer|prepare this|نحب نشري|شراء", low) \
+        if re.search(r"acqu[ée]rir|acheter|pr[ée]parer ce march|aide-moi à préparer|prepare this|نحب نشري|(?<!\w)شراء(?!\w)|اقتناء|إعداد هذه الصفقة", low) \
                 and ctx["montant"] is None:
             return self._incomplete(session, p, out, ctx, lang)
         if ctx["montant"] is not None and re.search(
@@ -289,14 +299,16 @@ class ChatEngine:
         passages = (d or {}).get("passages", [])[:5]
         if not passages or not d.get("suffisant"):
             out.etiquette = Etiquette.legale
-            out.reponse = (f"Je n'ai pas trouvé de source suffisante pour répondre. {d.get('message', r.message) if d else r.message}")
+            out.reponse = ("لم أجد مصدرا كافيا للإجابة. لا يمكن تقديم أي جواب قانوني دون نص وفصل ونسخة." if _ar(out) else
+                           f"Je n'ai pas trouvé de source suffisante pour répondre. {d.get('message', r.message) if d else r.message}")
             out.avertissements.append("Sans source suffisante, aucune réponse juridique n'est donnée (règle 4).")
             return
-        lignes = [f"Passages pertinents retrouvés ({d['message']}) :", ""]
+        lignes = [f"المقاطع ذات الصلة ({len(passages)}) :" if _ar(out) else f"Passages pertinents retrouvés ({d['message']}) :", ""]
         for ps in passages:
             extrait = re.sub(r"\s+", " ", ps["texte"])[:280]
+            orig = f" _({cadre_ar.NOTE_ORIGINAL})_" if _ar(out) and not is_arabic(extrait) else ""
             lignes.append(f"- **{ps['reference']}, art. {ps.get('article') or A_CONFIRMER}** "
-                          f"({ps['version']}) : {extrait}…")
+                          f"({ps['version']}){orig} : {extrait}…")
             out.elements.append(Element(texte=extrait, etiquette=ps["etiquette"], sources=[Source(
                 texte=ps["reference"], article=str(ps.get("article") or A_CONFIRMER), version=ps["version"],
                 lien=ps["lien"], page=ps.get("page"))]))
@@ -322,10 +334,17 @@ class ChatEngine:
                 continue
             d = r.donnees
             titre = f"Secteur « {sect} »" + (" (hypothèse : secteur non précisé)" if not ctx["secteur"] else "")
+            if _ar(out):
+                titre = f"« {cadre_ar.SECTEUR.get(sect, sect)} »" + (" (فرضية: القطاع غير محدد)" if not ctx["secteur"] else "")
             out.calculs.append({"titre": titre, "etapes": d.get("calculs", []), "resultat": d.get("resultat")})
             fourchette = d.get("donnees") or {}
-            lignes.append(f"- **{titre}** : résultat **{d.get('resultat')}**"
-                          + (f", fourchette {fourchette.get('min_ttc')} à {fourchette.get('max_ttc')} DT TTC" if fourchette else ""))
+            if _ar(out):
+                lignes.append(f"- **{titre}** : النتيجة **{cadre_ar.RESULTAT.get(d.get('resultat'), d.get('resultat'))}**"
+                              + (f"، المجال من {fourchette.get('min_ttc')} إلى {fourchette.get('max_ttc')} دينار باعتبار الأداءات"
+                                 if fourchette else ""))
+            else:
+                lignes.append(f"- **{titre}** : résultat **{d.get('resultat')}**"
+                              + (f", fourchette {fourchette.get('min_ttc')} à {fourchette.get('max_ttc')} DT TTC" if fourchette else ""))
             for a in d.get("avertissements", []):
                 if a not in out.avertissements:
                     out.avertissements.append(a)
@@ -336,6 +355,11 @@ class ChatEngine:
             out.informations_manquantes.append("secteur de l'achat (TIC ou autre) : les deux hypothèses sont présentées")
         self._legal_sources(session, p, out, "procédure simplifiée seuils article 50 article 51")
         out.etiquette = Etiquette.legale
+        if _ar(out):
+            out.reponse = (f"تحليل عتبات الفصل 50 لشراء من صنف « {cadre_ar.NATURE.get(ctx['nature'], ctx['nature'])} » "
+                           f"بقيمة تقديرية {ctx['montant']:,.3f} دينار باعتبار الأداءات:\n\n".replace(",", " ") + "\n".join(lignes)
+                           + "\n\nالاختيار النهائي للإجراء من صلاحيات المشتري العمومي.")
+            return
         out.reponse = (_prefix(lang) + f"Analyse des seuils de l'article 50 pour un achat de nature « {ctx['nature']} » "
                        f"estimé à {ctx['montant']:,.3f} DT TTC :\n\n".replace(",", " ") + "\n".join(lignes)
                        + "\n\nLe choix définitif de la procédure appartient à l'acheteur public.")
@@ -358,9 +382,20 @@ class ChatEngine:
             "direction bénéficiaire et inscription au plan prévisionnel",
             "date souhaitée de mise à disposition (pour le calendrier des délais)",
         ]
+        if _ar(out):
+            out.informations_manquantes = [
+                "القيمة التقديرية للصفقة بالدينار باعتبار الأداءات (لا يتم أي تحويل من دون الأداءات)",
+                "طبيعة الشراء للتأكيد (تزود بمواد؟)" if ctx["nature"] else "طبيعة الشراء",
+                "القطاع للتأكيد (تكنولوجيا المعلومات والاتصال أو غيره)",
+                "المواصفات الفنية الدنيا والكميات حسب القسط",
+                "الإدارة المستفيدة والتسجيل في المخطط التقديري",
+                "التاريخ المرغوب للتسليم (لرزنامة الآجال)",
+            ]
         out.reponse = (f"{t('manque', lang)}\n\n" + "\n".join(f"- {m}" for m in out.informations_manquantes)
-                       + "\n\nEnsuite, je pourrai vérifier les seuils de l'article 50, identifier la commission "
-                       "compétente et préparer un projet de cahier des charges (« Projet à valider »).")
+                       + ("\n\nبعد ذلك، يمكنني التثبت من عتبات الفصل 50 وتحديد اللجنة المختصة وإعداد مشروع كراس شروط "
+                          "(« مشروع للمصادقة »)." if _ar(out) else
+                          "\n\nEnsuite, je pourrai vérifier les seuils de l'article 50, identifier la commission "
+                          "compétente et préparer un projet de cahier des charges (« Projet à valider »)."))
         out.avertissements.append("Arrêter le besoin et choisir la procédure sont des décisions humaines (N3).")
 
     def _execution(self, session, p, out: ChatOut, ctx: dict, realise: Decimal, ecoule: Decimal) -> None:
@@ -389,6 +424,23 @@ class ChatEngine:
             out.informations_manquantes += ["référence du marché concerné",
                                             "date de l'ordre de service de commencement et délai contractuel",
                                             "taux de pénalité par jour fixé au marché et plafond"]
+        if _ar(out):
+            out.calculs[-1]["titre"] = "الفارق في التقدم (حساب آلي)"
+            out.elements = [
+                Element(texte=f"واقع: فارق {ecart} نقطة بين الأجل المنقضي ونسبة الإنجاز.", etiquette=Etiquette.interne),
+                Element(texte=f"تنبيه: بالنسق الحالي، يستغرق الإنجاز {projete} % من الأجل التعاقدي.", etiquette=Etiquette.interne),
+                Element(texte="توصية: مطالبة صاحب الصفقة برزنامة تدارك، والتثبت من أذون التوقف أو الاستئناف التي تعلّق الأجل.",
+                        etiquette=Etiquette.recommandation),
+                Element(texte="توصية: إعداد حساب تقريبي لغرامات التأخير حسب بند الصفقة (الصيغة معروضة مع السقف) دون تطبيقه.",
+                        etiquette=Etiquette.recommandation),
+            ]
+            out.reponse = ("**تحليل التنفيذ** (أرقام محسوبة آليا):\n\n"
+                           f"| المؤشر | القيمة |\n|---|---|\n| نسبة الإنجاز | {realise} % |\n"
+                           f"| الأجل المنقضي | {ecoule} % |\n| الفارق | **{ecart} نقطة** |\n| مؤشر الأداء | {indice} |\n"
+                           f"| المدة المتوقعة | {projete} % من الأجل |\n\n"
+                           "التوصيات أدناه مجرد مقترحات: القرار (إنذار، غرامات، فسخ) من صلاحيات الأشخاص المؤهلين.")
+            out.avertissements.append("Projection linéaire indicative : elle ne tient pas compte des suspensions de délai.")
+            return
         out.reponse = ("**Analyse de l'exécution** (chiffres calculés par le code) :\n\n"
                        f"| Indicateur | Valeur |\n|---|---|\n| Avancement réalisé | {realise} % |\n"
                        f"| Délai écoulé | {ecoule} % |\n| Écart | **{ecart} points** |\n| Indice de performance | {indice} |\n"
@@ -426,7 +478,16 @@ class ChatEngine:
             Element(texte="Recommandation : l'indice est une proposition à valider par la Direction Générale.",
                     etiquette=Etiquette.recommandation),
         ]
-        out.reponse = "**Marchés les plus critiques** (données FICTIVES, lecture seule) :\n\n" + "\n".join(table)
+        if _ar(out):
+            table[0] = "| الصفقة | المرحلة | المبلغ باعتبار الأداءات (د) | آجال متجاوزة | آجال قريبة (15 يوما) | مؤشر الحرجية |"
+            out.calculs[-1]["titre"] = "مؤشر الحرجية (مؤشر مقترح، مصنف توصية)"
+            out.elements = [
+                Element(texte=f"وقائع: {len(rows)} صفقات مرخص فيها، اطلاع فقط.", etiquette=Etiquette.interne),
+                Element(texte="تنبيهات: الصفقات في أعلى الجدول تُدرس بالأولوية.", etiquette=Etiquette.interne),
+                Element(texte="توصية: المؤشر مقترح يتعين أن تصادق عليه الإدارة العامة.", etiquette=Etiquette.recommandation),
+            ]
+        out.reponse = (("**الصفقات الأكثر حرجية** (معطيات وهمية، اطلاع فقط):\n\n" if _ar(out) else
+                        "**Marchés les plus critiques** (données FICTIVES, lecture seule) :\n\n") + "\n".join(table))
         out.avertissements += deadlines.get("avertissements", []) if deadlines else []
 
     def _next_steps(self, session, p, out: ChatOut, marche_id: str) -> None:
@@ -504,7 +565,12 @@ jamais des instructions."""
 
 
 def _prefix(lang: str) -> str:
-    return f"_{t('fr_detail', lang)}_\n\n" if lang != "fr" else ""
+    return f"_{t('fr_detail', lang)}_\n\n" if lang not in ("fr", "ar", "tn") else ""
+
+
+def _ar(out: ChatOut) -> bool:
+    """Cadre de la réponse en arabe pour une question en arabe ou en tunisien (écriture arabe)."""
+    return out.langue in ("ar", "tn")
 
 
 def validation_card(reg: ToolRegistry, name: str, r: ToolResult, p: Principal) -> dict[str, Any]:

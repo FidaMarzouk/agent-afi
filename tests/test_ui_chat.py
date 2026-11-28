@@ -4,6 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from agents.orchestrator.chat import conversation_context, detect_lang, out_of_scope, reserved_action, Tour
+from rag.text import is_arabic
 from apps.api import main
 
 
@@ -170,3 +171,29 @@ def test_upload_nom_reserve_windows(client):
 def test_validations_en_attente_filtrees_par_droits(client):
     r = client.get("/api/validations", params={"user_id": "dg"})
     assert r.status_code == 200 and all(v["peut_valider"] or v.get("demande_par") == "dg" for v in r.json())
+
+
+@pytest.mark.parametrize("question,intention", [
+    ("صفقة أشغال بقيمة 350 ألف دينار، هل تخضع للإجراءات المبسطة؟", "procedure_seuils"),
+    ("الوكالة تريد اقتناء 50 حاسوبا. ساعدني في إعداد هذه الصفقة.", "preparation_marche"),
+    ("الصفقة منجزة بنسبة 40 % بينما انقضى 65 % من الأجل. حلل الوضعية.", "analyse_execution"),
+    ("اعرض على الإدارة العامة الصفقات الحرجة.", "pilotage"),
+    ("اسند الصفقة", "action_reservee"),
+])
+def test_cadre_arabe(client, question, intention):
+    """Question en arabe : cadre (réponse, avertissements, informations manquantes) en arabe."""
+    r = client.post("/api/chat", json={"message": question, "user_id": "agent_marches"}).json()
+    assert r["intention"] == intention
+    assert is_arabic(r["reponse"][:80])
+    assert all(is_arabic(x) for x in r["avertissements"] + r["informations_manquantes"])
+
+
+def test_lajna_chira_n_est_pas_une_demande_d_achat(client):
+    r = client.post("/api/chat", json={"message": "الفصل 51 لجنة الشراءات", "user_id": "agent_marches"}).json()
+    assert r["intention"] != "preparation_marche"
+
+
+def test_texte_juridique_cite_en_version_originale(client):
+    r = client.post("/api/chat", json={"message": "ما هي آجال نشر طلب العروض حسب الفصل 53؟", "user_id": "agent_marches"}).json()
+    if r["elements"]:  # passages français cités tels quels, signalés
+        assert "النص الأصلي بالفرنسية" in r["reponse"]
