@@ -5,6 +5,7 @@ from datetime import date
 import pytest
 
 from core.models import DeadlineComputation
+from core.models import Validation
 from security.guard import CallContext, approve_validation
 from tools.deadlines.engine import HYPOTHESE_LABEL
 from tools.deadlines.tools import _rules
@@ -25,10 +26,14 @@ def run(session, principal):
 @pytest.fixture
 def n2(run, session, principal):
     """Cycle N2 complet : demande, approbation humaine, exécution."""
-    def _n2(tool, params, user="agent_marches", approver="agent_marches", agent="execution"):
+    def _n2(tool, params, user="agent_marches", approver=None, agent="execution"):
         r = run(tool, params, user=user, agent=agent)
         assert r.statut == "validation_requise", r.message
-        approve_validation(session, principal(approver), r.validation_id, approuve=True)
+        if approver is None:  # séparation des tâches : un validateur habilité autre que le demandeur
+            roles = session.get(Validation, r.validation_id).roles_validateurs
+            approver = next(u for u in ("secretariat", "acheteur", "agent_marches", "financier", "juriste_2")
+                            if u != user and set(principal(u).roles) & set(roles))
+        approve_validation(session, principal(approver), r.validation_id, approuve=True)  # séparation des tâches
         r2 = run(tool, params, user=user, agent=agent, validation_id=r.validation_id)
         assert r2.statut == "ok", r2.message
         return r2
@@ -187,7 +192,7 @@ def test_d15_activation_rules(run, session, principal):
 
 
 def test_d15_after_activation_is_internal_15_working_days(run, n2):
-    n2("activate_rule", D15_NOTE, user="admin_juridique", approver="admin_juridique", agent="passation")
+    n2("activate_rule", D15_NOTE, user="admin_juridique", approver="juriste_2", agent="passation")
     n2("confirm_completeness", {"marche_id": M_PS, "objet": "dossier_evaluation_secretariat",
                                 "date_constat": "2026-11-16", "pieces": ["Dossier FICTIF"]}, agent="passation")
     out = deadline(run, "D15", M_PS, hypothese={"inclusion_jour_initial": False}, date_calcul="2026-11-20")

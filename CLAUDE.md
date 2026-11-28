@@ -1,7 +1,7 @@
 # CLAUDE.md : Agent IA AFI (core)
 
 ## Contexte
-Agent IA interne de l'Agence Foncière Industrielle (Tunisie), multilingue (arabe, français, tunisien), qui
+Agent IA interne de l'Agence Foncière Industrielle (Tunisie), multilingue (arabe, français, anglais, tunisien, arabizi), qui
 accompagne et pilote le cycle de vie des marchés publics. Base : décret n° 2014-1039 du 13 mars 2014, modifié
 notamment par le décret n° 2018-416 (projet de révision en cours → règles = données versionnées).
 Un orchestrateur confie les tâches à trois sous-agents (Passation, Exécution, Direction Générale en lecture seule),
@@ -81,7 +81,7 @@ Installer `uv sync --extra openai`. Le `.env` réel est dans `agent-afi/` (ignor
 | 3 | Registre d'outils, droits, garde-fou, journal | ✅ fait |
 | 4 | Règles : seuils, commissions, quorum, gel des critères | ✅ fait |
 | 5 | Délais D01–D15 | ✅ fait |
-| 6 | RAG | ✅ fait, corpus RÉEL intégré (décrets 2014-1039 et 2018-416, FAQ ONMP) ; pgvector à vérifier sous Docker |
+| 6 | RAG | ✅ fait ; base complète sous PostgreSQL + pgvector (29/11) : 272 documents, 5 382 passages (collecte HAICOP, décrets, FAQ ONMP, clause AFI `interne`), plan 2026 (31 lignes `interne`) ; `verifier-base` 0 erreur ; embeddings `fake` (BGE-M3 en attente d'accord) |
 | 7 | Fichiers : import, extraction, brouillons, export | ✅ fait |
 | 8 | Orchestrateur + Passation, parcours CLI | à faire |
 | 9 | Exécution + Direction | à faire |
@@ -104,6 +104,11 @@ indicateurs DG proposés et étiquetés `recommandation`.
   dans `PROMPT_SESSION.md`, section « Écarts à combler ». Le plan prévisionnel est une donnée interne de l'AFI :
   jamais copié dans le dépôt, seule sa structure sert aux données fictives. Si le dépôt est public, aucun extrait de
   ces documents n'y entre.
+- **Fichiers internes AFI** (décision du 29/11) : plan prévisionnel 2026 (mis à jour en septembre) et clause de
+  pénalités de retard, stockés localement dans `data/corpus/afi/` (ligne dans `.gitignore`, jamais commités ; l'équipe
+  les reçoit à part). Importés dans la base locale avec la confidentialité `interne` (`afi ingest`, `afi importer-plan`).
+  Jamais envoyés à un moteur externe, Haiku compris : seul le modèle local peut les recevoir (`core/llm.py`,
+  `engine_is_local` + `LLM_ALLOWED_CONFIDENTIALITY`).
 - **Données de contrats collectées par Iheb** sur des sites publics : autorisées comme données publiques collectées
   (lien et date de collecte pour chaque contrat), jamais marquées `FICTIF`, vérifiées sans données personnelles
   avant tout commit.

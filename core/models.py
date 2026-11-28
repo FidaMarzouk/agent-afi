@@ -216,7 +216,7 @@ class Document(Base):
     """Document du référentiel, avec son empreinte et ses métadonnées (manifeste)."""
 
     __tablename__ = "documents"
-    id: Mapped[str] = mapped_column(String(80), primary_key=True)
+    id: Mapped[str] = mapped_column(String(200), primary_key=True)
     fichier: Mapped[str] = mapped_column(String(300))
     empreinte: Mapped[str] = mapped_column(String(64))
     meta: Mapped[dict[str, Any]] = mapped_column(JSON)
@@ -227,10 +227,10 @@ class Chunk(Base):
     """Passage indexé (article, paire question-réponse, section, tableau avec en-têtes)."""
 
     __tablename__ = "chunks"
-    id: Mapped[str] = mapped_column(String(120), primary_key=True)
+    id: Mapped[str] = mapped_column(String(240), primary_key=True)
     doc_id: Mapped[str] = mapped_column(ForeignKey("documents.id"))
     # Même texte en plusieurs versions (JORT, consolidée…) : même « œuvre ». Sert à dédoublonner les résultats.
-    oeuvre: Mapped[str] = mapped_column(String(80))
+    oeuvre: Mapped[str] = mapped_column(String(200))
     type_source: Mapped[str] = mapped_column(String(40))
     rang: Mapped[int] = mapped_column(Integer)
     intitule: Mapped[str] = mapped_column(Text)
@@ -246,7 +246,7 @@ class Chunk(Base):
     date_effet_certaine: Mapped[bool] = mapped_column(Boolean, default=True)
     date_fin: Mapped[date | None] = mapped_column(Date)
     statut: Mapped[str] = mapped_column(String(30))
-    lien: Mapped[str] = mapped_column(String(300))
+    lien: Mapped[str] = mapped_column(Text)  # liens du portail : arabe encodé en URL, souvent > 300 caractères
     confidentialite: Mapped[str] = mapped_column(String(20))
     marche_id: Mapped[str | None] = mapped_column(String(64))
     fictif: Mapped[bool] = mapped_column(Boolean, default=True)

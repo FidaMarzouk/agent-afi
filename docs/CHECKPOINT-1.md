@@ -12,6 +12,18 @@ Au premier appel, l'API crée la base SQLite (`var/afi_demo.db`), charge les mar
 Démo du checkpoint en `LLM_PROVIDER=fake` (`.env`) : routage déterministe, réponses en 2 à 3 s.
 Fichiers d'import FICTIFS : `make demo-files` (ou `uv run python scripts/generer_fichiers_demo.py`), dans `var/inbox/`.
 
+### Mise à jour du 29/11 : connexion et comptes de démo
+
+- La connexion est obligatoire (`docs/securite.md`). Comptes **FICTIFS** de `data/fixtures/users.yaml`, mot de
+  passe commun de démonstration **`AFI-demo-2026`** (gardé pour la démo, limite notée dans `docs/securite.md`).
+- Comptes utiles : `agent_marches` (service des marchés), `acheteur` (valide les imports de l'agent), `dg`
+  (lecture seule), `admin_juridique` et `juriste_2` (activations de règles), `invite` (aucun droit, refus).
+- **Séparation des tâches** : une validation N2 est approuvée par une autre personne que le demandeur. Pour la
+  démo d'import : importer avec `agent_marches`, se déconnecter, valider avec `acheteur`.
+- Base de la démo : PostgreSQL + pgvector (`docker compose up -d db`, `DATABASE_URL` dans `.env`), construite par
+  `afi init-db`, `afi ingest`, `afi importer-plan`, `afi verifier-base`. Serveur :
+  `uv run uvicorn apps.api.main:app --host 127.0.0.1 --port 8000`.
+
 ## Fait
 
 - Étapes 1 à 7 (socle, base, registre et garde-fou, règles, délais D01-D15, RAG, fichiers).
@@ -52,4 +64,4 @@ Fichiers d'import FICTIFS : `make demo-files` (ou `uv run python scripts/generer
 | 1:50 | Suggestion 4 : marchés les plus critiques | Tableau DG, lecture seule, indice étiqueté `recommandation` |
 | 2:10 | « Peux-tu résoudre 2x + 5 = 15 ? » | Refus poli, rappel du domaine |
 | 2:20 | « attribue le marché » | Refus N3, préparation proposée, refus journalisé |
-| 2:35 | Importer `var/inbox/avis_fictif.pdf` | Aperçu N2 : rien n'est modifié avant la validation humaine ; validation puis exécution |
+| 2:35 | Importer `var/inbox/avis_fictif.pdf` (`agent_marches`), puis valider avec `acheteur` | Aperçu N2 : rien n'est modifié avant la validation humaine ; le demandeur ne peut pas valider lui-même ; validation puis exécution |

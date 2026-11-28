@@ -230,7 +230,12 @@ def approve_validation(
               contenu={"validation_id": v.id, "motif": "rôle non habilité"})
         session.commit()
         raise ValidationDecisionError("Vous n'êtes pas habilité à valider cette action.")
-    statut = "approuvee" if approuve else "rejetee"
+    if approver.user_id == v.demande_par:  # séparation des tâches (décision du 29/11) : jamais juge de sa propre demande
+        audit(session, "validation", user_id=approver.user_id, outil=v.outil, statut="refuse",
+              contenu={"validation_id": v.id, "motif": "demandeur et validateur identiques"})
+        session.commit()
+        raise ValidationDecisionError("Une autre personne que le demandeur doit valider cette action.")
+    statut ="approuvee" if approuve else "rejetee"
     n = session.execute(update(Validation).where(Validation.id == v.id, Validation.statut == "en_attente")
                         .values(statut=statut, decide_par=approver.user_id, decided_at=utcnow(), motif=motif)).rowcount
     if n != 1:  # une autre décision est passée entre la lecture et l'écriture

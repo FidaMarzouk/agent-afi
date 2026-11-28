@@ -56,6 +56,6 @@ uv run python scripts/importer_collecte.py ../afi-scraper/data   # régénérer 
   fichiers, l'ingestion les ignore (déclarés `optionnel`).
 - L'API charge par défaut la base principale ; lancer `uv run afi ingest` pour la base complète.
 - Ouvert : statut juridique de l'AFI (choix du tableau de l'art. 164 et de la date TUNEPS du 2018-416) ;
-  autorisation d'envoyer les données internes AFI au LLM externe (bloqué par défaut : confidentialité `interne`).
+  données internes AFI (confidentialité `interne`) : décidé le 29/11, jamais envoyées à un moteur externe (Haiku compris), seulement au modèle local (`core/llm.py`, `engine_is_local`).
 - Avertissements restants : 437 passages de cahiers types arabes avec caractères d'usage privé (lisibles mais
   imparfaits) ; 7 anomalies de saisie dans le plan 2026.

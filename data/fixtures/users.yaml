@@ -50,6 +50,12 @@
   directions: ["*"]
   niveau_confidentialite: interne
   mot_de_passe: "scrypt$048813d64fe44d366f23223003390199$d3e81f3685c58c51b4c5098c5b1fcd36ec273d4b33046ea34e0d62866931c01e"
+- id: juriste_2
+  libelle: Second administrateur juridique (FICTIF, séparation des tâches)
+  roles: [admin_juridique]
+  directions: ["*"]
+  niveau_confidentialite: interne
+  mot_de_passe: "scrypt$a5e2eaa44048a44eba372bfa53fd8ae0$934f6db2770be595bb2d9b21638f0df43d9bc8cfffc5284162c7b5a41b662e97"
 - id: invite
   libelle: Utilisateur sans habilitation (FICTIF, pour les tests de refus)
   roles: []
