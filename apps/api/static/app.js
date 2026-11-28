@@ -20,6 +20,8 @@ const I18N = {
     nouvelleconv: "Nouvelle conversation", import: "Fichier importé", horssujet: "Hors périmètre",
     approuvee: "Approuvée et exécutée.", rejetee: "Rejetée : rien n'a été modifié.", controle: "Contrôle du dossier",
     novoice: "La dictée n'est pas disponible dans ce navigateur.",
+    raccourci: "Ctrl+K : nouvelle conversation", rechercher: "Rechercher dans les conversations",
+    copier: "Copier", copie: "Copié", toast_n2: "Validation humaine requise (N2) : voir la carte dans la conversation.",
     tag_legale: "légale", tag_contractuelle: "contractuelle", tag_interne: "interne", tag_recommandation: "recommandation",
     chip_agent: "agent", chip_langue: "langue", llm: "LLM", projet: "Projet à valider", lien: "lien", art: "art.", version: "version", page: "p.",
     sugg: [
@@ -45,6 +47,8 @@ const I18N = {
     nouvelleconv: "محادثة جديدة", import: "ملف مستورد", horssujet: "خارج الاختصاص",
     approuvee: "تمت المصادقة والتنفيذ.", rejetee: "مرفوض: لم يتغير أي شيء.", controle: "مراقبة الملف",
     novoice: "الإملاء الصوتي غير متوفر في هذا المتصفح.",
+    raccourci: "Ctrl+K: محادثة جديدة", rechercher: "البحث في المحادثات",
+    copier: "نسخ", copie: "تم النسخ", toast_n2: "مصادقة بشرية مطلوبة (N2): انظر البطاقة في المحادثة.",
     sugg: [
       "صفقة أشغال بقيمة 350 ألف دينار، هل تخضع للإجراءات المبسطة؟",
       "الوكالة تريد اقتناء 50 حاسوبا. ساعدني في إعداد هذه الصفقة.",
@@ -143,7 +147,7 @@ function applyLang() {
   const s = $("#sugg");
   s.innerHTML = "";
   t("sugg").forEach((q) => {
-    const b = el("button", { type: "button" });
+    const b = el("button", { type: "button", class: "glass" });
     b.textContent = q;
     b.addEventListener("click", () => send(q));
     s.append(b);
@@ -162,7 +166,9 @@ function save() { store.set("afi.convs", state.convs.slice(0, 30)); renderConvs(
 function renderConvs() {
   const ul = $("#convs");
   ul.innerHTML = "";
-  state.convs.forEach((c) => {
+  const q = ($("#recherche")?.value || "").trim().toLowerCase();
+  state.convs.filter((c) => !q || (c.titre || "").toLowerCase().includes(q)
+    || c.messages.some((m) => (m.contenu || m.data?.reponse || "").toLowerCase().includes(q))).forEach((c) => {
     const li = el("li");
     const b = el("button", { type: "button", "aria-current": String(c === state.current) });
     b.textContent = c.titre || t("nouvelleconv");
@@ -200,7 +206,7 @@ function sourceHtml(s) {
 }
 
 function validationCard(v) {
-  const c = el("div", { class: "card", role: "group", "aria-label": t("valid") });
+  const c = el("div", { class: "card n2", role: "group", "aria-label": t("valid") });
   c.innerHTML = `<h3>⚠ ${esc(t("valid"))} — ${esc(v.outil)}</h3><p>${esc(v.message)}</p>`
     + `<pre dir="ltr">${esc(JSON.stringify(v.apercu, null, 2))}</pre><span class="projet">${esc(t("projet"))}</span>`;
   const actions = el("div", { class: "actions" });
@@ -246,13 +252,19 @@ function botMsg(r) {
   const d = el("div", { class: "msg bot" });
   const b = el("div", { class: "bulle" });
   if (r.erreur) { b.innerHTML = `<p role="alert">${esc(t("erreur"))} : ${esc(r.erreur)}</p>`; d.append(b); return d; }
-  if (r.attente) { b.innerHTML = `<p class="attente" role="status">${esc(t("attente"))}</p>`; d.append(b); return d; }
+  if (r.attente) { b.innerHTML = `<p class="ecrit" role="status"><span class="sr">${esc(t("attente"))}</span><i></i><i></i><i></i></p>`; d.append(b); return d; }
   const meta = el("div", { class: "meta" });
   if (r.etiquette && !r.hors_sujet) meta.innerHTML += `<span class="tag ${esc(r.etiquette)}">${esc(tag(r.etiquette))}</span>`;
   if (r.agent) meta.innerHTML += `<span class="chip">${esc(t("chip_agent"))} : ${esc(r.agent)}</span>`;
   if (r.langue) meta.innerHTML += `<span class="chip">${esc(t("chip_langue"))} : ${esc(r.langue)}</span>`;
   if (r.duree_ms != null) meta.innerHTML += `<span class="chip">${(r.duree_ms / 1000).toFixed(1)} s</span>`;
   b.append(meta);
+  const cp = el("button", { class: "btn ghost copier", type: "button" });
+  cp.textContent = t("copier");
+  cp.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(r.reponse || ""); cp.textContent = t("copie"); setTimeout(() => { cp.textContent = t("copier"); }, 1500); } catch { /* presse-papiers refusé */ }
+  });
+  b.append(cp);
   b.append(el("div", { class: "md", dir: "auto" }, markdown(r.reponse)));
   if ((r.informations_manquantes || []).length)
     b.append(el("div", { class: "box-miss" }, `<strong>${esc(t("manque"))}</strong><ul>${r.informations_manquantes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`));
@@ -273,13 +285,22 @@ function botMsg(r) {
   }
   if ((r.elements || []).length)
     b.append(section(t("elements"), el("div", {}, r.elements.map((e) => `<div class="elem"><span class="tag ${esc(e.etiquette)}">${esc(tag(e.etiquette))}</span> ${esc(e.texte)}${(e.sources || []).map(sourceHtml).join("")}</div>`).join(""))));
-  if ((r.sources || []).length) b.append(section(`${t("sources")} (${r.sources.length})`, el("div", {}, r.sources.map(sourceHtml).join(""))));
+  if ((r.sources || []).length) b.append(section(`${t("sources")} (${r.sources.length})`, el("div", { class: "srcs" }, r.sources.map(sourceHtml).join(""))));
   if ((r.avertissements || []).length)
     b.append(el("div", { class: "box-warn" }, `<strong>${esc(t("avert"))}</strong><ul>${r.avertissements.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`));
   if ((r.outils || []).length)
     b.append(section(t("outils"), el("div", {}, `<ul>${r.outils.map((o) => `<li><code>${esc(o.outil)}</code> (${esc(o.agent)}) : ${esc(o.statut)}${o.audit_id ? ` · journal #${esc(o.audit_id)}` : ""}</li>`).join("")}</ul>`)));
   d.append(b);
   return d;
+}
+
+let toastTimer = null;
+function toast(msg) {
+  const n = $("#toast");
+  n.textContent = msg;
+  n.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { n.hidden = true; }, 6000);
 }
 
 // ------------------------------------------------------------------ échanges avec l'API
@@ -311,6 +332,7 @@ async function send(text) {
   try {
     const r = await api("/api/chat", { conversation_id: c.id, historique, message: text, user_id: state.user });
     c.messages.push({ role: "assistant", data: r });
+    if ((r.validations || []).length) toast(t("toast_n2"));
   } catch (e) {
     c.messages.push({ role: "assistant", data: { erreur: e.message } });
   }
@@ -336,6 +358,7 @@ async function upload(file) {
       reponse: `**${t("import")}** : ${r.fichier}\n\n${r.message}`, etiquette: "interne", agent: "passation",
       validations: r.validation ? [r.validation] : [], outils: [{ outil: "import_file", agent: "passation", statut: r.statut }],
     } });
+    if (r.validation) toast(t("toast_n2"));
   } catch (e) {
     c.messages.push({ role: "assistant", data: { erreur: e.message } });
   }
@@ -372,7 +395,12 @@ async function init() {
   document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
     state.lang = b.dataset.lang; store.set("afi.lang", state.lang); applyLang();
   }));
-  $("#nouvelle").addEventListener("click", () => { state.current = null; renderFil(); renderConvs(); $("#saisie").focus(); });
+  const nouvelle = () => { state.current = null; renderFil(); renderConvs(); $("#saisie").focus(); };
+  $("#nouvelle").addEventListener("click", nouvelle);
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); nouvelle(); }
+  });
+  $("#recherche").addEventListener("input", renderConvs);
   $("#menu").addEventListener("click", () => {
     const open = $("#side").classList.toggle("open");
     $("#menu").setAttribute("aria-expanded", String(open));
