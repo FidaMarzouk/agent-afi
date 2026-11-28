@@ -539,6 +539,40 @@ et un repli déterministe. Démo : `LLM_PROVIDER=fake` tant que la rédaction n'
 Outils : agents `cavecrew-reviewer` (revue PR #1) et `security-auditor` (audit local) ; `pip-audit` via `uvx`
 (aucune dépendance ajoutée). Points ouverts : auto-validation N2, mot de passe de démonstration commun.
 
+### Jalon 1 : données complètes d'Iheb intégrées, version de référence (29/11/2026, branche `integration-donnees`)
+
+- **Fusion** : `origin/main` était déjà dans `main` (collecte HAICOP 178dd1e, base consolidée 62ede39, contrôles
+  d'intégrité 2615544, fusionnés le 28/11) : aucun conflit. Contradictions corrigées dans le sens de nos décisions :
+  langues (anglais et arabizi ajoutés dans CLAUDE.md et `docs/architecture.md`), envoi des données internes AFI
+  (décidé : jamais vers un moteur externe, `docs/base_de_donnees.md`).
+- **Base complète sous PostgreSQL + pgvector** (Docker, `DATABASE_URL` du `.env` local) : 272 documents (262 réels,
+  10 FICTIFS), 5 382 passages (3 956 FR, 1 426 AR ; 2 856 textes réglementaires, 2 135 doctrine ONMP, 303 actualités,
+  46 FAQ, 36 modèles, 3 internes AFI, 3 contractuels FICTIFS), 5 382 vecteurs ; plan 2026 : 31 lignes (26 appels
+  d'offres, 5 consultations, 61 576 kDT), 7 anomalies de saisie signalées. `afi verifier-base` : **0 erreur**.
+  À surveiller : 437 passages arabes avec caractères d'usage privé, 7 lignes du plan à corriger à la source.
+- **Corrigé à la source** (PostgreSQL refusait ce que SQLite acceptait) : `chunks.lien` en `Text` (liens arabes
+  encodés de plus de 300 caractères), identifiants élargis (`documents.id` 200, `chunks.id` 240, `oeuvre` 200 : un
+  document de la collecte a un identifiant de 111 caractères). Base existante : `ALTER TABLE` sans perte.
+- **Données internes AFI** (`data/corpus/afi/`, hors git) : lignes du plan et clause de pénalités en `interne`
+  (vérifié en base). Nouveau : `engine_is_local` (`core/llm.py`) refuse toute donnée non publique vers un moteur
+  externe, même si `LLM_ALLOWED_CONFIDENTIALITY` contient `interne` ; le chemin LLM du chat ne vérifiait pas la
+  confidentialité (corrigé, repli déterministe) ; la reformulation de requête ne bénéficie plus de l'exception FICTIF.
+- **Plan prévisionnel consultable** : outil N1 `search_plan` (lecture seule, droits vérifiés) et route du chat
+  (« plan prévisionnel », « المخطط التقديري ») : nombre d'achats, total, trois plus gros, tableau sur demande,
+  anomalies affichées. Le tableau prévisionnel / réalisé reste à l'étape 9.
+- **Décisions appliquées** : séparation des tâches N2 (le demandeur ne valide jamais sa propre demande ; second
+  compte FICTIF `juriste_2` pour les règles internes) ; mot de passe de démonstration commun gardé, limite notée.
+- **Contrats antérieurs** : aucune donnée de contrat dans la collecte (les données de marchés ont été écartées le
+  28/11) ; une question sur les marchés antérieurs renvoie des articles du décret, pas des contrats.
+- **Limite de recherche** : avec les embeddings `fake`, la clause de pénalités AFI (1 passage arabe) n'est pas
+  retrouvée par une question en français ou en arabe ; il faut une recherche sémantique (BGE-M3).
+- **BGE-M3 (non lancé, accord requis)** : estimation sans mesure pour 5 382 passages (5,6 millions de caractères) :
+  téléchargement d'environ 4,6 Go (BGE-M3 et reranker) plus `torch` ; indexation de 10 à 20 min sur le processeur
+  de ce PC, de 2 à 4 min sur le GPU RTX A2000 (roue `torch` CUDA à installer en plus) ; de 45 à 90 min sur le Mac
+  d'Iheb (8 Go). L'API chargerait ensuite environ 3 à 5 Go de modèles en mémoire.
+- **Tests** : 303 réussis ; les plus lents : `test_base_donnees.py` (évaluation complète 68 s, intégrité 25 s).
+  Navigateur (Edge headless, `agent_marches`) : article 51 sourcé, plan 2026, refus N3.
+
 ## 4. Prochaines étapes
 
 | N° | Étape | Ce que l'équipe pourra en faire |

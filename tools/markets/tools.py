@@ -149,7 +149,53 @@ def _log_event(ctx: CallContext, inp: EventIn) -> dict:
     return {"evenement_id": ev.id}
 
 
+# ---------------------------------------------------------------- plan prévisionnel (lecture seule)
+class PlanIn(BaseModel):
+    texte: str | None = Field(None, description="mot de l'objet recherché ; vide = tout le plan")
+    categorie: str | None = Field(None, description="appel_offres ou consultation")
+    annee: int | None = None
+
+
+class PlanOut(BaseModel):
+    lignes: list[dict[str, Any]]
+    total_kdt: str
+    source: dict[str, Any]
+
+
+def _search_plan(ctx: CallContext, inp: PlanIn) -> dict:
+    """Lignes du plan prévisionnel AFI (données internes RÉELLES) : valeurs telles que saisies, anomalies affichées."""
+    from sqlalchemy import inspect, select
+
+    from core.models import PlanItem
+    from security.permissions import _conf_allowed
+
+    if not inspect(ctx.session.get_bind()).has_table("plan_items"):
+        raise ToolRefused("Plan prévisionnel non importé (uv run afi importer-plan).")
+    q = select(PlanItem).where(PlanItem.confidentialite.in_(_conf_allowed(ctx.principal)))
+    if inp.categorie:
+        q = q.where(PlanItem.categorie == inp.categorie)
+    if inp.annee:
+        q = q.where(PlanItem.annee == inp.annee)
+    rows = list(ctx.session.scalars(q.order_by(PlanItem.categorie, PlanItem.numero)))
+    if inp.texte:
+        mots = [m for m in inp.texte.lower().split() if len(m) > 3]
+        rows = [r for r in rows if any(m in r.objet.lower() for m in mots)] or rows
+    if not rows:
+        raise ToolRefused("Aucune ligne du plan prévisionnel accessible avec vos droits.")
+    lignes = [{"id": r.id, "categorie": r.categorie, "numero": r.numero, "objet": r.objet,
+               "cout_estime_kdt": None if r.cout_estime_kdt is None else str(r.cout_estime_kdt),
+               "mode_passation": r.mode_passation, "procedure": r.procedure, "jalons": r.jalons,
+               "anomalies": r.anomalies} for r in rows]
+    total = sum((r.cout_estime_kdt or Decimal(0)) for r in rows)
+    return {"lignes": lignes, "total_kdt": str(total),
+            "source": {"texte": f"Plan prévisionnel AFI {rows[0].annee} ({rows[0].version_plan})",
+                       "fichier": rows[0].source_fichier, "empreinte": rows[0].source_empreinte,
+                       "confidentialite": "interne", "etiquette": "interne"}}
+
+
 def register(reg: ToolRegistry) -> None:
+    reg.register(ToolSpec("search_plan", "Consulter le plan prévisionnel annuel des achats de l'AFI (interne)", PlanIn,
+                          PlanOut, Niveau.N1, SOUS_AGENTS, ROLES, _search_plan))
     reg.register(ToolSpec("search_markets", "Rechercher les marchés autorisés", SearchIn, MarketsOut, Niveau.N1,
                           SOUS_AGENTS, ROLES, _search))
     reg.register(ToolSpec("get_market", "Consulter la fiche d'un marché autorisé", GetIn, MarketOut, Niveau.N1,

@@ -125,6 +125,18 @@ def test_only_authorized_humans_can_approve(reg, ctx, session, principal):
     assert session.get(Validation, vid).statut == "en_attente"
 
 
+def test_demandeur_ne_valide_jamais_sa_propre_demande(reg, ctx, session, principal):
+    """Séparation des tâches (décision du 29/11) : même habilité, le demandeur ne peut pas approuver ni rejeter."""
+    vid = reg.call(ctx("agent_marches"), "update_market", UPDATE).validation_id
+    for approuve in (True, False):
+        with pytest.raises(ValidationDecisionError, match="autre personne"):
+            approve_validation(session, principal("agent_marches"), vid, approuve=approuve)
+    assert session.get(Validation, vid).statut == "en_attente"
+    assert session.query(AuditLog).filter_by(user_id="agent_marches", statut="refuse").count() >= 2
+    approve_validation(session, principal("acheteur"), vid, approuve=True)
+    assert reg.call(ctx("agent_marches"), "update_market", UPDATE, validation_id=vid).statut == "ok"
+
+
 def test_rejected_validation_never_executes(reg, ctx, session, principal):
     vid = reg.call(ctx("agent_marches"), "update_market", UPDATE).validation_id
     approve_validation(session, principal("acheteur"), vid, approuve=False, motif="Pièce insuffisante")

@@ -82,6 +82,13 @@ def get_chat_model(settings: Settings | None = None) -> BaseChatModel:
         raise LLMConfigError(str(exc)) from exc
 
 
+def engine_is_local(s: Settings) -> bool:
+    """Moteur sur ce poste (faux LLM, ou API sur localhost comme Ollama) : seul autorisé hors données publiques."""
+    from urllib.parse import urlparse
+
+    return s.llm_provider == "fake" or (urlparse(s.llm_base_url or "").hostname or "") in ("localhost", "127.0.0.1", "::1")
+
+
 def ensure_llm_may_receive(confidentialite: str, fictif: bool = False, settings: Settings | None = None) -> None:
     """Règle 10 : bloque l'envoi au LLM d'une donnée de confidentialité non autorisée.
 
@@ -90,6 +97,11 @@ def ensure_llm_may_receive(confidentialite: str, fictif: bool = False, settings:
     s = settings or get_settings()
     if fictif and s.llm_allow_fictif:
         return
+    if confidentialite != "public" and not engine_is_local(s):
+        raise ConfidentialityError(
+            f"Donnée '{confidentialite}' : seul le moteur local peut la recevoir (moteur '{s.llm_provider}', "
+            f"adresse {s.llm_base_url or 'par défaut du fournisseur'})."
+        )
     if confidentialite not in s.llm_allowed_confidentiality:
         raise ConfidentialityError(
             f"Confidentialité '{confidentialite}' non autorisée vers le moteur '{s.llm_provider}' "

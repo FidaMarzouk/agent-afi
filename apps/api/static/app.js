@@ -15,7 +15,8 @@ const I18N = {
     menu: "Ouvrir les conversations", joindre: "Joindre un fichier", micro: "Dicter la question",
     sources: "Sources", calculs: "Calculs pas à pas", elements: "Détail étiqueté", manque: "Informations manquantes",
     avert: "Avertissements", valid: "Validation requise (N2)", approuver: "Approuver", rejeter: "Rejeter",
-    pasdroit: "Votre rôle ne permet pas de valider : une personne habilitée doit le faire.", refus: "Action réservée (N3) : refusée",
+    pasdroit: "Votre rôle ne permet pas de valider : une personne habilitée doit le faire.",
+    autre: "Votre demande attend la validation d'une autre personne habilitée (séparation des tâches).", refus: "Action réservée (N3) : refusée",
     prep: "Préparation proposée", outils: "Outils appelés", attente: "L'agent analyse…", erreur: "Erreur",
     nouvelleconv: "Nouvelle conversation", import: "Fichier importé", horssujet: "Hors périmètre",
     approuvee: "Approuvée et exécutée.", rejetee: "Rejetée : rien n'a été modifié.", controle: "Contrôle du dossier",
@@ -44,7 +45,7 @@ const I18N = {
     menu: "فتح المحادثات", joindre: "إرفاق ملف", micro: "إملاء السؤال",
     sources: "المصادر", calculs: "الحسابات خطوة بخطوة", elements: "تفاصيل مصنفة", manque: "معلومات ناقصة",
     avert: "تنبيهات", valid: "مصادقة مطلوبة (N2)", approuver: "مصادقة", rejeter: "رفض",
-    pasdroit: "دورك لا يسمح بالمصادقة: يجب أن يقوم بها شخص مؤهل.", refus: "إجراء محفوظ (N3): مرفوض",
+    pasdroit: "دورك لا يسمح بالمصادقة: يجب أن يقوم بها شخص مؤهل.", autre: "طلبك في انتظار مصادقة شخص آخر مؤهل (فصل المهام).", refus: "إجراء محفوظ (N3): مرفوض",
     prep: "الإعداد المقترح", outils: "الأدوات المستعملة", attente: "المساعد يحلل…", erreur: "خطأ",
     nouvelleconv: "محادثة جديدة", import: "ملف مستورد", horssujet: "خارج الاختصاص",
     approuvee: "تمت المصادقة والتنفيذ.", rejetee: "مرفوض: لم يتغير أي شيء.", controle: "مراقبة الملف",
@@ -67,7 +68,7 @@ const USERS_AR = {  // utilisateurs FICTIFS : libellés de l'interface arabe
   agent_marches: "عون مصلحة الصفقات (وهمي)", acheteur: "ممثل المشتري العمومي (وهمي)",
   tech_amenagement: "رئيس مشروع، الإدارة الفنية للتهيئة (وهمي)", financier: "عون الإدارة المالية (وهمي)",
   dg: "الإدارة العامة (وهمي)", membre_commission: "عضو لجنة (وهمي)", secretariat: "الكتابة القارة (وهمي)",
-  admin_juridique: "المسؤول القانوني (وهمي)", invite: "مستخدم دون صلاحيات (وهمي، لاختبارات الرفض)",
+  admin_juridique: "المسؤول القانوني (وهمي)", juriste_2: "المسؤول القانوني الثاني (وهمي)", invite: "مستخدم دون صلاحيات (وهمي، لاختبارات الرفض)",
 };
 const userLabel = (u) => (state.lang === "ar" ? USERS_AR[u.id] || u.libelle : `${u.libelle}${u.roles.length ? "" : " — aucun rôle"}`);
 const modelLabel = () => (state.info ? `${t("llm")} : ${state.info.llm_provider} · ${state.info.llm_model}` : "…");
@@ -223,7 +224,8 @@ function validationCard(v) {
     + `<pre dir="ltr">${esc(JSON.stringify(v.apercu, null, 2))}</pre><span class="projet">${esc(t("projet"))}</span>`;
   const actions = el("div", { class: "actions" });
   const status = el("p", { role: "status" });
-  const can = state.me && state.me.roles.some((r) => (v.roles_validateurs || []).includes(r));
+  const mine = state.me && v.demande_par === state.me.id;  // séparation des tâches : jamais juge de sa propre demande
+  const can = !mine && state.me && state.me.roles.some((r) => (v.roles_validateurs || []).includes(r));
   if (v.statut && v.statut !== "en_attente") {
     status.textContent = v.statut === "rejetee" ? t("rejetee") : t("approuvee");
   } else if (can) {
@@ -243,6 +245,8 @@ function validationCard(v) {
     ok.addEventListener("click", () => decide(true));
     ko.addEventListener("click", () => decide(false));
     actions.append(ok, ko);
+  } else if (mine) {
+    status.textContent = t("autre") + ` (${(v.roles_validateurs || []).join(", ")})`;
   } else {
     status.textContent = t("pasdroit") + ` (${(v.roles_validateurs || []).join(", ")})`;
   }

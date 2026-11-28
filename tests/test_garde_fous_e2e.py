@@ -83,3 +83,17 @@ def test_dg_ne_peut_pas_approuver_une_validation_n2(client, tmp_path):
     assert r.status_code == 403
     pending = client.get("/api/validations", params={"user_id": "agent_marches"}).json()
     assert any(v["validation_id"] == up["validation"]["validation_id"] for v in pending)  # toujours en attente
+
+
+def test_demandeur_ne_peut_pas_approuver_son_import(client, tmp_path):
+    """Séparation des tâches : agent_marches importe, ne peut pas valider ; acheteur valide."""
+    data = _docx(tmp_path / "cdc_sep.docx", "Clause FICTIVE.")
+    up = client.post("/api/upload", data={"user_id": "agent_marches"}, files={"fichier": ("cdc_sep.docx", data)}).json()
+    vid = up["validation"]["validation_id"]
+    assert up["validation"]["peut_valider"] is False
+    mine = client.get("/api/validations", params={"user_id": "agent_marches"}).json()
+    assert [v["peut_valider"] for v in mine if v["validation_id"] == vid] == [False]
+    r = client.post(f"/api/validations/{vid}", json={"user_id": "agent_marches", "approuve": True})
+    assert r.status_code == 403 and "autre personne" in r.json()["detail"]
+    r = client.post(f"/api/validations/{vid}", json={"user_id": "acheteur", "approuve": True})
+    assert r.status_code == 200 and r.json()["statut"] in ("approuvee", "executee")
