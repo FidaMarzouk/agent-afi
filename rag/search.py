@@ -155,16 +155,21 @@ def _is_pg(session: Session) -> bool:
 
 def _keyword_ranking(session: Session, conds: list, text: str, limit: int = 30) -> list[str]:
     if _is_pg(session):
-        from sqlalchemy.dialects.postgresql import REGCONFIG
+        from sqlalchemy import case, literal_column
 
         terms = tsquery_terms(text)
         if not terms:
             return []
-        cfg = cast(Chunk.ts_config, REGCONFIG)
-        tsq = func.to_tsquery(cfg, " | ".join(terms))
-        tsv = func.to_tsvector(cfg, Chunk.texte_norm)
-        stmt = (select(Chunk.id).where(and_(*conds), tsv.op("@@")(tsq))
-                .order_by(func.ts_rank(tsv, tsq).desc()).limit(limit))
+        q = " | ".join(terms)
+        # Même expression que les index partiels ix_chunks_fts_ar / ix_chunks_fts_fr (configuration fixe).
+        parts, ranks = [], []
+        for cfg in ("arabic", "french"):
+            tsv = func.to_tsvector(literal_column(f"'{cfg}'"), Chunk.texte_norm)
+            tsq = func.to_tsquery(literal_column(f"'{cfg}'"), q)
+            parts.append(and_(Chunk.ts_config == cfg, tsv.op("@@")(tsq)))
+            ranks.append((Chunk.ts_config == cfg, func.ts_rank(tsv, tsq)))
+        stmt = (select(Chunk.id).where(and_(*conds), or_(*parts))
+                .order_by(case(*ranks, else_=0).desc()).limit(limit))
         return list(session.scalars(stmt))
     # BM25 en Python sur les candidats filtrés
     rows = session.execute(select(Chunk.id, Chunk.texte).where(and_(*conds))).all()

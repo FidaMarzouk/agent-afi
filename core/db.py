@@ -34,8 +34,29 @@ def init_db(engine: Engine) -> None:
     """Crée les tables. Sans pgvector, la table des vecteurs est omise (recherche par mots-clés seule)."""
     import core.models  # noqa: F401  enregistre les tables
 
-    tables = [t for t in Base.metadata.sorted_tables if t.name != "chunk_embeddings" or vector_available(engine)]
+    has_vec = vector_available(engine)
+    tables = [t for t in Base.metadata.sorted_tables if t.name != "chunk_embeddings" or has_vec]
     Base.metadata.create_all(engine, tables=tables)
+    if engine.dialect.name == "postgresql":
+        _postgres_indexes(engine, has_vec)
+
+
+def _postgres_indexes(engine: Engine, has_vec: bool) -> None:
+    """Index de recherche : plein texte (même expression que la requête, config par passage) et filtres."""
+    stmts = [
+        # une configuration fixe par index (la conversion texte → regconfig n'est pas IMMUTABLE)
+        "CREATE INDEX IF NOT EXISTS ix_chunks_fts_ar ON chunks USING GIN (to_tsvector('arabic', texte_norm)) WHERE ts_config = 'arabic'",
+        "CREATE INDEX IF NOT EXISTS ix_chunks_fts_fr ON chunks USING GIN (to_tsvector('french', texte_norm)) WHERE ts_config = 'french'",
+        "CREATE INDEX IF NOT EXISTS ix_chunks_filtres ON chunks (statut, confidentialite, date_effet, date_fin)",
+        "CREATE INDEX IF NOT EXISTS ix_chunks_doc ON chunks (doc_id, article)",
+        "CREATE INDEX IF NOT EXISTS ix_chunks_marche ON chunks (marche_id)",
+    ]
+    if has_vec:
+        stmts.append("CREATE INDEX IF NOT EXISTS ix_chunk_embeddings_hnsw ON chunk_embeddings "
+                     "USING hnsw (embedding vector_cosine_ops)")
+    with engine.begin() as conn:
+        for sql in stmts:
+            conn.exec_driver_sql(sql)
 
 
 def make_session_factory(engine: Engine) -> sessionmaker[Session]:

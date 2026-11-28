@@ -46,6 +46,37 @@ def ingest(complet: bool = typer.Option(True, help="Inclure la collecte HAICOP (
     console.print(f"Indexé : {stats['documents']} documents, {stats['passages']} passages.")
 
 
+@app.command("importer-plan")
+def importer_plan(fichier: str = typer.Argument("data/corpus/afi/plan_previsionnel_2026_maj_septembre.xlsx"),
+                  version_plan: str = typer.Option("2026 mis à jour septembre 2026")) -> None:
+    """Importe le plan prévisionnel annuel (Excel) dans la table plan_items (données internes AFI)."""
+    from pathlib import Path
+
+    from core.db import init_db, make_engine, make_session_factory
+    from tools.markets.plan_import import load_plan
+
+    engine = make_engine(get_settings().database_url)
+    init_db(engine)
+    with make_session_factory(engine)() as s:
+        stats = load_plan(s, Path(fichier), version_plan)
+    console.print(f"Plan importé : {stats['lignes']} lignes, {stats['anomalies']} anomalie(s) de saisie signalée(s).")
+
+
+@app.command("verifier-base")
+def verifier_base() -> None:
+    """Contrôles d'intégrité de la base (zéro erreur attendu) et statistiques."""
+    from core.db import make_engine, make_session_factory
+    from rag.integrite import verifier
+
+    with make_session_factory(make_engine(get_settings().database_url))() as s:
+        r = verifier(s)
+    for c in r.controles:
+        etat = "OK" if c.ok else ("ERREUR" if c.niveau == "erreur" else "à surveiller")
+        console.print(f"[{etat}] {c.nom}" + ("" if c.ok else f" : {len(c.elements)} ({', '.join(c.elements[:3])}…)"))
+    console.print(r.statistiques)
+    raise typer.Exit(code=1 if r.erreurs else 0)
+
+
 @app.command()
 def version() -> None:
     """Affiche la version."""

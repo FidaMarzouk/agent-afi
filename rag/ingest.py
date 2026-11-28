@@ -6,6 +6,7 @@ Commande : `uv run afi ingest` (après `make up`).
 import copy
 import hashlib
 import json
+import re
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
@@ -122,9 +123,27 @@ def _cached(path: str, fmt: str, extraction: str, empreinte: str):
     return tuple(read_chunks(Path(path), fmt, json.loads(extraction) if extraction else None))
 
 
+CONTROLE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ufffd]")
+
+
+def clean_text(text: str) -> str:
+    """Retire les caractères de contrôle et de remplacement (invisibles, issus des PDF)."""
+    return CONTROLE.sub("", text)
+
+
 def _chunks(path: Path, fmt: str, extraction: dict | None, empreinte: str) -> list:
-    """Lecture mise en cache par empreinte (un PDF du JORT de 40 pages n'est relu que s'il change)."""
-    return [copy.copy(c) for c in _cached(str(path), fmt, json.dumps(extraction or {}, sort_keys=True), empreinte)]
+    """Lecture mise en cache par empreinte (un PDF du JORT de 40 pages n'est relu que s'il change).
+    Nettoyage central (caractères de contrôle) et suppression des passages répétés dans un même document."""
+    out, seen = [], set()
+    for c in _cached(str(path), fmt, json.dumps(extraction or {}, sort_keys=True), empreinte):
+        c = copy.copy(c)
+        c.texte = clean_text(c.texte)
+        key = re.sub(r"\W+", "", c.texte.lower())
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(c)
+    return out
 
 
 def _link_modifications(session: Session, docs: list[dict[str, Any]]) -> None:

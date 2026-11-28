@@ -41,7 +41,8 @@ make test-integration        # tests marqués `integration` (base requise)
 make test-docker             # tous les tests dans Docker
 uv run afi info              # CLI : configuration (clé masquée)
 uv run afi init-db           # tables + données FICTIVES
-uv run afi ingest            # indexation du corpus (data/corpus/manifest.yaml)
+uv run afi ingest            # base complète (manifest.yaml + manifest_collecte.yaml)
+uv run afi verifier-base     # contrôles d'intégrité (0 erreur attendu) ; doc : docs/base_de_donnees.md
 make demo-files              # fichiers FICTIFS dans var/inbox (boîte de dépôt d'import_file)
 make api                     # API locale sur :8000
 ```
