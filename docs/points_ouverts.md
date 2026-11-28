@@ -1,0 +1,29 @@
+# Points ouverts, conflits et décisions
+
+Mise à jour : 2026-11-28. Tant qu'un point n'est pas confirmé, le paramètre vaut `a_confirmer` et l'agent l'affiche.
+
+## Conflits entre sources
+| Réf. | Conflit | Traitement retenu |
+|---|---|---|
+| C5 | Tests exigés (version selon date, contradiction, ONMP, complétude, suspension, D15) sans outil dédié dans la liste du core | Fonctions internes de `rag_search` / `compute_deadline` + outils N2 `confirm_completeness`, `apply_suspension`, `activate_rule` (rôle `admin_juridique`) |
+| C6 | `get_article` : architecture sans la DG, mission « tous » | Mission appliquée : tous |
+| C12 | Évaluation : art. 63 à 71 (§2.1) contre 63 à 67 (phase 6) ; art. 163 cité sans outil | Signalé ; aucun outil art. 163 dans le core |
+
+## Données manquantes (à fournir par l'AFI ou l'équipe)
+- Textes officiels : décret 2014-1039 consolidé et 2018-416 (FR, AR). En attendant : documents `FICTIF`.
+- Unités de computation (calendaires / ouvrables) de D04, D06, D08 à D14 : `a_confirmer`.
+- D11 : description du « cas particulier » des 45 jours. D08 : déclencheur.
+- Liste officielle des jours fériés (calendrier fictif en attendant) ; jours ouvrables = lundi–vendredi (décision équipe).
+- Pièces et mentions obligatoires des art. 29 et 30 (liste fictive en attendant).
+- Seuils de compétence des commissions de contrôle : `a_confirmer`.
+- Note DG fixant le délai interne de 15 jours ouvrables (D15) : note fictive pour les tests uniquement.
+- CCAG applicables et formules de pénalités (formule fictive par marché de test uniquement).
+- Tunisien : lexique de reformulation fictif pour les tests sans LLM.
+
+## Rôles fictifs retenus
+`service_marches`, `acheteur_public`, `direction_technique`, `direction_financiere`, `direction_generale`,
+`membre_commission`, `secretariat_permanent`, `admin_juridique`.
+
+## Indicateurs DG proposés (étiquette `recommandation` jusqu'à validation)
+Marchés par phase, échéances dépassées, échéances à moins de N jours, délai moyen entre constatation et paiement,
+décisions humaines en attente.

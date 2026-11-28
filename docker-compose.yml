@@ -1,0 +1,45 @@
+# Agent IA AFI : base PostgreSQL + pgvector, API, tests.
+# Démarrage : docker compose up -d --build   (ou : make up)
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg18
+    environment:
+      POSTGRES_USER: afi
+      POSTGRES_PASSWORD: afi        # mot de passe de développement local uniquement
+      POSTGRES_DB: afi
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U afi -d afi"]
+      interval: 5s
+      retries: 20
+
+  api:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://afi:afi@db:5432/afi
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["uvicorn", "apps.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+  tests:
+    build: .
+    profiles: ["test"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://afi:afi@db:5432/afi
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["pytest", "-m", "", "-q"]
+
+volumes:
+  pgdata:

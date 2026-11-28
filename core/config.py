@@ -1,0 +1,60 @@
+"""Configuration lue depuis les variables d'environnement (ou le fichier .env).
+
+Aucun secret n'est écrit dans le dépôt : la clé LLM vient de LLM_API_KEY.
+"""
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic import Field, SecretStr, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=ROOT_DIR / ".env", env_file_encoding="utf-8", extra="ignore")
+
+    app_env: str = "dev"
+
+    # Base de données (PostgreSQL + pgvector via docker compose).
+    database_url: str = "postgresql+psycopg://afi:afi@localhost:5432/afi"
+
+    # LLM interchangeable. "fake" = faux LLM déterministe, sans réseau.
+    llm_provider: str = "fake"
+    llm_model: str = ""
+    llm_api_key: SecretStr | None = None
+    llm_base_url: str | None = None
+    llm_temperature: float = 0.0
+    # Niveaux de confidentialité autorisés vers le moteur LLM configuré (règle 10).
+    llm_allowed_confidentiality: list[str] = Field(default_factory=lambda: ["public", "fictif"])
+
+    # RAG : "fake" pour les tests, "bge" pour BGE-M3 / bge-reranker-v2-m3.
+    embedding_provider: str = "fake"
+    embedding_model: str = "BAAI/bge-m3"
+    embedding_dim: int = 1024
+    reranker_provider: str = "fake"
+    reranker_model: str = "BAAI/bge-reranker-v2-m3"
+
+    # Stockage des fichiers importés et exportés.
+    storage_dir: Path = ROOT_DIR / "var" / "files"
+
+    @field_validator("llm_api_key", "llm_base_url", mode="before")
+    @classmethod
+    def _empty_is_none(cls, v):
+        """Une variable vide dans .env vaut « absente »."""
+        if v is None or (isinstance(v, str) and not v.strip()):
+            return None
+        return v
+
+    def public_view(self) -> dict:
+        """Configuration affichable : jamais la clé."""
+        data = self.model_dump(exclude={"llm_api_key"})
+        data["llm_api_key"] = "définie" if self.llm_api_key else "absente"
+        data["storage_dir"] = str(self.storage_dir)
+        return data
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

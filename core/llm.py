@@ -1,0 +1,92 @@
+"""Interface LLM interchangeable.
+
+Le LLM comprend et rédige ; il ne calcule pas, ne contrôle pas et ne décide pas.
+Le fournisseur est choisi par LLM_PROVIDER :
+- "fake" : FakeChatModel, réponses scriptées, aucun appel réseau (tests) ;
+- tout autre fournisseur supporté par langchain.chat_models.init_chat_model
+  ("anthropic", "openai", ...), avec LLM_MODEL et LLM_API_KEY.
+"""
+
+from collections.abc import Sequence
+from typing import Any
+
+from langchain_core.callbacks import CallbackManagerForLLMRun
+from langchain_core.language_models.chat_models import BaseChatModel
+from langchain_core.messages import AIMessage, BaseMessage
+from langchain_core.outputs import ChatGeneration, ChatResult
+from pydantic import Field
+
+from core.config import Settings, get_settings
+
+
+class LLMConfigError(RuntimeError):
+    """Configuration LLM incomplète ou invalide."""
+
+
+class ConfidentialityError(PermissionError):
+    """Donnée trop confidentielle pour le moteur LLM configuré."""
+
+
+class FakeChatModel(BaseChatModel):
+    """Faux LLM déterministe : renvoie les messages scriptés dans l'ordre.
+
+    `responses` peut contenir des chaînes ou des AIMessage (avec tool_calls).
+    Quand la liste est épuisée, renvoie `default`.
+    """
+
+    responses: list[Any] = Field(default_factory=list)
+    default: str = "[FAUX LLM] aucune réponse scriptée."
+    calls: list[list[BaseMessage]] = Field(default_factory=list)
+
+    @property
+    def _llm_type(self) -> str:
+        return "fake-afi"
+
+    def bind_tools(self, tools: Sequence[Any], **kwargs: Any) -> "FakeChatModel":
+        return self
+
+    def _generate(
+        self,
+        messages: list[BaseMessage],
+        stop: list[str] | None = None,
+        run_manager: CallbackManagerForLLMRun | None = None,
+        **kwargs: Any,
+    ) -> ChatResult:
+        self.calls.append(list(messages))
+        nxt = self.responses.pop(0) if self.responses else self.default
+        msg = nxt if isinstance(nxt, AIMessage) else AIMessage(content=str(nxt))
+        return ChatResult(generations=[ChatGeneration(message=msg)])
+
+
+def get_chat_model(settings: Settings | None = None) -> BaseChatModel:
+    s = settings or get_settings()
+    if s.llm_provider == "fake":
+        return FakeChatModel()
+    if not s.llm_model:
+        raise LLMConfigError("LLM_MODEL est requis lorsque LLM_PROVIDER n'est pas 'fake'.")
+    if s.llm_api_key is None:
+        raise LLMConfigError("LLM_API_KEY est requis : renseignez-la dans .env (voir .env.example).")
+    from langchain.chat_models import init_chat_model
+
+    kwargs: dict[str, Any] = {"temperature": s.llm_temperature, "api_key": s.llm_api_key.get_secret_value()}
+    if s.llm_base_url:
+        kwargs["base_url"] = s.llm_base_url
+    try:
+        return init_chat_model(s.llm_model, model_provider=s.llm_provider, **kwargs)
+    except ImportError as exc:  # paquet du fournisseur non installé
+        raise LLMConfigError(
+            f"Paquet manquant pour le fournisseur '{s.llm_provider}' : installez l'extra correspondant "
+            f"(ex. uv sync --extra {s.llm_provider})."
+        ) from exc
+    except ValueError as exc:
+        raise LLMConfigError(str(exc)) from exc
+
+
+def ensure_llm_may_receive(confidentialite: str, settings: Settings | None = None) -> None:
+    """Règle 10 : bloque l'envoi au LLM d'une donnée de confidentialité non autorisée."""
+    s = settings or get_settings()
+    if confidentialite not in s.llm_allowed_confidentiality:
+        raise ConfidentialityError(
+            f"Confidentialité '{confidentialite}' non autorisée vers le moteur '{s.llm_provider}' "
+            f"(autorisées : {', '.join(s.llm_allowed_confidentiality)})."
+        )

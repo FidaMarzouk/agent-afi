@@ -1,0 +1,48 @@
+"""Configuration commune des tests.
+
+Règle : les tests unitaires tournent sans appel réseau ni LLM réel.
+Tout connect() réseau (hors socket Unix) lève une erreur, sauf pour les
+tests marqués `integration`.
+"""
+
+import socket
+
+import pytest
+
+from core.config import Settings, get_settings
+
+_real_connect = socket.socket.connect
+
+
+class NetworkBlockedError(RuntimeError):
+    pass
+
+
+@pytest.fixture(autouse=True)
+def _block_network(request, monkeypatch):
+    if request.node.get_closest_marker("integration"):
+        yield
+        return
+
+    def guarded(self, address):
+        if self.family == socket.AF_UNIX:
+            return _real_connect(self, address)
+        raise NetworkBlockedError(f"Appel réseau interdit en test unitaire : {address!r}")
+
+    monkeypatch.setattr(socket.socket, "connect", guarded)
+    yield
+
+
+@pytest.fixture(autouse=True)
+def _isolated_settings(request, monkeypatch, tmp_path):
+    """Les tests unitaires n'utilisent jamais le .env local ni un vrai LLM."""
+    if request.node.get_closest_marker("integration"):
+        yield
+        return
+    for var in ("LLM_PROVIDER", "LLM_MODEL", "LLM_API_KEY", "LLM_BASE_URL", "EMBEDDING_PROVIDER", "RERANKER_PROVIDER"):
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setitem(Settings.model_config, "env_file", None)
+    monkeypatch.setenv("STORAGE_DIR", str(tmp_path / "files"))
+    get_settings.cache_clear()
+    yield
+    get_settings.cache_clear()
