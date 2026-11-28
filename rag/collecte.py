@@ -171,8 +171,9 @@ def _window(lines: list[tuple[int, str]], numero: str | None, annee: str | None,
     if not numero:
         return lines, False
     full = "\n".join(t for _, t in lines)
-    pats = [rf"n\s*°\s*{re.escape(p)}\s*-\s*{re.escape(numero)}\b" for p in {annee, prefixe} if p]
-    pats += [rf"عدد\s+{re.escape(numero)}\s+لسنة\s+{re.escape(annee)}"] if annee else []
+    variants = {annee, prefixe, annee[2:] if annee and len(annee) == 4 else None}  # « 1995-2435 » ou « 95-2435 »
+    pats = [rf"n\s*°\s*{re.escape(p)}\s*-\s*{re.escape(numero)}\b" for p in variants if p]
+    pats += [rf"عدد\s*{re.escape(numero)}\s*لسنة\s*{re.escape(annee)}"] if annee else []
     starts = [m.start() for p in pats for m in [re.search(p, full)] if m]
     if not starts:
         return lines, False
@@ -190,17 +191,46 @@ def _window(lines: list[tuple[int, str]], numero: str | None, annee: str | None,
     return win, True
 
 
+SENTENCE = re.compile(r"(?<=[.!?؟;:])\s+")
+
+
+def split_lines(lines: list[str], max_chars: int = MAX_CHARS, min_tail: int = 300) -> list[str]:
+    """Regroupe des lignes en parties de taille bornée, coupées aux fins de ligne (ou de phrase pour une ligne
+    trop longue), et rattache un reste trop court à la partie précédente."""
+    pieces: list[str] = []
+    for line in lines:
+        line = line.strip()
+        if not line:
+            continue
+        if len(line) > max_chars:
+            pieces.extend(x for x in SENTENCE.split(line) if x)
+        else:
+            pieces.append(line)
+    parts, buf = [], []
+    for x in pieces:
+        if buf and sum(len(y) + 1 for y in buf) + len(x) > max_chars:
+            parts.append("\n".join(buf))
+            buf = []
+        buf.append(x)
+    if buf:
+        tail = "\n".join(buf)
+        if parts and len(tail) < min_tail:
+            parts[-1] = parts[-1] + "\n" + tail
+        else:
+            parts.append(tail)
+    return parts
+
+
 def _articles(win: list[tuple[int, str]]) -> list[RawChunk]:
     chunks: list[RawChunk] = []
     expected, cur = 1, None
 
     def close():
         if cur and cur["lines"]:
-            body = "\n".join(cur["lines"]).strip()
             head = f"Article {cur['num']}"
-            for i in range(0, len(body), MAX_CHARS):
-                part = body[i:i + MAX_CHARS]
-                suffix = f" (suite {i // MAX_CHARS + 1})" if len(body) > MAX_CHARS else ""
+            parts = split_lines(cur["lines"])
+            for i, part in enumerate(parts):
+                suffix = f" (partie {i + 1}/{len(parts)})" if len(parts) > 1 else ""
                 chunks.append(RawChunk("article", head, f"{head}{suffix}\n{part}", article=str(cur["num"]), page=cur["page"]))
 
     for pno, t in win:
@@ -220,18 +250,22 @@ def _articles(win: list[tuple[int, str]]) -> list[RawChunk]:
 
 
 def _sections(win: list[tuple[int, str]], titre: str) -> list[RawChunk]:
-    chunks, buf, page0 = [], [], None
+    by_page: dict[int, list[str]] = {}
     for pno, t in win:
-        if not t.strip():
-            continue
+        if t.strip():
+            by_page.setdefault(pno, []).append(t)
+    chunks, lines, page0 = [], [], None
+    for pno in sorted(by_page):
         if page0 is None:
             page0 = pno
-        buf.append(t.strip())
-        if sum(len(x) for x in buf) > MAX_CHARS:
-            chunks.append(RawChunk("section", f"{titre} (p. {page0})", f"{titre} (p. {page0})\n" + "\n".join(buf), page=page0))
-            buf, page0 = [], None
-    if buf:
-        chunks.append(RawChunk("section", f"{titre} (p. {page0})", f"{titre} (p. {page0})\n" + "\n".join(buf), page=page0))
+        lines.extend(by_page[pno])
+        if sum(len(x) for x in lines) > MAX_CHARS:
+            for part in split_lines(lines):
+                chunks.append(RawChunk("section", f"{titre} (p. {page0})", f"{titre} (p. {page0})\n{part}", page=page0))
+            lines, page0 = [], None
+    if lines:
+        for part in split_lines(lines):
+            chunks.append(RawChunk("section", f"{titre} (p. {page0})", f"{titre} (p. {page0})\n{part}", page=page0))
     return chunks
 
 
@@ -261,7 +295,7 @@ TYPES = [("décret-loi", r"d[ée]cret[- ]loi"), ("loi organique", r"loi organiqu
          ("décret", r"d[ée]cret"), ("arrêté", r"arr[êe]t[ée]"), ("circulaire", r"circulaire|منشور"), ("arrêté", r"قرار"),
          ("décret", r"أمر"), ("rectificatif", r"rectificatif")]
 RX_NUM = re.compile(r"n\s*°\s*(\d{2,4})\s*-\s*(\d+)", re.IGNORECASE)
-RX_NUM_AR = re.compile(r"عدد\s+(\d+)\s+لسنة\s+(\d{4})")
+RX_NUM_AR = re.compile(r"عدد\s*(\d+)\s*لسنة\s*(\d{4})")
 
 
 def parse_title(title: str) -> dict:

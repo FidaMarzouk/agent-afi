@@ -104,19 +104,10 @@ def candidates(src: Path) -> list[dict]:
 
 
 def text_chunks(title: str, content: str) -> list[dict]:
-    from rag.chunking import MAX_CHARS
+    from rag.collecte import split_lines
 
-    paras = [p.strip() for p in re.split(r"\n\s*\n|\n", content) if p.strip()]
-    out, buf = [], []
-    for p in paras:
-        buf.append(p)
-        if sum(len(x) for x in buf) > MAX_CHARS:
-            out.append(buf)
-            buf = []
-    if buf:
-        out.append(buf)
-    return [{"kind": "section", "titre": title, "texte": f"{title}\n" + "\n".join(b), "article": None, "page": None,
-             "qa_statut": None, "assertions": {}} for b in out]
+    return [{"kind": "section", "titre": title, "texte": f"{title}\n{part}", "article": None, "page": None,
+             "qa_statut": None, "assertions": {}} for part in split_lines(content.splitlines())]
 
 
 def process(c: dict, seen: dict) -> dict:
@@ -214,19 +205,24 @@ def manifest_entry(r: dict, abroges: set[str]) -> dict:
 
 
 def detect_abroges(records: list[dict]) -> set[str]:
-    """Art. 192 : abrogation du 2002-3158 + textes qui l'ont modifié ou complété, et du 2011-623."""
+    """Art. 192 du décret n° 2014-1039 : abrogation du décret 2002-3158 ET des textes qui l'ont modifié ou complété,
+    ainsi que du décret 2011-623. Un texte est modificatif si son ARTICLE PREMIER vise l'un de ces décrets avec un
+    verbe de modification (une simple citation figure dans les visas ou dans d'autres articles)."""
     out = set()
+    verbe = re.compile(r"abrog|ajout|remplac|modifi|compl[ée]t", re.IGNORECASE)
+    cible = re.compile(r"2002\s*-\s*3158|2011\s*-\s*623")
     for r in records:
         if r.get("decision") != "retenu" or r["rubrique"] != "juridique":
             continue
         if (r.get("annee"), r.get("numero")) in ABROGES_2014:
             out.add(r["id"])
             continue
+        if "rectificatif" in (r.get("titre") or "").lower() and cible.search(r.get("titre") or ""):
+            out.add(r["id"])
+            continue
         txt = json.loads((OUT / "textes" / f"{r['id']}.json").read_text(encoding="utf-8"))
-        head = " ".join(" ".join(ch["texte"] for ch in txt["chunks"][:3]).split())[:3000]
-        if re.search(r"(modifiant|compl[ée]tant)[^.]{0,120}2002-3158", head, re.IGNORECASE) or \
-           re.search(r"(modifiant|compl[ée]tant)[^.]{0,120}2011-623", head, re.IGNORECASE) or \
-           ("rectificatif" in (r.get("titre") or "").lower() and "2011-623" in (r.get("titre") or "")):
+        art1 = " ".join(" ".join(ch["texte"] for ch in txt["chunks"] if ch.get("article") == "1").split())
+        if art1 and cible.search(art1) and verbe.search(art1):
             out.add(r["id"])
     return out
 

@@ -1,0 +1,75 @@
+# Seuils de compétence des commissions de contrôle des marchés (article 164 du décret n° 2014-1039).
+# Source lue : version consolidée (data/corpus/officiel/decret_2014-1039_consolide_2021.docx), concordante avec
+# le texte du JORT n° 22 (p. 34, tableaux mal restitués par l'extraction PDF).
+# « Jusqu'à X » : borne incluse ; « Supérieur à X » : borne exclue (écrit dans le texte).
+# Montants en dinars, TOUTES TAXES COMPRISES.
+id: SEUILS-COMPETENCE-CONTROLE
+type: seuils_competence_commissions_controle
+version: "consolidee-2021"
+statut: en_attente_de_validation
+date_effet: "2014-06-01"
+date_fin: null
+valide_par: null
+source:
+  texte: "Décret n° 2014-1039 du 13 mars 2014"
+  article: "164"
+  version: "version consolidée informative (fichier de 2021) ; JORT n° 22 du 18/03/2014"
+  lien: "https://www.marchespublics.gov.tn/fr/legislations/2105/download"
+  page: 34
+base_de_calcul:   # art. 164, derniers alinéas
+  preparation: "estimation du montant du marché TTC (dossiers d'appel d'offres, concours, présélection)"
+  evaluation: "moyenne des offres financières ouvertes TTC (rapports d'évaluation)"
+  negociation_directe: "montant du marché TTC"
+categorie_acheteur_afi: a_confirmer   # État / établissement public / EPNA (tableau 1) ou entreprise publique (tableau 2)
+tableaux:
+  etat_collectivites_etablissements_publics_epna:
+    commissions: [commission_locale, commission_regionale, commission_departementale, commission_superieure]
+    lignes:
+      travaux:
+        commission_locale: {max_inclus: 2000000}
+        commission_regionale: {max_inclus: 5000000, max_inclus_projet_regional: 10000000}
+        commission_departementale: {max_inclus: 10000000}
+        commission_superieure: {min_exclu: 10000000}
+      fournitures_biens_equipement_services:
+        commission_locale: {max_inclus: 400000}
+        commission_regionale: {max_inclus: 1000000}
+        commission_departementale: {max_inclus: 4000000}
+        commission_superieure: {min_exclu: 4000000}
+      fournitures_biens_equipement_informatiques:
+        commission_locale: {max_inclus: 300000}
+        commission_regionale: {max_inclus: 1000000}
+        commission_departementale: {max_inclus: 4000000}
+        commission_superieure: {min_exclu: 4000000}
+      logiciels_services_informatiques:
+        commission_locale: {max_inclus: 300000}
+        commission_regionale: {max_inclus: 500000}
+        commission_departementale: {max_inclus: 2000000}
+        commission_superieure: {min_exclu: 2000000}
+      etudes:
+        commission_locale: {max_inclus: 150000}
+        commission_regionale: {max_inclus: 200000}
+        commission_departementale: {max_inclus: 300000}
+        commission_superieure: {min_exclu: 300000}
+      avant_metres_travaux_en_regie:
+        commission_locale: {max_inclus: 2000000}
+        commission_regionale: {max_inclus: 5000000}
+        commission_departementale: {max_inclus: 7000000}
+        commission_superieure: {min_exclu: 7000000}
+  entreprises_publiques:
+    commissions: [commission_entreprise_publique, commission_superieure]
+    lignes:
+      travaux: {commission_entreprise_publique: {max_inclus: 10000000}, commission_superieure: {min_exclu: 10000000}}
+      fournitures_biens_equipement_services: {commission_entreprise_publique: {max_inclus: 7000000}, commission_superieure: {min_exclu: 7000000}}
+      fournitures_materiels_equipements_informatiques: {commission_entreprise_publique: {max_inclus: 4000000}, commission_superieure: {min_exclu: 4000000}}
+      logiciels_services_informatiques: {commission_entreprise_publique: {max_inclus: 2000000}, commission_superieure: {min_exclu: 2000000}}
+      etudes: {commission_entreprise_publique: {max_inclus: 300000}, commission_superieure: {min_exclu: 300000}}
+denominations:
+  commission_locale: "Commission locale de contrôle des marchés"
+  commission_regionale: "Commission régionale de contrôle des marchés"
+  commission_departementale: "Commission départementale de contrôle des marchés"
+  commission_superieure: "Commission supérieure de contrôle et d'audit des marchés"
+  commission_entreprise_publique: "Commission de contrôle des marchés de l'entreprise publique"
+note: >-
+  Les bornes inférieures des commissions régionale et départementale ne sont pas écrites dans le tableau
+  (« jusqu'à ») : la répartition entre commissions de niveaux différents dépend aussi de l'organisme (local,
+  régional, central). Le choix de la commission reste à confirmer selon le rattachement de l'AFI.

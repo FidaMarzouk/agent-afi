@@ -7,6 +7,15 @@ bilan:
   deja_integre: 2
 abroges_detectes:
 - JUR-2050
+- JUR-2052
+- JUR-2062
+- JUR-2064
+- JUR-2075
+- JUR-2077
+- JUR-2079
+- JUR-2089
+- JUR-2092
+- JUR-2101
 - JUR-2144
 - JUR-2146
 documents:
@@ -26,7 +35,7 @@ documents:
   reparation: null
   mode: articles
   articles: 39
-  passages: 74
+  passages: 73
   avertissements: []
   type_texte: loi organique
   numero: '41'
@@ -105,7 +114,7 @@ documents:
   reparation: null
   mode: articles
   articles: 400
-  passages: 434
+  passages: 420
   avertissements: []
   type_texte: loi organique
   numero: '29'
@@ -159,7 +168,7 @@ documents:
   reparation: null
   mode: articles
   articles: 40
-  passages: 42
+  passages: 41
   avertissements: []
   type_texte: loi organique
   numero: '10'
@@ -185,7 +194,7 @@ documents:
   reparation: null
   mode: articles
   articles: 49
-  passages: 57
+  passages: 56
   avertissements: []
   type_texte: loi organique
   numero: '22'
@@ -212,7 +221,7 @@ documents:
   reparation: null
   mode: articles
   articles: 78
-  passages: 95
+  passages: 88
   avertissements: []
   type_texte: loi
   numero: '36'
@@ -239,7 +248,7 @@ documents:
   reparation: null
   mode: articles
   articles: 143
-  passages: 164
+  passages: 159
   avertissements: []
   type_texte: loi organique
   numero: '26'
@@ -319,7 +328,7 @@ documents:
   reparation: décodage d'une police à décalage (29)
   mode: articles
   articles: 105
-  passages: 110
+  passages: 108
   avertissements: []
   type_texte: loi organique
   numero: '63'
@@ -400,7 +409,7 @@ documents:
   reparation: décodage d'une police à décalage (29)
   mode: articles
   articles: 2
-  passages: 14
+  passages: 13
   avertissements: []
   type_texte: loi
   numero: '41'
@@ -480,7 +489,7 @@ documents:
   reparation: null
   mode: sections
   articles: 0
-  passages: 11
+  passages: 12
   avertissements: []
   type_texte: loi
   numero: '86'
@@ -534,7 +543,7 @@ documents:
   reparation: null
   mode: sections
   articles: 0
-  passages: 10
+  passages: 11
   avertissements: []
   type_texte: loi
   numero: '42'
@@ -821,7 +830,7 @@ documents:
   reparation: null
   mode: articles
   articles: 40
-  passages: 47
+  passages: 46
   avertissements: []
   type_texte: décret-loi
   numero: '68'
@@ -875,7 +884,7 @@ documents:
   reparation: null
   mode: articles
   articles: 16
-  passages: 17
+  passages: 16
   avertissements: []
   type_texte: décret-loi
   numero: '31'
@@ -1053,7 +1062,7 @@ documents:
   reparation: null
   mode: articles
   articles: 11
-  passages: 12
+  passages: 11
   avertissements: []
   type_texte: décret présidentiel
   numero: '113'
@@ -1214,9 +1223,8 @@ documents:
   reparation: null
   mode: sections
   articles: 0
-  passages: 15
-  avertissements:
-  - 'Texte non délimité dans l''extrait du JORT : document entier indexé.'
+  passages: 16
+  avertissements: []
   type_texte: décret gouvernemental
   numero: '612'
   annee: '2019'
@@ -1306,7 +1314,7 @@ documents:
   reparation: null
   mode: articles
   articles: 30
-  passages: 40
+  passages: 38
   avertissements: []
   type_texte: décret gouvernemental
   numero: '967'
@@ -1504,7 +1512,7 @@ documents:
   reparation: null
   mode: articles
   articles: 15
-  passages: 17
+  passages: 15
   avertissements: []
   type_texte: loi
   numero: '4953'
@@ -1530,7 +1538,7 @@ documents:
   reparation: null
   mode: articles
   articles: 25
-  passages: 29
+  passages: 28
   avertissements: []
   type_texte: décret
   numero: '5096'
@@ -1556,7 +1564,7 @@ documents:
   reparation: null
   mode: articles
   articles: 26
-  passages: 31
+  passages: 30
   avertissements: []
   type_texte: décret
   numero: '5093'
@@ -1609,7 +1617,7 @@ documents:
   reparation: null
   mode: articles
   articles: 30
-  passages: 33
+  passages: 32
   avertissements: []
   type_texte: décret
   numero: '3232'
@@ -1661,7 +1669,7 @@ documents:
   reparation: null
   mode: articles
   articles: 46
-  passages: 51
+  passages: 47
   avertissements: []
   type_texte: décret
   numero: '1683'
@@ -1739,7 +1747,7 @@ documents:
   reparation: null
   mode: sections
   articles: 0
-  passages: 3
+  passages: 2
   avertissements: []
   type_texte: décret
   numero: '623'
@@ -1817,7 +1825,7 @@ documents:
   reparation: null
   mode: articles
   articles: 35
-  passages: 42
+  passages: 41
   avertissements: []
   type_texte: décret
   numero: '2205'
@@ -1896,7 +1904,7 @@ documents:
   reparation: null
   mode: articles
   articles: 30
-  passages: 37
+  passages: 36
   avertissements: []
   type_texte: décret
   numero: '2617'
@@ -1974,7 +1982,7 @@ documents:
   reparation: null
   mode: articles
   articles: 4
-  passages: 13
+  passages: 12
   avertissements: []
   type_texte: décret
   numero: '2167'
@@ -2016,7 +2024,7 @@ documents:
   reparation: null
   mode: articles
   articles: 4
-  passages: 9
+  passages: 8
   avertissements: []
   type_texte: décret
   numero: '2471'
@@ -2148,7 +2156,7 @@ documents:
   reparation: null
   mode: articles
   articles: 2
-  passages: 5
+  passages: 4
   avertissements: []
   type_texte: décret
   numero: '561'
@@ -2279,7 +2287,7 @@ documents:
   reparation: décodage d'une police à décalage (29)
   mode: articles
   articles: 3
-  passages: 20
+  passages: 21
   avertissements: []
   type_texte: décret
   numero: '1638'
@@ -2305,7 +2313,7 @@ documents:
   reparation: décodage d'une police à décalage (29)
   mode: articles
   articles: 157
-  passages: 173
+  passages: 163
   avertissements: []
   type_texte: décret
   numero: '3158'
@@ -2358,7 +2366,7 @@ documents:
   reparation: décodage d'une police à décalage (29)
   mode: articles
   articles: 25
-  passages: 26
+  passages: 25
   avertissements: []
   type_texte: décret
   numero: '2198'
@@ -2384,7 +2392,7 @@ documents:
   reparation: décodage d'une police à décalage (29)
   mode: sections
   articles: 0
-  passages: 15
+  passages: 16
   avertissements: []
   type_texte: décret
   numero: '2197'
@@ -2437,7 +2445,7 @@ documents:
   reparation: décodage d'une police à décalage (29)
   mode: articles
   articles: 8
-  passages: 12
+  passages: 10
   avertissements: []
   type_texte: décret
   numero: '1934'
@@ -2489,7 +2497,7 @@ documents:
   reparation: null
   mode: articles
   articles: 5
-  passages: 13
+  passages: 12
   avertissements: []
   type_texte: décret
   numero: '268'
@@ -2597,7 +2605,7 @@ documents:
   reparation: null
   mode: articles
   articles: 2
-  passages: 3
+  passages: 2
   avertissements: []
   type_texte: décret
   numero: '415'
@@ -2649,7 +2657,7 @@ documents:
   reparation: null
   mode: articles
   articles: 2
-  passages: 3
+  passages: 2
   avertissements: []
   type_texte: décret
   numero: '431'
@@ -3065,7 +3073,7 @@ documents:
   reparation: null
   mode: articles
   articles: 6
-  passages: 14
+  passages: 13
   avertissements: []
   type_texte: arrêté
   numero: null
@@ -3091,7 +3099,7 @@ documents:
   reparation: null
   mode: sections
   articles: 0
-  passages: 12
+  passages: 15
   avertissements: []
   type_texte: arrêté
   numero: null
@@ -3143,7 +3151,7 @@ documents:
   reparation: formes de présentation arabes normalisées, ordre des mots rétabli
   mode: sections
   articles: 0
-  passages: 13
+  passages: 14
   avertissements: []
   type_texte: arrêté
   numero: null
@@ -3170,7 +3178,7 @@ documents:
   reparation: null
   mode: articles
   articles: 6
-  passages: 9
+  passages: 8
   avertissements: []
   type_texte: arrêté
   numero: null
@@ -3291,7 +3299,7 @@ documents:
   reparation: null
   mode: articles
   articles: 8
-  passages: 16
+  passages: 13
   avertissements: []
   type_texte: arrêté
   numero: null
@@ -3617,7 +3625,7 @@ documents:
   reparation: null
   mode: sections
   articles: 0
-  passages: 7
+  passages: 9
   avertissements: []
   type_texte: texte
   numero: null
@@ -3642,7 +3650,7 @@ documents:
   reparation: null
   mode: sections
   articles: 0
-  passages: 26
+  passages: 31
   avertissements: []
   date_publication: null
   date_vigueur_texte: null
@@ -3663,7 +3671,7 @@ documents:
   reparation: null
   mode: sections
   articles: 0
-  passages: 16
+  passages: 20
   avertissements: []
   date_publication: null
   date_vigueur_texte: null
@@ -3684,7 +3692,7 @@ documents:
   reparation: null
   mode: sections
   articles: 0
-  passages: 30
+  passages: 38
   avertissements: []
   date_publication: null
   date_vigueur_texte: null
@@ -3720,7 +3728,7 @@ documents:
   reparation: null
   mode: sections
   articles: 0
-  passages: 51
+  passages: 62
   avertissements: []
   date_publication: null
   date_vigueur_texte: null
@@ -3741,7 +3749,7 @@ documents:
   reparation: null
   mode: sections
   articles: 0
-  passages: 42
+  passages: 56
   avertissements: []
   date_publication: null
   date_vigueur_texte: null
@@ -3762,7 +3770,7 @@ documents:
   reparation: formes de présentation arabes normalisées, ordre des mots rétabli
   mode: sections
   articles: 0
-  passages: 80
+  passages: 101
   avertissements: []
   date_publication: null
   date_vigueur_texte: null
@@ -3784,7 +3792,7 @@ documents:
   reparation: null
   mode: sections
   articles: 0
-  passages: 72
+  passages: 89
   avertissements: []
   date_publication: null
   date_vigueur_texte: null
@@ -3806,7 +3814,7 @@ documents:
   reparation: null
   mode: sections
   articles: 0
-  passages: 421
+  passages: 519
   avertissements: []
   date_publication: null
   date_vigueur_texte: null
@@ -3872,7 +3880,7 @@ documents:
   reparation: null
   mode: articles
   articles: 19
-  passages: 92
+  passages: 93
   avertissements: []
   date_publication: null
   date_vigueur_texte: null
@@ -3893,7 +3901,7 @@ documents:
   reparation: null
   mode: articles
   articles: 12
-  passages: 68
+  passages: 69
   avertissements: []
   date_publication: null
   date_vigueur_texte: null
@@ -3965,7 +3973,7 @@ documents:
   reparation: formes de présentation arabes normalisées, ordre des mots rétabli
   mode: sections
   articles: 0
-  passages: 46
+  passages: 56
   avertissements: []
   date_publication: null
   date_vigueur_texte: null
@@ -3987,7 +3995,7 @@ documents:
   reparation: null
   mode: articles
   articles: 10
-  passages: 94
+  passages: 95
   avertissements: []
   date_publication: null
   date_vigueur_texte: null
@@ -4008,7 +4016,7 @@ documents:
   reparation: null
   mode: articles
   articles: 4
-  passages: 54
+  passages: 55
   avertissements: []
   date_publication: null
   date_vigueur_texte: null
@@ -4029,7 +4037,7 @@ documents:
   reparation: null
   mode: articles
   articles: 16
-  passages: 105
+  passages: 107
   avertissements: []
   date_publication: null
   date_vigueur_texte: null
@@ -4050,7 +4058,7 @@ documents:
   reparation: null
   mode: articles
   articles: 13
-  passages: 87
+  passages: 88
   avertissements: []
   date_publication: null
   date_vigueur_texte: null
@@ -4092,7 +4100,7 @@ documents:
   reparation: null
   mode: sections
   articles: 0
-  passages: 185
+  passages: 227
   avertissements: []
   date_publication: null
   date_vigueur_texte: null
@@ -4113,7 +4121,7 @@ documents:
   reparation: null
   mode: sections
   articles: 0
-  passages: 143
+  passages: 175
   avertissements: []
   date_publication: null
   date_vigueur_texte: null
@@ -4155,7 +4163,7 @@ documents:
   reparation: null
   mode: articles
   articles: 5
-  passages: 51
+  passages: 52
   avertissements: []
   date_publication: null
   date_vigueur_texte: null
@@ -4212,7 +4220,7 @@ documents:
   reparation: null
   mode: sections
   articles: 0
-  passages: 32
+  passages: 36
   avertissements: []
   date_publication: null
   date_vigueur_texte: null
@@ -4302,7 +4310,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots-outils français : 32%'
   mode: sections
-  passages: 1
+  passages: 2
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: PROC-procedure_04
@@ -4330,7 +4338,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots-outils français : 33%'
   mode: sections
-  passages: 2
+  passages: 3
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: PROC-procedure_06
@@ -4354,7 +4362,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots-outils français : 35%'
   mode: sections
-  passages: 4
+  passages: 8
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: PROC-procedure_08
@@ -4382,7 +4390,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots-outils français : 35%'
   mode: sections
-  passages: 4
+  passages: 8
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: PROC-procedure_10
@@ -4396,7 +4404,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots-outils français : 32%'
   mode: sections
-  passages: 1
+  passages: 2
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: ACTU-actualite_10_1
@@ -4437,7 +4445,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots en « ال » : 36%'
   mode: sections
-  passages: 2
+  passages: 3
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: ACTU-actualite_12_2
@@ -4613,7 +4621,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots-outils français : 25%'
   mode: sections
-  passages: 5
+  passages: 7
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: ACTU-actualite_22_1
@@ -4868,7 +4876,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots en « ال » : 31%'
   mode: sections
-  passages: 3
+  passages: 4
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: ACTU-actualite_36_1
@@ -4883,7 +4891,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots en « ال » : 42%'
   mode: sections
-  passages: 2
+  passages: 3
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: ACTU-actualite_36_2
@@ -5089,7 +5097,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots en « ال » : 31%'
   mode: sections
-  passages: 3
+  passages: 6
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: ACTU-actualite_46_1
@@ -5194,7 +5202,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots en « ال » : 29%'
   mode: sections
-  passages: 9
+  passages: 27
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: ACTU-actualite_4_2
@@ -5235,7 +5243,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots en « ال » : 27%'
   mode: sections
-  passages: 3
+  passages: 5
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: ACTU-actualite_52_1
@@ -5340,7 +5348,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots en « ال » : 29%'
   mode: sections
-  passages: 3
+  passages: 4
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: ACTU-actualite_57_1
@@ -5430,7 +5438,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots en « ال » : 31%'
   mode: sections
-  passages: 3
+  passages: 5
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: ACTU-actualite_60_3
@@ -5445,7 +5453,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots en « ال » : 26%'
   mode: sections
-  passages: 4
+  passages: 5
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: ACTU-actualite_62_1
@@ -5535,7 +5543,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots en « ال » : 33%'
   mode: sections
-  passages: 4
+  passages: 6
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: ACTU-actualite_66_1
@@ -5550,7 +5558,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots en « ال » : 31%'
   mode: sections
-  passages: 4
+  passages: 5
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: ACTU-actualite_68_1
@@ -5610,7 +5618,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots en « ال » : 32%'
   mode: sections
-  passages: 2
+  passages: 3
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: ACTU-actualite_70_1
@@ -5625,7 +5633,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots en « ال » : 33%'
   mode: sections
-  passages: 3
+  passages: 4
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: ACTU-actualite_71_1
@@ -5655,7 +5663,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots en « ال » : 32%'
   mode: sections
-  passages: 3
+  passages: 5
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: ACTU-actualite_72_2
@@ -5670,7 +5678,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots en « ال » : 23%'
   mode: sections
-  passages: 4
+  passages: 5
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: ACTU-actualite_72_3
@@ -5700,7 +5708,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots en « ال » : 28%'
   mode: sections
-  passages: 3
+  passages: 14
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: ACTU-actualite_75_1
@@ -5805,7 +5813,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots en « ال » : 27%'
   mode: sections
-  passages: 3
+  passages: 6
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: ACTU-actualite_79_3
@@ -5880,7 +5888,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots en « ال » : 31%'
   mode: sections
-  passages: 3
+  passages: 6
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: ACTU-actualite_84_2
@@ -5910,7 +5918,7 @@ documents:
   qualite: ok
   detail_qualite: 'mots en « ال » : 26%'
   mode: sections
-  passages: 3
+  passages: 9
   decision: retenu
   raison: page officielle du portail, texte propre
 - id: ACTU-actualite_85_2

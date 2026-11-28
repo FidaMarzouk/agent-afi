@@ -23,7 +23,7 @@ from rag.official import read_chunks
 from rag.text import TS_CONFIG, normalize
 
 CORPUS_DIR = ROOT_DIR / "data" / "corpus"
-FORMATS = ("md", "pdf_articles", "faq_json", "chunks_json")
+FORMATS = ("md", "pdf_articles", "faq_json", "chunks_json", "docx_articles", "docx_sections")
 RANGS = {"texte_reglementaire": 1, "doctrine_onmp": 2, "faq_onmp": 2, "modele_onmp": 2, "actualite_onmp": 2,
          "interne_afi": 3, "contractuel": 4, "ccag": 4}
 MANIFESTE_PRINCIPAL = "manifest.yaml"
@@ -51,8 +51,11 @@ def load_manifest(corpus_dir: Path = CORPUS_DIR, nom: str = MANIFESTE_PRINCIPAL)
         if d.get("format", "md") not in FORMATS:
             raise ManifestError(f"{d['id']}: format inconnu {d.get('format')}")
         if not (corpus_dir / d["fichier"]).exists():
+            if d.get("optionnel"):
+                d["_absent"] = True  # fichier interne non versionné, absent sur cette machine : ignoré
+                continue
             raise ManifestError(f"{d['id']}: fichier absent {d['fichier']}")
-    return docs
+    return [d for d in docs if not d.get("_absent")]
 
 
 def ingest_corpus(session: Session, corpus_dir: Path = CORPUS_DIR, embedder: Embedder | None = None,
@@ -78,7 +81,7 @@ def ingest_corpus(session: Session, corpus_dir: Path = CORPUS_DIR, embedder: Emb
         for i, c in enumerate(chunks):
             cid = f"{d['id']}#{i:03d}"
             session.add(Chunk(
-                id=cid, doc_id=d["id"], type_source=d["type_source"], rang=RANGS[d["type_source"]],
+                id=cid, doc_id=d["id"], oeuvre=d.get("oeuvre", d["id"]), type_source=d["type_source"], rang=RANGS[d["type_source"]],
                 intitule=d["intitule"], reference=d["reference"], organisme=d.get("organisme"), kind=c.kind,
                 article=c.article, page=c.page, langue=d["langue"], ts_config=TS_CONFIG[d["langue"]],
                 version=str(d["version"]), date_effet=_d(d.get("date_effet")), date_fin=_d(d.get("date_fin")),

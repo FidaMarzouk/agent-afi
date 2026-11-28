@@ -1,0 +1,24 @@
+# Clause type de pénalités de retard de l'AFI (document interne fourni par l'équipe le 28/11/2026 :
+# data/corpus/afi/clause_penalites_retard_afi.docx, non versionné). Règle INTERNE : elle s'applique telle que
+# stipulée dans chaque marché ; aucune formule par défaut n'est appliquée sans le taux du marché.
+id: PENALITES-AFI
+type: penalites_retard
+version: "clause-type-2026-11"
+statut: en_attente_de_validation
+categorie: interne
+date_effet: a_confirmer
+date_fin: null
+valide_par: null
+source: {texte: "Clause type AFI « غرامات التأخير »", article: "clause pénalités de retard", version: "document fourni le 28/11/2026", lien: "interne"}
+faits_generateurs: ["retard dans l'exécution de l'ensemble du marché", "retard dans l'exécution d'une partie des travaux objet du marché"]
+assiette: montant_du_marche_hors_tva
+taux_journalier: fixe_par_le_marche   # exemples cités par la clause : 1/600, 1/1000, 1/400 ; aucun taux par défaut
+exemples_taux: ["1/600", "1/1000", "1/400"]
+plafond: {pourcentage: 5, base: montant_final_du_marche_hors_tva}
+application: "sans mise en demeure préalable ni autre formalité"
+cumul: "n'exclut pas la réparation du préjudice causé par le retard ou par d'autres manquements contractuels"
+droit_resiliation: "réservé à l'AFI"
+texte_original_ar: >-
+  يكون مسدي الخدمات (مقاولة او مكتب دراسات) عرضة لعقوبة تأخير تساوي نسبة محددة بالصفقة من مبلغ الصفقة بدون
+  إعتبار الأداء على القيمة المضافة عن كلّ يوم تأخير (1/600 او 1/1000 او 1/400 .......) على أن لا يتجاوز مبلغ
+  غرامات التأخير نسبة 5 % من المبلغ النّهائي للصّفقة بدون إعتبار الأداء على القيمة المضافة.

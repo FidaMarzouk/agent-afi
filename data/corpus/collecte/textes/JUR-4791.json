@@ -17,7 +17,7 @@
   {
    "kind": "article",
    "titre": "Article 2",
-   "texte": "Article 2 (suite 1)\nArt. 2 - Au sens du présent décret gouvernemental,\non entend par les termes suivants :\n Les structures : personnes morales publiques\nou privées chargées d’une mission d’intérêt général ou\nde la gestion d’un service public.\n Opérateur d’interopérabilité : la personne\npublique chargée de la gestion du système de\nl’interopérabilité.\n Service en ligne : tout service fourni par une\nstructure publique utilisant des moyens de\ncommunication modernes.\n Dossier électronique : un dossier constitué\nd’un document électronique ou plus\n Reçu électronique : une notification envoyée\nau demandeur du service par voie électronique,\nconfirmant la date et l'heure auxquelles la structure\npublique a reçu sa demande, son dossier électronique\nou ses documents électroniques.\n Messagerie électronique, avec accusé de\nréception : Un service de transmission électronique\nde données en ligne qui permet de prouver tout\ntraitement des données transmises, y compris\nl'identification de l'expéditeur et du destinataire, ainsi\nque la date et l'heure d'envoi et de réception, tout en\nsécurisant les données transmises contre la perte ou le\npillage ou la falsification ou tout changement non\nautorisé.\n Intégrateur des services d’interopérabilité :\nla personne chargée au niveau de la structure de\nfournir des données fiables en vue de les échanger\nentre les structures\n Conservation électronique fiable : la\nconservation des documents électroniques à l'aide de\nmoyens et de techniques permettant d'assurer\nl'intégrité",
+   "texte": "Article 2 (partie 1/2)\nArt. 2 - Au sens du présent décret gouvernemental,\non entend par les termes suivants :\n Les structures : personnes morales publiques\nou privées chargées d’une mission d’intérêt général ou\nde la gestion d’un service public.\n Opérateur d’interopérabilité : la personne\npublique chargée de la gestion du système de\nl’interopérabilité.\n Service en ligne : tout service fourni par une\nstructure publique utilisant des moyens de\ncommunication modernes.\n Dossier électronique : un dossier constitué\nd’un document électronique ou plus\n Reçu électronique : une notification envoyée\nau demandeur du service par voie électronique,\nconfirmant la date et l'heure auxquelles la structure\npublique a reçu sa demande, son dossier électronique\nou ses documents électroniques.\n Messagerie électronique, avec accusé de\nréception : Un service de transmission électronique\nde données en ligne qui permet de prouver tout\ntraitement des données transmises, y compris\nl'identification de l'expéditeur et du destinataire, ainsi\nque la date et l'heure d'envoi et de réception, tout en\nsécurisant les données transmises contre la perte ou le\npillage ou la falsification ou tout changement non\nautorisé.\n Intégrateur des services d’interopérabilité :\nla personne chargée au niveau de la structure de\nfournir des données fiables en vue de les échanger\nentre les structures\n Conservation électronique fiable : la\nconservation des documents électroniques à l'aide de\nmoyens et de techniques permettant d'assurer",
    "article": "2",
    "page": 2,
    "qa_statut": null,
@@ -26,7 +26,7 @@
   {
    "kind": "article",
    "titre": "Article 2",
-   "texte": "Article 2 (suite 2)\n leur contenu au moyen de signatures et de\ncachets électroniques fiables au-delà de la période de\nvalidité technologique.\n E-mail officiel : Un compte de messagerie\nutilisé par la structure dans ses rapports avec les tiers.\n E-mail professionnel : un compte de\nmessagerie que la structure attribue à ses employés pour\nl’utiliser dans le cadre des tâches qui leurs sont dues.\nChapitre II\nDe l’échange électronique des données",
+   "texte": "Article 2 (partie 2/2)\nl'intégrité leur contenu au moyen de signatures et de\ncachets électroniques fiables au-delà de la période de\nvalidité technologique.\n E-mail officiel : Un compte de messagerie\nutilisé par la structure dans ses rapports avec les tiers.\n E-mail professionnel : un compte de\nmessagerie que la structure attribue à ses employés pour\nl’utiliser dans le cadre des tâches qui leurs sont dues.\nChapitre II\nDe l’échange électronique des données",
    "article": "2",
    "page": 2,
    "qa_statut": null,
@@ -188,7 +188,7 @@
   {
    "kind": "article",
    "titre": "Article 20",
-   "texte": "Article 20\nArt. 20 - Les structures mettent systématiquement\nà la disposition de l’opérateur d’interopérabilité, et dès\nque disponibles, les données nécessaires à la mise en\nœuvre de la tâche d'intégration des services\nd'interopérabilité. Ces données consistent\nessentiellement en :\n\n• La liste des flux de données disponibles et la\ndescription des données qu'ils contiennent.\n• Les licences liées à la liste des flux de données.",
+   "texte": "Article 20\nArt. 20 - Les structures mettent systématiquement\nà la disposition de l’opérateur d’interopérabilité, et dès\nque disponibles, les données nécessaires à la mise en\nœuvre de la tâche d'intégration des services\nd'interopérabilité. Ces données consistent\nessentiellement en :\n• La liste des flux de données disponibles et la\ndescription des données qu'ils contiennent.\n• Les licences liées à la liste des flux de données.",
    "article": "20",
    "page": 3,
    "qa_statut": null,

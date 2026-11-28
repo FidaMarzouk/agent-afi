@@ -123,4 +123,15 @@ def read_chunks(path: Path, fmt: str, extraction: dict | None = None) -> list[Ra
         return pdf_articles(data, extraction["debut"], extraction.get("fin"))
     if fmt == "faq_json":
         return faq_json(data)
+    if fmt in ("docx_articles", "docx_sections"):
+        from rag.collecte import _articles, _sections
+        from tools.documents.readers import read_docx
+
+        lines = [(1, line) for line in read_docx(data).texte.splitlines()]  # tableaux inclus, à leur place
+        if fmt == "docx_articles":
+            chunks = _articles(lines)
+            if not chunks:
+                raise ExtractionError("Aucun article détecté dans le DOCX.")
+            return chunks
+        return _sections(lines, (extraction or {}).get("titre", path.stem))
     raise ExtractionError(f"Format d'ingestion inconnu : {fmt}")

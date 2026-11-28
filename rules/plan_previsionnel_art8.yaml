@@ -1,0 +1,25 @@
+# Plan prévisionnel annuel et délais maximum de passation (article 8 du décret n° 2014-1039).
+id: PLAN-PREVISIONNEL-ART8
+type: plan_previsionnel
+version: "consolidee-2021"
+statut: en_attente_de_validation
+date_effet: "2014-06-01"
+date_fin: null
+valide_par: null
+source:
+  texte: "Décret n° 2014-1039 du 13 mars 2014"
+  article: "8"
+  version: "version consolidée informative (fichier de 2021) ; JORT n° 22 du 18/03/2014"
+  lien: "https://www.marchespublics.gov.tn/fr/legislations/2105/download"
+obligations:
+  elaboration: "au début de chaque année, conforme au projet de budget, selon un modèle standard"
+  notification_commissions_controle: {echeance: "fin du mois de février de chaque année"}
+  publication_site_national: {delai_min: 30, unite: jours, avant: "tout début des procédures de passation",
+                              exceptions: ["urgence impérieuse dûment motivée", "sûreté et défense nationale"]}
+delais_maximum_passation:   # « en se référant aux délais maximum suivants » ; deux colonnes selon la validité des offres
+  colonnes: [validite_offres_60_jours, validite_offres_120_jours]
+  validite_des_offres: {validite_offres_60_jours: 60, validite_offres_120_jours: 120}
+  evaluation_technique_et_financiere: {validite_offres_60_jours: 20, validite_offres_120_jours: 60}
+  avis_commission_controle_rapport_evaluation: {validite_offres_60_jours: 20, validite_offres_120_jours: 20}
+  approbation_et_signature: {validite_offres_60_jours: 10, validite_offres_120_jours: 10}
+  unite: a_confirmer   # « jours » sans précision calendaires / ouvrables

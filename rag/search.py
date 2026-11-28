@@ -64,6 +64,7 @@ class Passage(BaseModel):
     qa_statut: str | None = None
     avertissement: str | None = None
     modifications: list[dict[str, Any]] = Field(default_factory=list)
+    autres_versions: list[dict[str, Any]] = Field(default_factory=list)
 
     def source(self) -> Source:
         return Source(texte=self.reference, article=self.article or self.kind_label(), version=self.version,
@@ -244,6 +245,7 @@ class SearchEngine:
     embedder: Embedder
     reranker: Reranker
     k: int = 8
+    k_legal: int = 5
     min_score: float = 0.3
 
     def search(self, session: Session, p: Principal, q: Query, *, date_reference: date | None = None,
@@ -253,23 +255,45 @@ class SearchEngine:
         # Fusion par variante (mots-clés + vecteurs), puis fusion globale. Chaque variante (langue) garantit ses
         # meilleurs candidats : sinon la langue majoritaire du corpus évince l'autre (constaté sur le corpus réel).
         per_variant: list[dict[str, float]] = []
+        lists: list[list[str]] = []
         for text, _lang in q.variantes:
-            per_variant.append(rrf([_keyword_ranking(session, conds, text),
-                                    _vector_ranking(session, conds, self.embedder.embed([text])[0])]))
+            kw = _keyword_ranking(session, conds, text, limit=40)
+            vec = _vector_ranking(session, conds, self.embedder.embed([text])[0], limit=40)
+            lists += [kw, vec]
+            per_variant.append(rrf([kw, vec]))
         fused: dict[str, float] = defaultdict(float)
         for pv in per_variant:
             for cid, v in pv.items():
                 fused[cid] += v
+        meta = {cid: (o, a) for cid, o, a in session.execute(
+            select(Chunk.id, Chunk.oeuvre, Chunk.article).where(Chunk.id.in_(list(fused))))}
+        # Candidats : chaque liste (mots-clés / vecteurs, par variante de langue) garantit ses 10 meilleurs, les
+        # versions d'un même article d'une même œuvre ne comptant qu'une fois ; complété par la fusion globale.
         candidates: list[str] = []
-        for pv in per_variant:
-            for cid in sorted(pv, key=pv.get, reverse=True)[:8]:
-                if cid not in candidates:
-                    candidates.append(cid)
+        taken: set = set()
+
+        def take(cid: str) -> bool:
+            """Ajoute le candidat ; renvoie True s'il occupe une nouvelle place (autre version : gardée, sans place)."""
+            o, a = meta[cid]
+            key = (o, a) if a else (cid,)
+            candidates.append(cid)
+            if key in taken:
+                return False
+            taken.add(key)
+            return True
+
+        for ranking in lists:
+            n = 0
+            for cid in ranking:
+                if n >= 10:
+                    break
+                if cid not in candidates and take(cid):
+                    n += 1
         for cid in sorted(fused, key=fused.get, reverse=True):
-            if len(candidates) >= 30:
+            if len(taken) >= 40:
                 break
             if cid not in candidates:
-                candidates.append(cid)
+                take(cid)
         chunks = {c.id: c for c in session.scalars(select(Chunk).where(Chunk.id.in_(candidates)))}
         top_fused = max((fused[c] for c in candidates), default=1.0) or 1.0
         # Une reformulation pèse selon la part de la question qu'elle couvre : une variante d'un mot ne doit pas
@@ -284,7 +308,24 @@ class SearchEngine:
                 # score final : reranking, départagé par la fusion (évite les ex æquo des longs articles)
                 scored.append((c, round(0.7 * s + 0.3 * fused[cid] / top_fused, 4)))
         scored.sort(key=lambda x: x[1], reverse=True)
-        selected = scored[: self.k]
+        # 1. Une seule version par (œuvre, article) : la mieux classée ; les autres versions sont jointes à part.
+        #    Version principale = le texte publié (JORT), la version consolidée informative étant jointe ;
+        #    le groupe prend le meilleur score de ses versions.
+        groups: dict[tuple, list[tuple[Chunk, float]]] = {}
+        for c, sc in scored:
+            groups.setdefault((c.oeuvre, c.article) if c.article else (c.id,), []).append((c, sc))
+        unique: list[tuple[Chunk, float]] = []
+        self._autres_versions: dict[str, list[str]] = defaultdict(list)
+        for members in groups.values():
+            best = max(sc for _, sc in members)
+            primary = min(members, key=lambda m: ("consolid" in m[0].version.lower(), -m[1]))[0]
+            self._autres_versions[primary.id] = [c.id for c, _ in members if c.id != primary.id]
+            unique.append((primary, best))
+        unique.sort(key=lambda x: x[1], reverse=True)
+        # 2. Hiérarchie : jusqu'à `k_legal` places pour les textes réglementaires, le reste pour les autres sources.
+        legal = [x for x in unique if x[0].rang == 1][: self.k_legal]
+        others = [x for x in unique if x[0].rang != 1][: max(0, self.k - len(legal))]
+        selected = sorted(legal + others, key=lambda x: x[1], reverse=True)
 
         out = SearchOut(requete={"original": q.original, "langue": q.langue, "variantes": q.variantes},
                         date_reference=date_ref, suffisant=False, message="")
@@ -299,6 +340,9 @@ class SearchEngine:
             elif c.id in excluded:
                 continue
             else:
+                others = self._autres_versions.get(c.id, [])
+                if others:
+                    passage.autres_versions = [{"chunk_id": o, "version": chunks[o].version} for o in others]
                 out.passages.append(passage)
         out.sources = [p_.source() for p_ in out.passages]
 
@@ -346,14 +390,23 @@ def get_article(session: Session, p: Principal, article: str, *, date_reference:
     by_doc: dict[str, list[Chunk]] = defaultdict(list)
     for c in chunks:
         by_doc[c.doc_id].append(c)
-    doc_id = sorted(by_doc, key=lambda d: (by_doc[d][0].langue != (langue or "fr"), d))[0]
+    # Priorité au texte publié au JORT ; la version consolidée (informative) est donnée en complément.
+    def rank(d: str) -> tuple:
+        c = by_doc[d][0]
+        return (c.langue != (langue or "fr"), "consolid" in c.version.lower(), d)
+    ordered = sorted(by_doc, key=rank)
+    doc_id = ordered[0]
     parts = by_doc[doc_id]
     first = parts[0]
+    consolidated = next((by_doc[d] for d in ordered[1:] if "consolid" in by_doc[d][0].version.lower()), None)
     return {"trouve": True, "article": str(article), "date_reference": date_ref, "texte": "\n".join(c.texte for c in parts),
             "source": Source(texte=first.reference, article=str(article), version=first.version, lien=first.lien,
                              page=first.page).model_dump(),
             "statut": first.statut, "date_effet": first.date_effet, "date_fin": first.date_fin, "fictif": first.fictif,
             "autres_langues": sorted(langues - {first.langue}),
+            "version_consolidee": ({"texte": "\n".join(c.texte for c in consolidated), "version": consolidated[0].version,
+                                    "avertissement": "Version consolidée informative : seul le texte publié au JORT fait foi."}
+                                   if consolidated else None),
             "modifications": [{**m, "texte_modificatif": (session.get(Chunk, m["chunk_id"]).texte if m.get("chunk_id") else None)}
                               for m in (first.modifications or [])],
             "avertissements": (["Texte FICTIF de démonstration."] if first.fictif else []) +

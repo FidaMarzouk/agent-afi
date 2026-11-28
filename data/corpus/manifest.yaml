@@ -9,6 +9,7 @@
 # date_effet_certaine, date_fin, statut, lien, confidentialite, marche_id, fictif, modifications.
 documents:
   - id: DECRET-2014-1039-FR
+    oeuvre: DECRET-2014-1039
     fichier: officiel/decret_2014-1039_JORT-22_2014-03-18.pdf
     format: pdf_articles
     extraction: {debut: "Décret n° 2014-1039 du 13 mars 2014, portant réglementation", fin: "Tunis, le 13 mars 2014."}
@@ -61,6 +62,48 @@ documents:
         nature: "deuxième paragraphe ajouté (passage obligatoire par TUNEPS)"
         date_effet: a_confirmer
         note: "Art. 3 du décret n° 2018-416 : 1er septembre 2018 (ministères, établissements publics à caractère non administratif, entreprises publiques) ou 1er septembre 2019 (établissements publics, collectivités locales) ; catégorie applicable à l'AFI à confirmer."
+  - id: DECRET-2014-1039-CONSOLIDE-FR
+    oeuvre: DECRET-2014-1039
+    fichier: officiel/decret_2014-1039_consolide_2021.docx
+    format: docx_articles
+    type_source: texte_reglementaire
+    intitule: "Décret n° 2014-1039 du 13 mars 2014, portant réglementation des marchés publics (version consolidée informative)"
+    reference: "Décret n° 2014-1039 du 13 mars 2014 (version consolidée)"
+    organisme: "Version consolidée de travail (fichier DOCX de 2021 fourni par l'équipe)"
+    langue: fr
+    date_document: "2021-09-08"
+    date_publication: null
+    version: "Version consolidée informative (fichier de 2021, intègre le décret n° 2018-416)"
+    date_effet: "2018-05-11"          # au plus tôt : intègre le décret n° 2018-416
+    date_effet_certaine: false
+    date_fin: null
+    statut: en_vigueur
+    lien: "fourni par l'équipe (DOCX, 2021)"
+    confidentialite: public
+    marche_id: null
+    fictif: false
+    note: "Version consolidée informative, non publiée au JORT : seul le texte publié au JORT fait foi. Contient les tableaux des art. 8, 20 et 164."
+  - id: CLAUSE-PENALITES-AFI
+    fichier: afi/clause_penalites_retard_afi.docx
+    format: docx_sections
+    extraction: {titre: "Clause type AFI : pénalités de retard (غرامات التأخير)"}
+    optionnel: true                   # document interne non versionné
+    type_source: interne_afi
+    intitule: "Clause type de l'AFI : pénalités de retard (غرامات التأخير)"
+    reference: "Clause type AFI « غرامات التأخير »"
+    organisme: "AFI"
+    langue: ar
+    date_document: null
+    date_publication: null
+    version: "document fourni le 28/11/2026"
+    date_effet: null
+    date_effet_certaine: false
+    date_fin: null
+    statut: en_vigueur
+    lien: "interne"
+    confidentialite: interne          # à confirmer par l'équipe (envoi au LLM externe bloqué en attendant)
+    marche_id: null
+    fictif: false
   - id: FAQ-ONMP-AR
     fichier: officiel/faq_onmp_ar.json
     format: faq_json

@@ -1306,8 +1306,8 @@ documents:
   version: collecte du 2026-11-27
   date_effet: '2012-06-08'
   date_effet_certaine: false
-  date_fin: null
-  statut: non_confirme
+  date_fin: '2014-06-01'
+  statut: abroge
   lien: https://www.marchespublics.gov.tn/fr/legislations/2092/download
   confidentialite: public
   marche_id: null
@@ -1316,6 +1316,7 @@ documents:
   qualite_extraction: ok
   reparation: null
   type_texte: décret
+  note: Abrogé à compter du 01/06/2014 par l'art. 192 du décret n° 2014-1039.
 - id: JUR-2159
   fichier: collecte/textes/JUR-2159.json
   format: chunks_json
@@ -1446,8 +1447,8 @@ documents:
   version: collecte du 2026-11-27
   date_effet: '2009-10-20'
   date_effet_certaine: false
-  date_fin: null
-  statut: non_confirme
+  date_fin: '2014-06-01'
+  statut: abroge
   lien: https://www.marchespublics.gov.tn/fr/legislations/2089/download
   confidentialite: public
   marche_id: null
@@ -1456,6 +1457,7 @@ documents:
   qualite_extraction: ok
   reparation: null
   type_texte: décret
+  note: Abrogé à compter du 01/06/2014 par l'art. 192 du décret n° 2014-1039.
 - id: JUR-2117
   fichier: collecte/textes/JUR-2117.json
   format: chunks_json
@@ -1540,8 +1542,8 @@ documents:
   version: collecte du 2026-11-27
   date_effet: '2008-11-25'
   date_effet_certaine: false
-  date_fin: null
-  statut: non_confirme
+  date_fin: '2014-06-01'
+  statut: abroge
   lien: https://www.marchespublics.gov.tn/fr/legislations/2101/download
   confidentialite: public
   marche_id: null
@@ -1550,6 +1552,7 @@ documents:
   qualite_extraction: ok
   reparation: null
   type_texte: décret
+  note: Abrogé à compter du 01/06/2014 par l'art. 192 du décret n° 2014-1039.
 - id: JUR-2062
   fichier: collecte/textes/JUR-2062.json
   format: chunks_json
@@ -1563,8 +1566,8 @@ documents:
   version: collecte du 2026-11-27
   date_effet: '2008-08-15'
   date_effet_certaine: false
-  date_fin: null
-  statut: non_confirme
+  date_fin: '2014-06-01'
+  statut: abroge
   lien: https://www.marchespublics.gov.tn/fr/legislations/2062/download
   confidentialite: public
   marche_id: null
@@ -1573,6 +1576,7 @@ documents:
   qualite_extraction: ok
   reparation: null
   type_texte: décret
+  note: Abrogé à compter du 01/06/2014 par l'art. 192 du décret n° 2014-1039.
 - id: JUR-2079
   fichier: collecte/textes/JUR-2079.json
   format: chunks_json
@@ -1586,8 +1590,8 @@ documents:
   version: collecte du 2026-11-27
   date_effet: '2008-07-08'
   date_effet_certaine: false
-  date_fin: null
-  statut: non_confirme
+  date_fin: '2014-06-01'
+  statut: abroge
   lien: https://www.marchespublics.gov.tn/fr/legislations/2079/download
   confidentialite: public
   marche_id: null
@@ -1596,6 +1600,7 @@ documents:
   qualite_extraction: ok
   reparation: null
   type_texte: décret
+  note: Abrogé à compter du 01/06/2014 par l'art. 192 du décret n° 2014-1039.
 - id: JUR-2073
   fichier: collecte/textes/JUR-2073.json
   format: chunks_json
@@ -1704,8 +1709,8 @@ documents:
   version: collecte du 2026-11-27
   date_effet: '2008-03-07'
   date_effet_certaine: false
-  date_fin: null
-  statut: non_confirme
+  date_fin: '2014-06-01'
+  statut: abroge
   lien: https://www.marchespublics.gov.tn/fr/legislations/2077/download
   confidentialite: public
   marche_id: null
@@ -1714,6 +1719,7 @@ documents:
   qualite_extraction: ok
   reparation: null
   type_texte: décret
+  note: Abrogé à compter du 01/06/2014 par l'art. 192 du décret n° 2014-1039.
 - id: JUR-2071
   fichier: collecte/textes/JUR-2071.json
   format: chunks_json
@@ -1750,8 +1756,8 @@ documents:
   version: collecte du 2026-11-27
   date_effet: '2007-06-08'
   date_effet_certaine: false
-  date_fin: null
-  statut: non_confirme
+  date_fin: '2014-06-01'
+  statut: abroge
   lien: https://www.marchespublics.gov.tn/fr/legislations/2064/download
   confidentialite: public
   marche_id: null
@@ -1760,6 +1766,7 @@ documents:
   qualite_extraction: ok
   reparation: null
   type_texte: décret
+  note: Abrogé à compter du 01/06/2014 par l'art. 192 du décret n° 2014-1039.
 - id: JUR-2054
   fichier: collecte/textes/JUR-2054.json
   format: chunks_json
@@ -1797,8 +1804,8 @@ documents:
   version: collecte du 2026-11-27
   date_effet: '2004-11-09'
   date_effet_certaine: false
-  date_fin: null
-  statut: non_confirme
+  date_fin: '2014-06-01'
+  statut: abroge
   lien: https://www.marchespublics.gov.tn/fr/legislations/2075/download
   confidentialite: public
   marche_id: null
@@ -1807,6 +1814,7 @@ documents:
   qualite_extraction: ok
   reparation: décodage d'une police à décalage (29)
   type_texte: décret
+  note: Abrogé à compter du 01/06/2014 par l'art. 192 du décret n° 2014-1039.
 - id: JUR-2052
   fichier: collecte/textes/JUR-2052.json
   format: chunks_json
@@ -1820,8 +1828,8 @@ documents:
   version: collecte du 2026-11-27
   date_effet: '2003-08-08'
   date_effet_certaine: false
-  date_fin: null
-  statut: non_confirme
+  date_fin: '2014-06-01'
+  statut: abroge
   lien: https://www.marchespublics.gov.tn/fr/legislations/2052/download
   confidentialite: public
   marche_id: null
@@ -1830,6 +1838,7 @@ documents:
   qualite_extraction: ok
   reparation: décodage d'une police à décalage (29)
   type_texte: décret
+  note: Abrogé à compter du 01/06/2014 par l'art. 192 du décret n° 2014-1039.
 - id: JUR-2050
   fichier: collecte/textes/JUR-2050.json
   format: chunks_json

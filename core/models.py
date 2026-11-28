@@ -223,6 +223,8 @@ class Chunk(Base):
     __tablename__ = "chunks"
     id: Mapped[str] = mapped_column(String(120), primary_key=True)
     doc_id: Mapped[str] = mapped_column(ForeignKey("documents.id"))
+    # Même texte en plusieurs versions (JORT, consolidée…) : même « œuvre ». Sert à dédoublonner les résultats.
+    oeuvre: Mapped[str] = mapped_column(String(80))
     type_source: Mapped[str] = mapped_column(String(40))
     rang: Mapped[int] = mapped_column(Integer)
     intitule: Mapped[str] = mapped_column(Text)
@@ -300,3 +302,31 @@ class GeneratedDocument(Base):
     contenu: Mapped[dict[str, Any]] = mapped_column(JSON)
     cree_par: Mapped[str] = mapped_column(String(64))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+# ============================================================================ Programmation (plan prévisionnel)
+class PlanItem(Base):
+    """Ligne du plan prévisionnel annuel des achats de l'AFI (données RÉELLES, confidentialité interne).
+
+    Les valeurs sont conservées telles que saisies (`brut`) ; les champs normalisés valent None si la saisie est
+    ambiguë, et chaque anomalie de saisie est listée dans `anomalies` (jamais corrigée en silence).
+    """
+
+    __tablename__ = "plan_items"
+    id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    annee: Mapped[int] = mapped_column(Integer)
+    version_plan: Mapped[str] = mapped_column(String(80))
+    categorie: Mapped[str] = mapped_column(String(30))  # appel_offres | consultation
+    numero: Mapped[int] = mapped_column(Integer)
+    objet: Mapped[str] = mapped_column(Text)
+    cout_estime_kdt: Mapped[Decimal | None] = mapped_column(Numeric(14, 3))
+    delai_execution_jours: Mapped[int | None] = mapped_column(Integer)
+    mode_passation: Mapped[str | None] = mapped_column(String(80))
+    procedure: Mapped[str | None] = mapped_column(String(80))
+    financement: Mapped[str | None] = mapped_column(String(120))
+    jalons: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)  # {jalon: {"brut": ..., "mois": "2026-03"}}
+    brut: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    anomalies: Mapped[list[str]] = mapped_column(JSON, default=list)
+    confidentialite: Mapped[str] = mapped_column(String(20), default="interne")
+    source_fichier: Mapped[str] = mapped_column(String(300))
+    source_empreinte: Mapped[str] = mapped_column(String(64))
