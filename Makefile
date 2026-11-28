@@ -1,7 +1,7 @@
 .PHONY: install up down test test-integration test-docker api cli
 
-install:            ## dépendances locales (Python 3.11+)
-	uv sync
+install:            ## dépendances locales (Python 3.11+), connecteur OpenAI/OpenRouter inclus
+	uv sync --extra openai
 
 up:                 ## démarre base + API dans Docker
 	docker compose up -d --build

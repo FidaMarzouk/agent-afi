@@ -211,7 +211,7 @@ Montant strictement compris dans la fourchette → compatible
 catégories (avec variantes biens/services), commissions distinctes, quorum avec le jour férié fictif du 18/11/2026,
 gel des critères, choix de version selon la date et non-application d'un projet.
 
-### Étape 5 : moteur de délais D01 à D15
+### Étape 5 : moteur de délais D01 à D15 (commit `322cf6e`)
 
 **Objectif** : calculer une échéance de façon vérifiable (déclencheur, source, méthode, étapes), sans jamais
 présumer un mode de calcul que la source n'écrit pas.
@@ -277,6 +277,25 @@ Résultat calculé avec une hypothèse de démonstration, non juridique : unite,
 
 **Vérification** : `tests/test_step5_delais.py` (25 tests). Un défaut a été trouvé et corrigé pendant les tests :
 deux fonctions portaient le même nom dans `tools/deadlines/tools.py`, la seconde masquant la première.
+
+### Choix du LLM (entre les étapes 5 et 6)
+
+Le premier modèle configuré (`nvidia/nemotron-3.5-embed-8b:free`) était un modèle **d'embeddings** : il ne sait ni
+converser ni appeler des outils. Trois modèles de chat ont été testés réellement sur OpenRouter avec une question en
+tunisien et un outil `check_threshold` :
+
+| Modèle | Résultat | Temps |
+|---|---|---|
+| `anthropic/claude-haiku-5.5` | appel d'outil correct (`travaux`, `autre`, `350000`) | 1,9 s |
+| `nvidia/nemotron-3-ultra-550b-a55b:free` | appel d'outil correct | 3,2 s |
+| `google/gemma-4-31b-it:free` | refusé (quota gratuit, erreur 429) | — |
+
+**Retenu : `anthropic/claude-haiku-5.5`** (fiable, rapide, peu coûteux, multilingue). Repli gratuit : Nemotron Ultra.
+Configuration dans `.env` (voir `.env.example`). Les tests unitaires n'utilisent jamais ce modèle (`LLM_PROVIDER=fake`).
+
+À noter : interrogé directement en arabe sur « la procédure simplifiée », le modèle répond de façon générique, sans
+citer le décret. C'est attendu : le LLM n'est jamais la source juridique. Les réponses juridiques viendront du RAG
+(étape 6), avec texte, article, version et lien.
 
 ## 4. Prochaines étapes
 

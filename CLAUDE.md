@@ -42,6 +42,9 @@ uv run afi info              # CLI : configuration (clé masquée)
 make api                     # API locale sur :8000
 ```
 LLM : copier `.env.example` en `.env`, renseigner `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`.
+Choix de l'équipe (2026-11-28) : OpenRouter, `LLM_PROVIDER=openai`, `LLM_BASE_URL=https://openrouter.ai/api/v1`,
+`LLM_MODEL=anthropic/claude-haiku-5.5` (tool calling testé) ; repli gratuit `nvidia/nemotron-3-ultra-550b-a55b:free`.
+Installer `uv sync --extra openai`. Le `.env` réel est dans `agent-afi/` (ignoré par git).
 
 ## Conventions
 - Ajouter un outil : un module `tools/<domaine>/tools.py` avec `register(reg)` déclarant un `ToolSpec`
