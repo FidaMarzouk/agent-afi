@@ -267,6 +267,12 @@ class ChatEngine:
         lang = detect_lang(inp.message)
         ctx = conversation_context(inp.historique, inp.message)
         ctx["detail"] = bool(_DETAIL.search(inp.message))
+        if inp.conversation_id:  # fichiers joints à CETTE discussion (outils decrire_fichier, chercher_dans_fichier…)
+            from tools.documents.conversation import fichiers_de_conversation
+
+            ctx["conversation_id"] = inp.conversation_id
+            ctx["fichiers_joints"] = [{"fichier_id": f.id, "nom": f.nom, "format": f.format}
+                                      for f in fichiers_de_conversation(session, p, inp.conversation_id)]
         out = ChatOut(reponse="", etiquette=Etiquette.interne, conversation_id=inp.conversation_id, langue=lang,
                       marche_id=ctx["marche_id"], modele=self.modele)
         action = reserved_action(inp.message)

@@ -57,7 +57,7 @@ async def en_tetes_securite(request: Request, call_next):
             taille = int(request.headers.get("content-length") or 0)
         except ValueError:
             taille = 0
-        maxi = (get_settings().max_import_mo + 1) * 1024 * 1024 if request.url.path == "/api/upload" else 512 * 1024
+        maxi = (get_settings().max_import_mo + 1) * 1024 * 1024 if request.url.path.startswith("/api/upload") else 512 * 1024
         if taille > maxi:
             refus = JSONResponse({"detail": "Requête trop volumineuse."}, status_code=413)
     response = refus or await call_next(request)
@@ -266,3 +266,9 @@ def journal(limit: int = Query(50, ge=1, le=200), session: Session = Depends(get
     rows = session.scalars(select(AuditLog).order_by(AuditLog.id.desc()).limit(min(limit, 200))).all()
     return [{"id": a.id, "type": a.type, "user_id": a.user_id, "agent": a.agent, "outil": a.outil,
              "statut": a.statut, "date": str(a.horodatage)} for a in rows]
+
+
+# ---------------------------------------------------------------------- fichiers (dépôt en discussion, téléchargement)
+from apps.api.fichiers import router as fichiers_router  # noqa: E402  (après current_user / get_session)
+
+app.include_router(fichiers_router)
