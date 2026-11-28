@@ -1,0 +1,21 @@
+# Pièces et mentions à contrôler dans un cahier des charges.
+# FICTIF : le cahier des charges AFI renvoie aux articles 29 et 30 sans en lister le contenu. Cette liste est
+# une proposition de DÉMONSTRATION à remplacer par les mentions officielles et les modèles AFI validés.
+id: PIECES-DOSSIER
+type: controle_dossier
+version: "fictif-0.1"
+statut: FICTIF
+fictif: true
+source: {texte: "Décret gouvernemental n° 2014-1039 (articles à confirmer)", article: "29 et 30", version: a_confirmer,
+         lien: "https://www.lois.tn/doc/16035?text=fr"}
+elements:
+  - {code: objet, libelle: "Objet du marché", mots: ["objet du marché", "objet de la consultation", "objet"]}
+  - {code: procedure, libelle: "Procédure de passation", mots: ["procédure", "mode de passation"]}
+  - {code: date_limite, libelle: "Date limite de réception des offres", mots: ["date limite"]}
+  - {code: pieces_offre, libelle: "Pièces constitutives de l'offre", mots: ["pièces constitutives", "offre technique", "offre financière"]}
+  - {code: criteres, libelle: "Méthodologie et critères d'évaluation", mots: ["critères", "méthodologie"]}
+  - {code: ccag, libelle: "Référence au CCAG applicable", mots: ["ccag", "cahier des clauses administratives générales"]}
+  - {code: delai_execution, libelle: "Délai d'exécution", mots: ["délai d'exécution", "délai de livraison"]}
+  - {code: penalites, libelle: "Pénalités de retard", mots: ["pénalité"]}
+  - {code: garanties, libelle: "Cautionnement et garanties", mots: ["caution", "garantie"]}
+  - {code: paiement, libelle: "Modalités de paiement", mots: ["paiement", "décompte"]}

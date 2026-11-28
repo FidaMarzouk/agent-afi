@@ -1,4 +1,4 @@
-.PHONY: install up down test test-integration test-docker api cli
+.PHONY: install up down test test-integration test-docker api cli demo-files
 
 install:            ## dépendances locales (Python 3.11+), connecteur OpenAI/OpenRouter inclus
 	uv sync --extra openai
@@ -23,3 +23,6 @@ api:
 
 cli:
 	uv run afi --help
+
+demo-files:         ## fichiers FICTIFS de démonstration dans la boîte de dépôt (var/inbox)
+	uv run python scripts/generer_fichiers_demo.py

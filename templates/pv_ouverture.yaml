@@ -1,0 +1,11 @@
+# Modèle de projet de PV d'ouverture des offres. FICTIF : à remplacer par le modèle AFI validé.
+type: pv_ouverture
+titre: "Projet de procès-verbal d'ouverture des offres"
+sections:
+  - {code: identification, titre: "Identification du marché"}
+  - {code: commission, titre: "Commission"}
+  - {code: seance, titre: "Séance"}
+  - {code: presents, titre: "Membres présents"}
+  - {code: offres, titre: "Offres reçues"}
+  - {code: observations, titre: "Observations"}
+  - {code: signatures, titre: "Signatures"}

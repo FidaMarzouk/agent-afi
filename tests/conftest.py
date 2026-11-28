@@ -43,6 +43,7 @@ def _isolated_settings(request, monkeypatch, tmp_path):
         monkeypatch.delenv(var, raising=False)
     monkeypatch.setitem(Settings.model_config, "env_file", None)
     monkeypatch.setenv("STORAGE_DIR", str(tmp_path / "files"))
+    monkeypatch.setenv("INBOX_DIR", str(tmp_path / "inbox"))
     get_settings.cache_clear()
     yield
     get_settings.cache_clear()

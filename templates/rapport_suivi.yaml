@@ -1,0 +1,10 @@
+# Modèle de projet de rapport (suivi ou évaluation). FICTIF : à remplacer par le modèle AFI validé.
+type: rapport
+titre: "Projet de rapport"
+sections:
+  - {code: identification, titre: "Identification du marché"}
+  - {code: faits, titre: "Faits (données du système)"}
+  - {code: controles, titre: "Contrôles et anomalies"}
+  - {code: echeances, titre: "Échéances"}
+  - {code: proposition, titre: "Proposition"}
+  - {code: sources, titre: "Sources"}

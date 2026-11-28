@@ -42,6 +42,9 @@ class Settings(BaseSettings):
 
     # Stockage des fichiers importés et exportés.
     storage_dir: Path = ROOT_DIR / "var" / "files"
+    # Boîte de dépôt : seul dossier depuis lequel import_file peut lire (pas de chemin arbitraire).
+    inbox_dir: Path = ROOT_DIR / "var" / "inbox"
+    max_import_mo: int = 20
 
     @field_validator("llm_api_key", "llm_base_url", mode="before")
     @classmethod
@@ -56,6 +59,7 @@ class Settings(BaseSettings):
         data = self.model_dump(exclude={"llm_api_key"})
         data["llm_api_key"] = "définie" if self.llm_api_key else "absente"
         data["storage_dir"] = str(self.storage_dir)
+        data["inbox_dir"] = str(self.inbox_dir)
         return data
 
 

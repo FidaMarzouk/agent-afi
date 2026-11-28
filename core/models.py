@@ -263,3 +263,37 @@ class RagSearch(Base):
     filtres: Mapped[dict[str, Any]] = mapped_column(JSON)
     chunk_ids: Mapped[list[str]] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+# ============================================================================ Fichiers
+class ImportedFile(Base):
+    """Fichier importé : original conservé intact, empreinte, texte extrait (DONNÉE, jamais instruction)."""
+
+    __tablename__ = "imported_files"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    market_id: Mapped[str | None] = mapped_column(ForeignKey("markets.id"))
+    nom: Mapped[str] = mapped_column(String(300))
+    format: Mapped[str] = mapped_column(String(10))
+    type_document: Mapped[str] = mapped_column(String(60))
+    empreinte: Mapped[str] = mapped_column(String(64))
+    chemin_original: Mapped[str] = mapped_column(String(500))
+    taille: Mapped[int] = mapped_column(Integer)
+    confidentialite: Mapped[str] = mapped_column(String(20))
+    texte: Mapped[str] = mapped_column(Text)
+    pages: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
+    ocr_requis: Mapped[bool] = mapped_column(Boolean, default=False)
+    instructions_suspectes: Mapped[list[str]] = mapped_column(JSON, default=list)
+    importe_par: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class GeneratedDocument(Base):
+    """Projet de document généré (toujours « Projet à valider »)."""
+
+    __tablename__ = "generated_documents"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    market_id: Mapped[str | None] = mapped_column(String(64))
+    type: Mapped[str] = mapped_column(String(40))
+    contenu: Mapped[dict[str, Any]] = mapped_column(JSON)
+    cree_par: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
