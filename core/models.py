@@ -196,6 +196,12 @@ class EmbeddingType(TypeDecorator):
     impl = JSON
     cache_ok = True
 
+    class comparator_factory(TypeDecorator.Comparator):  # le TypeDecorator masque le comparateur de pgvector
+        def cosine_distance(self, other):
+            from sqlalchemy import Float
+
+            return self.op("<=>", return_type=Float)(other)
+
     def load_dialect_impl(self, dialect):
         if dialect.name == "postgresql":
             from pgvector.sqlalchemy import Vector
