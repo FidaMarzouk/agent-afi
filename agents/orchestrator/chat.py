@@ -41,6 +41,7 @@ class ChatIn(BaseModel):
     historique: list[Tour] = Field(default_factory=list, max_length=50)
     message: str = Field(min_length=1, max_length=4000)
     user_id: str | None = None  # ignoré par l'API : l'utilisateur vient de la session
+    memoire: dict[str, Any] | None = None  # rempli par le serveur (agents/orchestrator/memoire.py), jamais par le client
 
 
 class ChatOut(ReponseSousAgent):
@@ -267,6 +268,8 @@ class ChatEngine:
         lang = detect_lang(inp.message)
         ctx = conversation_context(inp.historique, inp.message)
         ctx["detail"] = bool(_DETAIL.search(inp.message))
+        if inp.memoire:  # mémoire structurée de toute la conversation (serveur)
+            ctx["memoire"] = inp.memoire
         if inp.conversation_id:  # fichiers joints à CETTE discussion (outils decrire_fichier, chercher_dans_fichier…)
             from tools.documents.conversation import fichiers_de_conversation
 

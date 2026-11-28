@@ -191,7 +191,15 @@ def me(p: Principal = Depends(current_user)) -> dict:
 def chat(inp: ChatIn, session: Session = Depends(get_session), engine: ChatEngine = Depends(get_engine),
          p: Principal = Depends(current_user)) -> ChatOut:
     _limite(f"chat:{p.user_id}", get_settings().rate_limit_chat_min)
-    return engine.answer(session, p, inp)  # inp.user_id éventuel : ignoré
+    from agents.orchestrator import memoire
+
+    try:
+        inp = memoire.preparer(session, p, inp)  # historique du serveur (fait foi) + mémoire structurée
+    except memoire.ConversationInterdite as exc:
+        raise HTTPException(404, str(exc)) from exc
+    out = engine.answer(session, p, inp)  # inp.user_id éventuel : ignoré
+    memoire.enregistrer(session, p, inp.conversation_id, inp.message, out)
+    return out
 
 
 # ---------------------------------------------------------------------- import (N2)
