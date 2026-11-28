@@ -146,24 +146,19 @@ def test_convocation_three_working_days(convocation, attendu):
     assert out.calculs and out.sources[0].article == "58"
 
 
-@pytest.mark.parametrize("convocation,attendu_cahier,attendu_final", [
-    (date(2026, 11, 16), "conforme", "a_confirmer"),        # conforme selon le cahier, mais conflit avec l'art. 51 publié
-    (date(2026, 11, 19), "non_conforme", "non_conforme"),   # non conforme selon les DEUX lectures (3/5 présents)
+@pytest.mark.parametrize("total,presents,president,attendu", [
+    (5, 3, True, "non_conforme"),    # majorité (règle du cahier = art. 58) mais pas tous présents : non conforme (art. 51)
+    (4, 4, True, "conforme"),        # 4 membres, tous présents, président compris
+    (3, 3, True, "non_conforme"),    # moins de 4 membres
+    (4, 4, False, "non_conforme"),   # président absent
 ])
-def test_specific_commission_conflict_between_cahier_and_published_text(convocation, attendu_cahier, attendu_final):
-    out = engine.check_quorum(REPO, "commission_achats_specifique", date_convocation=convocation, **QUORUM_OK)
-    assert out.donnees["controles"]["convocation"] == attendu_cahier
-    assert out.donnees["controles_selon_texte_publie"]["quorum"] == "non_conforme"   # le texte publié exige tous les membres
-    assert out.resultat == attendu_final
-    assert out.avertissements[0].startswith("CONFLIT DE SOURCES non tranché")
-    assert any("arbitrage juridique" in m for m in out.informations_manquantes)
-
-
-def test_specific_commission_all_members_present_still_a_confirmer():
-    kw = {**QUORUM_OK, "membres_total": 4, "membres_presents": 4}
-    out = engine.check_quorum(REPO, "commission_achats_specifique", date_convocation=date(2026, 11, 16), **kw)
-    assert out.donnees["controles_selon_texte_publie"]["quorum"] == "conforme"
-    assert out.resultat == "a_confirmer"   # jamais « conforme » tant que le conflit n'est pas arbitré
+def test_specific_commission_applies_published_art51(total, presents, president, attendu):
+    kw = {**QUORUM_OK, "membres_total": total, "membres_presents": presents, "president_present": president}
+    out = engine.check_quorum(REPO, "commission_achats_specifique", date_convocation=date(2026, 11, 19), **kw)
+    assert out.resultat == attendu and out.sources[0].article == "51"
+    assert "convocation" not in out.donnees["controles"]   # aucun délai de convocation dans l'art. 51 publié
+    assert out.avertissements[0].startswith("ÉCART entre le cahier des charges et le texte publié, à valider par un juriste")
+    assert "ecart_cahier" in out.donnees
 
 
 @pytest.mark.parametrize("presents,president,attendu", [(3, True, "conforme"), (2, True, "non_conforme"),

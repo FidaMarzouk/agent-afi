@@ -191,10 +191,9 @@ def compute(rule: dict[str, Any], defaults: dict[str, Any], inp: Inputs, cal: Ca
         if mode not in (None, "report_duree"):
             missing.append("mode_suspension (seul « report_duree » est pris en charge)")
 
-    # ---------------------------------------------------------------- conflit de sources (jamais levé par hypothèse)
-    if r.get("conflit_texte_publie"):
-        out.avertissements.insert(0, "CONFLIT DE SOURCES non tranché : " + r["conflit_texte_publie"])
-        missing.append("arbitrage juridique du conflit entre le cahier des charges et le texte publié")
+    # ---------------------------------------------------------------- écart cahier / texte publié (texte publié appliqué)
+    if r.get("ecart_cahier"):
+        out.avertissements.insert(0, r["ecart_cahier"])
 
     # ---------------------------------------------------------------- déclencheur
     if inp.trigger is None:

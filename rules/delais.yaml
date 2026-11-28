@@ -29,11 +29,11 @@ delais:
     phase: ouverture
     categorie: reglementaire
     article: "51"
-    conflit_texte_publie: "Le cahier des charges (section IV) indique pour la commission d'achats spécifique : convocation au moins 3 jours ouvrables avant l'ouverture, majorité des membres dont le président, séance le jour de la date limite. L'article 51 publié (JORT n° 22, texte initial) prévoit : au moins 4 membres dont le président, réunion en présence de TOUS les membres, sans délai de convocation. Les règles du cahier correspondent à l'article 58 (commission d'ouverture). Version consolidée à vérifier par le juriste avant toute conclusion."
+    ecart_cahier: "ÉCART entre le cahier des charges et le texte publié, à valider par un juriste. Le cahier (section IV) prévoit pour la commission d'achats spécifique : convocation au moins 3 jours ouvrables avant l'ouverture, majorité des membres dont le président, séance le jour de la date limite. Ces règles sont, mot pour mot, celles de l'article 58 (commission d'ouverture). L'article 51 publié (JORT n° 22 du 18/03/2014, p. 14), appliqué ici : au moins 4 membres y compris le président ; « ne peut se réunir qu'en présence de tous ses membres » ; aucun délai de convocation ni date de séance prévus."
     declencheur: "date d'ouverture des offres"
     piece: "convocation datée"
-    duree: 3
-    unite: jours_ouvrables
+    duree: a_confirmer             # art. 51 publié : aucun délai de convocation (les 3 jours ouvrables du cahier sont ceux de l'art. 58, voir D04)
+    unite: a_confirmer
     sens: avant
     borne: minimum
   - id: D02

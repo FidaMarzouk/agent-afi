@@ -16,6 +16,7 @@ from core.config import Settings, get_settings
 TEST_CORPUS = Path(__file__).parent / "corpus_fictif"
 
 _real_connect = socket.socket.connect
+_real_socketpair = socket.socketpair
 
 
 class NetworkBlockedError(RuntimeError):
@@ -29,11 +30,20 @@ def _block_network(request, monkeypatch):
         return
 
     def guarded(self, address):
-        if self.family == socket.AF_UNIX:
+        if self.family == getattr(socket, "AF_UNIX", None):
             return _real_connect(self, address)
         raise NetworkBlockedError(f"Appel réseau interdit en test unitaire : {address!r}")
 
+    def local_pair(*args, **kwargs):
+        # Windows : socketpair() (boucle d'événements asyncio) passe par un connect() local ; on le laisse passer.
+        monkeypatch.setattr(socket.socket, "connect", _real_connect)
+        try:
+            return _real_socketpair(*args, **kwargs)
+        finally:
+            monkeypatch.setattr(socket.socket, "connect", guarded)
+
     monkeypatch.setattr(socket.socket, "connect", guarded)
+    monkeypatch.setattr(socket, "socketpair", local_pair)
     yield
 
 

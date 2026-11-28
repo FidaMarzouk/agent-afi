@@ -478,6 +478,33 @@ texte consolidé non établi ». `get_article(50)` au 31/05/2014 : introuvable (
 **Vérification** : `tests/test_step6b_corpus_reel.py` (10 tests) ; intégration PostgreSQL relancée (8 réussis,
 vecteurs sautés faute de pgvector local).
 
+### Interface de chat et décisions du 28/11 au soir (commit `d573d17`, branche `ui-chat`)
+
+**Contenu du commit** :
+
+| Élément | Fichier | Rôle |
+|---|---|---|
+| Orchestrateur minimal (avance sur l'étape 8) | `agents/orchestrator/chat.py` | Garde-fous en code avant tout LLM (action N3 refusée avec préparation proposée, hors périmètre refusé poliment) ; détection fr / ar / en / tunisien / arabizi ; contexte de conversation (« ce même marché », correction : la dernière mention l'emporte) ; routage déterministe vers les outils du registre (faux LLM et repli) ; vrai LLM avec appels d'outils, chacun via `ToolRegistry.call` |
+| API | `apps/api/main.py` | `/api/chat`, `/api/upload` (import N2), `/api/validations` (validation humaine), `/api/journal`, interface sur `/` ; base, données FICTIVES et corpus chargés au premier appel |
+| Interface web | `apps/api/static/` | Chat français / arabe (RTL), 4 suggestions de démo, dictée vocale du navigateur (démo seulement), cartes de validation N2, sources, calculs, étiquettes |
+| Tests | `tests/test_ui_chat.py`, `tests/conftest.py` | 22 tests de l'interface : refus N3 journalisé, décompte définitif bloqué, hors sujet, demande incomplète, calcul d'exécution, DG en lecture seule, continuité, langues, import N2 puis approbation |
+| Décisions | `CLAUDE.md` (« Décisions du 28/11 au soir »), `PROMPT_SESSION.md`, `PROMPT_FRONTEND.md` | LLM local (Ollama), langues, documents AFI hors dépôt, données collectées, dictée, boîte à outils |
+| Jury | `docs/grille_evaluation_jury.md` | Comment le jury teste (aucune règle métier) |
+
+Fusion avec `origin/main` : aucun commit à intégrer, `0fef835` (corpus réel, rapport) était déjà dans l'historique de
+`ui-chat`. Tests : **208 réussis**.
+
+**Avant le checkpoint 1 (28/11, 17h)** :
+- Moteur `qwen3:4b` (réflexion active) : plus de 120 s pour une phrase, inutilisable en démo. Démo du checkpoint en
+  `LLM_PROVIDER=fake` (routage déterministe, mêmes outils et garde-fous) ; `qwen3:4b-instruct-2507-q4_K_M` mesuré ensuite.
+- Correctif : « 350 alf dinar » et « 350 ألف دينار » n'étaient pas lus comme montant (le tunisien et l'arabizi
+  tombaient sur la recherche juridique au lieu des seuils). 3 tests ajoutés.
+- Article 51 : texte indexé vérifié (JORT n° 22, p. 14 : au moins 4 membres y compris le président, « ne peut se
+  réunir qu'en présence de tous ses membres », aucun délai de convocation). **Texte publié appliqué** dans
+  `rules/quorum.yaml` et D01 (`rules/delais.yaml`) ; écart du cahier (règles de l'art. 58) affiché en tête
+  (`ecart_cahier`), « à valider par un juriste ». `docs/points_ouverts.md` C13 mis à jour. Tests : **212 réussis**.
+- Outils : aucun skill ni agent ; Claude Browser absent de la session : interface vérifiée par l'API (mêmes appels que la page).
+
 ## 4. Prochaines étapes
 
 | N° | Étape | Ce que l'équipe pourra en faire |

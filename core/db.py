@@ -13,6 +13,8 @@ class Base(DeclarativeBase):
 def make_engine(url: str) -> Engine:
     if url.startswith("sqlite") and ":memory:" in url:
         return create_engine(url, connect_args={"check_same_thread": False}, poolclass=StaticPool)
+    if url.startswith("sqlite"):  # base fichier de démonstration, partagée entre les threads de l'API
+        return create_engine(url, connect_args={"check_same_thread": False})
     return create_engine(url)
 
 
