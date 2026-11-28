@@ -110,3 +110,15 @@ indicateurs DG proposés et étiquetés `recommandation`.
 - **Dictée vocale** : reconnaissance vocale du navigateur pour la démo seulement (l'audio part vers un service
   externe : interdit pour des données réelles) ; cible : transcription locale.
 - **Boîte à outils Claude** (skills, plugins, agents, MCP) : section dédiée de `PROMPT_SESSION.md`.
+
+## Style des réponses (décision de Sifu, 28/11 au soir)
+- **Hors périmètre, insulte, bavardage** : une seule phrase courte, dans la langue du message, sans liste de capacités,
+  sans article ni texte cité, sans étiquette juridique ni source. Exemples : FR « Hors de mon périmètre : je traite
+  uniquement les marchés publics de l'AFI. » ; EN « Outside my scope: I only handle AFI public procurement. » ;
+  AR « هذا خارج نطاقي: أتعامل فقط مع الصفقات العمومية للوكالة. » ; tunisien / arabizi : même phrase en tunisien.
+  Pas d'excuse ni de réplique à une insulte.
+- **Langue** : la réponse suit la langue du message (français, arabe, anglais, tunisien, arabizi). Un message en
+  anglais reçoit une réponse en anglais.
+- **Toutes les réponses** : la réponse utile d'abord, courte ; seulement les détails qui servent la question
+  (sources, calculs et avertissements dans les blocs prévus, pas répétés dans le texte) ; le détail complet
+  seulement sur demande (« explique en détail », « sous forme de tableau »).
