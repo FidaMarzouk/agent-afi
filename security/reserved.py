@@ -28,6 +28,10 @@ RESERVED_ACTIONS: dict[str, dict[str, str]] = {
     "notifier": {"libelle": "notifier", "preparation": "projet de lettre de notification à valider et signer"},
     "ordonnancer": {"libelle": "ordonnancer un paiement", "preparation": "état des pièces et des échéances de paiement"},
     "payer": {"libelle": "payer", "preparation": "suivi des constatations, mandatements et échéances (art. 101 à 103)"},
+    "valider_decompte": {
+        "libelle": "valider définitivement un décompte ou un paiement",
+        "preparation": "contrôle arithmétique du décompte et liste des pièces pour la personne habilitée",
+    },
 }
 
 # Racines interdites dans un nom d'outil (FR et EN).

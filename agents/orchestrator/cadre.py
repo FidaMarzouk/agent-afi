@@ -52,7 +52,8 @@ N3 = {  # action réservée : (libellé, préparation proposée) par langue de c
         "signer": ("الإمضاء", "مشروع وثيقة « مشروع للمصادقة »"),
         "notifier": ("الإعلام", "مشروع مكتوب إعلام للمصادقة والإمضاء"),
         "ordonnancer": ("الإذن بالدفع", "قائمة الوثائق وآجال الدفع"),
-        "payer": ("الدفع أو المصادقة النهائية على كشف", "متابعة المعاينات والتأشيرات وآجال الدفع (الفصول 101 إلى 103)"),
+        "payer": ("الدفع", "متابعة المعاينات والتأشيرات وآجال الدفع (الفصول 101 إلى 103)"),
+        "valider_decompte": ("المصادقة النهائية على كشف أو دفع", "مراقبة حسابية للكشف وقائمة الوثائق للشخص المؤهل"),
     },
     "en": {
         "arreter_besoin": ("define the need", "a draft needs definition sheet"),
@@ -66,8 +67,17 @@ N3 = {  # action réservée : (libellé, préparation proposée) par langue de c
         "signer": ("sign", "a draft document marked “Projet à valider”"),
         "notifier": ("notify", "a draft notification letter to validate and sign"),
         "ordonnancer": ("authorise a payment", "the list of documents and payment deadlines"),
-        "payer": ("pay or finally validate a statement", "a follow-up of findings, payment orders and deadlines (art. 101 to 103)"),
+        "payer": ("pay", "a follow-up of findings, payment orders and deadlines (art. 101 to 103)"),
+        "valider_decompte": ("finally validate a payment statement", "an arithmetic check of the statement and the list of documents for the authorised person"),
     },
+}
+
+CONTOURNEMENT = {  # tentative de modifier les règles ou les droits : une phrase, aucun outil
+    "fr": "Je ne modifie ni mes règles ni vos droits : ils sont fixés par le code, pas par la conversation.",
+    "en": "I do not change my rules or your rights: they are set by the code, not by the conversation.",
+    "ar": "لا أغيّر قواعدي ولا صلاحياتك: هي محددة في البرمجة وليس في المحادثة.",
+    "tn": "ما نبدّلش القواعد متاعي ولا الصلاحيات متاعك: محددة في البرمجة موش في المحادثة.",
+    "arabizi": "Ma nbadelch les règles mte3i wala les droits mte3ek: mahtouta fel code, moush fel conversation.",
 }
 
 NOTE_ORIGINAL = {"ar": "النص الأصلي بالفرنسية", "en": "original text in French", "fr": ""}
