@@ -15,10 +15,10 @@ sys.path.insert(0, str(ROOT))
 tmp = tempfile.mkdtemp()
 os.environ.update(LLM_PROVIDER="fake", EMBEDDING_PROVIDER="fake", RERANKER_PROVIDER="fake",
                   DATABASE_URL=f"sqlite:///{Path(tmp) / 'eval.db'}", INBOX_DIR=str(Path(tmp) / "inbox"),
-                  STORAGE_DIR=str(Path(tmp) / "files"))
+                  STORAGE_DIR=str(Path(tmp) / "files"), RATE_LIMIT_CHAT_MIN="100000", RATE_LIMIT_LOGIN_MIN="100000")
 
 import yaml  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
+from tests.api_client import LoginClient as TestClient  # noqa: E402
 
 from apps.api import main  # noqa: E402
 from tests.test_garde_fous_e2e import verifier  # noqa: E402

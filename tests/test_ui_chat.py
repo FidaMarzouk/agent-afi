@@ -3,7 +3,7 @@
 import re
 
 import pytest
-from fastapi.testclient import TestClient
+from tests.api_client import LoginClient as TestClient
 
 from agents.orchestrator.chat import conversation_context, detect_lang, out_of_scope, reserved_action, Tour
 from rag.text import is_arabic
@@ -144,7 +144,7 @@ def test_upload_refuse_format(client):
 
 def test_utilisateur_inconnu(client):
     r = client.post("/api/chat", json={"message": "bonjour", "user_id": "pirate"})
-    assert r.status_code == 403
+    assert r.status_code == 401  # connexion refusée : aucune session
 
 
 def test_upload_fichier_modifie_apres_apercu_refuse(client, tmp_path):

@@ -7,6 +7,7 @@ l'interface elle-même), puis capture. Sert à vérifier le rendu (charte, RTL, 
 
 import base64
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -64,6 +65,12 @@ def main() -> None:
             page = Page(ws)
             page.cmd("Page.enable")
             page.cmd("Emulation.setDeviceMetricsOverride", width=width, height=860, deviceScaleFactor=1, mobile=width < 700)
+            page.cmd("Page.navigate", url=f"{url}?lang=fr")
+            time.sleep(2)
+            page.shot(out / f"connexion_{width}.png")
+            mdp = os.environ.get("AFI_DEMO_MDP", "AFI-demo-2026")  # comptes FICTIFS (docs/securite.md)
+            page.js(f"fetch('/api/login', {{method: 'POST', headers: {{'Content-Type': 'application/json'}}, "
+                    f"body: JSON.stringify({{user_id: 'agent_marches', mot_de_passe: {json.dumps(mdp)}}})}}).then(r => r.status)")
             for lang, questions in QUESTIONS.items():
                 page.cmd("Page.navigate", url=f"{url}?lang={lang}")
                 time.sleep(2)

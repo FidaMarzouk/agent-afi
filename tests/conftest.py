@@ -58,6 +58,8 @@ def _isolated_settings(request, monkeypatch, tmp_path):
     monkeypatch.setitem(Settings.model_config, "env_file", None)
     monkeypatch.setenv("STORAGE_DIR", str(tmp_path / "files"))
     monkeypatch.setenv("INBOX_DIR", str(tmp_path / "inbox"))
+    for var in ("RATE_LIMIT_CHAT_MIN", "RATE_LIMIT_UPLOAD_MIN", "RATE_LIMIT_LOGIN_MIN"):  # limites : test dédié
+        monkeypatch.setenv(var, "100000")
     get_settings.cache_clear()
     yield
     get_settings.cache_clear()

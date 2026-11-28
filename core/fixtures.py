@@ -19,7 +19,7 @@ def _load(path: Path) -> list[dict]:
 
 def load_fixtures(session: Session, fixtures_dir: Path = FIXTURES_DIR) -> None:
     for u in _load(fixtures_dir / "users.yaml"):
-        session.merge(User(**u))
+        session.merge(User(**{k: v for k, v in u.items() if k != "mot_de_passe"}))  # empreinte : security/auth
     for m in _load(fixtures_dir / "markets.yaml"):
         m = dict(m)
         if m.get("montant_estime_ttc") is not None:

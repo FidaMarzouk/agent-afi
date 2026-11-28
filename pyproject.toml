@@ -18,7 +18,10 @@ dependencies = [
     "python-docx==1.2.0",
     "openpyxl==3.1.5",
     "pypdf==7.2.0",
-    "cryptography==48.0.1",  # lecture des PDF chiffrés AES (guides HAICOP) ; 48.0.1 : dernière version avec binaire macOS Intel
+    # lecture des PDF chiffrés AES (guides HAICOP). 50.0.0 corrige PYSEC-2026-3552/3553/3554 (pip-audit, 28/11/2026) ;
+    # 48.0.1 (vulnérable) reste sur macOS Intel : dernière version avec binaire pour cette plateforme (voir docs/securite.md).
+    "cryptography==50.0.0; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+    "cryptography==48.0.1; sys_platform == 'darwin' and platform_machine == 'x86_64'",
     "fpdf2==2.9.0",
     "typer==0.29.3",
     "rich==15.0.0",

@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 import yaml
-from fastapi.testclient import TestClient
+from tests.api_client import LoginClient as TestClient
 from sqlalchemy import select
 
 from apps.api import main

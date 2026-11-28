@@ -31,10 +31,8 @@
         <button class="btn ghost icon only-mobile" id="menu" type="button" aria-controls="side" aria-expanded="false" data-i18n-label="menu">☰</button>
         <div class="model" id="modele" title="Moteur LLM utilisé">…</div>
         <div class="top-right">
-          <label class="user">
-            <span data-i18n="utilisateur">Utilisateur</span>
-            <select id="user"></select>
-          </label>
+          <span class="user" id="moi"></span>
+          <button class="btn ghost" type="button" id="deconnexion" data-i18n="deconnexion">Se déconnecter</button>
           <div class="langs" role="group" aria-label="Langue de l'interface">
             <button class="btn ghost" type="button" data-lang="fr" aria-pressed="true">FR</button>
             <button class="btn ghost" type="button" data-lang="ar" aria-pressed="false" lang="ar">ع</button>
@@ -67,6 +65,18 @@
         <p class="note muted" data-i18n="note">Dictée : reconnaissance vocale du navigateur (démo uniquement, l'audio part vers un service externe). Réponses à vérifier : « Projet à valider ».</p>
       </form>
     </main>
+  </div>
+  <div class="login-fond" id="login" hidden>
+    <form class="login glass" id="login-form" autocomplete="off" aria-labelledby="login-titre">
+      <span class="logo-pill"><img src="/static/brand/logo-afi.png" alt="AFI, Agence Foncière Industrielle"></span>
+      <h1 id="login-titre" data-i18n="connexion">Connexion</h1>
+      <label for="login-user" data-i18n="compte">Compte (FICTIF)</label>
+      <select id="login-user" required></select>
+      <label for="login-mdp" data-i18n="motdepasse">Mot de passe</label>
+      <input type="password" id="login-mdp" required autocomplete="current-password">
+      <p class="login-erreur" id="login-erreur" role="alert"></p>
+      <button class="btn primary" type="submit" data-i18n="seconnecter">Se connecter</button>
+    </form>
   </div>
   <div class="toast glass" id="toast" role="status" aria-live="polite" hidden></div>
   <script src="/static/app.js"></script>

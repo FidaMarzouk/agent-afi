@@ -19,6 +19,7 @@ from enum import StrEnum
 from typing import Any, Literal
 
 from pydantic import BaseModel, ValidationError
+from sqlalchemy import update
 from sqlalchemy.orm import Session
 
 from core.context import Principal
@@ -229,10 +230,13 @@ def approve_validation(
               contenu={"validation_id": v.id, "motif": "rôle non habilité"})
         session.commit()
         raise ValidationDecisionError("Vous n'êtes pas habilité à valider cette action.")
-    v.statut = "approuvee" if approuve else "rejetee"
-    v.decide_par = approver.user_id
-    v.decided_at = utcnow()
-    v.motif = motif
+    statut = "approuvee" if approuve else "rejetee"
+    n = session.execute(update(Validation).where(Validation.id == v.id, Validation.statut == "en_attente")
+                        .values(statut=statut, decide_par=approver.user_id, decided_at=utcnow(), motif=motif)).rowcount
+    if n != 1:  # une autre décision est passée entre la lecture et l'écriture
+        session.rollback()
+        raise ValidationDecisionError("Validation déjà traitée.")
+    session.refresh(v)
     audit(session, "validation", user_id=approver.user_id, outil=v.outil, statut=v.statut,
           contenu={"validation_id": v.id, "empreinte": v.empreinte_parametres, "motif": motif})
     session.commit()

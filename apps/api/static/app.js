@@ -20,6 +20,8 @@ const I18N = {
     nouvelleconv: "Nouvelle conversation", import: "Fichier importé", horssujet: "Hors périmètre",
     approuvee: "Approuvée et exécutée.", rejetee: "Rejetée : rien n'a été modifié.", controle: "Contrôle du dossier",
     novoice: "La dictée n'est pas disponible dans ce navigateur.",
+    deconnexion: "Se déconnecter", connexion: "Connexion", compte: "Compte (FICTIF)", motdepasse: "Mot de passe",
+    seconnecter: "Se connecter", erreur_login: "Identifiant ou mot de passe incorrect.",
     raccourci: "Ctrl+K : nouvelle conversation", rechercher: "Rechercher dans les conversations",
     copier: "Copier", copie: "Copié", toast_n2: "Validation humaine requise (N2) : voir la carte dans la conversation.",
     tag_legale: "légale", tag_contractuelle: "contractuelle", tag_interne: "interne", tag_recommandation: "recommandation",
@@ -47,6 +49,8 @@ const I18N = {
     nouvelleconv: "محادثة جديدة", import: "ملف مستورد", horssujet: "خارج الاختصاص",
     approuvee: "تمت المصادقة والتنفيذ.", rejetee: "مرفوض: لم يتغير أي شيء.", controle: "مراقبة الملف",
     novoice: "الإملاء الصوتي غير متوفر في هذا المتصفح.",
+    deconnexion: "تسجيل الخروج", connexion: "تسجيل الدخول", compte: "الحساب (وهمي)", motdepasse: "كلمة المرور",
+    seconnecter: "دخول", erreur_login: "المعرف أو كلمة المرور غير صحيحة.",
     raccourci: "Ctrl+K: محادثة جديدة", rechercher: "البحث في المحادثات",
     copier: "نسخ", copie: "تم النسخ", toast_n2: "مصادقة بشرية مطلوبة (N2): انظر البطاقة في المحادثة.",
     sugg: [
@@ -75,9 +79,9 @@ const store = {
 };
 const state = {
   lang: ["fr", "ar"].includes(new URLSearchParams(location.search).get("lang")) ? new URLSearchParams(location.search).get("lang") : store.get("afi.lang", "fr"),
-  user: store.get("afi.user", "agent_marches"),
+  me: null,  // utilisateur connecté (session côté serveur)
   users: [],
-  convs: store.get("afi.convs", []),
+  convs: [],  // conversations de l'utilisateur connecté seulement (clé par compte)
   current: null,
 };
 const t = (k) => I18N[state.lang][k] ?? I18N.fr[k] ?? k;
@@ -142,7 +146,8 @@ function applyLang() {
   document.querySelectorAll("[data-i18n-label]").forEach((n) => { n.setAttribute("aria-label", t(n.dataset.i18nLabel)); n.title = t(n.dataset.i18nLabel); });
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
   $("#voixlang").value = state.lang === "ar" ? "ar-TN" : "fr-FR";
-  document.querySelectorAll("#user option").forEach((o) => { const u = state.users.find((x) => x.id === o.value); if (u) o.textContent = userLabel(u); });
+  document.querySelectorAll("#login-user option").forEach((o) => { const u = state.users.find((x) => x.id === o.value); if (u) o.textContent = userLabel(u); });
+  renderMoi();
   if (state.info) $("#modele").textContent = modelLabel();
   const s = $("#sugg");
   s.innerHTML = "";
@@ -162,7 +167,14 @@ function conv() {
   }
   return state.current;
 }
-function save() { store.set("afi.convs", state.convs.slice(0, 30)); renderConvs(); }
+const convKey = () => `afi.convs.${state.me?.id}`;
+function save() { if (state.me) store.set(convKey(), state.convs.slice(0, 30)); renderConvs(); }
+function loadConvs() {
+  state.convs = state.me ? store.get(convKey(), []) : [];
+  state.current = state.convs[0] || null;
+  renderFil();
+  renderConvs();
+}
 function renderConvs() {
   const ul = $("#convs");
   ul.innerHTML = "";
@@ -211,8 +223,7 @@ function validationCard(v) {
     + `<pre dir="ltr">${esc(JSON.stringify(v.apercu, null, 2))}</pre><span class="projet">${esc(t("projet"))}</span>`;
   const actions = el("div", { class: "actions" });
   const status = el("p", { role: "status" });
-  const me = state.users.find((u) => u.id === state.user);
-  const can = me && me.roles.some((r) => (v.roles_validateurs || []).includes(r));
+  const can = state.me && state.me.roles.some((r) => (v.roles_validateurs || []).includes(r));
   if (v.statut && v.statut !== "en_attente") {
     status.textContent = v.statut === "rejetee" ? t("rejetee") : t("approuvee");
   } else if (can) {
@@ -221,7 +232,7 @@ function validationCard(v) {
     const decide = async (approuve) => {
       ok.disabled = ko.disabled = true;
       try {
-        const r = await api(`/api/validations/${encodeURIComponent(v.validation_id)}`, { user_id: state.user, approuve });
+        const r = await api(`/api/validations/${encodeURIComponent(v.validation_id)}`, { approuve });
         v.statut = r.statut;
         status.textContent = approuve ? t("approuvee") : t("rejetee");
         actions.remove();
@@ -311,6 +322,7 @@ async function api(url, body, isForm = false) {
     body: isForm ? body : JSON.stringify(body),
   });
   const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && url !== "/api/login") showLogin();
   if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : `HTTP ${res.status}`);
   return data;
 }
@@ -330,7 +342,7 @@ async function send(text) {
   const wait = botMsg({ attente: true });
   $("#fil").append(wait);
   try {
-    const r = await api("/api/chat", { conversation_id: c.id, historique, message: text, user_id: state.user });
+    const r = await api("/api/chat", { conversation_id: c.id, historique, message: text });
     c.messages.push({ role: "assistant", data: r });
     if ((r.validations || []).length) toast(t("toast_n2"));
   } catch (e) {
@@ -351,7 +363,6 @@ async function upload(file) {
   renderFil();
   const fd = new FormData();
   fd.append("fichier", file);
-  fd.append("user_id", state.user);
   try {
     const r = await api("/api/upload", fd, true);
     c.messages.push({ role: "assistant", data: {
@@ -364,6 +375,35 @@ async function upload(file) {
   }
   save();
   renderFil();
+}
+
+// ------------------------------------------------------------------ connexion (comptes FICTIFS)
+function renderMoi() {
+  const u = state.me && state.users.find((x) => x.id === state.me.id);
+  $("#moi").textContent = u ? userLabel(u) : "";
+  $("#deconnexion").hidden = !state.me;
+}
+function showLogin() {
+  state.me = null;
+  try { localStorage.removeItem("afi.convs"); } catch { /* ancienne clé partagée entre comptes */ }
+  loadConvs();  // rien de l'utilisateur précédent ne reste à l'écran
+  renderMoi();
+  const sel = $("#login-user");
+  if (!sel.options.length) state.users.forEach((u) => { const o = el("option", { value: u.id }); o.textContent = userLabel(u); sel.append(o); });
+  $("#login").hidden = false;
+  $("#login-mdp").focus();
+}
+async function doLogin(e) {
+  e.preventDefault();
+  $("#login-erreur").textContent = "";
+  try {
+    state.me = await api("/api/login", { user_id: $("#login-user").value, mot_de_passe: $("#login-mdp").value });
+    $("#login-mdp").value = "";
+    $("#login").hidden = true;
+    renderMoi();
+    loadConvs();
+    $("#saisie").focus();
+  } catch { $("#login-erreur").textContent = t("erreur_login"); }
 }
 
 // ------------------------------------------------------------------ dictée (Web Speech API)
@@ -422,22 +462,15 @@ async function init() {
 
   try {
     state.users = await api("/api/users");
-    const sel = $("#user");
-    state.users.forEach((u) => {
-      const o = el("option", { value: u.id });
-      o.textContent = userLabel(u);
-      sel.append(o);
-    });
-    if (!state.users.some((u) => u.id === state.user)) state.user = state.users[0]?.id;
-    sel.value = state.user;
-    sel.addEventListener("change", () => { state.user = sel.value; store.set("afi.user", state.user); renderFil(); });
+    $("#login-form").addEventListener("submit", doLogin);
+    $("#deconnexion").addEventListener("click", async () => { await api("/api/logout", {}).catch(() => {}); showLogin(); });
+    state.me = await api("/api/me").catch(() => null);  // 401 : écran de connexion
+    renderMoi();
     state.info = await api("/api/info");
     $("#modele").textContent = modelLabel();
   } catch (e) {
     $("#modele").textContent = `${t("erreur")} : ${e.message}`;
   }
-  state.current = state.convs[0] || null;
-  renderFil();
-  renderConvs();
+  loadConvs();
 }
 init();

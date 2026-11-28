@@ -19,7 +19,7 @@ test-docker:        ## tous les tests dans Docker (une commande)
 	docker compose --profile test run --rm --build tests
 
 api:
-	uv run uvicorn apps.api.main:app --reload
+	uv run uvicorn apps.api.main:app --host 127.0.0.1 --port 8000 --reload
 
 cli:
 	uv run afi --help

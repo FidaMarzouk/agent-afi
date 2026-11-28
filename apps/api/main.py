@@ -1,7 +1,7 @@
 """API de l'agent : santé, conversation, import (N2), validation humaine, journal, interface web sur `/`.
 
-L'utilisateur est choisi dans un menu d'utilisateurs FICTIFS (prototype sans authentification) : ses droits
-sont relus en base à chaque appel, jamais fournis par le LLM.
+Authentification de démonstration (comptes FICTIFS, mot de passe haché, cookie de session HttpOnly) : l'utilisateur
+vient TOUJOURS de la session, jamais d'un user_id envoyé par le client ; ses droits sont relus en base à chaque appel.
 """
 
 import re
@@ -10,8 +10,8 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import yaml
-from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, Request, Response, UploadFile
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from sqlalchemy import func, select
@@ -23,6 +23,7 @@ from core.context import Principal, UnknownUserError, load_principal
 from core.fixtures import FIXTURES_DIR
 from core.models import AuditLog, Chunk, Validation
 from core.schemas import MENTION_PROJET
+from security.auth import RateLimiter, Sessions, verify_password
 from security.guard import CallContext, ValidationDecisionError, approve_validation
 from tools.registry import build_registry
 
@@ -31,6 +32,37 @@ FORMATS = {".pdf", ".docx", ".xlsx"}
 
 app = FastAPI(title="Agent IA AFI (core)", version="0.2.0")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
+COOKIE = "afi_session"
+SESSIONS = Sessions()
+LIMITES = RateLimiter()
+EN_TETES = {
+    "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; "
+                               "form-action 'self'; frame-ancestors 'none'",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Cache-Control": "no-store",
+}
+
+
+@app.middleware("http")
+async def en_tetes_securite(request: Request, call_next):
+    """En-têtes de sécurité ; refus avant lecture du corps : origine étrangère (CSRF) ou corps trop gros."""
+    refus = None
+    origine = request.headers.get("origin")
+    if request.method == "POST" and origine and origine.split("://", 1)[-1] != request.headers.get("host"):
+        refus = JSONResponse({"detail": "Origine refusée."}, status_code=403)
+    else:
+        try:
+            taille = int(request.headers.get("content-length") or 0)
+        except ValueError:
+            taille = 0
+        maxi = (get_settings().max_import_mo + 1) * 1024 * 1024 if request.url.path == "/api/upload" else 512 * 1024
+        if taille > maxi:
+            refus = JSONResponse({"detail": "Requête trop volumineuse."}, status_code=413)
+    response = refus or await call_next(request)
+    response.headers.update(EN_TETES)
+    return response
 
 _registry = build_registry()
 _factory = None
@@ -74,6 +106,23 @@ def _principal(session: Session, user_id: str) -> Principal:
         raise HTTPException(403, str(exc)) from exc
 
 
+def current_user(request: Request, session: Session = Depends(get_session)) -> Principal:
+    """Utilisateur connecté (cookie de session) : seule source d'identité de l'API."""
+    user_id = SESSIONS.get(request.cookies.get(COOKIE))
+    if user_id is None:
+        raise HTTPException(401, "Connexion requise.")
+    return _principal(session, user_id)
+
+
+def _limite(cle: str, limite: int) -> None:
+    if not LIMITES.allow(cle, limite):
+        raise HTTPException(429, "Trop de requêtes : réessayez dans une minute.")
+
+
+def _comptes() -> list[dict]:
+    return yaml.safe_load((FIXTURES_DIR / "users.yaml").read_text(encoding="utf-8"))
+
+
 # ---------------------------------------------------------------------- pages et informations
 @app.get("/", include_in_schema=False)
 def index() -> FileResponse:
@@ -100,22 +149,59 @@ def info() -> dict:
 
 @app.get("/api/users")
 def users() -> list[dict]:
-    data = yaml.safe_load((FIXTURES_DIR / "users.yaml").read_text(encoding="utf-8"))
-    return [{"id": u["id"], "libelle": u["libelle"], "roles": u["roles"]} for u in data]
+    """Comptes FICTIFS proposés à l'écran de connexion (jamais les empreintes)."""
+    return [{"id": u["id"], "libelle": u["libelle"], "roles": u["roles"]} for u in _comptes()]
+
+
+# ---------------------------------------------------------------------- connexion
+class LoginIn(BaseModel):
+    user_id: str
+    mot_de_passe: str
+
+
+@app.post("/api/login")
+def login(inp: LoginIn, request: Request, response: Response, session: Session = Depends(get_session)) -> dict:
+    s = get_settings()
+    _limite(f"login:{request.client.host if request.client else '?'}", s.rate_limit_login_min)
+    _limite(f"login-compte:{inp.user_id}", s.rate_limit_login_min)  # aussi par compte : derrière un proxy, l'adresse est partagée
+    compte = next((u for u in _comptes() if u["id"] == inp.user_id), None)
+    ok = verify_password(inp.mot_de_passe, compte.get("mot_de_passe") if compte else None)  # temps constant
+    if not ok:
+        raise HTTPException(401, "Identifiant ou mot de passe incorrect.")
+    p = _principal(session, inp.user_id)
+    response.set_cookie(COOKIE, SESSIONS.create(p.user_id), httponly=True, samesite="strict",
+                        secure=s.session_cookie_secure, max_age=8 * 3600, path="/")
+    return {"id": p.user_id, "roles": list(p.roles)}
+
+
+@app.post("/api/logout")
+def logout(request: Request, response: Response) -> dict:
+    SESSIONS.delete(request.cookies.get(COOKIE))
+    response.delete_cookie(COOKIE, path="/")
+    return {"statut": "deconnecte"}
+
+
+@app.get("/api/me")
+def me(p: Principal = Depends(current_user)) -> dict:
+    return {"id": p.user_id, "roles": list(p.roles)}
 
 
 # ---------------------------------------------------------------------- conversation
 @app.post("/api/chat", response_model=ChatOut)
-def chat(inp: ChatIn, session: Session = Depends(get_session), engine: ChatEngine = Depends(get_engine)) -> ChatOut:
-    return engine.answer(session, _principal(session, inp.user_id), inp)
+def chat(inp: ChatIn, session: Session = Depends(get_session), engine: ChatEngine = Depends(get_engine),
+         p: Principal = Depends(current_user)) -> ChatOut:
+    _limite(f"chat:{p.user_id}", get_settings().rate_limit_chat_min)
+    return engine.answer(session, p, inp)  # inp.user_id éventuel : ignoré
 
 
 # ---------------------------------------------------------------------- import (N2)
 @app.post("/api/upload")
-async def upload(fichier: UploadFile = File(...), user_id: str = Form(...), marche_id: str | None = Form(None),
-                 session: Session = Depends(get_session)) -> dict:
-    p = _principal(session, user_id)
+async def upload(fichier: UploadFile = File(...), marche_id: str | None = Form(None),
+                 session: Session = Depends(get_session), p: Principal = Depends(current_user)) -> dict:
     s = get_settings()
+    _limite(f"upload:{p.user_id}", s.rate_limit_upload_min)
+    if not set(p.roles) & set(_registry.tools["import_file"].roles):  # refus AVANT toute écriture sur le disque
+        raise HTTPException(403, "Votre rôle ne permet pas d'importer un fichier.")
     name = re.sub(r"[^\w.\- ]", "_", Path(fichier.filename or "").name).strip()
     if not name or Path(name).suffix.lower() not in FORMATS:
         raise HTTPException(400, "Formats acceptés : PDF, DOCX, XLSX.")
@@ -139,14 +225,15 @@ async def upload(fichier: UploadFile = File(...), user_id: str = Form(...), marc
 
 # ---------------------------------------------------------------------- validation humaine N2
 class DecisionIn(BaseModel):
-    user_id: str
     approuve: bool
     motif: str | None = None
 
 
 @app.post("/api/validations/{validation_id}")
-def decide(validation_id: str, inp: DecisionIn, session: Session = Depends(get_session)) -> dict:
-    approver = _principal(session, inp.user_id)
+def decide(validation_id: str, inp: DecisionIn, session: Session = Depends(get_session),
+           approver: Principal = Depends(current_user)) -> dict:
+    v0 = session.get(Validation, validation_id)
+    requester = _principal(session, v0.demande_par) if v0 else None  # avant l'approbation : pas d'approbation orpheline
     try:
         v = approve_validation(session, approver, validation_id, inp.approuve, inp.motif)
     except ValidationDecisionError as exc:
@@ -154,7 +241,6 @@ def decide(validation_id: str, inp: DecisionIn, session: Session = Depends(get_s
     out: dict = {"validation_id": v.id, "statut": v.statut, "outil": v.outil}
     if not inp.approuve:
         return out
-    requester = _principal(session, v.demande_par)
     r = _registry.call(CallContext(session, requester, v.agent), v.outil, v.parametres, validation_id=v.id)
     out.update(statut=r.statut if r.statut != "ok" else "executee", resultat=r.donnees, message=r.message)
     if v.outil == "import_file" and r.statut == "ok":  # import validé : contrôle du dossier (N1)
@@ -165,8 +251,7 @@ def decide(validation_id: str, inp: DecisionIn, session: Session = Depends(get_s
 
 
 @app.get("/api/validations")
-def pending(user_id: str, session: Session = Depends(get_session)) -> list[dict]:
-    p = _principal(session, user_id)
+def pending(session: Session = Depends(get_session), p: Principal = Depends(current_user)) -> list[dict]:
     rows = [v for v in session.scalars(select(Validation).where(Validation.statut == "en_attente"))
             if v.demande_par == p.user_id or set(p.roles) & set(v.roles_validateurs)]  # pas d'aperçu hors de ses droits
     return [{"validation_id": v.id, "outil": v.outil, "apercu": v.apercu, "demande_par": v.demande_par,
@@ -175,8 +260,7 @@ def pending(user_id: str, session: Session = Depends(get_session)) -> list[dict]
 
 # ---------------------------------------------------------------------- journal
 @app.get("/api/journal")
-def journal(user_id: str, limit: int = 50, session: Session = Depends(get_session)) -> list[dict]:
-    p = _principal(session, user_id)
+def journal(limit: int = Query(50, ge=1, le=200), session: Session = Depends(get_session), p: Principal = Depends(current_user)) -> list[dict]:
     if not set(p.roles) & {"direction_generale", "admin_juridique", "service_marches"}:
         raise HTTPException(403, "Consultation du journal réservée (DG, service des marchés, admin juridique).")
     rows = session.scalars(select(AuditLog).order_by(AuditLog.id.desc()).limit(min(limit, 200))).all()

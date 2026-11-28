@@ -157,3 +157,15 @@ summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--bleu-
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 [dir="rtl"] .top .only-mobile.logo-pill { order: 99; }
+
+/* Connexion (comptes FICTIFS) */
+.login-fond { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px;
+              background: linear-gradient(135deg, rgba(220,235,242,.9), rgba(228,239,227,.9)); }
+.login-fond[hidden] { display: none; }
+.login { width: min(380px, 100%); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+.login .logo-pill { align-self: flex-start; }
+.login h1 { margin: 6px 0; font-size: 22px; color: var(--bleu-fonce); }
+.login label { font-size: 14px; font-weight: 700; }
+.login select, .login input { font: inherit; padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--n3); background: #fff; color: var(--text); }
+.login-erreur { min-height: 1.2em; margin: 0; color: #8c2a0b; font-size: 14px; }
+.user { font-size: 13px; color: var(--muted); max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

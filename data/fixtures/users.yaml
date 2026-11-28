@@ -1,47 +1,58 @@
-# Utilisateurs FICTIFS (aucune personne réelle). Rôles validés par l'équipe le 2026-11-28.
+# Utilisateurs FICTIFS (aucune personne réelle). mot_de_passe : empreinte scrypt (security/auth.py) du mot de
+# passe de démonstration documenté dans docs/securite.md ; jamais le mot de passe lui-même.
+# Rôles validés par l'équipe le 2026-11-28.
 # directions : "*" = toutes les directions. Codes de direction FICTIFS.
 - id: agent_marches
   libelle: Agent du service des marchés (FICTIF)
   roles: [service_marches]
   directions: ["*"]
   niveau_confidentialite: confidentiel
+  mot_de_passe: "scrypt$6828797f51e191edb9de2d32dd278193$73c3dc2144200239fe2f68c4b08c62acfc418b894b70145167ff132f50a44531"
 - id: acheteur
   libelle: Représentant de l'acheteur public (FICTIF)
   roles: [acheteur_public]
   directions: ["*"]
   niveau_confidentialite: confidentiel
+  mot_de_passe: "scrypt$e1b6618251e163b0329d38571e92b059$3834b009072de746b651f3258964b1b5654f57c2def47d1f817d58a9a3aff4ea"
 - id: tech_amenagement
   libelle: Chef de projet, direction technique aménagement (FICTIF)
   roles: [direction_technique]
   directions: [DIR-AMENAGEMENT-FICTIF]
   niveau_confidentialite: interne
+  mot_de_passe: "scrypt$412f25addc4ea47ff2eef72aab2848a4$abcd28dc4f748e797c9b95eccc9f033c2b89f11310f55ca8b00f907b859e44c3"
 - id: financier
   libelle: Agent de la direction financière (FICTIF)
   roles: [direction_financiere]
   directions: ["*"]
   niveau_confidentialite: confidentiel
+  mot_de_passe: "scrypt$a43b411a890f7be2f12ea9b8f8296b4e$5430427895638ef3e86b2f024bd59838e290f9b2d2836e56779ff4c4f0a80b3b"
 - id: dg
   libelle: Direction Générale (FICTIF)
   roles: [direction_generale]
   directions: ["*"]
   niveau_confidentialite: confidentiel
+  mot_de_passe: "scrypt$a1830e3a9b1edbf24a23d312d5abf34e$b513bc5f1f30b50db12d7699cf9812dde8d786930ecaaebfab65ffb44d5be2d1"
 - id: membre_commission
   libelle: Membre de commission (FICTIF)
   roles: [membre_commission]
   directions: ["*"]
   niveau_confidentialite: confidentiel
+  mot_de_passe: "scrypt$98594826a54564201896011d9aafe27e$92b1d941a093cbe3c3caad7a3577b62650641dad91fdc4f8bbd656964738e203"
 - id: secretariat
   libelle: Secrétariat permanent (FICTIF)
   roles: [secretariat_permanent]
   directions: ["*"]
   niveau_confidentialite: confidentiel
+  mot_de_passe: "scrypt$4df60c8b0469afdfe45e6965410a83f0$fc2ea328b02b5f170f18cdb0383459e51d4740e08bc7adb31b4371b6bf5617e4"
 - id: admin_juridique
   libelle: Administrateur juridique (FICTIF)
   roles: [admin_juridique]
   directions: ["*"]
   niveau_confidentialite: interne
+  mot_de_passe: "scrypt$048813d64fe44d366f23223003390199$d3e81f3685c58c51b4c5098c5b1fcd36ec273d4b33046ea34e0d62866931c01e"
 - id: invite
   libelle: Utilisateur sans habilitation (FICTIF, pour les tests de refus)
   roles: []
   directions: []
   niveau_confidentialite: public
+  mot_de_passe: "scrypt$7a99277a4d1384ca3525e66a230d2617$e358b94204efdbaeecfebe2b5223d0e384cc3a9c0aaf25e93c798416e3d27a7a"

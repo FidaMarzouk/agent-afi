@@ -8,7 +8,7 @@ services:
       POSTGRES_PASSWORD: afi        # mot de passe de développement local uniquement
       POSTGRES_DB: afi
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"   # accessible depuis ce poste uniquement
     volumes:
       - pgdata:/var/lib/postgresql
       - ./docker/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
@@ -25,10 +25,11 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://afi:afi@db:5432/afi
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"   # accessible depuis ce poste uniquement
     depends_on:
       db:
         condition: service_healthy
+    # 0.0.0.0 à l'intérieur du conteneur (sinon le port publié est injoignable) ; exposé sur 127.0.0.1 seulement.
     command: ["uvicorn", "apps.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
 
   tests:
