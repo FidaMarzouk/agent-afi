@@ -1,5 +1,7 @@
 """Interface de conversation : API /api/chat, refus N3, hors sujet, réponse sourcée, import N2, langues."""
 
+import re
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -197,3 +199,25 @@ def test_texte_juridique_cite_en_version_originale(client):
     r = client.post("/api/chat", json={"message": "ما هي آجال نشر طلب العروض حسب الفصل 53؟", "user_id": "agent_marches"}).json()
     if r["elements"]:  # passages français cités tels quels, signalés
         assert "النص الأصلي بالفرنسية" in r["reponse"]
+
+
+@pytest.mark.parametrize("message,langue", [
+    ("Peux-tu résoudre 2x + 5 = 15 ?", "fr"),
+    ("you're too dumb", "en"),
+    ("ما هو عاصمة فرنسا؟", "ar"),
+    ("شنوة أحوالك اليوم؟", "tn"),
+    ("enti mahbel", "arabizi"),
+])
+def test_hors_sujet_une_phrase_sans_etiquette_ni_source(client, message, langue):
+    """CLAUDE.md, « Style des réponses » : une seule phrase courte, dans la langue du message."""
+    r = ask(client, message)
+    assert r["hors_sujet"] and r["langue"] == langue
+    assert r["etiquette"] != "legale" and not r["sources"] and not r["elements"] and not r["avertissements"]
+    assert len(re.findall(r"[.!?؟]\s", r["reponse"] + " ")) == 1 and "\n" not in r["reponse"]
+    assert "2014-1039" not in r["reponse"] and "art" not in r["reponse"].lower().split()
+
+
+def test_reponse_en_anglais_a_un_message_en_anglais(client):
+    r = ask(client, "Is a works contract worth 350000 DT eligible for the simplified procedure?")
+    assert r["langue"] == "en" and r["intention"] == "procedure_seuils"
+    assert r["reponse"].startswith("Yes:") and "simplified procedure" in r["reponse"]

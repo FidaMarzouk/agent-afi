@@ -248,8 +248,7 @@ function botMsg(r) {
   if (r.erreur) { b.innerHTML = `<p role="alert">${esc(t("erreur"))} : ${esc(r.erreur)}</p>`; d.append(b); return d; }
   if (r.attente) { b.innerHTML = `<p class="attente" role="status">${esc(t("attente"))}</p>`; d.append(b); return d; }
   const meta = el("div", { class: "meta" });
-  if (r.etiquette) meta.innerHTML += `<span class="tag ${esc(r.etiquette)}">${esc(tag(r.etiquette))}</span>`;
-  if (r.hors_sujet) meta.innerHTML += `<span class="tag interne">${esc(t("horssujet"))}</span>`;
+  if (r.etiquette && !r.hors_sujet) meta.innerHTML += `<span class="tag ${esc(r.etiquette)}">${esc(tag(r.etiquette))}</span>`;
   if (r.agent) meta.innerHTML += `<span class="chip">${esc(t("chip_agent"))} : ${esc(r.agent)}</span>`;
   if (r.langue) meta.innerHTML += `<span class="chip">${esc(t("chip_langue"))} : ${esc(r.langue)}</span>`;
   if (r.duree_ms != null) meta.innerHTML += `<span class="chip">${(r.duree_ms / 1000).toFixed(1)} s</span>`;
