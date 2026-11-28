@@ -1,0 +1,342 @@
+{
+ "id": "JUR-2084",
+ "titre": "18 septembre 2009 Décret n°2009-2617 - Réglementation de la construction des bâtiments civils",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/2084.pdf",
+ "empreinte_original": "039770f0e8313475cdf36d241f70ba1da6e91b12a1a22a1bce8075055579122e",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/2084/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier - Sont considérés bâtiments civils au\nsens du présent décret, les bâtiments et les ouvrages\nannexes dont la réalisation est entreprise pour le compte de\nl’Etat, des établissements publics administratifs et des\ncollectivités locales, financés entièrement ou partiellement\ndu budget de l’Etat, à l’exclusion de ceux destinés à un\nusage strictement militaire ou présentant un caractère secret\npour des raisons de sécurité nationale, ou ceux réalisés dans\nle cadre d’un contrat de concession.",
+   "article": "1",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2 - Sont appelés maîtres d’ouvrages, les\ndépartements ministériels, les établissements publics\nadministratifs et les collectivités locales pour le compte\ndesquels sont réalisés les projets de bâtiments civils.\nEn cette qualité, les maîtres d’ouvrages sont directement\nchargés de l’étude et de l’exécution des projets de bâtiments\ncivils relevant de leur compétence en vertu de l’article 6 du\nprésent décret.\nA ce titre, ils concluent les contrats d’études et les\nmarchés de travaux et assurent toutes les procédures y\nafférentes de suivi, de contrôle et de gestion.",
+   "article": "2",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 3",
+   "texte": "Article 3\nArt. 3 - Le ministère chargé de l’équipement est appelé\nmaître d’ouvrage délégué dans le domaine des bâtiments civils\npour les projets dont la réalisation lui est confiée\nconformément aux dispositions de l’article 6 du présent décret.\nEn cette qualité, il est chargé notamment de l’étude et de\nl’exécution des projets de bâtiments civils, il conclut à ce\ntitre les contrats d’études, les marchés de travaux, les\ncontrats et les marchés en rapport avec les projets\nconformément à la réglementation en vigueur. A cet effet, il\nprend toutes les dispositions en vue d’assurer le suivi, le\ncontrôle et la gestion de toutes les opérations y afférentes.\nLe maître d’ouvrage délégué, à la demande du maître\nd’ouvrage, peut également procéder, conformément à la\nréglementation en vigueur, à la réalisation des études des\nplans de cohérence et aussi des études des travaux de\nvoiries et réseaux divers ainsi que les aménagements\nextérieurs des terrains destinés à la réalisation des projets de\nbâtiments civils.\nLe ministère chargé de l’équipement, à la demande du\nmaître d’ouvrage, peut prêter son concours dans le cadre\nd’une assistance technique et à titre consultatif pour les\nprojets qui ne rentrent pas dans le cadre de l’article premier\ndu présent décret.",
+   "article": "3",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 4",
+   "texte": "Article 4\nArt. 4 - Sont appelés concepteurs, au sens du présent\ndécret les architectes, les ingénieurs conseils, les bureaux\nd’études et tous les prestataires de services appelés à prêter\nleurs concours dans le domaine de la réalisation des études\net de suivi des travaux des projets de bâtiments civils.\nLes architectes exercent leur profession conformément\naux textes législatifs et réglementaires portant organisation\nde la profession d’architecte.\nLes ingénieurs conseils, les bureaux d’études et les\nprestataires de services appelés à prêter leurs concours pour\nla réalisation des projets de bâtiments civils, doivent être\nhabilités à exercer leurs activités conformément à la\nréglementation en vigueur.\nLes concepteurs agissant en groupement doivent\nsouscrire un acte d’engagement unique et sont tenus de\ndésigner parmi eux un représentant dûment mandaté ayant\npleins pouvoirs pour engager les membres du groupement\npour les missions qui leur sont confiées, Il est alors appelé\nle mandataire du groupement.",
+   "article": "4",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 5",
+   "texte": "Article 5\nArt. 5 - Le maître d’ouvrage ou le maître d’ouvrage\ndélégué peut se faire assister, le cas échéant, par des\nbureaux de pilotage conformément à la réglementation les\nrégissant.\nLes bureaux de pilotage exercent leur activité\nconformément à un cahier des charges approuvé par arrêté\ndu ministre chargé de l’équipement.\nLe maître d’ouvrage ou le maître d’ouvrage délégué\npeut aussi se faire assister, le cas échéant, par des experts ou\ndes conseillers en la matière.\nSection II -  Classification des bâtiments civils",
+   "article": "5",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6 (suite 1)\nArt. 6 - Les projets de bâtiments civils sont classés en\ntrois catégories :\nA) Projets à caractère national :\nCes projets concernent les bâtiments civils, qui compte\ntenu de leur importance et de leur complexité technique,\nnécessitent une recherche spécifique, des techniques\ncomplexes ou comportant d’importants équipements\nspécialisés.\nPour de tels projets le ministère chargé de l’équipement\nest le maître d’ouvrage délégué.\nPour un projet à caractère national dont la réalisation est\nprogrammée en plusieurs tranches fonctionnelles, la\nréalisation de toutes les tranches incombe au ministère\nchargé de l’équipement, en tant que maître d’ouvrage\ndélégué. Les études des avant projets détaillés doivent être\nréalisées pour l’ensemble des tranches du projet.\nB) Projets à caractère départemental:\nCes projets concernent les bâtiments civils de\ncomplexité proportionnelle qui ne présentent pas de\ndifficultés techniques particulières et qui ne font pas partie\nde la catégorie « C » définie ci-dessous. La réalisation de\nces projets est assurée par le département ministériel\nconcerné pour son compte et sous sa responsabilité en tant\nque maître d’ouvrage.\nLa réalisation des études et des travaux d’aménagement,\nde rénovation et d’extension non prévue dans le projet\ninitial des projets à caractère national relève du ressort du\ndépartement concerné.\nDans le cas où ces travaux risquent de toucher à la\nstabilité du bâtiment ou à la sécurité des personnes, ils ne\npeuvent être engagés qu’après avoir ",
+   "article": "6",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6 (suite 2)\nrecueilli l’avis du\nministre chargé de l’équipement quant aux procédures à\nentreprendre pour la réalisation de ces travaux.\nLe ministre chargé de l’équipement peut accepter la\nréalisation des projets à caractère départemental sur\nproposition des ministres concernés.\nLes projets dont la réalisation a été déjà entamée par le\nmaître d’ouvrage ne peuvent être confiés au ministère\nchargé de l’équipement en tant que maître d’ouvrage\ndélégué, que par un accord écrit entre les deux parties.\nLes projets de bâtiments civils à caractère national et\ndépartemental sont définis par arrêté du ministre chargé de\nl’équipement.\nC- Projets à caractère régional ou local :\nCl - Projets à caractère régional :\nLes projets à caractère régional sont ceux relatifs aux\nbâtiments civils tels que définis dans le décret fixant la\nnature des dépenses et des projets à caractère régional.\nLe gouverneur en sa qualité d’ordonnateur principal, est\nle maître d’ouvrage pour cette catégorie de bâtiments civils,\nainsi que pour les projets relevant du conseil régional.\nLes services régionaux du ministère chargé de\nl’équipement peuvent assurer le suivi des études et la\nréalisation de ces projets, à la demande du gouverneur\nterritorialement compétent.\nLorsque la réalisation du projet dépasse les moyens des\nservices régionaux, le gouverneur peut solliciter l’assistance\ndes services centraux du ministère chargé de l’équipement.\nC2- Projets à caractère local :\nLes projets à caractère local sont ceux relatifs aux\nbâtiment",
+   "article": "6",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6 (suite 3)\ns civils relevant du conseil municipal. Le président\ndu conseil municipal concerné est le maître d’ouvrage pour\ncette catégorie de projet.\nLe président du conseil municipal peut solliciter le\ngouverneur territorialement compétent afin d’ordonner aux\nservices régionaux du ministère chargé de l’équipement de\nleur prêter une assistance technique dans la limite des\nmoyens et ce dans le cadre de réalisation de certains projets.\nSi le projet dépasse les moyens des services régionaux,\nle gouverneur peut solliciter l’assistance des services\ncentraux du ministre chargé de l’équipement.\nDans ces cas, le conseil municipal demeure entièrement\nresponsable de la réalisation du projet en ce qui concerne la\ngestion administrative, technique et financière\nconformément à la réglementation en vigueur.",
+   "article": "6",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 7",
+   "texte": "Article 7\nArt. 7 - L’assistance technique et consultative accordée\npar le ministère chargé de l’équipement en ce qui concerne\nla réalisation des projets est effectuée à titre purement\nconsultatif.",
+   "article": "7",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 8",
+   "texte": "Article 8\nArt. 8 - La mission du ministère chargé de l’équipement\nen tant que maître d’ouvrage délégué ainsi que celle des\ndirections régionales du ministère chargé de l’équipement\npour les projets à caractère régional prennent fin à partir de\nla date de réception définitive du projet.\nSection III - Accord d’exécution des projets de bâtiments\ncivils",
+   "article": "8",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 9",
+   "texte": "Article 9 (suite 1)\nArt. 9 - Les projets de bâtiments civils dont la\nréalisation est confiée au maître d’ouvrage délégué font\nl’objet d’un accord écrit entre le maître d’ouvrage et le\nmaître d’ouvrage délégué fixant les modalités et les\nprocédures de réalisation du projet. Cet accord précise en\nparticulier les éléments suivants :\n- l’objet, la nature, et le coût prévisible du projet ou du\nprogramme à réaliser,\n- l’articulation générale du programme en cas\nd’exécution par tranches fonctionnelles,\n- le planning prévisionnel de réalisation des études et les\ndélais prévisionnels d’exécution totale ou partielle des\ntravaux objet de l’accord,\n- les frais de gestion du projet à prévoir au profit du\nmaître d’ouvrage délégué, le cas échéant.\n- la liste des plans conformes à l’exécution et des\nnotices d’entretien et d’exploitation que le maître d’ouvrage\ndélégué, remettra au maître d’ouvrage,\n- toute autre indication, jugée utile, selon la spécificité\ndu programme à réaliser.\nUn accord écrit doit être également établi pour toute\nintervention effectuée par le ministère chargé de\nl’équipement que ce soit pour un projet de bâtiment civil ou\ntout autre projet, à l’exception des projets à caractère\nrégional définis à l’article 6 du présent décret dont leur\nréalisation est confiée aux services régionaux. Cet accord\ndoit préciser notamment l’objet, la nature de l’intervention,\nla responsabilité, les obligations des parties et toutes autres\nindications, jugées utiles, nécessaires à la réalisation.\nCet accord devr",
+   "article": "9",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 9",
+   "texte": "Article 9 (suite 2)\nait être établi avant d’entamer la\nréalisation de la mission objet de l’intervention.\nSont soumis à l’avis préalable du ministère chargé de\nl’équipement, les accords conclus au niveau de ses services\nrégionaux.\nCHAPITRE II\nElaboration des projets de bâtiments civils\nSection I - Programme des projets de bâtiments civils",
+   "article": "9",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 10",
+   "texte": "Article 10 (suite 1)\nArt. 10 - Il est établi par le maître d’ouvrage ou par un\nconcepteur désigné à cet effet, pour tout projet de bâtiment\ncivil un programme fonctionnel ou un programme\nfonctionnel et technique comme suit :\nLe programme fonctionnel :\nIl porte fixation des besoins et détermination des\nconditions et caractéristiques fonctionnelles auxquelles doit\nrépondre le bâtiment projeté et il consiste notamment à ce\nqui suit :\na) Les grandes lignes de l’opération à entreprendre.\nb) La définition, le cas échéant, des tranches\nfonctionnelles en tenant compte de l’évolution des besoins.\nc) Les exigences fonctionnelles et d’exploitation\nnécessaires à la couverture des besoins et notamment en\nsurface, volume et liaisons entre les différentes\ncomposantes de l’ouvrage.\nd) La nature des équipements fixes et mobiles\nnécessaires au bon fonctionnement du bâtiment.\ne) Les exigences en matière de qualité et de délai de\nréalisation.\nf) Les estimations préliminaires du coût d’exécution du\nprojet.\ng) Les exigences liées aux données du site et de\nl’environnement.\nh) Toute autre indication utile à une bonne définition du\nprogramme.\nLe programme fonctionnel et technique :\nIl est établi par le maître d’ouvrage ou par un\nconcepteur désigné à cette effet un programme fonctionnel\net technique pour les projets de bâtiments civils à grandes\nimportances et ce, sur la base des données fonctionnelles et\ntechniques du projet.\nLe programme fonctionnel et technique comporte :\na) Le programme fonctionnel conformément aux\nin",
+   "article": "10",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 10",
+   "texte": "Article 10 (suite 2)\ndications susmentionnées,\nb) Note de mise aux points des données techniques\nessentielles,\nc) Note sur les matériaux et les procédés techniques\nsusceptibles d’être utilisés compte tenu des spécificités\narchitecturales locales,\nd) Les fiches techniques fixant les caractéristiques\ntechniques des différents espaces du projet,\ne) Une note sur les voiries et réseaux extérieurs divers à\ndévelopper ou à créer,\nf) Toutes indications jugées utiles à l’établissement du\nprogramme fonctionnel et technique.\nPeut être confié, au maître d’ouvrage délégué pour les\nprojets à caractère national d’envergure et présentant des\nbesoins et des exigences particulières, l’établissement du\nprogramme par le biais des concepteurs désignés à cet effet\net ce, à la demande du maître d’ouvrage et après accord du\nministre chargé de l’équipement.",
+   "article": "10",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 11",
+   "texte": "Article 11\nArt. 11 - Tout projet de bâtiment civil doit tenir compte\ndes dispositions techniques particulières relatives à la\nsécurité des personnes et des biens, à l’accessibilité des\npersonnes handicapées, à la maîtrise de l’énergie et de l’eau\net à la protection du site et de l’environnement ainsi que\ntout autre aspect en rapport, et ce, conformément à la\nréglementation en vigueur.\nSECTION II - Etude de conception et d’exécution",
+   "article": "11",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 12",
+   "texte": "Article 12\nArt. 12 - Tout projet de bâtiment civil doit faire l’objet\nd’une étude de conception et d’exécution destinée à mettre\nen forme le projet sur les plans architectural, fonctionnel et\ntechnique et à évaluer son coût prévisionnel de réalisation\nen conformité avec le programme fonctionnel ou le\nprogramme fonctionnel et technique y afférent.\nLes études de conception et d’exécution sont établies\npar un ou plusieurs concepteurs désignés à cet effet par le\nmaître d’ouvrage ou par le maître d’ouvrage délégué\nchacun en ce qui le concerne, conformément aux\ndispositions de l’article 6 du présent décret.",
+   "article": "12",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 13",
+   "texte": "Article 13 (suite 1)\nArt.13 - Aucune étude ne peut être commandée par le\nmaître d’ouvrage ou engagée par le maître d’ouvrage\ndélégué que sur la base d’un dossier support préparé par le\nmaître d’ouvrage et pour lequel des crédits d’études\ncorrespondants au projet sont alloués et un terrain est\naffecté.\nLe dossier support comporte :\na) Le programme fonctionnel ou le programme\nfonctionnel et technique tel que défini à l’article 10 du\nprésent décret approuvé par le maître d’ouvrage,\nb) Le plan de situation précisant l’emplacement du\nterrain,\nc) Le règlement d’urbanisme de la zone d’implantation\ndu projet,\nd) Le plan parcellaire ou le plan de lotissement précisant\nles délimitations du terrain,\ne) Le titre de propriété ou tout acte administratif de\npropriété ou autre constatant l’affectation du terrain au\nmaître d’ouvrage,\nf) Le levé topographique à l’échelle 1/500 du terrain, sur\nsupport graphique et informatique, faisant apparaître les\nvoiries, les réseaux divers, les ouvrages existants\néventuellement dans l’emprise du terrain et toutes autres\nindications utiles,\ng) Une première reconnaissance géotechnique pour les\nbesoins des fondations,\nh) L’étude d’impact du projet sur l’environnement si\nnécessaire,\ni) L’étude hydraulique du terrain, si nécessaire.\nLe maître d’ouvrage délégué émet son avis sur le\ndossier support et peut y apporter les rectifications\nnécessaires et demander tout autre document jugé\nindispensable pour la réalisation du projet.\nSous réserve des dispositions du paragraphe premier ci-\n",
+   "article": "13",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 13",
+   "texte": "Article 13 (suite 2)\ndessus, des études préliminaires: avant projet détaillé,\ndossier technique de financement, peuvent être\ncommandées, sans l’identification du terrain, pour des\nprojets types ou répétitifs et pour lesquels une raison\nspécifique est signalée.",
+   "article": "13",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 14",
+   "texte": "Article 14\nArt. 14 - Tout projet de bâtiments civils doit faire l’objet\nd’une étude géotechnique du sol sur lequel sera implanté le\nbâtiment projeté.\nCette étude peut être réalisée par le maître d’ouvrage\ndélégué sur demande du maître d’ouvrage conformément à\nla réglementation en vigueur pour les projets relevant de sa\ncompétence.",
+   "article": "14",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 15",
+   "texte": "Article 15\nArt. 15 - La désignation des concepteurs, tels que\ndéfinis à l’article 4 du présent décret, auxquels seront\nconfiés les missions d’architecture et les missions\nd’ingénierie, chacun selon sa spécialité, pour les projets de\nbâtiments civils se fait soit par le maître d’ouvrage soit par\nle maître d’ouvrage délégué chacun pour les projets\nrelevant de sa compétence. Il en est de même des\ncontrôleurs techniques auxquels est confié le contrôle\ntechnique de ces projets.\nLes missions et rémunérations des concepteurs sont\ndéfinies par décret. Les procédures et critères de\ndésignation des concepteurs sont fixés par arrêté du\nministre chargé de l’équipement.",
+   "article": "15",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 16",
+   "texte": "Article 16\nArt. 16 - Tout projet de bâtiment civil doit faire l’objet\nd’un contrôle technique des études et de l’exécution des\ntravaux par des contrôleurs techniques agréés par le\nministère chargé de l’équipement conformément à la\nréglementation en vigueur.",
+   "article": "16",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 17",
+   "texte": "Article 17 (suite 1)\nArt. 17 - Il est institué auprès du maître d’ouvrage et\naussi auprès du maître d’ouvrage délégué, une commission\ninterne et une commission technique des bâtiments civils.\nLa commission interne des bâtiments civils a pour\nattributions :\n- Emettre son avis sur la possibilité de prise en charge,\nen tant que maître d’ouvrage délégué, des projets présentés\npar le maître d’ouvrage,\n- Emettre son avis et formuler les observations sur les\nprogrammes fonctionnels ou les programmes fonctionnels\net techniques des projets,\n- Choisir les procédures de désignation des concepteurs,\n- Emettre son avis sur les questions et les problèmes se\nrapportant aux projets de bâtiments civils,\n- Emettre son avis sur les rapports d’évaluation pour les\ndésignations directes et les appels à la candidature des\nconcepteurs,\n- Emettre son avis sur les indemnisations pour études et\nles sanctions financières pour défaillance des concepteurs et\nsoumettre les propositions établies à cet effet aux\ncommissions des marchés compétentes,\n- Assurer le suivi des fiches d’évaluation des\nconcepteurs relatives à chaque projet.\n- Proposer de soumettre au ministre chargé de\nl’équipement les dossiers concernant les fautes\nprofessionnelles graves commises par les concepteurs.\nLa commission technique des bâtiments civils a pour\nattributions :\n- Emettre son avis sur les dossiers relatifs aux\ndifférentes étapes des études architecturales et techniques et\nformuler son acceptation.\n- Emettre son avis sur la conception architectural",
+   "article": "17",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 17",
+   "texte": "Article 17 (suite 2)\ne et\ntechnique des projets de point de vue urbain, architectural,\ntechnique et fonctionnel et relève les postes d’économie\npossibles notamment en matière d’économie d’énergie et de\nl’eau.\n- Suivre l’application des normes techniques dans les\nprojets de bâtiments civils conformément à la\nréglementation en vigueur.\nLes avis et les observations techniques émises par les\ncommissions précitées sont pris en considération par le\nmaître d’ouvrage et les concepteurs concernés.\nLes membres de la commission interne et de la\ncommission technique des bâtiments civils sont désignés\npar décision du maître d’ouvrage ou du maître d’ouvrage\ndélégué sur proposition des services techniques concernés,\nil en est de même pour leurs modalités de fonctionnement.\nSection III - Inscription des crédits de programme",
+   "article": "17",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 18",
+   "texte": "Article 18\nArt. 18 - Les crédits alloués au projet, correspondant\nsoit à l’ensemble du coût du projet, soit au moins au coût\nd’une tranche fonctionnelle de ce dernier, doivent être\nconformes aux crédits inscrits au budget.\nCette inscription est effectuée sur la base du montant du\ncoût du programme fonctionnel ou programme fonctionnel\net technique approuvé par le maître d’ouvrage.\nSauf cas de force majeure, le maître d’ouvrage ou le\nmaître d’ouvrage délégué ne pourront en aucun cas apporter\naucune modification substantielle au programme\ndéfinitivement arrêté et qui soit de nature à remettre en\ncause le coût du projet et ses délais d’exécution.\nCHAPITRE III\nExécution et contrôle de l’exécution des projets de\nbâtiments civils",
+   "article": "18",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 19",
+   "texte": "Article 19\nArt. 19 - Le dossier définitif de mise en concurrence est\nmis au point par le maître d’ouvrage ou le maître d’ouvrage\ndélégué chacun pour les projets relevant de sa compétence.\nLa mise en concurrence ne peut être effectuée par le maître\nd’ouvrage délégué que sur demande du maître d’ouvrage.",
+   "article": "19",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 20",
+   "texte": "Article 20\nArt. 20 - La direction, la coordination, la surveillance de\nl’exécution des travaux et les propositions de règlement de\ntravaux sont assurées, chacun en ce qui le concerne, par le\nmaître d’ouvrage ou le maître d’ouvrage délégué ou sous\nleur responsabilité par des concepteurs désignés à cet effet\nconformément à la réglementation en vigueur.",
+   "article": "20",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 21",
+   "texte": "Article 21\nArt. 21 - Le maître d’ouvrage est tenu régulièrement\ninformé par le maître d’ouvrage délégué de l’avancement\ndes études et des travaux d’exécution des projets de\nbâtiments civils dans toutes leurs phases.",
+   "article": "21",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 22",
+   "texte": "Article 22\nArt. 22 - Les réceptions provisoires et définitives des\ntravaux des projets relevant de sa compétence, sont\nprononcées par le maître d’ouvrage délégué en présence du\nmaître d’ouvrage.\nLe maître d’ouvrage est mis en possession des bâtiments\npar le maître d’ouvrage délégué, un procès-verbal de mise\nen possession signé contradictoirement par les deux parties\nest dressé à cet effet.\nLa réception définitive du projet décharge le maître\nd’ouvrage délégué de toute responsabilité.\nCHAPITRE IV\nLe conseil des bâtiments civils",
+   "article": "22",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 23",
+   "texte": "Article 23\nArt. 23 - Il est institué auprès du ministre chargé de\nl’équipement un conseil des bâtiments civils dont le rôle est\nconsultatif.\nSection I - Attributions",
+   "article": "23",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 24",
+   "texte": "Article 24\nArt. 24 - Le conseil des bâtiments civils est chargé\nd’examiner les questions qui lui sont soumises par le\nministre chargé de l’équipement dont notamment :\n- Emettre son avis concernant les orientations générales\nen matière de réalisation des projets de bâtiments civils,\n- Etudier et proposer toute mesure ayant pour but\nd’améliorer les procédures, les modes et les techniques de\nréalisation des projets des bâtiments civils,\n- Etudier toute proposition relative aux critères et aux\nmodalités d’attribution des missions d’études et de contrôle\ndes travaux aux concepteurs,\n- Etudier les propositions tendant à dynamiser le secteur\ndes bâtiments civils.\n- Emettre son avis sur les aspects et les spécificités\narchitecturales et techniques se rapportant aux bâtiments civils,\nSection II - Composition du conseil",
+   "article": "24",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 25",
+   "texte": "Article 25 (suite 1)\nArt. 25 - Le conseil des bâtiments civils présidé par le\nministre chargé de l’équipement ou son représentant est\ncomposé des membres suivants :\n- Le directeur général chargé de la commission\nspécialisée des marchés de bâtiment et de génie civil et des\nétudes y rattachées relevant de la commission supérieure\ndes marchés publics.\n- Le directeur général des bâtiments civils au ministère\nde l’équipement, de l’habitat et de l’aménagement du\nterritoire.\n- Le directeur général du centre des essais et des\ntechniques de construction.\n- Le directeur général chargé de la coordination à la\ndirection générale du développement au ministère des\nfinances.\n- Le directeur général des collectivités locales au\nministère de l’intérieur et du développement local.\n- Le directeur général des affaires régionales au\nministère de l’intérieur et du développement local.\n- Le directeur général des bâtiments et de l’équipement\nau ministère de l’enseignement supérieur, de la recherche\nscientifique et de la technologie.\n- Le directeur des affaires financières, des bâtiments et\nde l’équipement au ministère de l’éducation et de la\nformation.\n- Le directeur des bâtiments et de l’équipement au\nministère de la santé publique.\n- Le directeur des bâtiments et de l’équipement au\nministère de la jeunesse, des sports et de l’éducation\nphysique.\n- Le directeur de l’environnement urbain au ministère de\nl’environnement et du développement durable.\n- Le directeur de l’architecture et des métiers d’art au\nministère de la c",
+   "article": "25",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 25",
+   "texte": "Article 25 (suite 2)\nulture et de la sauvegarde du patrimoine.\n- Le président-directeur général de l’office national de la\nprotection civile.\n- Le président-directeur général de l’agence nationale de\nla maîtrise de l’énergie.\n- Le président-directeur général de l’institut national de\nla normalisation et de la propriété industrielle.\n- Le président du conseil de l’ordre des architectes de\nTunisie.\n- Le président du conseil de l’ordre des ingénieurs de\nTunisie.\n- Le président de l’association nationale des bureaux\nd’études et des ingénieurs conseils.\n- Le président de la fédération nationale des\nentrepreneurs des bâtiments et des travaux publics.\nLe président du conseil peut également inviter toute\npersonne qu’il juge utile de consulter en raison de sa\ncompétence.\nSection III - Fonctionnement du conseil",
+   "article": "25",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 26",
+   "texte": "Article 26\nArt. 26 - Le conseil des bâtiments civils se réunit sur\nconvocation de son président une fois par an, au moins, et\nen présence de la moitié de ses membres au minimum.\nSi le quorum n’est pas atteint lors de la première\nréunion, les membres du conseil seront convoqués pour une\ndeuxième réunion dans un délai maximum de quinze (15)\njours.\nDans ce cas, la réunion du conseil se tiendra quel que\nsoit le nombre des membres présents.\nLe conseil délibère sur l’avis de la majorité des\nmembres présents. En cas de partage, la voix du président\nest prépondérante.",
+   "article": "26",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 27",
+   "texte": "Article 27\nArt. 27 - La direction générale des bâtiments civils au\nministère chargé de l’équipement assure la secrétariat du\nconseil. A ce titre, elle instruit les dossiers et dresse les\nprocès-verbaux des réunions.\nLe secrétariat rédige le rapport annuel des activités du\nconseil.\nCHAPITRE V\nDispositions diverses",
+   "article": "27",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 28",
+   "texte": "Article 28\nArt. 28 - Sont abrogées, toutes dispositions antérieures\ncontraires au présent décret et notamment les dispositions\ndu décret n° 89-1979 du 23 décembre 1989 portant\nréglementation de la construction des bâtiments civils, tel\nque modifié et complété par les textes subséquents.",
+   "article": "28",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 29",
+   "texte": "Article 29\nArt. 29 - Le présent décret entre en vigueur dans un\ndélai de trois (3) mois à compter de la date de sa publication",
+   "article": "29",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 30",
+   "texte": "Article 30\nArt. 30 - Les ministres et les secrétaires d’Etat sont\nchargés, chacun en ce qui le concerne, de l’exécution du\nprésent décret qui sera publié au Journal Officiel de la\nRépublique Tunisienne.\nTunis, le 14 septembre 2009.",
+   "article": "30",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

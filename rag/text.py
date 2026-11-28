@@ -10,6 +10,7 @@ En Python (tests sans PostgreSQL), un racinisateur léger joue le même rôle.
 
 import re
 import unicodedata
+from functools import lru_cache
 
 AR_DIACRITICS = re.compile("[ؐ-ًؚ-ٰٟۖ-ۭـ]")  # tachkil + tatweel
 AR_LETTERS = re.compile("[ء-يٱ-ۓ]")  # lettres arabes (hors ponctuation)
@@ -77,6 +78,12 @@ def tokens(text: str) -> list[str]:
         elif w not in FR_STOP:
             out.append(w if w.isdigit() else _stem_fr(w))
     return [t for t in out if t]
+
+
+@lru_cache(maxsize=100_000)
+def tokens_cached(text: str) -> tuple[str, ...]:
+    """Version mise en cache (passages relus à chaque recherche dans le chemin Python)."""
+    return tuple(tokens(text))
 
 
 def tsquery_terms(text: str) -> list[str]:

@@ -1,0 +1,279 @@
+{
+ "id": "JUR-4791",
+ "titre": "06 octobre 2020 Décret n° 2020-777 du 5 octobre 2020 fixant les conditions et modalités d'application du Décret-loi n° 2020-31 du 10 juin 2020 relatif à l'échange électronique de données",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/4791.pdf",
+ "empreinte_original": "27d1b783e34da43f937dbb5077bc9722b11b484e92f09e40003a08005caa27f0",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/4791/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier - Le présent décret gouvernemental\nfixe les conditions, les modalités et les procédures\nrégissant l’échange électronique des données entre les\nstructures et leurs usagers et entre les structures et ce\nconformément aux dispositions du décret-loi du Chef\ndu Gouvernement n° 2020-31 du 10 juin 2020 susvisé.",
+   "article": "1",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2 (suite 1)\nArt. 2 - Au sens du présent décret gouvernemental,\non entend par les termes suivants :\n Les structures : personnes morales publiques\nou privées chargées d’une mission d’intérêt général ou\nde la gestion d’un service public.\n Opérateur d’interopérabilité : la personne\npublique chargée de la gestion du système de\nl’interopérabilité.\n Service en ligne : tout service fourni par une\nstructure publique utilisant des moyens de\ncommunication modernes.\n Dossier électronique : un dossier constitué\nd’un document électronique ou plus\n Reçu électronique : une notification envoyée\nau demandeur du service par voie électronique,\nconfirmant la date et l'heure auxquelles la structure\npublique a reçu sa demande, son dossier électronique\nou ses documents électroniques.\n Messagerie électronique, avec accusé de\nréception : Un service de transmission électronique\nde données en ligne qui permet de prouver tout\ntraitement des données transmises, y compris\nl'identification de l'expéditeur et du destinataire, ainsi\nque la date et l'heure d'envoi et de réception, tout en\nsécurisant les données transmises contre la perte ou le\npillage ou la falsification ou tout changement non\nautorisé.\n Intégrateur des services d’interopérabilité :\nla personne chargée au niveau de la structure de\nfournir des données fiables en vue de les échanger\nentre les structures\n Conservation électronique fiable : la\nconservation des documents électroniques à l'aide de\nmoyens et de techniques permettant d'assurer\nl'intégrité",
+   "article": "2",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2 (suite 2)\n leur contenu au moyen de signatures et de\ncachets électroniques fiables au-delà de la période de\nvalidité technologique.\n E-mail officiel : Un compte de messagerie\nutilisé par la structure dans ses rapports avec les tiers.\n E-mail professionnel : un compte de\nmessagerie que la structure attribue à ses employés pour\nl’utiliser dans le cadre des tâches qui leurs sont dues.\nChapitre II\nDe l’échange électronique des données",
+   "article": "2",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 3",
+   "texte": "Article 3\nArt. 3 - Sous réserve des exceptions prévues dans\nle second alinéa de l’article premier du décret-loi du\nChef du Gouvernement n° 2020-31 du 10 juin 2020\nsusvisé ou qui sont exigées par la nature du service à\nfournir, les structures publiques doivent fournir les\nservices en ligne conformément à la législation et à la\nréglementation en vigueur.",
+   "article": "3",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 4",
+   "texte": "Article 4\nArt. 4 - Les structures publiques doivent, dans\nl’exercice de leurs missions, recourir à l’échange\nélectronique entre elles et entre elles et leurs usagers.\nTout agent public doit utiliser son E-mail\nprofessionnel dans l'exercice de ses fonctions.\nLa correspondance électronique établie\nconformément aux conditions prévues par le présent\ndécret gouvernemental est considérée comme un\ndocument électronique engageant les parties\nconcernées par le dit document et dont on peut se\nprévaloir auprès des structures publiques sauf\ndispositions contraires de la législation en vigueur.",
+   "article": "4",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 5",
+   "texte": "Article 5\nArt. 5 - Les structures publiques recourent dans le\nprocessus de messagerie électronique aux systèmes\nnationaux approuvés à cet effet ou au courrier\nélectronique, à moins que la législation en vigueur ne\nprévoie une forme spécifique de messagerie\nélectronique.",
+   "article": "5",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6\nArt. 6 - Le courrier électronique n'est pris en\ncompte que si les conditions suivantes sont remplies :\n1- Pour les structures publiques et privées :\nl'utilisation du courrier électronique officiel ou\nprofessionnel.\n2- Pour les usagers des structures publiques dans le\ncas où ils utilisent un compte électronique non\nprofessionnel : la nécessité de s’identifier par nom,\nprénom, qualité, ou numéro d’identifiant social pour\nles personnes physiques ou par numéro du registre de\nl’entreprise pour les personnes morales issues de\nstructures juridiques et d'associations.",
+   "article": "6",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 7",
+   "texte": "Article 7\nArt. 7 - Les services en ligne sont fournis selon des\nnormes et des critères fixés par arrêté conjoint du\nministre chargé de la modernisation administrative et du\nministre chargé des technologies de la communication.",
+   "article": "7",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 8",
+   "texte": "Article 8\nArt. 8 - Les structures publient sur leurs sites\nélectroniques la liste des services en ligne qu'elles\nfournissent, en précisant les procédures utilisées, les\nmoyens électroniques adoptés et leurs délais d’exécution.",
+   "article": "8",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 9",
+   "texte": "Article 9\nArt. 9 - Les structures recevant la demande de\nservice en ligne sont tenues de fournir immédiatement\nà leurs usagers un reçu électronique prouvant la\nréception de leurs demandes. Le délai prévu pour la\nréalisation du service commence à courir à compter de\nla date d’envoi dudit reçu.",
+   "article": "9",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 10",
+   "texte": "Article 10\nArt. 10 - Dès que la demande du service en ligne\nest prise en charge par la structure concernée, elle\nprocède à son examen sans avoir besoin de recourir à\nune autre procédure.",
+   "article": "10",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 11",
+   "texte": "Article 11\nArt. 11 - Dans les cas où le demandeur est tenu\nd'envoyer ou de déposer plusieurs copies d'un même\ndocument, cette condition est considérée comme\nremplie dès qu’une seule copie dudit document est\nenvoyé ou déposé par voie électronique",
+   "article": "11",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 12",
+   "texte": "Article 12\nArt. 12 - La structure se charge de répondre à la\ndemande de service en ligne dans les délais prescrits.\nSi la structure reçoit plusieurs demandes émanant du\nmême demandeur de service portant sur le même objet,\nElle n’est pas tenue de répondre à l’ensemble de celles-ci.",
+   "article": "12",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 13",
+   "texte": "Article 13\nArt. 13 - Les structures assurent à leurs usagers la\npossibilité de soumettre une demande électronique\npour mettre à jour ou rectifier leurs données.\nLes structures garantissent à leurs usagers la\npossibilité de suivre les étapes de réalisation de leurs\ndemandes à distance.",
+   "article": "13",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 14",
+   "texte": "Article 14\nArt. 14 - Les structures se chargent de mettre à la\ndisposition de leurs usagers, un mécanisme\nélectronique leur permettant de faire des réclamations\nconcernant les services fournis en ligne et de suivre\nleur traitement par voie électronique.",
+   "article": "14",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 15",
+   "texte": "Article 15\nArt. 15  Les structures adoptent les systèmes\ntechniques nécessaires pour assurer la sécurité des\ndonnées et des documents échangés, tout en assurant\nla continuité des services en ligne qu'elles fournissent,\net ce, conformément à la législation et à la\nréglementation en vigueur.",
+   "article": "15",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 16",
+   "texte": "Article 16\nArt. 16 - Dès que le demandeur de service constate\nqu'une structure détient des données manquantes ou\nincorrectes, il informe la structure concernée, dans les\nmeilleurs délais, des rectifications ou ajouts\nnécessaires. La structure détenant les données est\ntenue de procéder aux rectifications et ajouts\nnécessaires et ce conformément à la législation et à la\nréglementation en vigueur.\nLes demandes de rectification des données sont\nprésentées conformément aux mécanismes définis par\nl'opérateur national d'interopérabilité ou par les\nstructures concernées.",
+   "article": "16",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 17",
+   "texte": "Article 17\nArt. 17 - L'obligation de mentionner le terme « lu\net accepté » ou tout autre terme que la loi requiert du\ndemandeur de services, est respectée dès l’insertion\nélectronique de ce terme.\nChapitre III\nDe l’interopérabilité",
+   "article": "17",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 18",
+   "texte": "Article 18\nArt. 18 - L’opérateur d'interopérabilité est chargé\ndes tâches exécutives suivantes :\n• L’identification des besoins des différentes\nstructures concernant l’échange de données.\n• L’accompagnement des structures dans la\ndéfinition des spécifications fonctionnelles et\ntechniques, le développement et la mise en\nexploitation des services d'échange de données.\n• La définition des exigences du processus\nd'intégration des bases de données sectorielles dans la\nplateforme d’interopérabilité.\n• Le répertoriage des bases de données concernées,\n• La mise en service de la plateforme\nd'interopérabilité en garantissant toutes les conditions\nde sécurité et de continuité et ce en hébergeant et en\ngérant la plateforme d’interopérabilité, en assurant le\nsuivi des services d’interopérabilité, en enregistrant\nchaque processus d'échange de données via la\nplateforme, en le fournissant sur demande et en\ngénéralisant les services d’interopérabilité.\n• L’établissement et le suivi de la mise en œuvre du\nplan de communication et de formation relatif à\nl’interopérabilité,\n• L’appui des structures, sur demande, dans\nl’hébergement et dans la gestion des composants\nd'accès à la plateforme d'interopérabilité.\n• La gestion financière de la plateforme\nd'interopérabilité notamment la gestion de ses\nressources, la facturation des prestations et la\npréparation des rapports financiers.",
+   "article": "18",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 19",
+   "texte": "Article 19\nArt. 19 - Les attributions et les engagements du\nministère chargé des technologies de la communication\net de l'opérateur d'interopérabilité concernant la gestion\nde la plateforme d’interopérabilité sont définis dans une\nconvention cadre.\nLe cas échéant, des accords particuliers peuvent\nêtre conclus, entre l’opérateur d’interopérabilité et les\nstructures concernées en application de la convention\nmentionnée.",
+   "article": "19",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 20",
+   "texte": "Article 20\nArt. 20 - Les structures mettent systématiquement\nà la disposition de l’opérateur d’interopérabilité, et dès\nque disponibles, les données nécessaires à la mise en\nœuvre de la tâche d'intégration des services\nd'interopérabilité. Ces données consistent\nessentiellement en :\n\n• La liste des flux de données disponibles et la\ndescription des données qu'ils contiennent.\n• Les licences liées à la liste des flux de données.",
+   "article": "20",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 21",
+   "texte": "Article 21\nArt. 21 - Sont créés deux comités qui veillent au\nbon fonctionnement du service d'interopérabilité, qui\nsont le comité stratégique et le comité de coordination\net de concertation avec les intégrateurs de services\nd'interopérabilité.",
+   "article": "21",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 22",
+   "texte": "Article 22\nArt. 22 - Le Comité stratégique est chargé du\npilotage de la stratégie nationale d’interopérabilité. Il\naccomplit notamment les missions suivantes :\n• La définition les orientations stratégiques de\nl’interopérabilité.\n• L’approbation des projets des stratégies de\ndéveloppement de plateformes d'interopérabilité.\n• L’approbation du business model relatif à la\nplateforme d'interopérabilité.\n• L’arbitrage en cas de litige entre le fournisseur de\ndonnées et le consommateur ou l'opérateur\nd'interopérabilité.\n• L’arbitrage dans les contrats et avenants\ncontractuels conclus avec l'opérateur d'interopérabilité.\nLa composition dudit comité est fixée par arrêté du\nministre chargé des technologies de la communication\net comprend obligatoirement au moins un représentant\nde la structure en charge de l’administration\nélectronique relevant du ministère chargé de la\nmodernisation administrative. Il est présidé par le\nministre chargé des technologies de la communication\nou son représentant.\nLe comité stratégique se réunit une fois tous les six\nmois.",
+   "article": "22",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 23",
+   "texte": "Article 23\nArt. 23 - Le comité de coordination et de concertation\navec les intégrateurs de services d'interopérabilité est\ncomposé du directeur de l’opérateur des services\nd'interopérabilité et d’un représentant de chacune des\nstructures concernées par l'échange de données. Sa\ncomposition est fixée par arrêté du ministre chargé des\ntechnologies de la communication après consultation du\nministère chargé de la modernisation administrative. La\nprésidence et le secrétariat du comité est assuré par le\nministère chargé des technologies de la communication.\nLe comité de coordination et de concertation se\nréunit au moins une fois tous les six mois et chaque\nfois que nécessaire.",
+   "article": "23",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 24",
+   "texte": "Article 24\nArt. 24 - Le comité de coordination et de\nconcertation propose à l'opérateur d'interopérabilité\ndes solutions concernant :\n• La possibilité d’accéder aux données à travers\nl'opérateur d'interopérabilité.\n• L’adaptation des données dont dispose chaque\nstructure pour accéder aux données.\n• Le partage des tâches et des responsabilités entre\nl'opérateur d'interopérabilité et les structures\nconcernées.\n• La création des références de données.",
+   "article": "24",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 25",
+   "texte": "Article 25\nArt. 25  - Le comité de coordination et de\nconcertation émet son avis et apporte son appui\nconcernant:\n• Les initiatives visant à développer et maintenir la\ncoopération entre l'opérateur d’interopérabilité et les\ndifférentes structures concernées ou contribuant au\ntraitement légitime et confidentiel des données.\n• La numérisation ou les sujets y afférents.\n• L’organisation de sessions de formation dans le\ndomaine de l'interopérabilité au profit des agents des\nstructures concernées.\nLe comité de coordination et de concertation fixe\nles mesures de sécurité et le plan annuel des projets à\nréaliser dans le domaine de l'intégration des services\nd'interopérabilité.\nLe comité de coordination et de concertation peut\ncréer, en interne, des groupes de travail auxquels sont\nattribués des tâches spécifiques.\nChapitre IV\nDes services de certification électronique",
+   "article": "25",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 26",
+   "texte": "Article 26\nArt. 26 - Le service de courrier électronique, avec\naccusé de réception et le service de conservation\nélectronique fiable, sont fournis pour le compte privé\nou pour le compte d'autrui conformément au cahier\ndes charges relatif à l’exercice de l'activité du\nfournisseur de services de certification électronique.",
+   "article": "26",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 27",
+   "texte": "Article 27\nArt. 27  - Les spécifications et les normes\ntechniques de conservation électronique fiable et de\ncorrespondance électronique avec accusé de réception\nsont fixés par arrêté du ministre chargé des\ntechnologies de la communication.",
+   "article": "27",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 28",
+   "texte": "Article 28\nArt. 28 - Les dispositions du présent décret\ngouvernemental entrent en vigueur à compter du 1er\njanvier 2021.",
+   "article": "28",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 29",
+   "texte": "Article 29\nArt. 29 - Le ministre des technologies de la\ncommunication et la ministre auprès du Chef du\nGouvernement chargée de la fonction publique, sont\nchargés, chacun en ce qui le concerne, de l’exécution\ndu présent décret gouvernemental qui sera publié dans\nTunis, le 5 octobre 2020.",
+   "article": "29",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

@@ -17,14 +17,17 @@ from sqlalchemy.orm import Session
 
 from core.config import ROOT_DIR
 from core.models import Chunk, ChunkEmbedding, Document
-from rag.chunking import chunk_markdown
+from rag.chunking import RawChunk, chunk_markdown
 from rag.embeddings import Embedder, get_embedder
 from rag.official import read_chunks
 from rag.text import TS_CONFIG, normalize
 
 CORPUS_DIR = ROOT_DIR / "data" / "corpus"
-FORMATS = ("md", "pdf_articles", "faq_json")
-RANGS = {"texte_reglementaire": 1, "doctrine_onmp": 2, "faq_onmp": 2, "interne_afi": 3, "contractuel": 4}
+FORMATS = ("md", "pdf_articles", "faq_json", "chunks_json")
+RANGS = {"texte_reglementaire": 1, "doctrine_onmp": 2, "faq_onmp": 2, "modele_onmp": 2, "actualite_onmp": 2,
+         "interne_afi": 3, "contractuel": 4, "ccag": 4}
+MANIFESTE_PRINCIPAL = "manifest.yaml"
+MANIFESTE_COLLECTE = "manifest_collecte.yaml"  # généré par scripts/importer_collecte.py
 REQUIRED = ("id", "fichier", "type_source", "intitule", "reference", "langue", "version", "statut", "lien",
             "confidentialite")
 
@@ -37,8 +40,8 @@ def _d(v: Any) -> date | None:
     return None if v in (None, "", "a_confirmer") else date.fromisoformat(str(v))
 
 
-def load_manifest(corpus_dir: Path = CORPUS_DIR) -> list[dict[str, Any]]:
-    docs = yaml.safe_load((corpus_dir / "manifest.yaml").read_text(encoding="utf-8"))["documents"]
+def load_manifest(corpus_dir: Path = CORPUS_DIR, nom: str = MANIFESTE_PRINCIPAL) -> list[dict[str, Any]]:
+    docs = yaml.safe_load((corpus_dir / nom).read_text(encoding="utf-8"))["documents"]
     for d in docs:
         missing = [k for k in REQUIRED if d.get(k) in (None, "")]
         if missing:
@@ -52,11 +55,14 @@ def load_manifest(corpus_dir: Path = CORPUS_DIR) -> list[dict[str, Any]]:
     return docs
 
 
-def ingest_corpus(session: Session, corpus_dir: Path = CORPUS_DIR, embedder: Embedder | None = None) -> dict[str, int]:
+def ingest_corpus(session: Session, corpus_dir: Path = CORPUS_DIR, embedder: Embedder | None = None,
+                  manifestes: tuple[str, ...] = (MANIFESTE_PRINCIPAL,)) -> dict[str, int]:
+    """Indexe les manifestes demandés. `afi ingest --complet` ajoute la collecte (manifest_collecte.yaml)."""
     embedder = embedder or get_embedder()
     has_vectors = inspect(session.get_bind()).has_table("chunk_embeddings")
     stats = {"documents": 0, "passages": 0}
-    for d in load_manifest(corpus_dir):
+    docs_all = [d for nom in manifestes if (corpus_dir / nom).exists() for d in load_manifest(corpus_dir, nom)]
+    for d in docs_all:
         path = corpus_dir / d["fichier"]
         raw = path.read_bytes()
         empreinte = hashlib.sha256(raw).hexdigest()
@@ -78,22 +84,38 @@ def ingest_corpus(session: Session, corpus_dir: Path = CORPUS_DIR, embedder: Emb
                 version=str(d["version"]), date_effet=_d(d.get("date_effet")), date_fin=_d(d.get("date_fin")),
                 date_effet_certaine=bool(d.get("date_effet_certaine", True)),
                 statut=d["statut"], lien=d["lien"], confidentialite=d["confidentialite"], marche_id=d.get("marche_id"),
-                fictif=bool(d.get("fictif")), qa_statut=c.qa_statut, assertions=c.assertions, modifications=[],
+                fictif=bool(d.get("fictif")), qa_statut=c.qa_statut, assertions=c.assertions,
+                modifications=_doc_notes(d),
                 texte=c.texte, texte_norm=normalize(c.texte)))
             if has_vectors:
                 session.add(ChunkEmbedding(chunk_id=cid, embedding=vectors[i]))
         stats["documents"] += 1
         stats["passages"] += len(chunks)
     session.flush()
-    _link_modifications(session, load_manifest(corpus_dir))
+    _link_modifications(session, docs_all)
     session.commit()
     return stats
 
 
-@lru_cache(maxsize=64)
+def _doc_notes(d: dict[str, Any]) -> list[dict[str, Any]]:
+    notes = []
+    if d.get("note"):
+        notes.append({"sens": "note", "note": d["note"]})
+    if d.get("metadonnees_auto") and d.get("statut") == "non_confirme":
+        notes.append({"sens": "note", "note": "Statut de vigueur et date d'effet non vérifiés (métadonnées automatiques de la collecte)."})
+    if d.get("reparation"):
+        notes.append({"sens": "note", "note": f"Texte reconstitué automatiquement ({d['reparation']}) : vérifier sur l'original."})
+    if d.get("qualite_extraction") == "degrade":
+        notes.append({"sens": "note", "note": "Qualité d'extraction dégradée (mots coupés) : vérifier sur l'original."})
+    return notes
+
+
+@lru_cache(maxsize=512)
 def _cached(path: str, fmt: str, extraction: str, empreinte: str):
     if fmt == "md":
         return tuple(chunk_markdown(Path(path).read_text(encoding="utf-8")))
+    if fmt == "chunks_json":
+        return tuple(RawChunk(**c) for c in json.loads(Path(path).read_text(encoding="utf-8"))["chunks"])
     return tuple(read_chunks(Path(path), fmt, json.loads(extraction) if extraction else None))
 
 

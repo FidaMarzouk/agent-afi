@@ -1,0 +1,27 @@
+{
+ "id": "JUR-2056",
+ "titre": "03 mars 1998 Décret n° 98-433 - Contrôle des dépenses publiques.",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/2056.pdf",
+ "empreinte_original": "935784d00ff73f378a40aa8f94a8c0869fe529364c9724304a721de72246bbaa",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/2056/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier. - Le décret n° 89-1999 du 31 décembre 1989,\nrelatif au contrôle des dépenses publiques est complété par l'article\n11 (bis) ci-après :\nArticle 11 (bis). - Sont obligatoirement soumises au visa du\ncontrôle des dépenses publiques, selon le mode de l'engagement\nprovisionnel dans la limite de la moitié (1/2) des crédits ouverts,\nles dépenses imputées aux budgets des établissements publics\nci-dessous indiqués :\n- les établissements publics relevant du ministère de\nl'enseignement supérieur quels que soient les montants de leurs\nbudgets.\n- les autres établissements publics dont les montants de leurs\nbudgets sont supérieurs à 300.000 dinars.\nLes modalités d'exécution de l'engagement provisionnel\nrelatif aux dépenses imputées aux budgets desdits\nétablissements  publics sont celles fixées à l'article 11\n(nouveau) ci-dessus.",
+   "article": "1",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2. - Le Premier ministre, les ministres et secrétaires d'Etat\nsont chargés, chacun en ce qui le concerne, de l'exécution du\nprésent décret qui sera publié au Journal Officiel de la République\nTunisienne.\nTunis, le 23 février 1998.",
+   "article": "2",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "JUR-2044",
+ "titre": "29 juillet 1997 Décret n° 97-1360 - La liste des ouvrages non soumis à l'obligation d'assurances de la responsabilité décennale des intervenants dans leur réalisation",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/2044.pdf",
+ "empreinte_original": "30b1c4f283287110bde1bdcd9025749ccbc9353229f06ef77f77214308784827",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/2044/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier. - La liste des ouvrages non sousmis à\nl'obligation d'assurance de la responsabilité décennale des\nintervenants dans leur réalisation, prévue à l'article premier du\ndécret n° 95-415 du 6 mars 1995 susvisé, est complétée comme\nsuit : ...............\n- 16 réservoirs d'eau potable,\n- 17 les stations de traitement d'eau potable,\n- 18 les stations de déssalement.",
+   "article": "1",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2. - Les ministres et les secrétaires d'Etat concernés sont\nchargés, chacun en ce qui le concerne, de l'exécution du présent\ndécret qui sera publié au Journal Officiel de la République\nTunisienne.\nTunis, le 14 juillet 1997.",
+   "article": "2",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

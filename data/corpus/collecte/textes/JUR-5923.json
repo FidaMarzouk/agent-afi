@@ -1,0 +1,162 @@
+{
+ "id": "JUR-5923",
+ "titre": "06 octobre 2020 Décret-loi du Chef du Gouvernement n° 2020-31 du 10 juin 2020 du 10 Juin 2020 relatif à l’échange électronique des données entre les structures et leurs usagers et entre les structures",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/5923.pdf",
+ "empreinte_original": "0833ff5954fab792871c5fd46f82908f0c57a31361412134cb8585fe62a282d9",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/5923/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier - Le présent décret-loi fixe les règles\nrégissant l’échange électronique des données entre les\nstructures et leurs usagers et entre les structures.\nSont exclus du champ d'application des\ndispositions du présent décret-loi :\n- les données et documents relatifs aux secrets de\nla défense nationale et aux secrets diplomatiques,\n- les données et documents ayant un caractère\nsécuritaire,\n- les données et documents susceptibles de porter\natteinte aux intérêts vitaux de l'Etat.",
+   "article": "1",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2 (suite 1)\nArt. 2 -  Au sens du présent décret-loi, on entend par\nles termes suivants :\n- Les structures : personnes morales publiques ou\nprivées chargées d’une mission d’intérêt général ou de\nla gestion d’un service public.\n- Données : données et documents créés, recueillies\nou collectés par les structures dans le cadre de leurs\nmissions.\n- Interopérabilité : système permettant aux\nstructures d’avoir des échanges électroniques de\ndonnées entre leurs différents systèmes d’information.\n- Opérateur d’interopérabilité : la personne\npublique chargée de la gestion du système de\nl’interopérabilité,\n- La plateforme d’interopérabilité : ensemble des\nmoyens techniques permettant l’échange des données\nentre les systèmes d’information.\n- Signature électronique : ensemble d'éléments de\nchiffrement personnels créés conformément à un\nprocédé d'identification fiable garantissant le lien entre\nladite signature et le document électronique auquel elle\nse rattache.\n- Cachet électronique : données électroniques\ncréées par une personne morale, qui sont logiquement\nliées à d’autres données électroniques permettant de\nvérifier leur source et l’intégrité de leur contenu.\n- Horodatage électronique : données électroniques\nliées à d’autres données électroniques à un horaire\ndéterminé et faisant preuve de leur existence à cet\nhoraire.\n- Système de sécurité informatique : tout système\nvisant à protéger intégralement les systèmes\nd'information, les réseaux et les données numériques\ncontre les attaques, les pénétrati",
+   "article": "2",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2 (suite 2)\nons et autres\nperturbations susceptibles d’entraver l'exploitation\ndesdits systèmes, réseaux ou données.",
+   "article": "2",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 3",
+   "texte": "Article 3\nArt.  3 - L'échange électronique des données a lieu\nconformément aux dispositions du présent décret-loi\net à la législation relative à la protection des données à\ncaractère personnel, à l'accès à l'information et à la\nsécurité informatique.",
+   "article": "3",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 4",
+   "texte": "Article 4\nArt. 4  - Les données que les structures publient sur\nleurs sites électroniques revêtent un caractère officiel\net sont contraignantes pour elles.\nLes documents électroniques, avec lesquels les\nstructures traitent, disposent de la même force\nprobante que les documents sous format papier.",
+   "article": "4",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 5",
+   "texte": "Article 5\nArt. 5 - La signature électronique, le cachet\nélectronique ou l’horodatage électronique est fiable si\nles conditions suivantes sont remplies :\n- Il est sécurisé,\n- Il est créé par un système fiable conformément à\nla législation et aux règlements en vigueur,\n- Il est utilisé sur la base d’un certificat\nélectronique fiable conformément à la législation et à\nla règlementation en vigueur.",
+   "article": "5",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6\nArt. 6 - La signature électronique fiable dispose de\nla même force probante que la signature manuscrite\nrequise par les textes juridiques en vigueur.",
+   "article": "6",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 7",
+   "texte": "Article 7\nArt. 7 - Le cachet électronique fiable dispose de la\nmême force probante que le cachet sur support papier\nrequis par les textes juridiques en vigueur.\nLa date et l’horaire du document électronique sont\nconfirmées par l'horodatage électronique.\nL’horodatage électronique fiable dispose de la même\nforce probante que la preuve des dates requises par les\ntextes juridiques en vigueur.",
+   "article": "7",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 8",
+   "texte": "Article 8\nArt. 8 - La signature électronique fiable, le cachet\nélectronique fiable ou l’horodatage électronique fiable\nfait preuve de l’intégrité et de l’authenticité du\ndocument électronique.\nLa signature électronique fiable, le cachet\nélectronique fiable ou l’horodatage électronique fiable\nsont reconnus devant les tribunaux.",
+   "article": "8",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 9",
+   "texte": "Article 9\nArt. 9 - L’interopérabilité utilise le registre de\nl’identifiant unique du citoyen et le registre de\nl’identifiant unique des entreprises, et ce, pour\nidentifier les personnes physiques ou morales ou pour\nl’échange électronique de données.",
+   "article": "9",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 10",
+   "texte": "Article 10\nArt. 10  - Les structures ne peuvent demander à\nleurs usagers de fournir des données ou documents\nqu’elles détiennent ou qui sont accessibles à travers la\nplateforme d’interopérabilité.",
+   "article": "10",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 11",
+   "texte": "Article 11\nArt. 11 - Les structures sont tenues d’enregistrer\ntoute opération d’échange électronique de données.\nIl est permis aux personnes concernées par ces\ndonnées ou aux parties habilitées par la loi à en faire\nla demande, de les consulter au cours d’une année à\ncompter de la date de l’enregistrement de ces données,\net ce, à travers une plateforme électronique sécurisée.",
+   "article": "11",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 12",
+   "texte": "Article 12\nArt. 12 - Les structures sont tenues de conserver\nles données et les documents électroniques durant la\npériode prévue par les lois et règlements en vigueur.\nLes structures sont tenues de garantir l’intégrité\ndes données et des documents électroniques.",
+   "article": "12",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 13",
+   "texte": "Article 13\nArt. 13 - Le Centre national de l’informatique est\nchargé de la mission d’opérateur d’interopérabilité.\nL’interopérabilité est exclusivement assurée à\ntravers la plateforme d’interopérabilité.",
+   "article": "13",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 14",
+   "texte": "Article 14\nArt. 14 - L’opérateur d’interopérabilité est chargé\ndes missions suivantes :\n- Mettre en place et gérer la plateforme\nd’interopérabilité et assurer la continuité et la sécurité\nde ses services.\n- Recueillir et traiter les demandes d’échange.\n- Définir les méthodes de contrôle technique et les\nmesures organisationnelles de l’opération d’échange.\n- Enregistrer toute opération d’échange de données\nà travers la plateforme et les rendre accessibles aux\npersonnes concernées par ces données et aux parties\nhabilitées par la loi à en faire la demande, et ce, au\ncours d’une année à compter de la date de leur\nenregistrement.",
+   "article": "14",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 15",
+   "texte": "Article 15\nArt. 15 - Les conditions, modalités et les\nprocédures d’application des dispositions du présent\ndécret-loi sont fixées par décret gouvernemental.",
+   "article": "15",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 16",
+   "texte": "Article 16\nArt. 16 - Le présent décret-loi sera publié au\nen vigueur à compter de la date de sa publication.\nTunis, le 10 juin 2020.",
+   "article": "16",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

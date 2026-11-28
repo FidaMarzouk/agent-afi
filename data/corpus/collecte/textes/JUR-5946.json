@@ -1,0 +1,108 @@
+{
+ "id": "JUR-5946",
+ "titre": "30 octobre 2020 Décret gouvernemental n° 2020-811 du 30 octobre 2020, fixant les procédures exceptionnelles applicables aux commandes publiques (pandémie du virus SARS-CoV-2)",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/5946.pdf",
+ "empreinte_original": "d30680ff8d9d13277f48b9b8f843cedfe11c87da66ef55011d20141a398f3c6d",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/5946/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier - Les commandes publiques du\nministère de la défense nationale et du ministère de la\nsanté et des organismes et établissements publics placés\nsous leur tutelle respective, relatives à l’acquisition\nd’équipements, produits, médicaments,dispositifs\nmédicaux  ainsi que les prestations de services\nnécessaires, inscrits sur une liste établie à cet effet et\napprouvée par le ministre de la défense nationale et le\nministre de la santé, sont soumises exceptionnellement et\nen vue de faire face au risque de propagation du virus\nSARS-CoV-2, à une procédure spéciale de préparation,\nconclusion, exécution et contrôle.\nDécrets et arrêtés",
+   "article": "1",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2 - Les marchés relatifs à l’acquisition\nd’équipements, produits, médicaments, dispositifs\nmédicaux et prestations de services inscrits sur la liste\nmentionnée au premier article du présent décret\ngouvernemental, sont conclus selon l’une des modalités\nsuivantes sur proposition de l’acheteur public :\n- Par voie de consultation élargie pour les\nfournisseurs autorisés à participer à la phase de\nconsultation en soumettant des offres techniques et\nfinancières dans un délai maximum de 10 jours.\nIl peut être fait recours, le cas échéant, à une\nprocédure électronique à travers le système d’achat en\nligne «TUNEPS ».\n- Par voie de négociation directe, le cas échéant,\navec un ou plusieurs fournisseurs déterminés choisis\nnotamment en raison de leur spécialité et capacité à\nsatisfaire les commandes dans les délais fixés par\nl’administration,\nLa procédure dans tous les cas est écrite, sur la\nbase de documents de référence établis par une\ncommission mixte entre le ministère de la défense\nnationale et le ministère de la santé.",
+   "article": "2",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 3",
+   "texte": "Article 3\nArt. 3 - En cas d’organisation d’une consultation, il\nest procédé à ce qui suit :\n- Les plis contenant les offres sont ouverts par une\ncommission mixte dont la composition est fixée par\ndécision du ministre de la défense nationale, sur\nproposition du ministre de la santé concernant les\nmembres représentant le ministère de la santé.\n- Une commission mixte désignée par décision du\nministre de la défense nationale, sur proposition du\nministre de la santé concernant les membres\nreprésentant le ministère de la santé, procède à\nl’évaluation des offres et aux négociations des prix et\ndes conditions des contrats.",
+   "article": "3",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 4",
+   "texte": "Article 4\nArt. 4 - Il est institué auprès du ministre de la\ndéfense nationale une commission spéciale présidée\npar le directeur général de la santé militaire ou son\nreprésentant. Elle est composée :\n- de deux membres représentant la Présidence du\nGouvernement,\n- de deux membres représentant le ministère de la\ndéfense nationale,\n- de deux membres représentant le ministère\nchargé de la santé,\n- un membre représentant le ministère chargé des\nfinances,\n- un membre représentant la Pharmacie centrale de\nTunisie,\n- un membre représentant la Banque centrale de\nTunisie.\nLa commission spéciale se réunit sur convocation\nde son Président et ne délibère valablement qu’en\nprésence de la majorité de ses membres.\nLa commission spéciale peut convoquer, sur demande\nde son Président ou de l’un de ses membres, toute\npersonne dont la présence à ses travaux est jugée utile.\nLe représentant de la Pharmacie centrale de Tunisie\nne participe pas aux travaux de la commission spéciale,\nlorsque cette dernière est concernée par le marché.\nLe Président de la commission spéciale peut, le cas\néchéant, demander aux ministères représentés en son\nsein que les membres exercent leur mission à plein\ntemps pour une période déterminée.\nLe secrétariat permanent de la commission spéciale\nest confié à la direction générale de la santé militaire.",
+   "article": "4",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 5",
+   "texte": "Article 5\nArt. 5 - La commission spéciale mentionnée à\nl’article 4 du présent décret gouvernemental, connaît :\nA. Des rapports d’évaluation des offres avant de\nchoisir le titulaire du marché,\nB. Des projets finaux des contrats de marchés,\nC. Des projets des annexes des marchés,\nD. Des projets de règlement définitif des\nmarchés,\nE. Des problématiques et des litiges relatifs à la\npréparation, la conclusion, l’exécution, le paiement et\nle règlement des marchés qui lui sont soumis,\nF. Des frais engagés en dehors du cadre des\nmarchés.\nLa commission spéciale prend ses décisions à la\nmajorité de ses membres présents, et en cas de partage\négal des voix, la voix du président de la commission\nest prépondérante.",
+   "article": "5",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6\nArt.6 - Tout dossier soumis à la commission spéciale\ndoit être accompagné d’un rapport motivé établi et signé\npar les agents responsables du marché, relevant du\nministère de la défense nationale ou du ministère de la\nsanté, ou des organismes et établissements publics sous\nleur tutelle respective, selon le cas.",
+   "article": "6",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 7",
+   "texte": "Article 7\nArt. 7 - Les marchés sont approuvés par le ministre\nde la défense nationale ou le ministre de la santé selon\nle cas, sur avis favorable de la commission spéciale\nmentionnée à l’article 4 du présent décret\ngouvernemental.",
+   "article": "7",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 8",
+   "texte": "Article 8\nArt. 8 - Le travail des services de contrôle des\ndépenses publiques et des services des contrôleurs\nd’Etat, selon les compétences dévolues à chacun\nd’eux, consiste à vérifier l'exactitude de la facturation\ndes dépenses et la disponibilité des crédits, après avoir\npris connaissance de la décision de la commission.\nLe contrôleur des dépenses publiques vise les\nfiches signalétiques, les fiches de blocage des crédits\net les propositions d’engagement, après avoir pris\nconnaissance de l’avis de la commission spéciale\nmentionnée à l’article 4 du présent décret\ngouvernemental.\nLe contrôleur des dépenses publiques vise les\npropositions d’engagement relatifs aux achats en\ndehors du cadre des marchés, après avoir pris\nconnaissance de l’avis de la commission spéciale\nprécitée.\nLa procédure prévue par le deuxième alinéa du\nprésent article, ne s’applique pas aux marchés des\nentreprises publiques et des établissements publics à\ncaractère non administratif sous tutelle du ministère\nde la défense nationale ou du ministère de la santé.",
+   "article": "8",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 9",
+   "texte": "Article 9\nArt. 9 - Les dispositions du présent décret\ngouvernemental peuvent être mises en œuvre pour les\nmarchés non achevés et dont l’appel à concurrence a\neu lieu avant la date de son entrée en vigueur, et ce,\npar décision du ministre de la défense nationale ou du\nministre de la santé, selon le cas ; laquelle est notifiée\nà la commission spéciale mentionnée à l’article 4 du\nprésent décret gouvernemental.",
+   "article": "9",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 10",
+   "texte": "Article 10\nArt. 10 - Les dispositions dérogatoires prévues par\nle présent décret gouvernemental cessent d’être\nappliquées dès que les mesures exceptionnelles pour\nfaire face au risque de propagation du virus SARS-\nCoV-2 cessent d’être appliquées et au plus tard le 31\ndécembre 2021. Toutefois, les marchés ayant fait\nl’objet d’appel à concurrence sous son empire seront\nachevés conformément à ses dispositions.",
+   "article": "10",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 11",
+   "texte": "Article 11\nArt. 11 - Le ministre de la défense nationale et le\nministre de la santé sont chargés, chacun en ce qui le\nconcerne, de l’exécution du présent décret\ngouvernemental qui sera publié au Journal officiel de\nla République tunisienne.\nTunis, le 30 octobre 2020.",
+   "article": "11",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

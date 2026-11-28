@@ -1,0 +1,72 @@
+{
+ "id": "JUR-2109",
+ "titre": "04 mars 2016 Décret gouvernemental n° 2016-271 du 2 Mars 2016 portant création du ministère de la fonction publique",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/2109.pdf",
+ "empreinte_original": "29449a23cbe3e3ca0d98201882cdac0119a867475a63302a14924856e0cfbf85",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/2109/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier - Est créé le ministère de la\nfonction publique, de la gouvernance et de la lutte\ncontre la corruption.",
+   "article": "1",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2 - Sont rattachées au ministère de la fonction\npublique, de la gouvernance et de la lutte contre la\ncorruption les structures relevant de la Présidence du\ngouvernement suivantes :\n- le comité général de la fonction publique,\n- le comité du contrôle général des services\npublics,\n- le comité des contrôleurs d’Etat,\n- la haute instance de la commande publique,\n- le comité général du contrôle des dépenses\npubliques,\n- la direction générale des réformes et prospectives\nadministratives,\n- l’unité de suivi de l’organisation des\nétablissements et des entreprises publics,\n- l’unité du suivi des systèmes de productivité dans\nles établissements et les entreprises publics,\n- l’unité de l’administration électronique,\n- l’unité des méthodes et de la bureautique,\n- la direction de la qualité du service public,\n- la direction de la planification,\n- l’unité de la qualité et des prestations\nadministratives,\n- le bureau central des relations avec le citoyen.",
+   "article": "2",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 3",
+   "texte": "Article 3\nArt. 3 - Est mise sous la tutelle du ministère de la\nfonction publique, de la gouvernance et de la lutte\ncontre la corruption l’école nationale d’administration.",
+   "article": "3",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 4",
+   "texte": "Article 4\nArt. 4 - Les attributions du ministère de la fonction\npublique, de la gouvernance et de la lutte contre la\ncorruption sont fixées par décret gouvernemental.",
+   "article": "4",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 5",
+   "texte": "Article 5\nArt. 5 - Les dispositions du présent décret\ngouvernemental entrent en vigueur à compter du 12\njanvier 2016.",
+   "article": "5",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6\nArt. 6 - Sont abrogées toutes les dispositions\ncontraires au présent décret gouvernemental.",
+   "article": "6",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 7",
+   "texte": "Article 7\nArt. 7 - Le ministre de la fonction publique, de la\ngouvernance et de la lutte contre la corruption, le\nministre des finances et le ministre auprès du chef du\ngouvernement chargé du secrétariat général du\ngouvernement sont chargés, chacun en ce qui le\nconcerne, de l’exécution du présent décret\ngouvernemental qui sera publié au Journal Officiel de\nla République Tunisienne.\nTunis, le 2 mars 2016.",
+   "article": "7",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

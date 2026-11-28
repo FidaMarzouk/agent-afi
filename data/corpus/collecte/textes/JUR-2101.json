@@ -1,0 +1,27 @@
+{
+ "id": "JUR-2101",
+ "titre": "25 novembre 2008 Décret n°2008-3505 - Réglementation des marchés publics",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/2101.pdf",
+ "empreinte_original": "86799c090b45f0d8c7790baf287bef69e286452785934176e3b82a6ded25dd25",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/2101/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier - Les dispositions du deuxième\nparagraphe de l’article 117 ter du décret n° 2002-3158 du\n17 décembre 2002 portant réglementation des marchés\npublics, sont abrogées et remplacées par ce qui suit :\nArticle 117 ter (deuxième paragraphe nouveau) - Est\nobligatoirement consentie une avance de 20% du montant du\nmarché payable en dinars aux petites et moyennes entreprises\net aux artisans. Ces avances obligatoires ne peuvent être\ncumulées.\nSous réserve de la définition citée à l’article 19 bis du\nprésent décret, est considérée petite et moyenne entreprise au\nsens du présent article, l’entreprise en activité et l’entreprise\nrécemment constituée dans les conditions suivantes :\n- pour les marchés de bâtiment et de travaux publics:\nl’entreprise ayant l’agrément dans les catégories 1 à 4\nconformément à la réglementation en vigueur.\n- pour les marchés de fourniture de biens et de services :\nl’entreprise en activité dont le chiffre d’affaires annuel ne\ndépasse pas 1 million de dinars et l’entreprise récemment\nconstituée dont le coût d’investissement ne dépasse pas 500\nmille dinars.\n- pour les marchés d’études : l’entreprise en activité\ndont le chiffre d’affaires annuel ne dépasse pas 300 mille\ndinars et l’entreprise récemment constituée dont le coût\nd’investissement ne dépasse pas 150 mille dinars.",
+   "article": "1",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2 - Le Premier ministre, les ministres et secrétaires\nd’Etat sont chargés, chacun en ce qui le concerne, de\nl’exécution du présent décret qui sera publié au Journal\nOfficiel de la République Tunisienne.\nTunis, le 21 novembre 2008.",
+   "article": "2",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "JUR-2119",
+ "titre": "28 mars 2008 Décret n°2008-763 - Ratification de la convention des Nations Unies contre la corruption",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/2119.pdf",
+ "empreinte_original": "b4e974f8749b490f5ed460f22ec17d661ba52b4fc697155d8f1a864a67a700fa",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/2119/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier - Est ratifiée, la convention des Nations\nUnies contre la corruption adoptée à New York par\nl’assemblée générale des Nations Unies le 31 octobre 2003,\net signée par la République Tunisienne le 30 mars 2004.",
+   "article": "1",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2 - Lors du dépôt de l’instrument de ratification, le\ngouvernement de la République Tunisienne déposera en\nmême temps la réserve jointe à la loi portant approbation de\nladite convention.",
+   "article": "2",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 3",
+   "texte": "Article 3\nArt. 3 - Le ministre des affaires étrangères est chargé de\nl’exécution du pressent décret qui sera publié au Journal\nOfficiel de la République Tunisienne.\nTunis, le 24 mars 2008.",
+   "article": "3",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

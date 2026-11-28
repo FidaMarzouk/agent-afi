@@ -22,7 +22,7 @@ from core.models import Chunk, ChunkEmbedding
 from core.schemas import Etiquette, Source
 from rag.embeddings import Embedder, Reranker
 from rag.query import Query
-from rag.text import tokens, tsquery_terms
+from rag.text import tokens, tokens_cached, tsquery_terms
 from security.permissions import _conf_allowed
 from tools.markets.service import search_markets
 
@@ -32,6 +32,9 @@ NATURES = {
     "faq_onmp": ("Réponse ONMP : éclairage lié à un cas particulier", Etiquette.recommandation),
     "interne_afi": ("Règle interne AFI, dans les limites des textes supérieurs", Etiquette.interne),
     "contractuel": ("Document contractuel du marché", Etiquette.contractuelle),
+    "modele_onmp": ("Modèle officiel HAICOP/ONMP : modèle à adapter, pas une règle", Etiquette.recommandation),
+    "actualite_onmp": ("Communiqué / actualité HAICOP-ONMP : information, pas une règle", Etiquette.recommandation),
+    "ccag": ("CCAG : applicable selon la nature du marché, ne pas transposer à une autre catégorie", Etiquette.contractuelle),
 }
 NON_APPLICABLE = ("projet",)
 RRF_K = 60
@@ -102,6 +105,9 @@ def to_passage(c: Chunk, score: float = 0.0) -> Passage:
     if c.type_source == "texte_reglementaire" and not c.date_effet_certaine:
         notes.append(f"Date d'effet non certaine (au plus tôt le {c.date_effet}) : à confirmer.")
     for m in c.modifications or []:
+        if m["sens"] == "note":
+            notes.append(m["note"])
+            continue
         if m["sens"] == "modifie_par":
             notes.append(f"Article modifié par {m['reference']}, art. {m['article']} ({m['nature']} ; date d'effet : "
                          f"{m['date_effet']}). Texte consolidé non établi : lire les deux passages.")
@@ -161,7 +167,7 @@ def _keyword_ranking(session: Session, conds: list, text: str, limit: int = 30) 
         return list(session.scalars(stmt))
     # BM25 en Python sur les candidats filtrés
     rows = session.execute(select(Chunk.id, Chunk.texte).where(and_(*conds))).all()
-    docs = {cid: tokens(t) for cid, t in rows}
+    docs = {cid: tokens_cached(t) for cid, t in rows}
     q = tokens(text)
     if not docs or not q:
         return []

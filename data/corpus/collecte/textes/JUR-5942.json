@@ -1,0 +1,72 @@
+{
+ "id": "JUR-5942",
+ "titre": "17 juin 2025 Décret n°2025-327 du 17 juin 2025 relatif, à l’interdiction de la sous-traitance de main d’œuvre dans le secteur public et à la dissolution de la société Itissalia Services",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/5942.pdf",
+ "empreinte_original": "7c4b46d41de47a72c44bc4ea30bd23664e68c8dded2265c77eb3d4d770c4159a",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/5942/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier - La sous-traitance de main-d'œuvre est interdite dans le secteur public régi par la loi n°83-112\ndu 12 décembre 1983 et la loi n° 85-78 du 5 août 1985 susmentionnées ainsi que dans tous les autres établissements\npublics et entreprises publiques qui ne sont pas soumis aux dispositions du code du travail.",
+   "article": "1",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2 - Est considérée comme sous-traitance de main-d'œuvre tout contrat ou accord conclu entre une entreprise\nde location de personnel et un bénéficiaire du secteur public au sens des dispositions de l’article premier du présent\ndécret, en vertu duquel le personnel est loué et mis à la disposition du bénéficiaire par l'entreprise de location.\nSont considérées comme sous-traitance de main-d'œuvre, les activités de gardiennage et de nettoyage.",
+   "article": "2",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 3",
+   "texte": "Article 3\nArt. 3 - Ne sont pas considérées comme sous-traitance de main-d'œuvre, au sens des dispositions du présent\ndécret, les contrats ou marchés de prestation de services ou de réalisation de travaux.\nOn entend par prestation de services ou réalisation de travaux, la fourniture de services ou la réalisation de\ntravaux nécessitant des connaissances professionnelles ou une spécialisation technique, à condition que ces services\nou travaux ne relèvent pas de l'activité principale et permanente du bénéficiaire, et que le personnel en cause ne soit\npas placé sous sa direction et son contrôle.",
+   "article": "3",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 4",
+   "texte": "Article 4\nArt. 4 - Le personnel exerçant dans le cadre de contrats de sous-traitance de main-d'œuvre, est intégré dans les\nderniers postes de travail au sein des structures bénéficiaires prévues à l'article premier du présent décret, et ce,\nconformément au statut général et aux statuts particuliers des personnels de ces structures.\nL'intégration du personnel est subordonnée à la condition qu’il ait exercé son travail dans le cadre de contrats de\nsous-traitance de main-d'œuvre, pendant une durée dépassant au moins une année sans interruption. L’absence\njustifiée n'est pas considérée comme une interruption de travail.",
+   "article": "4",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 5",
+   "texte": "Article 5\nArt. 5 - Les dispositions de l'article 4 du présent décret s'appliquent au personnel dont les contrats ont été résiliés\nou non renouvelés suite à l'interdiction de la sous-traitance de main-d'œuvre, à partir du 6 mars 2024 et jusqu'à\nl'entrée en vigueur du présent décret.\nDécrets et arrêtés\nChapitre II\nDe la dissolution de la société Itissalia Services",
+   "article": "5",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6\nArt. 6 - La Société Itissalia Services est dissoute à partir de la date d'entrée en vigueur du présent décret.",
+   "article": "6",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 7",
+   "texte": "Article 7\nArt. 7 - Le personnel de la société Itissalia Services, autre que celui exerçant en sous-traitance de main-d'œuvre,\nsont intégrés à l’Office national de la poste conformément à son statut.\nL'intégration du personnel est subordonnée à la condition qu'il ait exercé ses fonctions au sein de la Société\nItissalia Services pendant une durée dépassant au moins une année sans interruption. L’absence justifiée n'est pas\nconsidérée comme une interruption de travail.\nTunis, le 17 juin 2025.",
+   "article": "7",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

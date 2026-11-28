@@ -1,0 +1,135 @@
+{
+ "id": "JUR-2258",
+ "titre": "10 février 2015 Arrêté du chef du gouvernement du 28 janvier 2015",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/2258.pdf",
+ "empreinte_original": "b2be6efc29d3c531830441b3d340d6448ffb520ae28b321671f4719cb0af224a",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/2258/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier - L'acheteur public est tenu\nd'élaborer une fiche de suivi suite à l'exécution de\nchaque marché public selon le modèle de l'annexe 1 et\nconformément aux dispositions de l'article 156 du\ndécret n° 2014-1039 du 13 mars 2014, portant\nréglementation des marchés publics.\nLa fiche de suivi comportant des données et des\ninformations relatives à un marché public, revêt un\ncaractère individuel.\nToute fiche individuelle de suivi doit être transmise\nà l'observatoire national des marchés publics par\ncourrier ordinaire ou électronique au plus tard un\nmois, à compter de la date de l’émission de l'avis de la\ncommission supérieure du contrôle et d'audit des\nmarchés publics ou de la commission de contrôle des\nmarchés compétente concernant le dossier de\nrèglement définitif ou de l'expiration du délai de la\nrestitution du cautionnement définitif ou de la retenue\nde garantie ou de la résiliation du marché, le cas\néchéant.",
+   "article": "1",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2 - L'observatoire national des marchés\npublics collecte les données inscrites dans les fiches\nde suivi individuelles relatives aux marchés\nexécutés et élabore une fiche de synthèse relative à\nchaque titulaire de marché public sur la base des\ndonnées actualisées et précises insérées dans le\nregistre d'informations sous forme de base de\ndonnées.\nL'observatoire national des marchés publics peut,\nle cas échéant, demander aux acheteurs publics des\néclaircissements ou des informations additionnelles.",
+   "article": "2",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 3",
+   "texte": "Article 3\nArt. 3 - L'observatoire national des marchés\npublics communique aux acheteurs publics, suite à\nleur demande, par courrier ordinaire ou électronique,\nles fiches de synthèse relatives aux participants\nconcernés dans un délai ne dépassant pas les trois\njours après la date de réception de ladite demande.",
+   "article": "3",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 4",
+   "texte": "Article 4 (suite 1)\nArt.  4 - Les acheteurs publics sont tenus de\ntransmettre à l'observatoire national des marchés publics,\npar courrier ordinaire ou électronique, les données\nnécessaires pour les statistiques relatives aux marchés\npublics conformément à l'article 156 du décret\nréglementant les marchés publics selon les modèles\nsuivants :\n- les données relatives à chaque marché public dans\nun délai ne dépassant pas les 15 jours, à compter de la\ndate d'attribution du marché, et ce concernant les\nmarchés de travaux dont le montant dépasse 1 million de\ndinars, les marchés de fourniture de biens et services\ndont le montant dépasse les 500 mille dinars et les\nmarchés d'études dont le montant dépasse les 100 mille\ndinars ainsi que chaque marché attribué à une petite\nentreprise conformément au modèle de l'annexe 2.\n- les données relatives à chaque marché résilié\nselon le modèle de l'annexe 3 et ce dans un délai ne\ndépassant pas les 15 jours, à compter de la date de la\ndécision de résiliation.\n- les données relatives au calendrier de liquidation\ndes dossiers de règlement définitif en instance, avant\nla fin du mois de janvier de chaque année, et ce, selon\nle modèle de l'annexe 4.\n- les données relatives aux dossiers de marchés\nexaminés par les commissions des marchés et\nattribués pendant chaque trimestre de l'année dans un\ndélai ne dépassant pas la première quinzaine du\ntrimestre suivant, et ce, selon le modèle de l'annexe 5.\n- les données relatives à l’exécution des marchés\npublics conclus selon la pro",
+   "article": "4",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 4",
+   "texte": "Article 4 (suite 2)\ncédure simplifiée dans un\ndélai ne passant pas les 15 jours, à compter de la date\nde la fin de l'exécution du marché, et ce, selon le\nmodèle de l'annexe 6.",
+   "article": "4",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 5",
+   "texte": "Article 5\nArt. 5 - Est abrogé, l'arrêté du premier ministre du\n31 juillet 2008, portant fixation des procédures de\ntenue du registre d'informations, de la fiche de suivi et\ndes modèles de fiches d'informations requises dans le\ncadre des marchés publics.",
+   "article": "5",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6 (suite 1)\nArt. 6 - Le présent arrêté sera publié au Journal\nOfficiel de la République Tunisienne.\nTunis, le 28 janvier 2015.\nLe Chef du Gouvernement\nMehdi Jomaa\nRépublique Tunisienne\nPrésidence du gouvernement\n\nModèle de l'annexe 1\nFiche de suivi de l’exécution d'un marché public\nL'acheteur public :……………………………………………………………………………………….…………...\nDonnées relatives à la passation :\n- objet du marché :…………………………………………………………………………………………………..\n- montant du marché en dinars 1 :…………………………………………………………………………………..\n- mode de financement 2 :……………………………………………………………………………………….….\n- mode de passation 3 :.………………..…………………….……………………………………………………...\n- titulaire du marché 4 :……………….…………………………………………………………………………….\n- caractère des prix 5 :.………………..………………………………………………………………………….....\n- délai contractuel :.………………..………………………………………………………………………………..\n- taux et montant du cautionnement définitif :……………………………………………………………………...\n- taux et montant de la retenue de garantie 6 :……….……………………………………………….…………….\n- date de signature du marché :…………………….……………………………………………………………….\nDonnées relatives à l'exécution du marché :\n- date de début de l'exécution du marché 7 :………..………………………………………………………..……...\n- dates et motifs des notes de service de suspension et de reprise de l'exécution du marché 6 :…………………....\n- nombre de jours de retard 6 :……………………………………………………………..………………………..\n- date de la réception provisoire  :…………………………………………………………………………………..\n- date de la réception définitive :……………………………………………………………………………………\n- montant des pénalités de retard",
+   "article": "6",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6 (suite 2)\n 6 :………………………………………………………………………….……..\n- montant des sanctions financières imputées au titulaire du marché 6 :…………………………………….……..\n- appréciation de l'acheteur public des conditions de l'exécution par le titulaire du marché et le respect de ses\nengagements contractuels :……………………………………………………………………………………………..\n- date et motif de résiliation du marché 8 :…………………………………………………………………………\n- mode de recours amiable ou judiciaire pour le règlement des litiges :……………………………………………\n- date d'approbation du dossier de règlement définitif :…………………………………………………………….\n\nSignature\nNom et prénom et fonction\n_______________________________\n1 Ou en devises le cas échéant\n2 Don ou prêt en indiquant le bailleur de fonds\n3 Appel d'offres ou marché négocié\n4 Nom et prénom ou raison sociale\n5 Ferme ou révisable\n6 Le cas échéant\n7 Notification du marché ou note de service de commencement de l'exécution du marché\n8 Sous la responsabilité du titulaire du marché ou en commun accord\nRépublique Tunisienne\nPrésidence du gouvernement\n\nModèle de l'annexe 2\nFiche d'attribution d'un marché public\nAnnée : …………………………………………\nL'acheteur public :………………………………………………………………………………………………...\nNom et prénom du responsable de la cellule des marchés publics :....…………………………………………….\nTéléphone :………………………….. fax:…………………………….. e-mail :…………………………………\nDonnées relatives au marché :\n- type de marché : □ travaux                □ études                      □ fourniture de biens\n□ fourniture de services      □ logiciels et services informatiques\n□ f",
+   "article": "6",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6 (suite 3)\nourniture de matériel informatique             □ étude en informatique ou en TIC\n- objet du marché:………………………….………………………….………………………….………………....\nmarché réservé aux petites entreprises  □             marché non réservé aux petites entreprises □\n- montant en dinars :……………………………….. mode de financement¹ :……………………………………..\n- nombre de lots :…………………………………… mode de passation² :………………………………………..\n- titulaire du marché :…………………………………… nationalité :…………………………………………….\n- agrément :\n activité : ……………………………………\n spécialité : ………………………………….\n Catégorie : ………………………………….\nDonnées relatives aux délais :\n\nDate de l'avis d'appel d'offres  Date de la conclusion du marché\nDernier délai de présentation des offres (jour et heure)  Date de début d'exécution du marché\nDate et heure d'ouverture des offres  Délai d'exécution\n\nDate de transmission du dossier à la commission de contrôle des marchés\n\nDate de l'avis de la commission de contrôle des marchés\n\n\n\n\n_______________________________\n1 Budget, don, ou prêt de la part…………….\n2 Appel d’offres ouvert, restreint, avec concours ou en deux étapes ou marché négocié\nDonnées relatives à la concurrence :\n\nNombre des entreprises Nombre des offres Nombres des offres Nombres des offres\nayant retiré les cahiers  éliminées par la éliminées par la\ndes charges  commission d'ouverture commission\ndes offres d'évaluation des offres\n\n\nDonnées relatives à l'évaluation des offres:\nEvaluation sur la base de l'offre la moins disante □   Evaluation sur la base du rapport qualité ",
+   "article": "6",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6 (suite 4)\n/ coût □\nEvaluation sur la base de la qualité □\nEvaluation sur la base de l'offre la moins disante :\n\nCritères de conformité Nombre d’offres conformes\n\n\n\n\nEvaluation sur la base du rapport qualité/coût :\n\nCritères\nd'appréciation des\noffres techniques\nNote attribuée à\nchaque critère\n\n\n\n\nPondération entre la note technique et la\nnote financière\nNote technique :…………….…..……….\nNote financière : …………..…………….\n\nDonnées relatives aux prix (cent dinars Tuisien) :\nNature des prix : ferme □              révisable □\nCaractère des prix : unitaire □    forfaitaire □\nEstimation de l'acheteur public :……………………………………………………………………………………\n\n1ère offre 2ème offre 3ème offre 4ème offre 5ème offre\n\n\n• Indiquer les remarques et les problèmes rencontrés lors de la passation de ce marché relatifs à la concurrence,\naux délais d'approbation, à l'application des critères de conformité, acceptabilité des prix, etc………………….\n…………………………………………………………………………………………………………………….\n…………………………………………………………………………………………………………………….\n……………………………………………………………………………………………………………………\n\n\nSignature\nNom et prénom et fonction\nRépublique Tunisienne\nPrésidence du gouvernement\n\n\n\nModèle de l'annexe 3\nFiche de résiliation d'un marché public\n\nL'acheteur public:………………………………………………………………………………. ………. …………\nNom et prénom du responsable de l'unité des marchés publics : ………..…………………………. …………….\nTéléphone :……………………….. fax : ………………….. e-mail : ………………….………………….……..\nDonnées générales sur le marché :\n- objet du marché: …………………………………………………………………………………………………..\n-",
+   "article": "6",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6 (suite 5)\n titulaire du marché : ………………………………………………………………………………………………\n- montant (en dinars) :……………………………………………………………………………………………....\n- mode de passation 1:………………………………………………………………………………………………\n- mode de financement 2: …………………………………………………………………………………………..\n- date de la passation : ……………………………………………………………………………………………..\nDécision de résiliation :\n- date :……………………………………………………………………………………………………………….\n- motif :……………………………………………………………………………………………………………...\nDonnées relatives à l'exécution du marché:\n- date de début de l'exécution :……………………………………………………………………………………...\n- délai de l’exécution :………………………………………………………………………………………………\n- taux d'avancement de l'exécution :………………………………………………………………………………...\n- montant des prestations exécutées et payées (en dinars): ………………………………………………………..\n- montant des prestations exécutées et non payées (en dinars) : …………………………………………………..\n- montant du cautionnement: ……………………………………………………………………………………….\n- montant de la retenue de garantie 3 : ……………………………………………………………………………..\nprocédures adoptées pour poursuivre l'exécution du marché : ...................................................................…..\n………………………………………………………………………………………………………………………\n………………………………………………………………………………………………………………………\n\nSignature\nNom et prénom et fonction\n\n________\n¹ Appel d'offre ouvert, restreint, avec concours, ou en deux étapes ou marché négocié\n² Budget, don ou prêt\n3 le cas échéant\nRépublique Tunisienne\nPrésidence du gouvernement\n\n\nModèle de l'annexe 4\nFiche relative au calendrier de liquidation des ",
+   "article": "6",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6 (suite 6)\ndossiers de règlement définitif\ndes marchés en instance ¹\n\n\nL’acheteur public :………………………………………………………………………………………………...\nNom et prénom du responsable de la cellule des marchés publics :………………………………………………..\nTéléphone :…………………….. fax :………………………………… e-mail :………………………………….\n\nDate ² Date\nprévisionnelle\nObjet du marché de règlement remarques\ndéfinitif du\n\nde conclusion du\nmarché\nDe la réception\nprovisoire\nDe la réception\ndéfinitive\nmarché\n\n\nSignature\nNom et prénom et fonction\n\n\n\n\n\n__________________________\n¹ Transmettre cette fiche chaque semestre à l'observatoire national des marchés publics pour suivi\n² Indiquer la date : jour / mois/ année ou bien mois/ année\nRépublique Tunisienne\nPrésidence du gouvernement\n\nModèle de l'annexe 5\nFiche de données relatives aux dossiers de marchés examinés et attribués\ndurant le trimestre .... de l'année ....\n(y compris les marchés à procédure simplifiée)\n\nL'acheteur Public :………………………………………………………………………………………………...\nNom et prénom du responsable de la cellule des marchés publics :………………………………………………..\nTéléphone :…………………… fax :……………………………. e-mail :………………………………………..\n\nRapports d'évaluation\ndes offres\nProjets de marchés\nNégociés directement Projets d'avenants Catégorie des\ncommandes En\nnombre\nEn\nmontant\n(MD)\nRapports\nde\nprésélection En nombre En montant (MD) En nombre En montant (MD)\nNombre\nde dossiers\nde\nrèglements\ndéfinitifs\nTravaux\nFourniture de\nbiens\nFourniture de\nservices\nEtudes\nLogiciels et\nservices\ninformatiques\nFourniture de\nmatériels\ninformatiques\n",
+   "article": "6",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6 (suite 7)\nEtudes en\ninformatique\nou en TIC\n\nLes marchés consacrés aux petites entreprises :\n\nRapports d'évaluation\ndes offres\nProjets de marchés\nNégociés directement Projets d'avenants Catégorie des\ncommandes En\nnombre\nEn\nmontant\n(MD)\nRapports\nde\nprésélection En nombre En montant (MD) En nombre En montant (MD)\nNombre\nde dossiers\nde\nrèglements\ndéfinitifs\nTravaux\nFourniture de\nbiens\nFourniture de\nservices\nEtudes\nLogiciels et\nservices\ninformatiques\nFourniture de\nmatériels\ninformatiques\nEtudes en\ninformatique\nou en TIC\n\nSignature\nNom et prénom et fonction\nRépublique Tunisienne\nPrésidence du gouvernement\n\nModèle de l'annexe 6\nFiche de données relatives aux marchés à procédure simplifiée\n\nL'acheteur Public :………………………………………………………………………………………………...\nNom et prénom du responsable de la cellule des marchés publics :…………………………………………………...\nTéléphone :…………………… fax :……………………………. e-mail :………………………………………..\nDonnées relatives au marché :\n- Type de marché: □  travaux □  études □  fourniture de biens\n□  fourniture de services □  logiciels et services informatiques\n□  fourniture de matériel informatique □  étude en informatique ou en TIC\n- objet du marché : ………………………………………………………………………………………………….\n- montant du marché (en dinars) : …………………………………………………………………………………\n- mode de financement : ……………………………………………………………………………………………\n- titulaire du marché : ………………………………………………………………………………………………\n- délai contractuel : …………………………………………………………………………………………………\nDonnées relatives à la concurrence et aux délais :\n- date de l'avis de ",
+   "article": "6",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6 (suite 8)\nmise en concurrence : …………………………………………………………………………..\n- dernier délai de présentation des offres : …………………………………………………………………………\n- date d'ouverture des offres : ……………………………………………………………………………………...\n- date de transmission du rapport de la commission des achats à l'acheteur public : ……………………………...\n- date de conclusion du marché : ……………………………………………………………….………………….\nDonnées relatives à l'exécution du marché:\n- date de début de l'exécution du marché : ………………………………………………………………………...\n- date de fin de l'exécution du marché : ……………………………………………………………………………\n- nombre de jours de retard : ……………………………………………………………………………………….\n- motifs des retards : ………………………………………………………………………………………………..\n- date de saisine du dossier de règlement définitif par la commission des achats : ………………………………..\n- date d’émission d’avis dans le dossier de règlement définitif par la commission des achats : …………..………\n- autres remarques : ………………………………………………………………………………………………..\n\n\n\nSignature\nNom et prénom et fonction",
+   "article": "6",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "JUR-2058",
+ "titre": "23 octobre 2001 Décret n° 2001-263 - Réglementation de la construction des bâtiments civils",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/2058.pdf",
+ "empreinte_original": "d448d673de3df08899239b6530ab1acc813122501eb8df2aba74f855ae4c1a59",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/2058/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle  premier.  -  Les  dispositions  de  lLdM^alinéa  2  de\nlLdM^article  4  du  décret  n°  89-1979  susvisé,  sont  abrogées  et\nremplacées par ce qui suit :\nArticle 4. alinéa 2 (nouveau). - Les ingénieurs conseils\net  les  bureaux  dLdM^études  exercent  leurs  activités\nconformément  à  des  cahiers  des  charges  approuvés  par\narrêtés  du  ministre  de  lLdM^équipement  et  de  lLdM^habitat.  Les\ndispositions de ces cahiers des charges sont fixées selon les\ncritères pris en application.",
+   "article": "1",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2. - Sont abrogées, les dispositions du décret n° 78-\n71  du  26  janvier  1978,  portant  approbation  du  cahier  des\nconditions  administratives  générales  réglementant  les\nmissions  dLdM^architecture  et  dLdM^ingénierie  assurées  par  les\nprestataires de droit privé pour la réalisation des bâtiments\ncivils  qui  sont  contraires  au  présent  décret  et  les\ndispositions  du  troisième  tiret  de  lLdM^article  19  du  décret\nsusvisé n° 89-1979 du 23 décembre 1989.",
+   "article": "2",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 3",
+   "texte": "Article 3\nArt.  3.  -  Le  ministre  de  lLdM^équipement et de lLdM^habitat est\nchargé  de  lLdM^exécution  du  présent  décret  qui  sera  publié  au\nTunis, le 15 janvier 2001.",
+   "article": "3",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

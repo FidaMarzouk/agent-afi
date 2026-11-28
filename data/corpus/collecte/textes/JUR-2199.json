@@ -1,0 +1,27 @@
+{
+ "id": "JUR-2199",
+ "titre": "17 juin 2003 Loi n° 2003-43 du 09 Juin 2003 modifiant et complétant la loi n° 73-81 du 31 décembre 1973 portant code de la comptabilité publique",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/2199.pdf",
+ "empreinte_original": "8d6c1d80e6a02c9e7b29b3cdd76dc0556b0cc00aa0e1c8901a118ef643f44171",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/2199/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle  premier.  -  Les  dispositions  des  articles  107  et\n108  du  code  de  la  comptabilité  publique  promulgué  par  la\nloi  n°  73-81  du  31  décembre  1973,  sont  abrogées  et\nremplacées par les dispositions suivantes :\nArticle  107  (nouveau).  -  Sous  réserve  des  dispositions\nindiquées  aux  articles  108  (nouveau),  115,  116  et  117  du\nprésent code, les dépenses dues au titre des marchés conclus\nne  peuvent  être  payées  quLdM^après  preuve  de  lLdM^exécution  des\ncommandes objets de ces marchés.\nArticle 108 (nouveau). - Les dépenses dues au titre des\nmarchés  conclus  peuvent  être  payées  sous  forme\ndLdM^acomptes.  Les  conditions  et  les  modalités  dLdM^octroi  de  ces\ncomptes sont fixées par décret.\nLe  titulaire  dLdM^un  marché  peut  également  obtenir  une\navance.  Le  taux,  les  conditions  et  les  modalités  dLdM^octroi  et\nde remboursement de cette avance sont fixés par décret.\nLe montant de lLdM^avance ne peut dépasser le taux de 20%\ndu montant initial du marché.",
+   "article": "1",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2. - Sont abrogées, les dispositions des articles 109,\n110,  111,  112,  112  bis,  112  ter,  113  et  114  du  code  de  la\ncomptabilité publique promulgué par la loi n° 73-81 du 31\ndécembre 1973.\n____________\n(1) Travaux préparatoires :\nDiscussion  et  adoption  par  la  chambre  des  députés  dans  sa\nséance du 3 juin 2003.\nLa  présente  loi  sera  publiée  au  Journal  Officiel  de  la\nRépublique Tunisienne et exécutée comme loi de lLdM^Etat.\nTunis, le 9 juin 2003.",
+   "article": "2",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

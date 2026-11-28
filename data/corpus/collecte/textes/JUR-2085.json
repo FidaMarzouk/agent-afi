@@ -1,0 +1,36 @@
+{
+ "id": "JUR-2085",
+ "titre": "01 septembre 2009 Décret n°2009-2468 - Réalisation des marchés publics",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/2085.pdf",
+ "empreinte_original": "a89d731412a9cf43624b87c75a65f342849bcf7cc974574798345a8be10d9b23",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/2085/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier - L’article 21 du décret n°2008-2656 du\n31 juillet 2008, fixant les critères et les modalités d’octroi et\nde retrait de l’agrément habilitant les entreprises de\nbâtiments et de travaux publics à participer à la réalisation\ndes marchés publics est modifié comme suit :\nArticle 21 (nouveau) - Un nouveau délai d’un an, à\ncompter de la date d’entrée en vigueur du présent décret, est\noctroyé aux entreprises de bâtiment et de travaux publics\nagréés ou soumis à un cahier de charges avant la parution\ndu décret n° 2008-2656 du 31 juillet 2008, fixant les\ncritères et les modalités d’octroi et de retrait de l’agrément\nhabilitant les entreprises de bâtiments et de travaux publics\nà participer à la réalisation des marchés publics et ce, pour\nprésenter un dossier pour avoir une autorisation ou pour se\nsoumettre aux cahiers des charges.\nL’agrément obtenu par les entreprises concernées n’est\nplus valable si un dossier n’a pas été présenté\nconformément aux dispositions du décret susvisé n°2008-\n2656 du 31 juillet 2008 dans le délai prévu au premier\nparagraphe du présent article.",
+   "article": "1",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2 - Le présent décret entre en vigueur à partir du 8\naoût 2009.",
+   "article": "2",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 3",
+   "texte": "Article 3\nArt. 3 - Les ministres et les secrétaires d’Etat sont\nchargés, chacun en ce qui le concerne, de l’exécution du\nprésent décret qui sera publié au Journal Officiel de la\nRépublique Tunisienne.\nTunis, le 24 août 2009.",
+   "article": "3",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

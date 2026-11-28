@@ -1,0 +1,72 @@
+{
+ "id": "JUR-2111",
+ "titre": "14 juin 2016 Décret gouvernemental n° 2016-676 - Programmes nationaux d'incitation des diplômés de l'enseignement supérieur",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/2111.pdf",
+ "empreinte_original": "20577579c53ed06bbd5ab45edd118b6bc6609fbde50e76c2c6ca5f1d8d4dcfae",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/2111/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier - Sous réserve des dispositions du\ndécret n° 2014-1039 du 13 mars 2014, portant\nréglementation des marchés publics et notamment son\narticle 49, les contrats de commandes publiques et les\nmarchés conclus par voie de négociation directe pour\nréalisation de services et de travaux sont conclus avec\nles micro-entreprises, créées dans le cadre des\nprogrammes nationaux d'incitation des diplômés de\nl'enseignement supérieur, conformément aux\ndispositions et procédures prévues au présent décret\ngouvernemental.",
+   "article": "1",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2 - Les micro-entreprises, créées dans le cadre\ndes programmes d'incitation des diplômés de\nl'enseignement supérieur, exercent leur activité\nconformément à un cahier des charges approuvé par\narrêté du ministre de l'équipement, de l'habitat et de\nl'aménagement du territoire après avis du ministre\nchargé du domaine de l'activité de l'entreprise.",
+   "article": "2",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 3",
+   "texte": "Article 3\nArt. 3 - Chaque acheteur public, dans chaque\ngouvernorat, peut conclure avec toute micro-\nentreprise créée au sein du même gouvernorat dans le\ncadre des programmes nationaux d'incitation des\ndiplômés de l'enseignement supérieurs, des contrats de\ncommandes publiques et des marchés conclus par voie\nde négociation directe pour une durée de trois ans et\nun montant plafonné à 200 milles dinars pour l'année\net à condition que le montant global annuel des\ncontrats conclus par les acheteurs publics avec la\nmême micro-entreprise ne dépasse pas 600 milles\ndinars.\nAvant de conclure le marché ou le contrat de la\ncommande publique, l'acheteur public doit demander\nl'avis des services régionaux de l'équipement qui\nveillent sur le non-dépassement du plafond mentionné\nau premier alinéa.",
+   "article": "3",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 4",
+   "texte": "Article 4\nArt. 4 - Les services et les travaux à réaliser\ndoivent répondre aux besoins réels de l'acheteur\npublic en matière de quantité et de qualité et doivent\négalement être inclus dans son programme annuel de\npassation des marchés publics.\nL'acheteur public doit vérifier le caractère correct\ndes prix de passation des marchés.",
+   "article": "4",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 5",
+   "texte": "Article 5\nArt. 5 - Les marchés conclus dans le cadre des\nprogrammes nationaux d'incitation des diplômés de\nl'enseignement supérieur, ne s'incluent pas dans le\npourcentage des marchés réservés aux petites\nentreprises prévues à l'article 20 du décret n° 2014-\n1039 du 13 mars 2014 susvisé, portant réglementation\ndes marchés publics.",
+   "article": "5",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6\nArt. 6 - Les marchés régis par le présent décret\ngouvernemental sont soumis aux procédures de\ncontrôle des marchés selon les procédures simplifiées\nstipulées dans la section 4 du chapitre 2 du titre II du\ndécret n° 2014-1039 du 13 mars 2014, portant\nréglementation des marchés publics.",
+   "article": "6",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 7",
+   "texte": "Article 7\nArt. 7 - Les ministres, les présidents des\ncollectivités locales et les chefs d'établissements et\nd'entreprises publics sont chargés, chacun en ce qui le\nconcerne, de l'exécution du présent décret\ngouvernemental qui sera publié au Journal Officiel de\nla République Tunisienne.\nTunis, le 13 juin 2016.",
+   "article": "7",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

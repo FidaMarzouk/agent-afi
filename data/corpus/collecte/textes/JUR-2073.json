@@ -1,0 +1,72 @@
+{
+ "id": "JUR-2073",
+ "titre": "05 juillet 2008 Décret n° 2008-2472 - Marchés publics de travaux",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/2073.pdf",
+ "empreinte_original": "7c216b942464044d83c93e62c45df6ab8d4477b11e5c1619a111e23615930c26",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/2073/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier - Les titulaires des marchés publics de\ntravaux qui ont subi une perte due à l’augmentation\nanormale des prix des matières premières de base peuvent\nobtenir d’une façon exceptionnelle la révision des prix\ncontractuels des marchés en question, et ce, selon les\nconditions et procédures définies dans le présent décret.",
+   "article": "1",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2 - La révision exceptionnelle citée à l’article\npremier susvisé concerne les marchés publics à prix fermes\nou révisables et dont :\n- Le délai d’exécution est égal ou supérieur à 6 mois.\n- Les travaux ont été en partie ou en totalité exécutés\npendant la période s’étalant entre le 1er janvier 2006 et le\n31 décembre 2008 à condition que l’étalement après le 1er\njanvier 2006 ne soit pas dû à un retard imputable au titulaire\ndu marché,\nCette révision exceptionnelle concerne les matières\npremières de base suivantes : le fer, le cuivre et les dérivés\ndu pétrole ci-après : le bitume et les conduites.",
+   "article": "2",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 3",
+   "texte": "Article 3\nArt. 3 - Les titulaires des marchés concernés sont tenus\nde présenter une demande à cet effet à l’acheteur public\nconcerné dans un délai ne dépassant pas le 31 janvier 2009.\nCette demande précise pour chaque marché, le montant\nde la perte due exclusivement à l’augmentation\nexceptionnelle des prix des matières citées à l’article 2 du\nprésent décret, et doit être accompagnée de tous les\ndocuments et justificatifs le prouvant.",
+   "article": "3",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 4",
+   "texte": "Article 4\nArt. 4 - L’acheteur public procède à l’étude de chaque\ndemande et établit un rapport qu’il soumet à la commission\nspéciale prévue à l’article 5 du présent décret, et ce, dans un\ndélai maximum de 30 jours à partir de la date de la\nprésentation de cette demande.\nCe rapport doit comporter l’avis de l’acheteur public à\npropos des demandes du titulaire du marché et sa\nproposition à cet égard.",
+   "article": "4",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 5",
+   "texte": "Article 5\nArt. 5 - Il est institué auprès du Premier ministre une\ncommission spéciale pour l’examen des demandes de\nrévision exceptionnelle des prix des marchés publics.\nCette commission est présidée par un représentant du\nPremier ministre, et elle est composée des membres ci-\naprès :\n- un représentant du ministre chargé des finances,\n- un représentant du ministre chargé de l’équipement, de\nl’habitat et de l’aménagement du territoire,\n- un représentant du ministre chargé de l’industrie,\n- un représentant du ministre chargé du commerce,\n- un représentant du gouverneur de la banque centrale de\nTunisie,\n- un représentant du ministère de tutelle pour les\nmarchés des établissements publics à caractère non\nadministratif et des entreprises publiques lorsque ce\nministère n’est pas représenté,\n- un membre de la cour des comptes,\n- un membre du tribunal administratif.\nLes membres de cette commission ainsi que le chargé de\nson secrétariat sont désignés par arrêté du Premier ministre.\nCette commission tient ses réunions en présence de la\nmajorité de ses membres au moins.\nElle émet son avis à propos de la proposition de\nl’acheteur public à la majorité des voix des membres\nprésents, et ce dans un délai maximum d’un mois à partir de\nla date de la prise en charge du dossier par ses soins.",
+   "article": "5",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6\nArt. 6 - Dans le cas où la commission spéciale prévue à\nl’article 5 du présent décret approuve la révision des prix\ncontractuels du marché, l’acheteur public procède à\nl’établissement d’un projet d’avenant conformément à\nl’avis de ladite commission et le soumet au titulaire du\nmarché pour signature, et ce, sans le soumettre à l’avis de la\ncommission des marchés compétente à charge de\nmentionner les données relatives à la révision des prix\ncontractuels du marché dans le dossier de son règlement\ndéfinitif.",
+   "article": "6",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 7",
+   "texte": "Article 7\nArt. 7 - Le Premier ministre, les ministres et secrétaires\nd’Etat sont chargés, chacun en ce qui le concerne, de\nl’exécution du présent décret qui sera publié au Journal\nOfficiel de la République Tunisienne.\nTunis, le 5 juillet 2008.",
+   "article": "7",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

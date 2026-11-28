@@ -1,0 +1,27 @@
+{
+ "id": "JUR-4811",
+ "titre": "14 septembre 2020 Arrêté du 14 septembre 2020 approuvant le cahier des charges pour les micro-entreprises dédiées à la maintenance et à l'entretien des établissements scolaires.",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/4811.pdf",
+ "empreinte_original": "b10780ab56238930dc17b91f1d5fc264b3c31b9198c5fe57a4a32aa9b8b1cbee",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/4811/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier - Est approuvé, le cahier des\ncharges relatif à l’exercice de l’activité des micro\nentreprises créées dans le cadre du  programme de\nnouvelle génération de promoteurs dans le domaine de\nmaintenance, d’entretien et d’extension des\nétablissements d'enseignement relevant du ministère\nde l'éducation.",
+   "article": "1",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2 - Le présent arrêté  et le cahier de charge\nannexé  sont  publiés  au Journal officiel de la\nRépublique tunisienne.\nTunis, le 14 septembre 2020.\nLe ministre de l'équipement, de l’habitat\net de l’infrastructure\nKamel Doukh\nVu\nLe Chef du Gouvernement\nHichem Mechichi\n\n\nMINISTERE DE LA SANTE\n\nPar arrête du ministre de la santé du 1er\nseptembre 2020.\nIl est mis fin aux fonctions du docteur Abdelhamid\nBen Lefkhih Fraj, médecin principal de la santé\npublique, chef de circonscription sanitaire de Kalaa\nKobra du gouvernorat de Sousse à compter du 1er\nnovembre 2019.",
+   "article": "2",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

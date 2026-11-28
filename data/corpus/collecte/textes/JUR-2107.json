@@ -1,0 +1,63 @@
+{
+ "id": "JUR-2107",
+ "titre": "17 novembre 2015 Décret gouvernemental n° 2015-1774 du 10 novembre 2015, fixant les règles de passation, d'exécution et de contrôle des marchés liés à l'agence technique des télécommunications",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/2107.pdf",
+ "empreinte_original": "c1c5409f7b66536c5ef5567d91ccf2e4131595db55464c9cd70e1b7565307b25",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/2107/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier - Les marchés liés à la spécificité\ndes missions de l'agence technique des\ntélécommunications sont conclus soit après\nconsultation auprès des fournisseurs présélectionnés,\nsoit par voie de négociation directe avec un ou\nplusieurs prestataires choisis par l'administration.\nLes marchés liés à la spécificité des missions de\nl'agence technique des télécommunications sont fixés\ncomme suit :\n- acquisitions et mise en place des équipements et\nlogiciels assurant la sécurisation des systèmes\nnationaux de suivi du trafic des télécommunications,\n- acquisitions des équipements et logiciels\npermettant le développement des solutions techniques\ndans le domaine de la sécurisation du trafic des\ntélécommunications,\n- développement des compétences dans le domaine\ndes investigations techniques des crimes des systèmes\nd'information et de la communication.",
+   "article": "1",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2 - Est créé auprès de l'agence technique des\ntélécommunications une commission permanente\nd'ouverture et d'évaluation des offres, dont la\ncomposition est fixée par décision du directeur\ngénéral de l'agence. Elle est chargée notamment de :\n- l'ouverture et l'évaluation des offres,\n- la négociation en vue de conclure les marchés,\n- l'établissement des clauses contractuelles,\n- l'élaboration du rapport d'évaluation des offres,\n- la proposition d'octroi des marchés.",
+   "article": "2",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 3",
+   "texte": "Article 3\nArt. 3 - Est créé auprès du ministère chargé des\ntechnologies de la communication et de l'économie\nnumérique une commission spéciale présidée par le\nministre et composée comme suit :\n- le contrôleur des dépenses publics, représentant\nde la Présidence du gouvernement : membre,\n- un représentant du ministère des finances :\nmembre,\n- un représentant du ministère chargé des\ntechnologies de la communication et de l'économie\nnumérique : membre,\n- le directeur général de l'agence technique des\ntélécommunications : membre.\nLa commission spéciale se réunit sur\nconvocation de son président. Ces réunions ne sont\nvalables qu'en présence de la majorité de ses\nmembres dont parmi eux le représentant de la\nPrésidence du gouvernement.\nLes décisions de la commission sont prises à la\nmajorité des voix de ses membres et sont consignées\ndans un procès-verbal, signés par tous les membres\nprésents. En cas de partage des voix, celle du\nprésident est prépondérante.",
+   "article": "3",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 4",
+   "texte": "Article 4\nArt. 4 - La commission spéciale se réunit pour\nexaminer ce qui suit :\n- les rapports d'évaluation des offres,\n- les dossiers des marchés conclus par voie de\nnégociation directe,\n- les projets d'avenants aux marchés conclus,\n- les dossiers de règlement définitifs des marchés,\n- tous problèmes ou contentieux relatifs à la\npréparation, à la passation, à l'exécution ou au\nrèglement des marchés et avenants qui lui sont\nsoumis.\nLa commission spéciale émet obligatoirement un\navis sur les dossiers qui lui sont soumis.",
+   "article": "4",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 5",
+   "texte": "Article 5\nArt. 5 - Les marchés sont conclus par le ministre\nchargé des technologies de la communication et de\nl'économie numérique sur avis de la commission\nspéciale.",
+   "article": "5",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6\nArt. 6 - Le ministre des technologies de la\ncommunication et de l'économie numérique et le\nministre des finances sont chargés, chacun en ce qui le\nconcerne, de l'exécution du présent décret\ngouvernemental qui sera publié au Journal Officiel de\nla République Tunisienne.\nTunis, le 10 novembre 2015.",
+   "article": "6",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

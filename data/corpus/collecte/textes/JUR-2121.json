@@ -1,0 +1,45 @@
+{
+ "id": "JUR-2121",
+ "titre": "07 mars 2008 Décret n° 2008-562 - Fixation des modalités et conditions de passation des contrats de fournitures de biens et services avec les entreprises essaimées",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/2121.pdf",
+ "empreinte_original": "ba6933b4dab801ebbecbd96332231cd3a4608090fb68384f227ccfe7669f214b",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/2121/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier - L’entreprise publique ayant fait\nrecours à l’opération d’essaimage peut conclure directement\ndes contrats écrits pour la fourniture de biens et services\navec l’entreprise essaimée, et ce, dans la limite de 100 mille\ndinars toutes taxes comprises annuellement et pendant deux\nannées à partir de la date de création.\nLes biens et services précités doivent répondre aux besoins\neffectifs de l’entreprise publique sur les plans quantitatif et\nqualitatif et s’inscrire dans son programme annuel d’achat.\nLe prix des biens et services à acquérir auprès de\nl’entreprise essaimée ne doit pas dépasser le coût que\nsupportait l’entreprise publique auparavant sauf dans les cas\nexceptionnels qui doivent être justifiés et approuvés par\nl’entreprise publique.\nLes contrats écrits mentionnés au paragraphe premier du\nprésent article définissent minutieusement les obligations\ncontractuelles des deux parties.",
+   "article": "1",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2 - Les dispositions de l’article premier du présent\ndécret sont appliquées après autorisation du conseil\nd’administration ou du conseil de surveillance de l’entreprise\npublique de relever le montant ne nécessitant pas la passation\nd’un marché public pour la fourniture de biens et services dont\nla valeur est supérieure à 40 mille dinars toutes taxes\ncomprises dans le secteur de l’informatique et des technologies\nde la communication et 30 mille dinars toutes taxes comprises\npour la fourniture de biens et services dans les autres secteurs,\net ce conformément aux dispositions de l’article 3 du décret\nn° 2002-3158 du 17 décembre 2002, portant organisation des\nmarchés publics.",
+   "article": "2",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 3",
+   "texte": "Article 3\nArt. 3 - En cas de création de plus d’une entreprise par\nle biais de la technique d’essaimage, dans le même domaine\nd’activité et pendant la même période, l’entreprise publique\npeut annuellement organiser une concurrence entre les\nentreprises concernées dans la limite de 100.000 dinars\nannuellement toutes taxes comprises.",
+   "article": "3",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 4",
+   "texte": "Article 4\nArt. 4 - Le Premier ministre, les ministres et secrétaires\nd’Etat sont chargés, chacun en ce qui le concerne, de\nl’exécution du présent décret qui sera publié au Journal\nOfficiel de la République Tunisienne.\nTunis, le 4 mars 2008.",
+   "article": "4",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

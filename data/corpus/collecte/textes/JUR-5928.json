@@ -1,0 +1,441 @@
+{
+ "id": "JUR-5928",
+ "titre": "06 novembre 2018 Loi n° 2018-52 du 29 octobre 2018, relative au Registre national des entreprises",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/5928.pdf",
+ "empreinte_original": "35e9f26b3a34b873540fb66982da7e229a8eb0b28b360e32151963201d176723",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/5928/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier - Le Registre national des entreprises\nvise à renforcer la transparence des transactions\néconomiques et financières en collectant des\ninformations, des données et des documents relatifs aux\npersonnes physiques et morales et aux constructions\njuridiques actives dans le domaine économique ainsi\nqu'aux associations afin de les conserver et les mettre à\nla disposition du public et des structures de 1'Etat\nconcernées par ces informations.\n____________\n(1) Travaux préparatoires :\nDiscussion et adoption par l’Assemblée des représentants du\npeuple dans les séances du 27 juillet et 2 octobre 2018.\nLa base de données du Registre national des\nentreprises est gérée selon les règles de sécurité et de\nbonne gouvernance.",
+   "article": "1",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2 (suite 1)\nArt. 2 - Au sens de la présente loi, on entend par :\n- Registre national des entreprises : une base de\ndonnées publique pour collecter les données et les\ninformations relatives à une entreprise, et les mettre à\nla disposition du public et des institutions de 1'Etat qui\ny sont intéressées. Le registre reflète la situation\nfinancière et juridique de l'entreprise concernée, ci-\naprès désigné « le registre ».\n- Le registre de l'entreprise : un fichier dédié à\nchaque entreprise répertoriant toutes les données,\ninformations, modifications ultérieures et radiations,\net dans lequel sont inscrits tous les actes et documents\ndevant être déposés conformément aux dispositions de\nla présente loi.\n- Activité économique : tout exercice d'une activité\ncontinue ou répétée de production, de circulation, de\ntransformation, de spéculation, d'entremise, de courtage\nou de prestation d'activités ou de services au profit\nd'autrui, contre ou sans rémunération.\n- Entreprise : toute personne qui exerce une\nactivité industrielle, artisanale, commerciale ou toute\nautre activité professionnelle, libre ou indépendante\ncontre rémunération ou offrant des actes et services à\nbut lucratif ou non lucratif. Elle comprend les\npersonnes physiques et morales, les constructions\njuridiques et les associations.\n- Filiale : chaque entité économique appartenant\njuridiquement à l'entreprise, qui opère sous son\nautorité et qui est soumise à l'immatriculation si le\nsiège de l'entreprise est situé en dehors de la Tunisie et",
+   "article": "2",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2 (suite 2)\n\nà l'inscription si son siège est situé en Tunisie.\n- Personne morale : toute entité dotée d'un\npatrimoine autonome et indépendant de celui de ses\nmembres, associés ou actionnaires, et ce, même si la\npersonnalité morale ne lui a pas été attribuée en vertu\nde la législation en vigueur.\n- Construction juridique : fiducie ou trust et toute\nautre construction juridique similaire notamment toute\nopération par laquelle une personne transfère des\nbiens, des droits ou des sûretés présents ou futures à\nun ou plusieurs fiduciaires qui, les tenant séparés de\nleur patrimoine propre, les gèrent ou administrent au\nprofit d'un seul ou de plusieurs bénéficiaires.\n- Le bénéficiaire effectif : toute personne\nphysique qui, en dernier lieu possède ou exerce un\ncontrôle effectif ou une domination directe ou\nindirecte sur une personne morale ou une construction\njuridique ou sur les organes d'administration ou de\ngestion ou de direction, ainsi que toute personne\nphysique, au profit et pour le compte de laquelle sont\neffectuées les opérations par le biais d'une personne\nphysique ou morale ou une construction juridique.\nC’est également, toute personne physique ayant la\nqualité d'associé, d'actionnaire ou de membre d'une\npersonne morale ou d'une construction juridique dont\nla valeur de sa participation au capital ou le droit de\nvote lui permettent d’exercer une domination effective\nsur cette personne.\n- Dépôt : la soumission des copies légales des\ndocuments décrivant la situation de l'entreprise au\nCe",
+   "article": "2",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2 (suite 3)\nntre national du registre des entreprises. Ce dépôt\nest électronique ou papier.\n- Immatriculation : créer un fichier propre à\nl'entreprise et lui attribuer un identifiant qui lui est\nspécifique.\n- Inscription : l'insertion de données ou\nd'opérations ultérieures à l'opération\nd'immatriculation.\n- Suspension : l'arrêt temporaire du registre de\nl'entreprise. Il peut être administratif si le registre n'est\npas mis à jour ou volontaire à la demande de la\npersonne immatriculée, à la suite à l'arrêt temporaire\nou définitif de l'activité de l'entreprise.\n- Radiation : l'annulation définitive du registre de\nl'entreprise.\n- Mise à jour : tout processus visant à faire\ncorrespondre les données du registre avec la situation\njuridique ou financière de l'entreprise.\n- La raison sociale de la personne morale : le\ndénomination pris par une personne morale pour\ndéfinir son activité et correspond au prénom et nom de\nla personne physique.\n- Le nom commercial : le nom utilisé par\nl'entreprise dans l'exercice de son activité pour la\ndistinguer des autres entreprises. Ce nom est utilisé\npour signer les transactions et les documents.",
+   "article": "2",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 3",
+   "texte": "Article 3\nArt. 3 - Il est obligatoirement procédé, dans le\ncadre de l'interconnexion des bases de données\npubliques, l'échange électronique instantané des\ninformations, des données et des documents entre le\nRegistre national des entreprises et toutes les\ninstitutions publiques concernées, y compris :\n- l'administration fiscale,\n- la banque centrale de Tunisie,\n- la commission tunisienne des analyses\nfinancières.\n- la direction générale de la douane.\n- la caisse nationale de sécurité sociale.\n- l'instance tunisienne de l'investissement.\n- l'agence de promotion de l'industrie et de\nl'innovation,\n- les collectivités locales,\n- l'institut national de la statistique,\n- l'administration en charge des associations.\nLe Centre national du registre des entreprises\nconclut, dans ce cadre, tous les accords qu'il juge\nnécessaires avec les structures et les institutions\npubliques, en vertu desquels, seront déterminées les\ndonnées et les informations nécessaires qui doivent\nêtre échangées pour garantir la transparence et\nl'actualisation de sa base de données.\nChapitre II\nLe Centre national du registre des entreprises",
+   "article": "3",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 4",
+   "texte": "Article 4\nArt. 4 – Il est créé un établissement public à\ncaractère non administratif doté de la personnalité\nmorale et de l'autonomie administrative et financière,\ndénommé « Centre national du registre des\nentreprises » sous la tutelle de la Présidence du\ngouvernement, chargé de la tenue et de\nl'administration du registre national des entreprises. Il\nest désigné dans la présente loi par le terme « le\nCentre ».\nLe siège du Centre est à Tunis et il a, le cas\néchéant, des représentations régionales ou locales qui\nfournissent leurs prestations indépendamment de leur\ndivision territoriale.\nLe Centre est soumis aux règles législatives en\nvigueur, dans la mesure où il n’y est pas dérogé\npar les dispositions de la présente loi.",
+   "article": "4",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 5",
+   "texte": "Article 5\nArt. 5 - Les agents du Centre sont régis par la loi\nn° 85-78 du 5 août 1985, portant statut général des\nagents des offices, des établissements publics à\ncaractère industriel et commercial et des sociétés dont\nle capital est détenu directement et entièrement par\n1'Etat ou les collectivités locales.\nL'organisation administrative et financière du\nCentre ainsi que le statut particulier de ses agents est\nfixé par un décret gouvernemental.",
+   "article": "5",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6\nArt. 6 - Les ressources du Centre sont constituées :\n- d’une subvention du budget de l'État,\n- des redevances imposées par la législation en\nvigueur ainsi que des redevances au titre des services\nrendus par le Centre,\n- des ressources propres,\n- des dons.\nChapitre III\nLe Registre national des entreprises",
+   "article": "6",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 7",
+   "texte": "Article 7\nArt. 7 - Est obligatoirement inscrit au registre :\n1. Toute personne physique de nationalité\ntunisienne ou étrangère ayant la qualité de\ncommerçant au sens du code de commerce ou qui\nexerce une activité artisanale ou toute autre activité\nprofessionnelle.\n2- Les sociétés ayant leur siège en Tunisie et\njouissant de la personnalité morale.\n3- Les sociétés commerciales étrangères, les\nétablissements stables et les représentations qui ont un\nétablissement ou une filiale ou une succursale en Tunisie.\n4- Les sociétés non-résidentes implantées sur le\nterritoire tunisien.\n5- Les constructions juridiques si l’un de leur\ndirigeant ou fiduciaire est résident en Tunisie ou ayant\nsa résidence fiscale en Tunisie.\n6- Les entreprises publiques et les établissements\npublics à caractère non administratif.\n7- Les associations et les réseaux d'associations au\nsens de la législation régissant les associations.\n8- Les personnes morales que les lois ou les\nrèglements qui leur sont spécifiques imposent leur\nimmatriculation.",
+   "article": "7",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 8",
+   "texte": "Article 8\nArt. 8 - Le registre comprend les sous-registres\nsuivants :\n- un registre de commerce où sont immatriculés les\ncommerçants, les sociétés commerciales, les\nétablissements stables, les représentations qui ont une\nfiliale ou une succursale en Tunisie, les constructions\njuridiques, les entreprises publiques et les établissements\npublics à caractère non administratif et les personnes\nmorales que les lois ou les règlements qui leur sont\nspécifiques imposent leur immatriculation ainsi que les\nartisans conformément à la législation en vigueur\nrégissant l'organisation du secteur des métiers,\n- un registre professionnel où sont immatriculés les\nsociétés professionnelles et les professionnels installés\npour leur propre compte et exerçant une activité\nrétribuée,\n- un registre des associations et réseaux\nd'associations ou sont immatriculées les associations\nconstituées conformément à la législation en vigueur\net y sont déposés les actes, les documents et les\nregistres tenus par l'association,\n- un registre des bénéficiaires effectifs où sont\nrépertoriés les bénéficiaires effectifs conformément à\nun modèle établi à cet effet, dont les données sont\ndéterminées selon les dispositions de l'article 19 de la\nprésente loi.\nSont fixées par décret gouvernemental les\nmodalités et les critères de détermination du\nbénéficiaire effectif.",
+   "article": "8",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 9",
+   "texte": "Article 9\nArt. 9 - Le registre doit comprendre :\n1- Les données déterminant l'identité des\npropriétaires d'entreprises, des fiduciaires, des\nassociés, des actionnaires, des dirigeants des\npersonnes morales, des dirigeants des associations et\ndes commissaires au compte.\n2- Un dossier individuel constitué par la demande\nd'immatriculation complété, le cas échéant, par les\ninscriptions subséquentes.\n3- Un dossier annexe comportant tous les actes et\npièces dont le dépôt au registre est obligatoire, et ce,\npour les personnes physiques soumises en vertu de la\nlégislation en vigueur à l'obligation de tenir une\ncomptabilité, les personnes morales et les\nconstructions juridiques.\nLes informations et les documents insérés dans\nchaque registre sont collectés dans une centrale\ninformatique dédiée à cet effet. La version\nélectronique extraite du registre ayant la force\nprobante de la copie papier conformément à la\nlégislation en vigueur.",
+   "article": "9",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 10",
+   "texte": "Article 10\nArt. 10 - Le registre doit comprendre également :\nA- pour les personnes physiques qu'ils soient les\nassociés, les actionnaires, les bénéficiaires effectifs,\nles associés réels ou les membres des organes de\ndirection des associations :\n- le nom et le prénom,\n- la date et le lieu de naissance,\n- l'adresse,\n- le numéro, la date et le lieu de délivrance de la\ncarte d'identité,\n- la nationalité,\n- l'état matrimonial et le cas échéant le régime de\nmariage. En cas de choix du régime de la communauté\ndes biens entre époux, les données relatives au\nconjoint ne sont pas soumises à la publicité.\nB- pour les personnes morales :\n- la raison sociale et le nom commercial s'il en\nexiste,\n- la forme de la personne morale et le régime\njuridique auquel elle est soumise,\n- 1'adresse du siège sociale,\n- la durée de la société telle que fixée par les\nstatuts,\n- la date de clôture de l'exercice comptable, pour\nles personnes morales soumises à 1'obligation de\nrendre publics leurs comptes et bilans annuels.\nEt toutes les mentions relatives aux saisies,\nhypothèques, sûretés, crédits-bails, privilèges,\noppositions conservatoires autorisées et radiations\nainsi que toute modification ultérieure notamment le\nchangement du compte bancaire de l'entreprise et tous\nles actes et documents devant être déposés\nconformément aux dispositions de la présente loi.",
+   "article": "10",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 11",
+   "texte": "Article 11 (suite 1)\nArt. 11- Le registre doit mentionner\nobligatoirement :\na- Les jugements et arrêts rendus en matière de\nredressement judiciaire, notamment :\n- la décision de l'ouverture de la période\nd'observation,\n- la décision de confier la gérance totale ou\npartielle à l'administrateur judiciaire ou portant sur de\nl'obligation qui lui est faite de cosigner avec le\ndébiteur,\n- la décision d'interdire au dirigeant de l'entreprise\nou son propriétaire de procéder à des actes de cession\ndes actifs immobilisés et autres actifs enregistrés dans\nle bilan de l'entreprise sans l'autorisation du tribunal,\n- la décision fixant la date de cessation de\npaiement,\n- les jugements autorisant l’entreprise à poursuivre\nson activité ou qui prononcent sa cession aux tiers.\nb- Les jugements et arrêts rendus en matière de\nfaillite, notamment :\n- le jugement fixant la date de cessation de\npaiement ou le jugement de l'avancement de la date du\ndébut de la période suspecte,\n- les jugements de faillite,\n- les jugements qui prononcent la faillite\npersonnelle du débiteur ou d'autres pénalités,\n- les jugements de comblement du passif,\n- les jugements de clôture de la faillite.\nc- Les jugements et arrêts de liquidation des\nsociétés.\nd- Les jugements pénaux qui interdisent l'exercice\nde l'activité ou la fermeture du local pendant une\npériode déterminée et tous autres jugements ayant un\nimpact sur le statut juridique de 1'entreprise.\ne- Les décisions de fusion, de dissolution, de mise\nen demeure ou de suspension de l'activ",
+   "article": "11",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 11",
+   "texte": "Article 11 (suite 2)\nité des\nassociations et des réseaux d'associations.\nf- La décision de nomination du liquidateur\njudiciaire.\ng- La déclaration de biens meubles et immeubles.\nh- Les décisions de gèle conformément à la\nlégislation relative à la lutte contre le terrorisme et la\nprévention du blanchiment d'argent.\ni- Le défaut de dépôt des déclarations fiscales pour\nune durée douze mois de manière consécutive.",
+   "article": "11",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 12",
+   "texte": "Article 12\nArt. 12 - Le greffe du tribunal qui a rendu l'un des\njugements mentionnés à l'article 11 de la présente loi\ndoit, dans les trois jours suivants son prononcé, en\nadresser un extrait au Centre, au moyen d'une lettre\nrecommandée avec accusé de réception ou par tout\nautre moyen laissant une trace ou ayant la force d'un\ndocument écrit, afin de procéder obligatoirement à la\nmise à jour.",
+   "article": "12",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 13",
+   "texte": "Article 13\nArt. 13 - Sont mentionnés obligatoirement au\nregistre :\n- les jugements prononçant l'incapacité ou\nl'interdiction d'exercer des activités commerciales ou\nprofessionnelles, ou de gérer, d'administrer ou de\ndiriger une personne morale en vertu d'une décision\njudiciaire ou administrative,\n- les jugements de dissolution ou de nullité d'une\npersonne morale,\n- les jugements de réhabilitation, de relevé\nd'incapacité ou d'amnistie,\n- le décès de la personne physique immatriculée.\nLe Centre est obligatoirement notifié, dans le\npremier et le second cas, par le ministère public ou, le\ncas échéant, par l'autorité administrative et dans le\ntroisième et quatrième cas, la notification est faite par\ntoute personne justifiant d’un intérêt.\nChapitre IV\nLes procédures d'immatriculation et de mise à jour",
+   "article": "13",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 14",
+   "texte": "Article 14\nArt. 14 - L'immatriculation est obligatoire et\npersonnelle. Nul ne peut être immatriculé plus d'une\nfois à un même registre. Tout contrevenant s'expose\naux sanctions pénales et administratives prévues par la\nprésente loi.\nL'identifiant fiscal fourni par l’administration\nfiscale est considéré comme identifiant unique de\nl'entreprise tout au long de son existence.\nToute entreprise ne peut être immatriculée au\nRegistre national des entreprises qu'après avoir\nobtenue un identifiant fiscal.\nCet identifiant est utilisé obligatoirement entre les\ninstitutions de 1'Etat pour l'échange de données.\nL'immatriculation n'est pas recevable, si l'activité\nest interdite par la loi, ou si la demande\nd'immatriculation n'est pas accompagnée de la liste\ndes bénéficiaires effectifs.",
+   "article": "14",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 15",
+   "texte": "Article 15\nArt. 15 - Les redevances pour services rendus sont\nportées à la charge de leur demandeur. Leur montant\nest fixé par décret gouvernemental pris après avis du\nCentre, en tenant compte du coût réel du service.",
+   "article": "15",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 16",
+   "texte": "Article 16\nArt. 16 - L'immatriculation d'une personne\nphysique au registre du commerce emporte\nprésomption simple de la qualité de commerçant.\nToutefois, cette présomption n'est pas opposable\naux tiers s'ils apportent la preuve contraire. Ils ne\npeuvent pas se prévaloir de cette présomption s'il a été\nprouvé qu'ils savent que la personne immatriculée\nn'était pas commerçante.\nLa personne assujettie à l'immatriculation ne peut\nse prévaloir à l’égard des tiers de son défaut\nd'immatriculation.\nLe commerçant immatriculé qui cède son fonds de\ncommerce ou qui en concède l'exploitation notamment\nsous forme de location-gérance, ne peut opposer aux\ntiers la cessation de son activité, pour se soustraire aux\nactions en responsabilité dirigée contre lui concernant\nles obligations contractées par son successeur dans\nl'exploitation du fonds, qu'à partir du jour de\nl'inscription de la mention de cession ou de\ndélivrance, et ce, nonobstant les dispositions de\nl'article 234 du code de commerce.",
+   "article": "16",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 17",
+   "texte": "Article 17\nArt. 17 - Toute personne physique assujettie à\nl'immatriculation au sens de la présente loi et\npréalablement à l'exercice effectif de son activité doit\ndéposer auprès du Centre une demande\nd'immatriculation électronique ou papier.\nToute personne morale assujettie à\nl'immatriculation au sens de la présente loi doit\nprésenter une demande d'immatriculation électronique\nou papier dès l'accomplissement des formalités de sa\nconstitution, sous réserve des dispositions prévues au\ncode des sociétés commerciales concernant les\nsociétés commerciales.\nQuant aux autres personnes morales et constructions\njuridiques, elles doivent présenter leur demande\nd'immatriculation dans les quinze jours qui suivent\nl'ouverture du siège social ou de l'établissement réservé à\nl'activité ou la nomination du fiduciaire.",
+   "article": "17",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 18",
+   "texte": "Article 18\nArt. 18 - Le Centre ou la représentation régionale\nou locale statue sur la demande le jour de sa\nprésentation, et ce, par l’acceptation ou le refus.\nSi la demande concerne l'immatriculation d’une\nassociation, le Centre procède, immédiatement, à la\npublication de l'immatriculation sur son Bulletin\nofficiel à condition que ladite demande soit\naccompagnée des documents mentionnés à l'article 23\nde la présente loi.\nEn cas du dépôt physique du dossier auprès d’une\nreprésentation territorialement non compétente, elle le\ntransmet, en cas d'acceptation, à la représentation\nrégionale ou locale territorialement compétente et en\ninforme le demandeur par tout moyen laissant une\ntrace.\nEst considérée comme territorialement compétente,\ntoute représentation ayant dans sa circonscription :\n- le siège de l'entreprise s'il est distinct de son\nprincipal établissement commercial,\n- son principal établissement commercial,\n- son domicile, à défaut d'établissement\ncommercial.\nLe siège social de la société est réputé être le\ndomicile réel des associés en nom collectif et des\nassociés commandités.\n- le siège social pour les personnes morales,\n- le domicile du fiduciaire pour les constructions\njuridiques.",
+   "article": "18",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 19",
+   "texte": "Article 19\nArt. 19 - Le Centre établit un formulaire\nélectronique et papier pour les demandes des\ndifférents services rendus.\nCe formulaire comprend, outre les données\nrelatives à chaque opération, les données identifiant\nl'entreprise, les associés, les actionnaires, les\ndirigeants, les commissaires au compte, les fiduciaires\net les bénéficiaires effectifs avec précision ainsi\nqu'une déclaration sur l'honneur certifiant l'exactitude\nde ces données et l'absence de toute entrave légale à\nl'exercice de l'activité.",
+   "article": "19",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 20",
+   "texte": "Article 20\nArt. 20 - Sont déposés les actes et documents\nmentionnés à l'article 19 par voie électronique ou sous\nforme papier conformément à la législation en\nvigueur. Si ces actes et documents sont présentés sous\nforme papier, la représentation les transmet à la\nreprésentation territorialement compétente. Ces actes\net documents sont ajoutés au registre de l'entreprise.\nUn récépissé signé de la main ou un récépissé\nélectronique est délivré au déposant conformément à\nla législation en vigueur, indiquant :\n1. Pour la personne physique :\nLe nom, le prénom, l'adresse de l’établissement, la\nnature de l'activité, les pièces déposées, leur nature\nainsi que la date du dépôt.\n2. Pour la personne morale :\nLa dénomination sociale, le nom commercial,\nl'adresse du siège social et du siège de l'activité, la\nforme de la société, les pièces déposées, leur nature\nainsi que la date du dépôt.\n3. Pour les associations :\nLe nom de l'association, l'adresse de son siège, la\nnature de son activité, les pièces déposées, leur nature\net la date de dépôt.\n4. Pour les constructions juridiques :\nL'identité du fiduciaire, son adresse, les pièces\ndéposées, leur nature et la date de dépôt.",
+   "article": "20",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 21",
+   "texte": "Article 21\nArt. 21 - Toutes les demandes électroniques ou\npapier sont consignées au bureau d'ordre en\nmentionnant la date d'arrivée ou de dépôt, le type\nd'opération requise, les données déterminant l'identité\ndu déposant et sa qualité, les données déterminant\nl'identité du demandeur s'il s'agit d'une personne\nphysique, la raison sociale et le cas échéant, la\ndénomination sociale et le nom commercial, ou le\nnom de l'association si le demandeur est une personne\nmorale.\nLe demandeur est immédiatement informé de la\nsuite de sa demande par tout moyen ayant la force\nd'un document écrit. En cas de refus, l'administration\ndoit motiver sa décision.",
+   "article": "21",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 22",
+   "texte": "Article 22\nArt. 22 - La demande d'immatriculation d'une\npersonne physique doit être accompagnée des\ndocuments suivants :\n- une copie de la carte d'identité nationale ou du\npasseport ou de son équivalent pour les étrangers.\nIl est exigé pour les commerçants outre les\ndocuments précités :\n- le certificat de réservation de l'enseigne, s'il en\nexiste, ou le nom commercial,\n- le contrat d'acquisition de biens, si\nl'immatriculation est en vertu de l'acquisition d'un\nfonds de commerce par la voie d'achat, vente aux\nenchères, partage ou transfert sans compensation et\nl'inventaire de la succession si l'immatriculation est\nopérée suite à l'acquisition du fonds de commerce par\nsuccession.\nSi l'immatriculation est en vertu d'un acte de\nlocation-gérance d'un fonds de commerce, il faut\nindiquer le nom, le prénom, le domicile du loueur du\nfonds, les dates du début et du terme de la location-\ngérance, et l’existence, le cas échéant, d’une clause de\nreconduction tacite.\nLa demande est également accompagnée, le cas\néchéant, des documents suivants :\n- une copie de la licence de circulation pour les\ncommerçants ambulants,\n- une copie de l'attestation de la déclaration de\nl'investissement,\n- un certificat d'inscription délivré par des\norganismes professionnels pour les professionnels,\n- un certificat d'aptitude professionnelle\nconformément à la législation en vigueur pour les\nartisans.",
+   "article": "22",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 23",
+   "texte": "Article 23 (suite 1)\nArt. 23 - La demande d'immatriculation pour les\nsociétés est accompagnée des documents suivants :\n- l'acte constitutif,\n- le certificat de priorité sur la dénomination\nsociale ou le nom commercial,\n- l'acte de nomination des organes de gestion,\nd'administration et de contrôle,\n- la liste des bénéficiaires effectifs selon le\nformulaire établit à cet effet, conformément aux\ndispositions de l'article 19 de la présente loi.\nEn outre, pour les sociétés par actions, sont une\nliste des actionnaires et souscripteurs et l'état des\nversements reçus. Pour les sociétés anonymes faisant\nappel public à l'épargne, est annexée une copie du\nprocès-verbal de la délibération de l'assemblée\ngénérale constitutive.\nLa demande d'immatriculation de la construction\njuridique doit être accompagnée des documents\ndéterminant l'identité du fondateur, du fiduciaire, du\nbénéficiaire effectif, du document de cession et des\nactes de propriété des biens, des droits ou des sûretés\ntransférés.\nSi le fondateur ou le dirigeant ou le fiduciaire est\nune personne morale, la demande d'immatriculation\nest accompagnée des documents déterminant l'identité\ndes associés ou des actionnaires ou des membres et\nl'identité du bénéficiaire effectif.\nQuant aux personnes morales que les lois ou\nrèglements, qui leurs sont propres, imposent leur\nimmatriculation, les documents exigés sont fixés par\nles lois qui leurs sont propres.\nQuant aux associations, la demande est\naccompagnée d'une copie de la déclaration, du statut\ndéposés aup",
+   "article": "23",
+   "page": 7,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 23",
+   "texte": "Article 23 (suite 2)\nrès du secrétaire général du\ngouvernement, d'une copie de la carte d'identité\nnationale des personnes physiques tunisiennes\nfondatrices de l'association, d'une copie de la carte de\nséjour pour les étrangers, d'une copie du procès-verbal\ndressé par l’huissier de justice, conformément aux\ndispositions de la législation relative aux associations\net l'accusé de réception de la lettre adressé au\nSecrétaire général du gouvernement.\nIl est pris en compte les données et documents\nréceptionnés par le Centre par le biais de\nl'interconnexion des bases de données.\nSont fixés par décret gouvernemental les\nconditions et procédures du certificat de réservation de\nl'enseigne, la raison sociale et le nom commercial.",
+   "article": "23",
+   "page": 7,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 24",
+   "texte": "Article 24\nArt. 24 - Le Centre vérifie l'identité du demandeur\ndu service, son éligibilité ainsi que l'authenticité des\ndocuments présentés à l'appui de la demande\nd'immatriculation ou de mise à jour et leur conformité\naux dispositions législatives et réglementaires.",
+   "article": "24",
+   "page": 7,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 25",
+   "texte": "Article 25\nArt. 25 - Tous les actes, délibérations ou décisions\nde modification des documents déposés lors de la\nconstitution seront soumis au dépôt dans le mois qui\nsuit leur date.\nLe Centre vérifie, lors d'une demande de mise à\njour, que l'opération demandée n'est pas en\ncontradiction avec les données inscrites au registre, à\ndéfaut la demande est rejetée.",
+   "article": "25",
+   "page": 7,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 26",
+   "texte": "Article 26\nArt. 26 - Toute modification nécessitant la mise à\njour du registre doit faire l’objet d’une demande\nd’inscription dans un délai d'un mois à compter de la\ndate des modifications par la personne immatriculée\nou les personnes mentionnées à l'alinéa 5 de l'article\n27 de la présente loi en cas de décès.",
+   "article": "26",
+   "page": 7,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 27",
+   "texte": "Article 27\nArt. 27 - Les conditions requises à l'article 26 de la\nprésente loi comprennent :\n1- Les jugements définitifs plaçant un majeur sous\ntutelle ou sous curatelle, et ceux donnant mainlevée de\nla tutelle ou de la curatelle ou rapportant ces mesures.\nL'obligation de déclaration dans ces cas incombe\nau tuteur ou au curateur.\n2- La désignation et la cessation de fonctions du\nfondé de pouvoirs.\n3- La cessation partielle de l'activité ou sa\nsuspension.\n4- La cessation totale de l'activité, avec la\npossibilité de déclarer le maintien provisoire de\nl'immatriculation pour une durée maximale d'un an.\n5- Le décès de l'immatriculé, avec possibilité de\ndéclarer le maintien provisoire de l'immatriculation\npour une durée maximale d'un an, et si l'activité se\npoursuit, mention est faite des conditions\nd'exploitation, noms, prénoms, domiciles personnels\net qualité des héritiers, date et lieu de naissance,\nnationalité et la qualité des personnes assurant\nl'exploitation. Dans ce cas, l’obligation de déclaration\nincombe aux personnes poursuivant l'exploitation.\n6- Le renouvellement du maintien provisoire\nd'immatriculation pour une durée supplémentaire\nmaximale d'un an, et ce, dans les deux cas prévus par\nles alinéas 4 et 5 du présent article.",
+   "article": "27",
+   "page": 7,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 28",
+   "texte": "Article 28\nArt. 28 - La mention de la suspension et de la\ncessation n'empêche pas les tiers de demander\nl'inscription de toute opération au registre.",
+   "article": "28",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 29",
+   "texte": "Article 29\nArt. 29 - Les sociétés à responsabilité limitée\ndoivent déposer :\n1- Une copie du procès-verbal des délibérations de\nl'assemblée des associés, en cas d'augmentation ou de\nréduction du capital.\n2- Le rapport des commissaires aux apports en\nnature, en cas d'augmentation du capital par apports\nen nature. Ce rapport doit être déposé au registre au\nmoins huit jours avant la date de l'assemblée des\nassociés appelée à décider de l'augmentation du\ncapital.",
+   "article": "29",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 30",
+   "texte": "Article 30\nArt. 30 - Les sociétés par actions doivent déposer :\n1- Une copie du procès-verbal de l'assemblée\ngénérale des actionnaires ayant décidé ou autorisé\nl'augmentation ou la réduction du capital.\n2- Une copie de la décision du conseil\nd'administration, du directoire selon le cas, de réaliser\nune augmentation ou une réduction du capital\nautorisée par l'assemblée générale des actionnaires.\n3- Une copie du rapport des commissaires aux\napports en nature, en cas d'augmentation de capital par\napports en nature. Ce rapport doit être déposé au\nmoins huit jours avant la date de l'assemblée des\nactionnaires appelée à décider de 1'augmentation du\ncapital.\n4- Une copie du rapport spécial des commissaires\nau compte.",
+   "article": "30",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 31",
+   "texte": "Article 31\nArt. 31 - Les sociétés faisant appel public à\nl'épargne au sens du code des sociétés commerciales\ndoivent déposer une copie du procès-verbal de\nl'assemblée générale des actionnaires ayant autorisé\nl'émission de valeurs mobilières.",
+   "article": "31",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 32",
+   "texte": "Article 32\nArt. 32 - Les personnes physiques soumises\nobligatoirement à la tenue d'une comptabilité\nconformément à la législation en vigueur, les\npersonnes morales, les constructions juridiques et les\nassociations doivent déposer, au registre au plus tard\ndans le septième mois suivant la clôture de l'exercice\ncomptable, leurs états financiers qui doivent être\nétablis conformément aux lois et règlements en\nvigueur et les rapports des commissaires au compte.\nLa société-mère, mentionnée à l'article 461 du code\ndes sociétés commerciales est tenue de déposer au\nregistre du commerce les documents visés à l'article\n472 dudit code dans un délai d'un mois à compter de\nla date de l'approbation.\nOutre les documents susmentionnés aux articles\n29, 30 et 31, les sociétés doivent déposer au registre,\nles états financiers et une liste mise à jour des\nactionnaires à la date de l’assemblée générale ou des\nassociés indiquant leurs identités et actions.\nLes associations doivent déposer une liste mise à\njour des dirigeants.",
+   "article": "32",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 33",
+   "texte": "Article 33\nArt. 33 - Toute société étrangère qui ouvre en\nTunisie un établissement ou une succursale est tenue\nde déposer au registre, au plus tard en même temps\nque la demande d'immatriculation, une copie de ses\nstatuts en langue arabe et une liste des bénéficiaires\neffectifs conformément aux dispositions de la présente\nloi et tous les actes modifiant les statuts après le dépôt.",
+   "article": "33",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 34",
+   "texte": "Article 34 (suite 1)\nArt. 34 - En cas de transfert de son siège, la société\nqu'elle soit tunisienne, étrangère ou multinationale,\ndoit déposer selon les conditions et délais prévus par\nl'article 25 de la présente loi :\n1- un exemplaire de la décision de transfert.\n2- une copie des statuts mis à jour.\n3- une liste mise à jour des dirigeants.\n4- une liste mise à jour des bénéficiaires effectifs.\nToute entreprise immatriculée au registre ayant\ncréé un établissement secondaire ou ayant transféré le\nsiège de son activité est tenue de soumettre une\ndemande à cet effet, annexée des pièces et documents\nqui l'attestent. Toutefois, cette obligation ne s'étend\npas aux personnes morales mentionnées aux alinéas 6\net 7 de l'article 7 de la présente loi en cas de création\nd'un établissement secondaire.\nArt. 36 - L'assujetti à l'immatriculation ne peut pas\nopposer aux tiers, les actes, les contrats, ou les\ndocuments à inscrire au registre qu'à partir de la date\nde cette inscription, même si elle a fait objet d'une\nautre publicité juridique.\nToutefois, le défaut d’insertion au registre\nn'empêche pas les tiers de se prévaloir desdits actes,\ncontrats et documents à l’égard de l'assujetti à\nl'immatriculation.\nArt. 37 - A l'exception du cas prévu à l'alinéa 4 de\nl'article 27, toute personne immatriculée doit, dans un\ndélai maximum d'un mois à compter de la cessation\ndéfinitive de son activité, présenter une demande de\nradiation accompagnée de la preuve de la\nrégularisation de la situation envers l'administration\nfisc",
+   "article": "34",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 34",
+   "texte": "Article 34 (suite 2)\nale avec mention de la date de la cessation.\nLe dernier fiduciaire de la construction juridique\ndoit demander sa radiation dans un délai maximum\nd'un mois à compter de la date de la perte de sa\nqualité.\nEn cas de décès du commerçant, la demande doit\nêtre faite par les héritiers, à l'exception du cas prévu à\nl'alinéa 5 de l'article 27 de la présente loi.\nEn cas de dissolution de la personne morale, le\nliquidateur doit soumettre une demande de radiation\ndans un délai maximal d'un mois à compter de la date\nde la publicité de la clôture de la liquidation.\nArt. 38 - Est obligatoirement radié :\n1- Toute personne physique immatriculée frappée\nd'une interdiction définitive d'exercer ses activités en\nvertu d'une décision judiciaire passée en force de\nchose jugée ou d'une décision administrative\nexécutoire.\n2- Celui qui est décédé depuis plus d'un an, sauf\ndéclaration faite dans les conditions prévues aux\nalinéas 4 et 5 de l'article 27 de la présente loi.\nDans ces deux cas, la radiation doit être opérée\ndans un délai d'un an à compter de la date de la\ndemande de maintien de l'immatriculation ou de son\nrenouvellement. Dans ce cas, l'exploitant doit être\nnotifié de la décision de radiation et appelé à\ns’immatriculer.\nArt. 39 - Est obligatoirement radié tout\ncommerçant ou société :\n1- Par la clôture des procédures de règlement\njudiciaire lorsque l'entreprise est dans l'incapacité de\npoursuivre son activité.\n2- Par la clôture des procédures de faillite ou la\nliquidation pour insuffisance d",
+   "article": "34",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 34",
+   "texte": "Article 34 (suite 3)\n'actifs ou pour défaut\nd'intérêt des créanciers.\nArt. 40 - Si la personne morale est objet de\ndissolution, le Centre doit mettre en demeure le\nliquidateur de respecter les exigences de dissolution\ns'il n'a pas mis à jour le registre au cours des trois\nannées suivant la date à laquelle il est fait mention de\nla cessation d'activité.\nLa mise en demeure est assortie d'une indication\ninformant le destinataire qu'à défaut de réponse dans\nun délai de trois mois, il sera radié.\nToutefois, il est loisible au liquidateur de demander\nla prorogation du maintien de l'immatriculation par\nvoie d'inscription modificative pour les besoins de la\nliquidation. Cette prorogation est valable un an sauf\nrenouvellement d'année en année.\nArt. 41 - S'il parvient à la connaissance du Centre\nla cessation définitive de l’activité d'une entreprise, il\ndoit immédiatement aviser l’intéressé, par tout moyen\nlaissant une trace.\nS'il est établi que le destinataire n'exerce plus son\nactivité ou n'a pas fait sa déclaration fiscale pour deux\nannées consécutives, le Centre procède à l’insertion au\nregistre d’une déclaration de cessation de l’activité ou\nde défaut de déclaration fiscale. Dans ce cas, le\ndestinataire est définitivement radié après l’expiration\nd’un délai d’un an à compter de la date de cette\ninsertion.\nLe Centre est tenu d'informer le ministère public\ndans le ressort duquel est situé le siège de l'entreprise,\nde la radiation. Dans ce cas, le ministère public peut\ndemander la dissolution de la perso",
+   "article": "34",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 34",
+   "texte": "Article 34 (suite 4)\nnne morale.\nArt. 42 - Toute personne immatriculée ayant cessé\ndéfinitivement son activité, doit déposer au Centre,\ncontre récépissé, tous ses documents y compris les\nlivres, registres, actes, contrats et documents\ncomptables et fiscaux, dans un délai d'un mois à\ncompter de la date de cessation définitive.\nLe Centre conserve ces documents pour une durée\nde dix ans à compter de la date de leur dépôt. La\nconservation électronique n'est soumise à aucun délai.\nChapitre V\nProcédures judiciaires\nArt. 43 - Toutes les décisions rendues par le Centre\nsont susceptibles de recours devant le juge des\nregistres territorialement compétent selon le lieu de\nrésidence du requérant.\nArt. 44 - Le recours contre les décisions du Centre\nest ouvert à toute personne justifiant d’un intérêt dans\nun délai de sept jours à compter de leur date. Les\nrecours sont examinés conformément aux procédures\ndes ordonnances sur requêtes.\nLe greffier du tribunal notifie le Centre du sort du\nrecours dans les trois jours qui suivent le prononcé de\nla décision rendue par le juge des registres.\nArt. 45 - L'appel des décisions rendues par le juge\ndes registres est porté devant le Tribunal de première\ninstance compétent dans un délai de sept jours à\ncompter de la date de son prononcé.\nL'appelant est tenu d'informer le Centre du recours\nen appel au plus tard le jour qui suit ledit recours.\nLe tribunal doit statuer sur le recours selon la\nprocédure de référé.\nLe greffier du Tribunal ayant statué sur le recours\nadresse dans",
+   "article": "34",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 34",
+   "texte": "Article 34 (suite 5)\n un délai de trois jours à compter de la\ndate du prononcé du jugement, une copie de ce dernier\nà l'administration intéressée pour exécution.\nChapitre VI\nPublicité\nArt. 46 - Le Centre publie sur son site web officiel\nun Bulletin officiel dédié à la publication de toutes les\nopérations relatives à l'entreprise en vue d'informer les\ntiers de sa situation juridique.\nArt. 47 - Nonobstant tout texte juridique contraire,\nla publicité dans le Bulletin officiel du Centre tient\nlieu de publicité au Journal officiel pour les opérations\nque la présente loi impose la publicité soit pour leur\nvalidité soit pour s’en prévaloir auprès des tiers.\nArt. 48 - La publicité doit contenir les informations\nrelatives à l'entreprise et les opérations devant être\nimmatriculées conformément aux dispositions de la\nprésente loi notamment la constitution, la mise à jour,\nla liquidation, la dissolution, la radiation et les\ndocuments que la loi impose leur publicité.\nLe Centre procède à la publicité de l'opération\nobjet de l'inscription qui sera à la disposition du public\naprès l’expiration de 24 heures à compter de l’heure\nde l'acceptation de la demande.\nArt. 49 - Le centre met à la disposition du public\ntoutes les données et tous les documents portés au\nregistre, hormis ce qui est en contradiction avec les\nlois en vigueur.\nLe Centre délivre notamment :\n- une copie intégrale des inscriptions portées au\nregistre,\n- une simple copie ou une copie conforme à\nl'original de tout document déposé,\n- un extrait du r",
+   "article": "34",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 34",
+   "texte": "Article 34 (suite 6)\negistre,\n- un certificat de non-immatriculation,\n- un certificat de la réservation de la raison sociale\nou du nom commercial ou de l'enseigne,\n- un certificat d’inscription ou de non-inscription\nd'hypothèque.\nArt. 50 - Toute personne immatriculée doit\nindiquer, dans ses factures, bons de commandes,\nbordereaux de prix, produits ou services, documents\npublicitaires ainsi que toutes correspondances,\nrécépissés concernant son activité, le numéro de son\nimmatriculation au registre. Le locataire-gérant du\nfonds de commerce doit, en outre, préciser sa qualité\nde locataire.\nSi une société est en état de liquidation, les\ndocuments commerciaux doivent préciser qu'elle est\nen liquidation ; et pour les sociétés étrangères leur\ndénomination, leur forme juridique, l'adresse de leur\nsiège social à l'étranger doivent y figurer, et le cas\néchéant le numéro d'immatriculation au registre de\ncommerce au lieu où elles sont immatriculées.\nChapitre VII\nPénalités de retard et sanctions\nArt. 51 - Toute immatriculation, modification,\nradiation, insertion de données, ou dépôt de\ndocuments, y compris les états financiers après les\ndélais légaux entraînent le paiement, au Centre, de\npénalités de retard fixées à la moitié du montant de la\nredevance due au titre de l’opération concernée pour\nchaque mois de retard ou une partie de celui-ci.\nArt. 52 - Si le Centre a constaté que la personne\nconcernée a omis d’accomplir les opérations citées à\nl'alinéa premier de l'article 42 et l'article 51, il dresse\nun pro",
+   "article": "34",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 34",
+   "texte": "Article 34 (suite 7)\ncès-verbal de constat à cet effet et en notifie la\npersonne concernée par tout moyen laissant une trace\net l'appelle à les compléter dans un délai maximum de\nquinze jours à compter de la date de la notification.\nSi la personne concernée ne se conforme pas, le\nCentre suspend le registre de l'entreprise et transmet le\nprocès-verbal de constat et la notification au ministère\npublic.\nArt. 53 - Est puni d'une amende de mille dinars à\ncinq mille dinars toute personne qui a omis\nd’accomplir l'une des opérations mentionnées à\nl'alinéa premier de l'article 42 et l'article 51. Dans tous\nles cas, le tribunal ordonne la partie succombant\nd'accomplir la procédure demandée.\nEn cas de récidive, l'amende est portée au double.\nToutefois, si la récidive se rapporte à la non-\nimmatriculation, le manquant à l'immatriculation, est\ncondamné à une peine d'emprisonnement d'une année\net d'une amende de dix mille dinars.\nArt. 54 - Est puni d'une amende de mille à cinq\nmille dinars toute personne immatriculée ayant,\ndélibérément, présenté des données incomplètes en\nvue d'immatriculation, modification, radiation ou de\ncomplétude de données manquantes au registre.\nL'amende est portée au double pour la personne\nmorale et la construction juridique.\nArt. 55 - Est punie d'une peine d'emprisonnement\nde cinq ans et d'une amende de cinquante mille dinars\ntoute personne ayant, délibérément, présenté de\nfausses déclarations ou des déclarations contraires à la\nréalité ou qui a intentionnellement enfreint les\ndispo",
+   "article": "34",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 34",
+   "texte": "Article 34 (suite 8)\nsitions de l'article 10 de la présente loi aux fins\nd'immatriculation, de modification, de radiation, ou de\ncomplétude de données incomplètes.\nArt. 56 - Les poursuites, les procès, ou l'exécution\ndes peines prévues aux articles 52, 53 et 54 sont\nsuspendues si la personne concernée accomplit\nl'opération requise conformément aux conditions et\nprocédures prévues par la présente loi.\nArt. 57 - Est puni d'emprisonnement de quinze ans\net d'une amende de cent mille dinars :\nPremièrement : quiconque qui falsifie ou contrefait\nou altère des documents ou des attestations délivrés\npar le Centre ou détient ou fait usage des documents\nou des attestations falsifiés ou altérés, comme indiqué.\nDeuxièmement : quiconque qui contrefait des\ndocuments écrits soumis pour immatriculation, mise à\njour, radiation, complétude des données manquantes,\nsoit par imitation ou altération d'écriture ou signature\nou ajout ou suppression ou substitution d'une personne\npar une autre ou par imitation d'accords ou de\njugements ou de quitus ou par insertion d'accords ou\nde jugements ou de quitus dans ces documents écrits\naprès leur rédaction ou par ajout ou altération de\nconditions et de faits compris dans ces documents.\nDans tous les cas, le tribunal ordonnera la radiation\nde toutes les inscriptions obligatoires résultant\nd'informations, de données ou de documents qui se\nrévèlent inexactes ou falsifiés. De même, le tribunal\npeut ordonner la fermeture de l'établissement et la\nprivation de la personne concernée d'e",
+   "article": "34",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 34",
+   "texte": "Article 34 (suite 9)\nxercer ses\nactivités pour une période qu’il détermine.\nArt. 58 - Est puni d'une amende de deux cent\ncinquante dinars à dix mille dinars toute personne qui\ncontrevient aux dispositions de l'article 50 de la\nprésente loi ou a inscrit sur ses titres ou documents\nrelatifs à son commerce un faux numéro\nd'immatriculation.\nL'amende est portée au double pour la personne\nmorale.\nArt. 59 - Les infractions aux dispositions de la\nprésente loi sont constatées par :\n- le directeur du Centre national des registres des\nentreprises ou son représentant,\n- les officiers de police judiciaire visés aux\nnuméros 1 à 4 de l'article 10 du code de procédure\npénale,\n- les agents du ministère chargé des finances, du\nministère chargé du commerce et de toutes les\nadministrations publiques habilitées.\nLes procès-verbaux doivent, sous peine de nullité,\nmentionner ce qui suit :\n- la date et le lieu du procès-verbal,\n- la nature de l'infraction commise,\n- le nom, prénom et la profession du contrevenant\ns'il s'agit d'une personne physique, ou la raison sociale\nou le nom commercial et l'adresse du siège social si le\ncontrevenant est une personne morale,\n- la signature du contrevenant lorsqu'il s'agit d'une\npersonne physique ou du représentant légal de la\npersonne morale ou le fiduciaire d'une construction\njuridique s’il a assisté à l'établissement du procès-\nverbal ; ou la mention, selon le cas, de son absence, ou\nde son refus ou de son incapacité de signer ainsi que le\nmotif de ce refus ou de cette incapacité,",
+   "article": "34",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 34",
+   "texte": "Article 34 (suite 10)\n\n- le cachet du service ou l'administration dont\nrelèvent les agents ayant constaté l'infraction et leurs\nprénoms, noms et signatures.\nChapitre VIII\nDispositions transitoires\nArt. 60 - La présente loi entre en vigueur dans un\ndélai de trois mois à compter de sa publication au\nde cette période, sont édictés, les décrets et les décrets\nd'application relatifs à la mise en place du « Centre\nnational du registre des entreprises ».\nLes tribunaux et l'institut national de normalisation\net de la propriété industrielle continuent à appliquer\nles dispositions de la loi n° 95-44 du 2 mai 1995 telle\nque modifiée et complétée par la loi n° 2010-15 du 14\navril 2010 jusqu'à l'entrée en vigueur de la présente loi\net ses textes d'application.\nArt. 61 - Le ministère de la justice, les tribunaux de\npremière instance et l'Institut national de\nnormalisation et de la propriété industrielle transfèrent\ntous les dossiers, les registres, l'archive, les systèmes\nd’information et les bases de données au Centre\nnational du registre des entreprises dès sa mise en\nplace.\nL'Institut national de normalisation et de la\npropriété industrielle transfère tous les fonds à sa\ndisposition, alloués en vertu de la tenue du registre\ncommercial central, et ce, en application du décret\ngouvernemental n° 2015-964 du 3 août 2015, relatif\naux droits d'immatriculation au registre du commerce\nau Centre national du registre des entreprises dès sa\nmise en place.\nArt. 62 - Le Centre procède au changement du\nnuméro d'immatricul",
+   "article": "34",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 34",
+   "texte": "Article 34 (suite 11)\nation des personnes\nimmatriculées conformément aux dispositions de la\nloi n° 95-44 du 2 mai 1995 dans un délai de trois mois\nà compter de la date de l'exercice de ses fonctions.\nArt. 63 - Les personnes immatriculées conformément\naux dispositions de la loi n° 95-44 du 2 mai 1995 telle\nque modifiée et complétée par la loi n° 2010-15 du 14\navril 2010 sont tenues de mettre à jour leurs informations\net leurs données conformément aux conditions et\nprocédures prévues par la présente loi dans un délai de\nsix mois à compter de la mise en place du Centre\nnational du registre des entreprises et l'exercice de ses\nfonctions. A défaut, les dispositions du chapitre VII de la\nprésente loi leur seront applicables.\nArt. 64 - Sont abrogés toutes les lois contraires à la\nprésente loi, notamment la loi n° 95-44 du 2 mai 1995\nrelative au registre du commerce, telle que modifiée et\ncomplétée par la loi n° 2010-15 du 14 avril 2010.\nLa présente loi sera publiée au Journal officiel de la\nRépublique tunisienne et exécutée comme loi de l'Etat.\nTunis, le 29 octobre 2018.",
+   "article": "34",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

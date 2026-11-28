@@ -1,0 +1,27 @@
+{
+ "id": "JUR-5925",
+ "titre": "22 mai 2020 Décret-loi du Chef du Gouvernement n° 2020-20 du 21 mai 2020, relatif à la fixation de dispositions dérogatoires relatives à l’exécution des marchés publics.",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/5925.pdf",
+ "empreinte_original": "f1d94ca480dfb3171a0d43508a98ececf7fda706176300ce733e0ccc05ae5f3e",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/5925/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier - Sont abandonnées les pénalités de retard non encore payées et appliquées sur les marchés\npublics en cours d’exécution et liés directement ou indirectement à la propagation du Coronavirus « Covid-19 », et\nce, au titre des retards enregistrés durant la période du 23 mars 2020 jusqu’au 31 décembre 2020.",
+   "article": "1",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2 - Les garanties financières ou les cautions qui les remplacent deviennent caduques, sur simple\nprésentation par le titulaire du marché à l’établissement bancaire du procès-verbal de réception définitive ou\nprovisoire selon le cas, et à condition que l’établissement bancaire ne reçoive de notification écrite de l’acheteur\npublic indiquant que le titulaire du marché n’a pas honoré ses engagements contractuels.\ncompter de la date de sa publication.\nTunis, le 21 mai 2020.",
+   "article": "2",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

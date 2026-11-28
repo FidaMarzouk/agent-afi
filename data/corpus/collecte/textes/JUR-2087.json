@@ -1,0 +1,27 @@
+{
+ "id": "JUR-2087",
+ "titre": "27 juin 2008 Décret n°2008-2398 - La régie nationale des tabacs et des allumettes et de la manufacture des tabacs du Kairouan",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/2087.pdf",
+ "empreinte_original": "802db2dcf8084d4b6abb1078c3d1a6499235fec882df806dc191351faea435db",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/2087/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier – Sont ajoutés un deuxième paragraphe\net un troisième paragraphe à l’article premier du décret n°\n2000-1934 du 29 août 2000, fixant les procédures spéciales\nd’achats des tabacs bruts importés pour la fabrication des\ncigarettes pour le compte de la régie nationale des tabacs et\ndes allumettes et de la manufacture des tabacs de Kairouan\ncomme suite :\nArticle premier - (paragraphe 2 nouveau et paragraphe 3\nnouveau).\nNe sont pas régis par ces dispositions, les marchés dont\nle montant atteint le seuil de compétence de la commission\nsupérieure des marchés.\nLa régie nationale des tabacs et des allumettes et la\nmanufacture des tabacs de Kairouan soumettent les projets\ndes cahiers des charges et les dossiers relatifs à ces marchés\nà l’avis préalable de ladite commission.",
+   "article": "1",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2 - Le ministre des finances est chargé de\nl’exécution du présent décret qui sera publié au Journal\nOfficiel de la République Tunisienne.\nTunis, le 23 juin 2008.",
+   "article": "2",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

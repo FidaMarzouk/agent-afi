@@ -1,0 +1,216 @@
+{
+ "id": "JUR-2144",
+ "titre": "31 mai 2011 Décret n° 2011-623 - Réglementation des marchés publics",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/2144.pdf",
+ "empreinte_original": "2fbb0b1fd1c5d315fe8489852cdafa8e86e8d2d3b5be537d952adad13ee32b71",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/2144/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier - L'acheteur public peut ne pas\nsoumettre à l'avis préalable de la commission des\nmarchés compétente, les marchés dont la valeur toutes\ntaxes comprises ne dépasse pas les montants prévus\npar le présent article, toutefois il doit les soumettre au\ncontrôle d'une commission d'achat créée auprès de lui\npar sa décision :\n- deux cent mille dinars (200.000) dinars pour les\ntravaux,\n- cent mille dinars (100.000) dinars pour les études\net la fourniture de biens ou de services dans le secteur\nde l'informatique et des technologies de la\ncommunication,\n- cent mille dinars (100.000) dinars pour la\nfourniture de biens ou de services dans les autres\nsecteurs,\n- cinquante mille dinars (50.000) dinars pour les\nétudes dans les autres secteurs.",
+   "article": "1",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2 - Les candidats, du seul fait de la\nprésentation de leurs soumissions, sont liés par leurs\noffres pendant une période de soixante (60) jours à\ncompter du jour suivant la date limite fixée pour la\nréception des offres sauf si les cahiers des charges\nprévoient un autre délai qui ne peut être dans tous les\ncas supérieur à cent vingt (120) jours.\nDu seul fait de la présentation de ces soumissions,\nles candidats sont censés avoir recueilli, par leurs\npropres soins et sous leurs entières responsabilités,\ntout renseignement jugé par eux nécessaire à la\npréparation de leurs offres et à la parfaite exécution de\nleurs obligations.",
+   "article": "2",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 3",
+   "texte": "Article 3\nArt. 3 - Les marchés publics sont passés, après\nmise en concurrence, par voie d'appel d'offres.\nToutefois, il peut être passé à titre exceptionnel, des\nmarchés publics soit par voie de consultation élargie\nsoit par voie de marché négocié sans requérir une\nautorisation préalable par décret ou arrêté.\nCes exceptions auxquelles le recours doit être\njustifié et découlant de la nature spécifique de certains\nmarchés ne préjudicient à l'obligation de respecter les\nrègles de la transparence et de l'égalité.",
+   "article": "3",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 4",
+   "texte": "Article 4\nArt. 4 - Les clauses fixées par les cahiers des\ncharges ne doivent aucunement favoriser certains\ncandidats, aboutir à restreindre la concurrence ni se\nréférer à des marques commerciales ou à des\nproducteurs déterminés.\nTout candidat éventuel ayant considéré les clauses\nfixées dans les cahiers des charges contraires aux\nprescriptions de l'alinéa premier de cet article peut,\ndans un délai de dix (10) jours, présenter au comité de\nsuivi et d'enquête, prévu à l'article 152 du décret n°\n2002-3158 du 17 décembre 2002, portant\nréglementation des marchés publics, un rapport\ndétaillé et circonstancié, appuyé des justificatifs\nnécessaires, et précisant les irrégularités ou reproches.\nLes requêtes au sujet des cahiers des charges sont\nprésentées dans un délai maximum de dix (10) jours\ndans le cas où le délai fixé pour la réception des offres\nest égal ou supérieur à vingt (20) jours et dans un délai\nmaximum de cinq (5) jours dans le cas où le délai fixé\npour la réception des offres est égal à dix (10) jours.",
+   "article": "4",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 5",
+   "texte": "Article 5\nArt. 5 - L'avis d'appel à la concurrence est publié\nvingt (20) jours au moins avant la date limite fixée\npour la réception des offres par voie de presse et dans\nle site web des marchés publics relevant de\nl'observatoire national des marchés publics. Ce délai\npeut être ramené à dix (10) jours en cas d'urgence\ndûment justifiée.\nL'avis d'appel à la concurrence doit indiquer la\ndate, l'horaire précis et le lieu d'ouverture des\nenveloppes si la séance d'ouverture des offres est\npublique.\nLes séances d'ouverture des plis doivent\nobligatoirement avoir lieu dans un délai maximum de\ncinq (5) jours ouvrables à compter de la date limite de\nréception des offres.",
+   "article": "5",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6\nArt. 6 - Les petites et moyennes entreprises telles\nque définies par la réglementation des marchés publics\net notamment le décret n° 2002-3158 du 17 décembre\n2002, portant réglementation des marchés publics tel\nque modifié et complété par les textes subséquents,\nsont dispensées lors de la participation aux marchés\npublics, de la présentation du cautionnement\nprovisoire.",
+   "article": "6",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 7",
+   "texte": "Article 7\nArt. 7 - L'acheteur public réserve annuellement aux\npetites entreprises un pourcentage dans la limite de\n20% de la valeur prévisionnelle des marchés de\ntravaux, de fourniture de biens et de services et\nd'études, tel qu'indiqué à l'alinéa 2 du présent article.\nEst considérée petite entreprise au sens du présent décret l'entreprise en activité et l'entreprise récemment\nconstituée, conformément aux conditions précisées dans le tableau suivant qui détermine le plafond des montants\nprévisionnels des marchés qui lui sont réservés :\n\nObjet du marché\nMontant prévisionnel\nmaximum du marché\ntoutes taxes\ncomprises\nChiffre d'affaires annuel\nmaximum pour l'entreprise\nen activité\nVolume de l'investissement\nmaximum pour l'entreprise\nrécemment constituée\nTravaux de génie civil ou routes  500 mille dinars 1 million de dinars 500 mille dinars\nTravaux techniques relatifs aux\nfluides ou à l'électricité ou à la\nsécurité incendie ou travaux\nsimilaires\n200 mille dinars 400 mille dinars 200 mille dinars\nTravaux techniques relatifs à la\nmenuiserie ou à la peinture ou à\nl'étanchéité ou aux ascenseurs ou\naux cuisines ou travaux similaires\n160 mille dinars 320 mille dinars 160 mille dinars\nBiens  300 mille dinars 600 mille dinars 300 mille dinars\nServices  200 mille dinars 400 mille dinars 200 mille dinars\nEtudes  60 mille dinars 120 mille dinars 60 mille dinars",
+   "article": "7",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 8",
+   "texte": "Article 8\nArt. 8 - L'offre est constituée de :\n- l'offre technique,\n- l'offre financière.\nL'offre technique et l'offre financière doivent être\nplacées dans deux enveloppes séparées et scellées.\nCes deux enveloppes seront placées dans une\ntroisième enveloppe extérieure scellée, indiquant la\nréférence de l'appel d'offres et son objet.\nL'enveloppe extérieure comporte, en plus des deux\noffres technique et financière, le cautionnement\nprovisoire et les documents administratifs.\nSans préjudice des dispositions de l'article 6 du\nprésent décret, toute offre ne comportant pas le\ncautionnement provisoire est éliminée.\nSont éliminées les offres parvenues ou reçues après\nla date limite de réception des offres.\nLes enveloppes contenant les offres techniques et\nfinancières doivent être envoyées par courrier\nrecommandé ou par rapid-poste ou remises\ndirectement au bureau d'ordre relevant de l'acheteur\npublic contre récépissé.\nA leur réception, les plis sont enregistrés au bureau\nd'ordre désigné à cet effet, puis une deuxième fois sur\nun registre spécial dans leur ordre d'arrivée, ils\ndoivent demeurer cachetés jusqu'au moment de leur\nouverture.",
+   "article": "8",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 9",
+   "texte": "Article 9\nArt. 9 - La commission d'ouverture des plis se\nréunit pour ouvrir les enveloppes contenant les offres\ntechnique et financière en une séance unique.\nLes séances d'ouverture des plis sont publiques.\nToutefois, les cahiers des charges peuvent à titre\nexceptionnel, prévoir des dispositions contraires et ce,\npour des considérations de sécurité publique ou de\ndéfense nationale.",
+   "article": "9",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 10",
+   "texte": "Article 10\nArt. 10 - La commission de dépouillement procède\ndans une première étape, pour les commandes\ncourantes, à la vérification, outre des documents\nadministratifs et du cautionnement provisoire, de la\nvalidité des documents constitutifs de l'offre\nfinancière, à la correction des erreurs de calcul ou\nmatérielles le cas échéant, et au classement de toutes\nles offres financières par ordre croissant.\nLa commission de dépouillement procède dans une\ndeuxième étape à la vérification de la conformité de\nl'offre technique du soumissionnaire ayant présenté\nl'offre financière la moins disante et propose de lui\nattribuer le marché en cas de sa conformité aux\ncahiers des charges.\nSi ladite offre technique s'avère non conforme aux\ncahiers des charges, il sera procédé selon la même\nméthodologie, pour les offres techniques concurrentes\nselon leur classement financier croissant.",
+   "article": "10",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 11",
+   "texte": "Article 11\nArt. 11 - Sont soumis à l'avis préalable des\ncommissions des marchés :\n- les rapports de dépouillement techniques et\nfinanciers et les rapports de jury de concours,\n- les rapports de présélection,\n- les projets de marchés négociés ou par voie de consultation élargie,\n- les projets d'avenants relatifs aux marchés relevant de sa compétence sauf si le montant du marché y compris\nles avenants dépasse le seuil de sa compétence,\n- les projets de règlements définitifs des marchés relevant de sa compétence,\n- tout problème ou litige relatif à l'élaboration, la passation, l'exécution, le paiement et le règlement définitif des\nmarchés relevant de sa compétence.",
+   "article": "11",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 12",
+   "texte": "Article 12 (suite 1)\nArt. 12 - Les seuils de compétence des commissions des marchés sont déterminés comme suit :\n- pour les marchés de l'Etat, les collectivités locales, les établissements publics et les établissements publics à\ncaractère non administratif :\n\nObjet Commission locale des marchés Commission régionale des marchés Commission départementale des marchés Commission supérieure des marchés\nTravaux Jusqu'à 2 millions de\ndinars\nJusqu'à 5 millions de\ndinars\nEt jusqu'à 7 millions de\ndinars pour les projets\nà caractère régional\nJusqu'à 10 millions de\ndinars\nSupérieur à 10 millions\nde dinars\nFournitures de biens\nd'équipements et de\nservices\nJusqu'à 400 mille\ndinars\nJusqu'à 1 million de\ndinars\nJusqu'à 4 millions de\ndinars\nSupérieur à 4 millions\nde dinars\nFournitures de biens\net d'équipements\ninformatiques\nJusqu'à 200 mille\ndinars\nJusqu'à 1 million de\ndinars\nJusqu'à 4 millions de\ndinars\nSupérieur à 4 millions\nde dinars\nLogiciels et services\ninformatiques\nJusqu'à 200 mille\ndinars\nJusqu'à 500 mille\ndinars\nJusqu'à 2 millions de\ndinars\nSupérieur à 2 millions\nde dinars\nEtudes Jusqu'à 150 mille\ndinars\nJusqu'à 200 mille\ndinars\nJusqu'à 300 mille\ndinars\nSupérieur à 300 mille\ndinars\nAvant-métrés\nestimatifs de travaux\nen régie\nJusqu'à 2 millions de\ndinars\nJusqu'à 5 millions de\ndinars\nJusqu'à 7 millions de\ndinars\nSupérieur à 7 millions\nde dinars\n\nLes seuils de compétence indiqués dans le tableau ci-dessus s'appliquent aux marchés des acheteurs publics\norganisés en vertu de textes spéciaux.\n- Pour les marchés",
+   "article": "12",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 12",
+   "texte": "Article 12 (suite 2)\n des entreprises publiques :\n\nObjet Commission des marchés de l'entreprise publique Commission supérieure des marchés\nTravaux Jusqu'à 10 millions de dinars Supérieur à 10 millions de dinars\nFourniture de biens d'équipements et\nde services\nJusqu'à 7 millions de dinars Supérieur à 7 millions de dinars\nFourniture de matériels et\néquipements informatiques\nJusqu'à 4 millions de dinars Supérieur à 4 millions de dinars\nLogiciels et services informatiques Jusqu'à 2 millions de dinars Supérieur à 2 millions de dinars\nEtudes Jusqu'à 300 mille dinars Supérieur à 300 mille dinars\n\nLe seuil de compétence de la commission des marchés est déterminé sur la base :\n- de la moyenne des offres financières ouvertes toutes taxes comprises pour les rapports de dépouillement des\noffres.\n- de la moyenne des offres financières ouvertes toutes taxes comprises pour la consultation élargie.\n- du montant du marché toutes taxes comprises pour le marché négocié.\n- du coût prévisionnel toutes taxes comprises pour\nles rapports de présélection.\nLorsque la commande est répartie en lots, quelque\nsoit le mode de passation du marché, les seuils de\ncompétence des commissions des marchés sont\ndéterminés sur la base du coût prévisionnel de\nl'ensemble des lots avant l'appel à la concurrence et de\nla somme des moyennes des offres financières\nouvertes pour l'ensemble des lots au sujet de l'examen\ndes rapports de dépouillement.\nIl est joint au rapport de dépouillement des offres,\nun rapport spécial comportant principalem",
+   "article": "12",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 12",
+   "texte": "Article 12 (suite 3)\nent :\n- l'évaluation des résultats de la concurrence par\nrapprochement du nombre des candidats ayant retiré\nles cahiers des charges avec le nombre effectif des\nparticipants et avec celui des offres éliminées pour\nnon conformité aux cahiers des charges et\nl'appréciation des résultats au regard de l'état général\nde la concurrence dans le secteur concerné par la\ncommande publique,\n- l'analyse, le cas échéant, des questions soulevées\npar les participants et des éclaircissements qui leur ont\nété apportés,\n- la justification de la prorogation des délais de\nréception des offres et ses résultats sur la participation\nle cas échéant,\n- les réserves et les oppositions des participants s'il\ny a lieu.",
+   "article": "12",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 13",
+   "texte": "Article 13\nArt. 13 - Les avis des commissions des marchés\ndoivent être notifiés dans un délai maximum de vingt\n(20) jours à compter de la réception des dossiers à\ncondition qu'ils soient complétés par tous les\ndocuments et les éclaircissements nécessaires pour\nétudier et statuer sur le dossier.",
+   "article": "13",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 14",
+   "texte": "Article 14\nArt. 14 - L'acheteur public doit obligatoirement\nafficher les résultats de la mise en concurrence dans un\ntableau d'affichage destiné au public et le nom du\ntitulaire du marché dans le site web des marchés publics\nrelevant de l'observatoire national des marchés publics et\nle cas échéant par tout autre moyen publicitaire.",
+   "article": "14",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 15",
+   "texte": "Article 15\nArt. 15 - Le marché ne peut être notifié qu'après\nl'expiration d'un délai de trois (3) jours ouvrables à\ncompter de la date de publication des résultats de la\nmise en concurrence.\nLes participants peuvent au cours du délai visé à\nl'alinéa premier du présent article, présenter une\nrequête au sujet des résultats de la mise en\nconcurrence, auprès du comité de suivi et d'enquête\nsur les marchés publics.\nDès réception de cette requête, le comité en\ntransmet une copie ayant date certaine de sa réception\nà l'acheteur public concerné.\nL'acheteur public suspend les procédures de\nsignature du marché jusqu'à la réception de l'avis du\ncomité.\nLe comité statue sur les requêtes reçues au titre du\nprésent article, dans un délai de dix (10) jours\nouvrables à compter de la date de réception de la\nréponse de l'acheteur public, accompagnée de tous les\ndocuments et éclaircissements demandés.",
+   "article": "15",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 16",
+   "texte": "Article 16\nArt. 16 -Les avis du comité de suivi et d'enquête\nsur les marchés publics sont publiés dans le site web\ndes marchés publics relevant de l'observatoire national\ndes marchés publics.",
+   "article": "16",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 17",
+   "texte": "Article 17\nArt. 17 - Le secrétariat permanent de la commission\nsupérieure des marchés, outre les attributions qui lui sont\ndévolues en vertu du décret n° 2002-3158 du 17\ndécembre 2002, portant réglementation des marchés\npublics, procède obligatoirement à un contrôle à\nposteriori et le cas échéant concomitant, auprès de\nl'acheteur public, sur les dossiers de marchés ne relevant\npas de sa compétence, et ce, sur ordres de missions émis\npar le Premier ministre.\nUne copie des rapports de missions réalisées au\ntitre du présent article, est envoyée à la cour des\ncomptes.",
+   "article": "17",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 18",
+   "texte": "Article 18\nArt. 18 - Les dossiers en cours doivent être traités\nselon les dispositions transitoires suivantes :\n- concernant les marchés en cours d'approbation\ndes cahiers des charges : suspendre les procédures\nd'approbation des cahiers des charges et modifier ces\ndernières conformément aux dispositions du présent\ndécret,\n- concernant les marchés ayant fait l'objet d'un\nappel à la concurrence : poursuivre les procédures\nselon la réglementation en vigueur.",
+   "article": "18",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 19",
+   "texte": "Article 19\nArt. 19 - Les dispositions du décret n° 2002-3158\ndu 17 décembre 2002, portant réglementation des\nmarchés publics tel que modifié et complété par les\ntextes subséquents, restent en vigueur exceptées les\ndispositions contraires dont notamment les articles 15,\n30, 64, 66, 68, 69, 85, 98, 99 et 100, et le paragraphe 2\nde l'article 3, le paragraphe 2 de l'article 10, le\nparagraphe 4 de l'article 19, les paragraphes 2 et 3 de\nl'article 19 bis, le paragraphe premier de l'article 63, le\ndernier tiret de l'article 65, le paragraphe 2 de l'article\n78, les paragraphes 1 et 2 de l'article 79, le paragraphe\npremier de l'article 82, le paragraphe premier de\nl'article 97 et le dernier paragraphe de l'article 117\ndeuxièmement du décret précité.",
+   "article": "19",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 20",
+   "texte": "Article 20\nArt. 20 - Le présent décret entre en vigueur dés sa\npublication au Journal Officiel de la République\nTunisienne.",
+   "article": "20",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 21",
+   "texte": "Article 21\nArt. 21 - Le Premier ministre, les ministres et\nsecrétaires d'Etat sont chargés, chacun en ce qui le\nconcerne, de l'exécution du présent décret qui sera\npublié au Journal Officiel de la République\nTunisienne.\nTunis, le 23 mai 2011.",
+   "article": "21",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

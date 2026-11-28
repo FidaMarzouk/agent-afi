@@ -1,0 +1,36 @@
+{
+ "id": "PROC-procedure_08",
+ "titre": "Appel d'offres avec concours (art 43 à 47)",
+ "source": "/Users/cha3chouta/afi-scraper/data/procedures/procedures/procedure_08.json",
+ "empreinte_original": "64b99d3b09b5be5a8e4cc3c8bda12e635b01beb7ebe9ec01515adeb307f1619a",
+ "lien": "https://www.marchespublics.gov.tn/fr/appel-doffres-avec-concours",
+ "chunks": [
+  {
+   "kind": "section",
+   "titre": "Appel d'offres avec concours (art 43 à 47)",
+   "texte": "Appel d'offres avec concours (art 43 à 47)\nAccueil\nProcédures des marchés publics\nAppel d'offres avec concours\nAppel d'offres avec concours (art 43 à 47)\nUn appel d'offres avec concours peut être organisé sur la  base d'un programme établi par l'acheteur public, lorsque des motifs d'ordre  technique, esthétique ou financier justifient des recherches particulières ou  nécessitent une spécialisation particulière de la part des participants.\nL'appel d'offres avec concours peut être organisé dans le  cadre de l'encouragement de l'industrie du contenu pour les commandes liées aux  programmes à caractère interactif ou culturel ou dans le domaine de la  formation en multimédias.\nLe programme du concours précise le contenu des besoins  auxquels doit répondre la commande ainsi que la méthodologie et les critères  d'évaluation des offres et fixe le maximum du coût prévu pour l'exécution du  projet objet du concours.\nLe concours peut porter soit :\nsur l'étude d'un projet,\nsur l’exécution d'un projet  préalablement étudié,\nsur l'étude d'un projet et  son exécution à la fois.\nL'appel d'offres avec concours peut être ouvert ou précédé  d'une présélection.\nL'appel d'offres avec concours ouvert comporte un appel  public à la concurrence.\nL'appel d'offres avec concours précédé d'une présélection  comporte un appel public de candidature lancé sur la base du cahier des termes  de référence qui fixe l'objet du concours, les conditions de participation et  la méthodologie de présélection.\nSeuls les candidats présélectionnés sont admis à présenter  des offres après examen du rapport de présélection par la Commission de  contrôle des marchés compétente.",
+   "article": null,
+   "page": null,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "section",
+   "titre": "Appel d'offres avec concours (art 43 à 47)",
+   "texte": "Appel d'offres avec concours (art 43 à 47)\nLes propositions sont examinées et classées par un jury  désigné par décision de l'acheteur public et composé exclusivement de membres  indépendants des participants au concours et dont le tiers au moins ont une  spécialité dans le domaine du projet.\nLe jury de concours consigne la méthodologie d'examen des  projets et les résultats de ses travaux ainsi que ses propositions dans un  rapport signé par tous ses membres et comportant, le cas échéant, leurs  réserves.\nCe rapport est soumis à l'examen préalable de la Commission  de contrôle des marchés compétente.\nLorsque le concours ne porte que sur l'étude d'un projet, le  programme fixe les primes, récompenses ou avantages alloués aux auteurs des  projets les mieux classés.\nLe programme prévoit en outre :\nSoit que les projets primés deviendront en tout ou en  partie la propriété de l'acheteur public,\nSoit que l'acheteur public se réserve le droit de faire  exécuter par le prestataire tout ou partie des projets primés, moyennant le  versement d'un montant le cas échéant.\nLe programme du concours, fixe le  montant indiqué ou au moins les bases de son calcul. Le programme du concours  doit indiquer si les auteurs des projets peuvent participer à l'exécution de  leurs projets primés et dans quelles conditions.\nLes primes, récompenses ou avantages sont alloués par  l'acheteur public sur proposition du jury. Il peut être prévu l'allocation de  primes, récompenses ou avantages aux concurrents non retenus et dont les  projets ont été les mieux classés. Les primes, récompenses ou avantages peuvent  ne pas être accordés en tout ou en partie, si les projets reçus ne sont pas  jugés acceptables.",
+   "article": null,
+   "page": null,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "section",
+   "titre": "Appel d'offres avec concours (art 43 à 47)",
+   "texte": "Appel d'offres avec concours (art 43 à 47)\nIl n'est pas donné suite au concours si aucun projet n'est  jugé acceptable.\nDans tous les cas, les concurrents sont avisés de la suite  qui a été réservée à leur projet.",
+   "article": null,
+   "page": null,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

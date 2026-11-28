@@ -1,0 +1,54 @@
+{
+ "id": "JUR-5948",
+ "titre": "12 octobre 2018 Décret gouvernemental n° 2018-818 du 11 octobre 2018- modèle de déclaration de patrimoine et d’intérêts, et du seuil minimal du patrimoine, des prêts et des cadeaux devant être déclarés",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/5948.pdf",
+ "empreinte_original": "2618c32854777dee39083ae9695aeb067dc2f852fa1fae9947b66ffce4ce7bfd",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/5948/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier - Le présent décret gouvernemental\na pour objet de fixer le modèle de déclaration de\npatrimoine et d’intérêts, et du seuil minimal du\npatrimoine, des prêts et des cadeaux devant être\ndéclarés.",
+   "article": "1",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2 - Les personnes énumérées à l’article 5 de la\nloi n° 2018-46 du 1er août 2018 susvisée, doivent\ndéclarer leur patrimoine et intérêts selon le modèle\nannexé (1) au présent décret gouvernemental\nconformément à la procédure et aux délais prévus par\nla loi précitée.\n__________________\n(1) Les annexes sont publiées uniquement en langue arabe.",
+   "article": "2",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 3",
+   "texte": "Article 3\nArt. 3 - La déclaration de patrimoine comprend les\nbiens existants dans le territoire tunisien ou à\nl’étranger, et qui appartiennent à la date de dépôt de la\ndéclaration à la personne soumise à l’obligation de\ndéclaration et à son conjoint et ses enfants mineurs,\nconformément à ce qui suit :\n1- Les revenus : la personne soumise à l’obligation\nde déclaration, déclare les salaires, les honoraires, les\nproduits des immeubles bâtis et non bâtis, les produits\nprovenant des ventes et du commerce et autres\nrevenus lui revenant ainsi que ceux revenant à son\nconjoint et ses enfants mineurs.\n2- Les biens immeubles : la personne soumise à\nl’obligation de déclaration, déclare tous les biens\nfonciers lui appartenant et ceux appartenant à son\nconjoint et ses enfants mineurs, quelle que soit leur\nvaleur et leur origine de propriété,\n3- Les biens meubles : la personne soumise à\nl’obligation de déclaration, déclare les biens meubles\nlui appartenant et ceux appartenant à son conjoint et\nses enfants mineurs, dont la valeur unitaire dépasse les\ndix (10000) mille dinars.\n4- Les prêts : la personne soumise à l’obligation de\ndéclaration, déclare les prêts contractés par lui et par\nson conjoint, qui n’ont pas été intégralement\nremboursés à la date de dépôt de la déclaration et dont\nle principal dépasse les trente (30000) mille dinars.",
+   "article": "3",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 4",
+   "texte": "Article 4\nArt. 4 - La déclaration d’intérêts comprend :\n1- Les activités professionnelles ayant été\nexercées par la personne soumise à l’obligation de\ndéclaration et son conjoint, durant les trois années\nprécédant la déclaration.\n2- L’adhésion de la personne soumise à\nl’obligation de déclaration ou de son conjoint, à des\norganes délibérants et de direction des entreprises\nprivées, des associations, des partis politiques ou des\norganisations internationales gouvernementales et non\ngouvernementales, durant les trois années précédant la\ndéclaration.\n3- Les cadeaux obtenus par la personne soumise\nà l’obligation de déclaration, pour son propre compte\nou pour le compte de son conjoint ou ses enfants\nmineurs, durant les trois années précédant la\ndéclaration.",
+   "article": "4",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 5",
+   "texte": "Article 5\nArt. 5 - Le présent décret gouvernemental sera\nTunis, le 11 octobre 2018.",
+   "article": "5",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

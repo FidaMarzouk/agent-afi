@@ -1,0 +1,18 @@
+{
+ "id": "PROC-procedure_02",
+ "titre": "Appel d’Offres restreint : (art 42)",
+ "source": "/Users/cha3chouta/afi-scraper/data/procedures/procedures/procedure_02.json",
+ "empreinte_original": "e198fa247c43ab346bdafdfc5fdb196983e98eacc24c9d04f65dc64c13cbd8e9",
+ "lien": "https://www.marchespublics.gov.tn/fr/ao-restreint",
+ "chunks": [
+  {
+   "kind": "section",
+   "titre": "Appel d’Offres restreint : (art 42)",
+   "texte": "Appel d’Offres restreint : (art 42)\nAccueil\nProcédures des marchés publics\nAppel d’Offres\nAppels d'offres avec procédure normale\nAO restreint\nAppel d’Offres restreint : (art 42)\nL'appel d'offres est restreint lorsqu’il est précédé d'une présélection. Il se déroule en deux phases :\nLa première phase consiste à publier un avis à manifestation d’intérêt, sur la base du cahier des termes de référence qui prévoient les conditions de participation, la méthodologie et les critères de présélection des candidats.\nLa deuxième phase consiste à inviter, les candidats présélectionnés, à présenter leurs offres.\nLe rapport de présélection est transmis par l’acheteur public à la commission de contrôle des marchés compétente pour avis préalable.",
+   "article": null,
+   "page": null,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

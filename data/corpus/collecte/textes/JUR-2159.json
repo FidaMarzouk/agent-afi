@@ -1,0 +1,27 @@
+{
+ "id": "JUR-2159",
+ "titre": "18 novembre 2011 Décret présidentiel n°2016-134",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/2159.pdf",
+ "empreinte_original": "c266d7c8f46e99d732beef76f2c9414b155679289df41806ad882a5998a4ce09",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/2159/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier - Est ratifiée, la convention arabe\nde lutte contre la corruption.",
+   "article": "1",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2 - Le ministre des affaires étrangères est\nchargé de l'exécution du présent décret Présidentiel\nqui sera publié au Journal Officiel de la République\nTunisienne.\nTunis, le 15 novembre 2016.",
+   "article": "2",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

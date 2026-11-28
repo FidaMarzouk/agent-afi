@@ -1,0 +1,18 @@
+{
+ "id": "PROC-procedure_01",
+ "titre": "Appel d’Offres ouvert : (art 42)",
+ "source": "/Users/cha3chouta/afi-scraper/data/procedures/procedures/procedure_01.json",
+ "empreinte_original": "46ccf6e5c0b05676425f681f341e009e2cc6a04b7a0081ddde134fd98e0d26f7",
+ "lien": "https://www.marchespublics.gov.tn/fr/ao-ouvert",
+ "chunks": [
+  {
+   "kind": "section",
+   "titre": "Appel d’Offres ouvert : (art 42)",
+   "texte": "Appel d’Offres ouvert : (art 42)\nAccueil\nProcédures des marchés publics\nAppel d’Offres\nAppels d'offres avec procédure normale\nAO ouvert\nAppel d’Offres ouvert : (art 42)\nL'appel d'offres est ouvert lorsque tous les candidats sont admis à présenter leurs offres.\nUn appel public à la concurrence est publié dans les conditions fixées par l'article 53 du décret n° 2014-1039 du 13 mars 2014, portant réglementation des marchés publics.",
+   "article": null,
+   "page": null,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

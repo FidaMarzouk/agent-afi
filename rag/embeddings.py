@@ -11,7 +11,7 @@ from functools import lru_cache
 from typing import Protocol
 
 from core.config import Settings, get_settings
-from rag.text import normalize, tokens
+from rag.text import normalize, tokens, tokens_cached
 
 
 class Embedder(Protocol):
@@ -54,7 +54,7 @@ class FakeReranker:
         q = set(tokens(query))
         if not q:
             return [0.0] * len(passages)
-        return [len(q & set(tokens(p))) / len(q) for p in passages]
+        return [len(q & set(tokens_cached(p))) / len(q) for p in passages]
 
 
 class BGEEmbedder:

@@ -1,0 +1,27 @@
+{
+ "id": "JUR-4798",
+ "titre": "29 juin 2021 Décret gouvernemental n° 2021-475 du 25 juin 2021, complétant le décret gouvernemental n° 2017-967 du 31 juillet 2017, portant réglementation de la construction des bâtiments civils",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/4798.pdf",
+ "empreinte_original": "6752bacdff0bc832e1d80ec0ffbae8a3550c9f3010eb78c99bd49b5b8b0fa139",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/4798/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier - Sont ajoutés aux dispositions du\ndécret gouvernemental n° 2017-967 du 31 juillet 2017\nsusvisé, l’article 15 bis et l’article 29 bis comme suit :\nArticle 15 bis : Sont soumis à l'avis préalable des\ncommissions des marchés compétentes, conformément\naux seuils de compétence définis à l’article 164 du décret\nn° 2014-1039 du 13 mars 2014 portant réglementation\ndes marchés publics, les rapports de désignation des\nconcepteurs et les projets de contrats à conclure avec les\nconcepteurs et leurs avenants.\nArticle 29 bis : Jusqu’à la promulgation du décret\ngouvernemental et de l’arrêté mentionnés à  l’article 15 du\ndécret gouvernemental n° 2017-967 du 31 juillet 2017\nsusvisé, la réalisation de bâtiments civils est soumise en ce\nqui concerne  les  missions d'architecture et d'ingénierie\nassurées par les prestataires de droit privé au décret   n°\n78-71 du 26 janvier 1978  susvisé et en ce qui concerne\nles procédures et les critères de désignation des\nprestataires de droit privé pour la réalisation des projets de\nbâtiments civils  à l’arrêté du ministre de l'équipement et\nde l'habitat du 26 novembre 1991 susvisé.",
+   "article": "1",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2 - Le  ministre de l’équipement, de l’habitat\net de l’infrastructure est chargé de l’exécution du\nprésent décret gouvernemental qui sera publié au\nTunis, le 25 juin 2021.",
+   "article": "2",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

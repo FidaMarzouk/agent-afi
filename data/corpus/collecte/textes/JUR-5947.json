@@ -1,0 +1,27 @@
+{
+ "id": "JUR-5947",
+ "titre": "06 août 2019 Décret Présidentiel n° 2019-133 du 1er août 2019, portant ratification de l'adhésion de la Tunisie à la convention de l'Union Africaine sur la prévention et la lutte contre la corruption",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/5947.pdf",
+ "empreinte_original": "8bb04ee7dfbc18a7e27ac9b336e2bfcaf7babdbf684bd535998237813a035037",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/5947/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier - Est ratifiée l'adhésion de la\nRépublique Tunisienne à la convention de l'Union\nAfricaine sur la prévention et la lutte contre la\ncorruption adoptée à Maputo le 11 juillet 2003.",
+   "article": "1",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArticle 2 - Le présent décret Présidentiel sera\npublié au Journal Officiel de la République\nTunisienne.\nTunis, le 1er août 2019.",
+   "article": "2",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

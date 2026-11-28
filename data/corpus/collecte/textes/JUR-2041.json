@@ -1,0 +1,45 @@
+{
+ "id": "JUR-2041",
+ "titre": "14 mai 1996 Décret n° 96-874 - Construction des bâtiments civils",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/2041.pdf",
+ "empreinte_original": "7c3b931570e26217c469a4a43e93b0695614f5d30bc50363156c16f9ce4174f3",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/2041/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier. - Il est ajouté aux attributions du conseil des\nbâtiments civils prévues à l'article 19 du décret n° 89-1979 du 23\ndécembre 1989, portant réglementation de la construction des\nbâtiments civils, tel qu'il a été modifié par le décret n° 91-511 du 8\navril 1991 ce qui suit :\n- donner son avis sur les projets de reconstruction ou de\nréparation ou de restauration des bâtiments civils, ayant un aspect\narchitectural archéologique ou historique spécifique.",
+   "article": "1",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2 (suite 1)\nArt. 2. - Les dispositions de l'article 20 (nouveau) du décret\nn° 89-1979 du 23 décembre 1989 susvisé, sont abrogées et\nremplacées par les dispositions suivantes :\nArt. 20. (nouveau) - Le conseil des bâtiments civils présidé par\nle ministre de l'équipement et de l'habitat ou son représentant est\ncomposé des membres suivants :\n- le secrétaire permanent de la commission supérieure des\nmarchés,\n- le directeur général des collectivités publiques locales au\nministère de l'intérieur\n- le directeur général des affaires régionales au ministère de\nl'intérieur\n- le directeur général chargé de la coordination à la direction\ngénérale du développement au ministère des finances\n- le directeur général des bâtiments civils au ministère de\nl'équipement et de l'habitat\n- le directeur général de l'aménagement du territoire au\nministère de l'environnement et de l'aménagement du territoire\n- le directeur des bâtiments et de l'équipement au ministère de\nla santé publique\n- le directeur des affaires financières, des bâtiments et de\nl'équipement au ministère de l'enseignement supérieur\n- le directeur des affaires financières, des bâtiments et de\nl'équipement au ministère de l'éducation\n- le directeur chargé des bâtiments et de l'équipement au\nministère de la jeunesse te de l'enfance\n- le sous-directeur de l'architecture et des métiers d'art au\nministère de la culture\n- le président directeur général de l'office de la protection\ncivile\n- le président directeur général de l'agence de maîtrise de\nl'éne",
+   "article": "2",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2 (suite 2)\nrgie\n- le président directeur général de l'institut national de la\nnormalisation et de la propriété industrielle\n- le président du conseil de l'ordre des architectes de Tunisie\n- le président du conseil de l'ordre des ingénieurs de Tunisie\n- le président de l'association nationale des bureaux d'études et\ndes ingénieurs conseils\n- le président de la fédération nationale des entrepreneurs des\nbâtiments et des travaux publics.\nLe président du conseil pourra en outre convoquer pour\nassister aux travaux du conseil, toute personne qu'il juge utile de\nconsulter en raison de sa compétence.",
+   "article": "2",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 3",
+   "texte": "Article 3\nArt. 3. - Le ministre de l'équipement et de l'habitat est chargé\nde l'exécution du présent décret qui sera publié au Journal Officiel\nde la Répubique Tunisienne.\nTunis, le 1er mai 1996.",
+   "article": "3",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

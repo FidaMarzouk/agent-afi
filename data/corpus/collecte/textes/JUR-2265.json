@@ -1,0 +1,999 @@
+{
+ "id": "JUR-2265",
+ "titre": "30 juillet 2004 Loi organique n° 2004-63 du 27 juillet 2004, portant sur la protection des données à caractère personnel",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/2265.pdf",
+ "empreinte_original": "0796a1456b475a6f24906b57afba3abd757cbc836edce2abaf64514bfa24e9ed",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/2265/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle  premier.  -  Toute  personne  a  le  droit  à  la\nprotection  des  données  à  caractère  personnel  relatives  à  sa\nvie  privée  comme  étant  lLdM^un  des  droits  fondamentaux\ngarantis  par  la  constitution  et  ne  peuvent  être  traitées  que\ndans le cadre de la transparence, la loyauté et le respect de\nla dignité humaine  et conformément aux dispositions de la\nprésente loi.",
+   "article": "1",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt.  2.  -  La  présente  loi  sLdM^applique  au  traitement\nautomatisé,  ainsi  quLdM^au  traitement  non  automatisé  des\ndonnées  à  caractère  personnel  mis  en  °uvre  par  des\npersonnes physiques ou par des personnes morales.",
+   "article": "2",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 3",
+   "texte": "Article 3\nArt. 3. - La présente loi ne sLdM^applique pas au traitement\ndes  données  à  caractère  personnel  ayant  des  finalités  ne\ndépassant  pas  lLdM^usage  personnel  ou  familial  à  condition  de\nne pas les transmettre aux tiers.",
+   "article": "3",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 4",
+   "texte": "Article 4\nArt.  4.  -  Au  sens  de  la  présente  loi,  on  entend  par\ndonnées à caractère personnel toutes les informations quelle\nque  soit  leur  origine  ou  leur  forme  et  qui  permettent\ndirectement  ou  indirectement  dLdM^identifier  une  personne\nphysique  ou  la  rendent  identifiable,  à  lLdM^exception  des\ninformations liées à la vie publique ou considérées comme\ntelles par la loi.",
+   "article": "4",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 5",
+   "texte": "Article 5\nArt. 5. - Est réputée identifiable , la  personne  physique\nsusceptible  dLdM^être identifiée, directement ou indirectement,\nà  travers  plusieurs  données      ou  symboles  qui    concernent\nnotamment  son  identité,  ses  caractéristiques  physiques,\nphysiologiques,  génétiques,  psychologiques,  sociales,\néconomiques ou culturelles.",
+   "article": "5",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6 (suite 1)\nArt. 6. - Au sens de la présente loi, on entend par :\n-    traitement  des  données  à  caractère  personnel :  les\nopérations  réalisées  dLdM^une  façon  automatisée  ou  manuelle\npar  une  personne  physique  ou  morale,  et  qui  ont  pour  but\nnotamment  la  collecte,  lLdM^enregistrement,  la  conservation,\nlLdM^organisation,  la  modification,  lLdM^exploitation,  lLdM^utilisation,\nlLdM^expédition, la distribution, la diffusion ou la destruction ou\nla consultation des données à caractère personnel, ainsi que\ntoutes  les  opérations  relatives  à  lLdM^exploitation  de  bases  des\ndonnées,  des  index,  des  répertoires,  des  fichiers,  ou\nlLdM^interconnexion.\n____________\n(1) Travaux préparatoires :\nDiscussion  et  adoption  par  la  chambre  des  députés  dans  sa\nséance du 21 juillet  2004.\n-  fichier :  ensemble  des  données  à  caractère  personnel\nstructuré  et  regroupé  susceptible  dLdM^être  consulté  selon  des\ncritères  déterminés  et  permettant  dLdM^identifier  une  personne\ndéterminée.\n- personne concernée : toute personne physique dont les\ndonnées à caractère personnel font lLdM^objet dLdM^un traitement.\n- responsable du traitement : toute personne physique ou\nmorale  qui  détermine  les  finalités  et  les  moyens  du\ntraitement des données à caractère personnel.\n- tiers : toute personne physique ou morale ou lLdM^autorité\npublique  ainsi  que  leurs  subordonnés,  à  lLdM^exception  de  la\npersonne  concernée,  le  bénéficiaire,  le  responsable  du",
+   "article": "6",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6 (suite 2)\n\ntraitement, le sous-traitant ainsi que leurs subordonnés.\n-  sous-traitant :  toute  personne  physique  ou  morale  qui\ntraite des données à caractère personnel pour le compte du\nresponsable du traitement.\n-  lLdM^Instance :  lLdM^Instance  Nationale  de  Protection  des\nDonnées à Caractère Personnel.\n-  communication :  le  fait  de  donner,  de  remettre  ou  de\nporter des données à caractère personnel à la connaissance\ndLdM^une  ou  de  plusieurs  personnes  autres  que  la  personne\nconcernée, sous quelque forme que ce soit et par nLdM^importe\nquel moyen.\n- interconnexion : le fait de procéder à la corrélation des\ndonnées contenues dans un ou plusieurs fichiers détenus par\nun ou dLdM^autres responsables.\n-  bénéficiaire :  toute  personne  physique  ou  morale\nrecevant des données à caractère personnel.\nCHAPITRE II\nConditions du traitement des données à caractère\npersonnel\nSection I - Des procédures préliminaires du  traitement\ndes données à caractère personnel",
+   "article": "6",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 7",
+   "texte": "Article 7\nArt.  7.  -  Toute  opération  de  traitement  des  données  à\ncaractère personnel est soumise à une déclaration préalable\ndéposée  au  siège  de  lLdM^instance nationale  de  protection  des\ndonnées  à  caractère  personnel  contre  récépissé  ou  notifiée\npar  lettre  recommandée  avec  accusé  de  réception  ou  par\ntout autre moyen laissant une trace écrite.\nLa  déclaration  est  effectuée  par  le  responsable  du\ntraitement ou son représentant légal.\nLa  déclaration  nLdM^exonère  pas  de  la  responsabilité  à\nlLdM^égard des tiers.\nLes conditions et les procédures de la présentation de la\ndéclaration sont fixées par décret.\nLa  non  opposition  de  lLdM^Instance au  traitement  des\ndonnées  à  caractère  personnel,  dans  un  délai  dLdM^un  mois  à\ncompter  de    la  présentation  de  la  déclaration,  vaut\nacceptation.\nlois",
+   "article": "7",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 8",
+   "texte": "Article 8 (suite 1)\nArt. 8. - Dans les cas oLdTc la présente loi exige lLdM^obtention\ndLdM^une  autorisation  de  LLdM^Instance  pour  le  traitement  des\ndonnées  à  caractère  personnel,  la  demande  dLdM^autorisation\ndoit comprendre notamment les informations suivantes :\n-  le  nom,  prénom  et  domicile  du  responsable  du\ntraitement, et sLdM^il est une personne morale, sa dénomination\nsociale,  son  siège  social  et  lLdM^identité  de  son  représentant\nlégal ;\n-  lLdM^identité  des  personnes  concernées  par  les  données  à\ncaractère personnel et leurs domiciles ;\n- les finalités du traitement et ses normes ;\n-  les  catégories  du  traitement,  son  lieu  et  la  date  du\ntraitement ;\n- les données à caractère personnel dont le traitement est\nenvisagé, ainsi que leur origine ;\n-  les  personnes  ou  les  autorités  susceptibles  de  prendre\nconnaissance de ces données eu égard à leur fonction ;\n- les bénéficiaires des données objet du traitement ;\n-  le  lieu  de  conservation  des  données  à  caractère\npersonnel objet du traitement et sa durée ;\n-  les  mesures  prises  pour  assurer  la  confidentialité  du\ntraitement et sa sécurité ;\n-  la  description  des  bases  des  données  auxquelles  le\nresponsable du traitement est interconnecté ;\n- lLdM^engagement de procéder au traitement des données à\ncaractère personnel conformément aux dispositions prévues\npar la loi ;\n-  la  déclaration  que  les  conditions  prévues  par  lLdM^article\n22 de la présente loi sont  réunies;\nEn  cas  d",
+   "article": "8",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 8",
+   "texte": "Article 8 (suite 2)\ne  changement  intervenant  dans  les  mentions\nénumérées  ci-dessus,    lLdM^autorisation  de  LLdM^Instance  doit  être\nobtenue.\nLa  demande  dLdM^autorisation  est  présentée  par  le\nresponsable du traitement ou son représentant légal .\nLLdM^autorisation  nLdM^exonère  pas  de  la  responsabilité  à\nlLdM^égard des tiers.\nLes  conditions  de  la  présentation  de  la  demande\ndLdM^autorisation et ses procédures sont fixées par décret.\nSection II - Du responsable du traitement des données à\ncaractère personnel et de ses obligations",
+   "article": "8",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 9",
+   "texte": "Article 9\nArt. 9. - Le traitement des données à caractère personnel\ndoit se faire dans le cadre du respect de la dignité humaine,\nde la vie privée et des libertés publiques.\nLe traitement des données à caractère personnel, quelle\nque soit son origine ou sa forme,  ne doit pas porter atteinte\naux  droits  des  personnes  protégés  par  les  lois  et  les\nrèglements  en  vigueur,  et  il  est,  dans  tous  les  cas,  interdit\ndLdM^utiliser ces données pour porter atteinte aux personnes ou\nà leur réputation.",
+   "article": "9",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 10",
+   "texte": "Article 10\nArt. 10. - La collecte des données à caractère personnel\nne  peut  être  effectuée  que  pour  des  finalités  licites,\ndéterminées et explicites.",
+   "article": "10",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 11",
+   "texte": "Article 11\nArt. 11. - Les données à caractère personnel doivent être\ntraitées  loyalement,  et  dans  la  limite  nécessaire  au  regard\ndes  finalités  pour  lesquelles  elles  ont  été  collectées.  Le\nresponsable  du  traitement  doit  également  sLdM^assurer  que  ces\ndonnées sont exactes, précises et mises à jour.",
+   "article": "11",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 12",
+   "texte": "Article 12\nArt.  12.  -  Le  traitement  des  données  à  caractère\npersonnel ne peut être effectué pour des finalités autres que\ncelles  pour  lesquelles  elles  ont  été  collectées  sauf  dans  les\ncas suivants :\n-  si la personne concernée a donné son consentement.\n-  si  le  traitement  est  nécessaire  à  la  sauvegarde  dLdM^un\nintérêt vital de la personne concernée ;\n- si le traitement mis en °uvre est nécessaire à des fins\nscientifiques certaines.",
+   "article": "12",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 13",
+   "texte": "Article 13\nArt.  13.  -  Est  interdit  le  traitement  des  données  à\ncaractère  personnel  relatives  aux  infractions,  à  leur\nconstatation,  aux  poursuites  pénales,  aux  peines,  aux\nmesures préventives ou aux antécédents  judiciaires.",
+   "article": "13",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 14",
+   "texte": "Article 14\nArt.  14.  -  Est  interdit  le  traitement  des  données  à\ncaractère  personnel  qui  concernent,  directement  ou\nindirectement, lLdM^origine raciale ou génétique, les convictions\nreligieuses,  les  opinions  politiques,  philosophiques  ou\nsyndicales, ou la santé.\nToutefois, le traitement visé au paragraphe précédent est\npossible lorsquLdM^il est effectué avec le consentement  exprès\nde  la  personne  concernée  donné  par  nLdM^importe  quel moyen\nlaissant une trace écrite, ou lorsque ces données ont acquit\nun  aspect  manifestement  public,  ou  lorsque    ce  traitement\nsLdM^avère nécessaire à des fins historiques ou scientifiques, ou\nlorsque    ce  traitement    est  nécessaire  à  la  sauvegarde  des\nintérêts vitaux de la personne concernée.\nLe  traitement  des  données  à  caractère  personnel\nrelatives à la santé est régi par les dispositions du cinquième\nchapitre de la présente loi.",
+   "article": "14",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 15",
+   "texte": "Article 15\nArt.  15.  -  Le  traitement  des  données  à  caractère\npersonnel mentionnées par lLdM^article 14 de la présente loi est\nsoumis  à  lLdM^autorisation  de  LLdM^Instance Nationale  de\nProtection des données à Caractère Personnel à lLdM^exception\ndes données relatives à la santé.\nLLdM^instance  doit  donner  sa  réponse  concernant  la\ndemande  dLdM^autorisation  dans  un  délai  ne  dépassant  pas\ntrente jours à compter  de la date de sa réception. Le défaut\nde réponse dans ce délai vaut refus.\nLLdM^instance  peut  décider  dLdM^accepter  la  demande  tout  en\nimposant  au  responsable  du  traitement  lLdM^obligation  de\nprendre  des  précautions  ou  des  mesures  quLdM^elle  juge\nnécessaires  à  la  sauvegarde  de  lLdM^intérêt  de  la  personne\nconcernée.",
+   "article": "15",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 16",
+   "texte": "Article 16\nArt. 16. - Les dispositions des articles 7, 8, 27, 28, 31 et\n47  de  la  présente  loi  ne  sLdM^appliquent  pas  au  traitement  des\ndonnées  à  caractère  personnel  concernant  la  situation\nprofessionnelle  de  lLdM^employé,  lorsque  ledit  traitement  a  été\neffectué  par  lLdM^employeur  et  sLdM^avère  nécessaire  au\nfonctionnement du travail et à son organisation.\nLes  dispositions  des  articles  cités  au  paragraphe\nprécédent  ne  sLdM^appliquent  pas  au  traitement  des  données  à\ncaractère personnel quLdM^exige le suivi de lLdM^état de santé de la\npersonne concernée.",
+   "article": "16",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 17",
+   "texte": "Article 17\nArt. 17. - Il est, dans tous les cas, strictement interdit de\nlier la prestation dLdM^un service ou lLdM^octroi dLdM^un avantage à une\npersonne  à  son  acceptation  du  traitement  de  ses  données\npersonnelles  ou  de  leur  exploitation  à  des  fins  autres  que\ncelles pour lesquelles elles ont été collectées.",
+   "article": "17",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 18",
+   "texte": "Article 18\nArt. 18. - Toute personne qui effectue, personnellement\nou  par  une  tierce  personne,  le  traitement  des  données  à\ncaractère  personnel  est  tenue  à  lLdM^égard  des  personnes\nconcernées  de  prendre  toutes  les  précautions  nécessaires\npour assurer la sécurité de ces données et empêcher les tiers\nde  procéder  à  leur  modification,  à  leur  altération  ou  à leur\nconsultation sans lLdM^autorisation de la personne concernée.",
+   "article": "18",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 19",
+   "texte": "Article 19\nArt.  19.  -  Les  précautions  prévues  à  lLdM^article  18  de  la\nprésente loi doivent :\n-  empêcher  que  les  équipements  et  les  installations\nutilisés dans le traitement des données à caractère personnel\nsoient placés dans des conditions ou des lieux permettant à\ndes personnes non autorisées dLdM^y accéder ;\n-  empêcher  que  les  supports  des  données  puissent  être\nlus,  copiés,  modifiés  ou  déplacés  par  une  personne  non\nautorisée ;\n- empêcher lLdM^introduction non autorisée de toute donnée\ndans  le  système  dLdM^information,  ainsi  que  toute  prise  de\nconnaissance,  tout  effacement  ou  toute  radiation  des\ndonnées enregistrées ;\n-  empêcher  que  le  système  de  traitement  dLdM^information\npuisse être utilisé par des personnes non autorisées ;\n- garantir que puissent être vérifiés à posteriori lLdM^identité\ndes personnes ayant eu accès au système dLdM^information, les\ndonnées qui ont été introduites dans le système, le moment\nde  cette  introduction  ainsi  que  la  personne    qui  lLdM^a\neffectuée ;\n- empêcher que les données puissent être lues, copiées,\nmodifiées, effacées ou radiées, lors de leur communication\noLdTc du transport de leur support ;\n-  sauvegarder  les  données  par  la  constitution  de  copies\nde réserve sécurisées ;",
+   "article": "19",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 20",
+   "texte": "Article 20\nArt. 20. - Le responsable du traitement, lorsquLdM^il confie\naux  tiers  certaines  opérations  de  traitement  ou  leur  totalité\ndans  le  cadre  dLdM^un  contrat  de  sous-traitance,  doit  choisir\nscrupuleusement le sous-traitant.\nLe  sous-traitant  doit  respecter  les  dispositions  de  la\nprésente  loi  et  ne  doit  agir  que  dans  les  limites  autorisées\npar le responsable du traitement ; il doit disposer, en outre,\nde  tous  les  moyens  techniques  nécessaires  et  appropriés\npour accomplir les missions dont il a la charge.\nLe responsable du traitement et le sous-traitant engagent\nleur  responsabilité  civile  en  cas  de  violation  des\ndispositions de la présente loi.",
+   "article": "20",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 21",
+   "texte": "Article 21\nArt. 21. - Le responsable du traitement et le sous-traitant\ndoivent  corriger,  compléter,  modifier  ou  mettre  à  jour  les\nfichiers dont ils disposent, et effacer les données à caractère\npersonnel  de  ces  fichiers  sLdM^ils  ont  eu  connaissance  de\nlLdM^inexactitude ou de lLdM^insuffisance de ces données.\nDans  ce  cas,  le  responsable  du  traitement  et  le  sous-\ntraitant  doivent  informer,  la  personne  concernée  et  le\nbénéficiaire  de  manière  légitime  des  données,  de  toute\nmodification  apportée  aux  données  à  caractère  personnel\nquLdM^il a reçue précédemment.\nLa notification sLdM^effectue dans un délai de deux mois, à\ncompter  de  la  date  de  la  modification,  par  voie  de  lettre\nrecommandée  avec  accusé  de  réception  ou  par  nLdM^importe\nquel moyen laissant une trace écrite.",
+   "article": "21",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 22",
+   "texte": "Article 22\nArt.  22.  -  Sans  préjudice  des  lois  et  règlements  en\nvigueur, la personne physique ou le représentant légal de la\npersonne  morale  désirant  effectuer  le  traitement  des\ndonnées  à  caractère  personnel  et  leurs  agents  doivent\nremplir les conditions suivantes :\n- être de nationalité tunisienne ;\n- être résident en Tunisie ;\n- être sans antécédents judiciaires.\nCes conditions sLdM^appliquent également au sous-traitant et\nà ses agents.",
+   "article": "22",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 23",
+   "texte": "Article 23\nArt.  23. - Le responsable du traitement, le sous-traitant\net leurs agents, même après la fin du traitement ou la perte\nde  leur  qualité,  doivent  préserver  la  confidentialité  des\ndonnées  personnelles  et  les    informations  traitées  à\nlLdM^exception  de  celles  dont  la  diffusion  a  été  acceptée  par\nécrit par la personne concernée ou dans les cas prévus par la\nlégislation en vigueur.",
+   "article": "23",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 24",
+   "texte": "Article 24\nArt.  24.  -  Le  responsable  du  traitement  des  données  à\ncaractère  personnel  ou  le  sous-traitant  qui  envisage  de\ncesser  définitivement  son  activité  doit  en  informer\nLLdM^Instance trois mois avant la date de la cessation dLdM^activité.\nEn  cas  de  décès  du  responsable  du  traitement  ou  du\nsous-traitant ou de sa faillite ou en cas de dissolution de la\npersonne  morale,  les  héritiers,  le  syndic  de  faillite  ou  le\nliquidateur, selon la situation, doivent en informer lLdM^Instance\ndans  un  délai  ne  dépassant  pas  trois  mois  à  compter  de  la\ndate de la survenance du fait.\nLLdM^Instance,  dans  un  délai  ne  dépassant  pas  un  mois  à\ncompter  de  la  date  de  son  information  conformément  au\nparagraphe précédent, autorise la destruction des données à\ncaractère personnel.",
+   "article": "24",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 25",
+   "texte": "Article 25\nArt. 25. - LLdM^instance peut décider la communication des\ndonnées à caractère personnel en cas de cessation dLdM^activité\npour les motifs indiqués à lLdM^article précédent, et ce, dans les\ndeux cas suivants :\n1)  si  elle  juge  que  ces  données  sont  utiles  pour  une\nexploitation à des fins historiques et scientifiques ;\n2)  si  celui  qui  a  effectué  la  notification  propose  de\ncommuniquer  toutes  les  données  à  caractère  personnel  ou\nune  partie  à  une  personne  physique  ou  morale  en\ndéterminant  avec  précision  son  identité.  Dans  ce  cas,\nlLdM^instance  peut  décider  dLdM^accepter  la  communication  des\ndonnées  à  caractère  personnel  à  la  personne  proposée.  La\ncommunication  effective  ne  sLdM^effectue  quLdM^après  lLdM^obtention\nde lLdM^accord de la personne concernée, son tuteur  ou de ses\nhéritiers  reçu  par  nLdM^importe  quel  moyen  laissant  une  trace\nécrite.\nEn cas de non obtention de cet accord, dans un délai de\ntrois  mois  à  compter  de  la  date  de  sa  formulation,  les\ndonnées à caractère personnel doivent être détruites.",
+   "article": "25",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 26",
+   "texte": "Article 26\nArt.  26.  -  En  cas  de  cessation  de  lLdM^activité  du\nresponsable  du  traitement  ou  du  sous-traitant  pour  les\nmotifs indiqués à lLdM^article 24 de la présente loi, la personne\nconcernée, ses héritiers ou toute personne ayant intérêt ou le\nministère  public  peuvent,  à  tout  moment,  demander  de\nlLdM^Instance de prendre toutes les mesures appropriées pour la\nconservation  et  la  protection  des  données  à  caractère\npersonnel, ainsi que leur destruction.\nLLdM^Instance  doit  rendre  sa  décision  dans  un  délai  de  dix\njours à compter de la date de sa saisine.\nSection III - Des droits de la personne concernée\nSous-section I - Du consentement",
+   "article": "26",
+   "page": 3,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 27",
+   "texte": "Article 27\nArt. 27. - A lLdM^exclusion des cas prévus par la présente loi\nou les lois en vigueur, le traitement des données à caractère\npersonnel  ne  peut  être  effectué  quLdM^avec  le  consentement\nexprès et écrit de la personne concernée ; si celle-ci est une\npersonne  incapable  ou  interdite  ou  incapable  de  signer,  le\nconsentement est régi par les règles générales de droit.\nLa  personne  concernée  ou  son  tuteur  peut,  à  tout\nmoment, se  rétracter.",
+   "article": "27",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 28",
+   "texte": "Article 28\nArt.  28.  -  Le  traitement  des  données  à  caractère\npersonnel  qui  concerne  un  enfant  ne  peut  sLdM^effectuer\nquLdM^après  lLdM^obtention  du  consentement  de  son  tuteur  et  de\nlLdM^autorisation du juge de la famille.\nLe juge de la famille peut ordonner le traitement même\nsans le consentement du tuteur lorsque lLdM^intérêt supérieur de\nlLdM^enfant lLdM^exige.\nLe  juge  de  la  famille  peut,  à  tout  moment,  revenir  sur\nson autorisation.",
+   "article": "28",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 29",
+   "texte": "Article 29\nArt.  29.  -  Le  traitement  des  données  à  caractère\npersonnel nLdM^est pas soumis au consentement de la personne\nconcernée lorsquLdM^il sLdM^avère manifestement que ce traitement\nest  effectué  dans  son  intérêt  et  que  son  contact  se  révèle\nimpossible,  ou  lorsque  lLdM^obtention  de  son  consentement\nimplique  des  efforts  disproportionnés,  ou  si  le  traitement\ndes  données  à  caractère  personnel  est  prévu  par  la  loi  ou\nune  convention  dans  laquelle  la  personne  concernée  est\npartie.",
+   "article": "29",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 30",
+   "texte": "Article 30\nArt. 30. - Le consentement au traitement des données à\ncaractère personnel sous une forme  déterminée ou pour une\nfinalité  déterminée  ne  sLdM^applique  pas  aux  autres  formes  ou\nfinalités.\nIl  est  interdit  dLdM^utiliser  le  traitement  des  données  à\ncaractère  personnel  à  des  fins  publicitaires  sauf\nconsentement  exprès  et  particulier  de  la  personne\nconcernée,    de  ses  héritiers  ou  de  son  tuteur.  Le\nconsentement à cet égard est soumis aux règles générales de\ndroit.\nLorsque  la  personne  concernée  est  un  enfant,  les\ndispositions de lLdM^article 28 de la présente loi sLdM^appliquent.",
+   "article": "30",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 31",
+   "texte": "Article 31 (suite 1)\nArt. 31. - Après lLdM^expiration du délai fixé par lLdM^article 7\nde  la  présente  loi  pour  lLdM^opposition  de  lLdM^Instance,  il  faut\ninformer  au  préalable  et par nLdM^importe quel moyen laissant\nune trace écrite les personnes concernées par la collecte des\ndonnées à caractère personnel de ce qui suit :\n- la nature des données à caractère personnel concernées\npar le traitement ;\n-  les  finalités  du  traitement  des  données  à  caractère\npersonnel ;\n- le caractère obligatoire ou facultatif de leur réponse;\n- les conséquences du défaut de réponse ;\n- le nom de la personne physique ou morale bénéficiaire\ndes données, ou de celui qui dispose du droit dLdM^accès et son\ndomicile ;\n-  le  nom et prénom du responsable du traitement ou sa\ndénomination sociale et, le cas échéant, son représentant et\nson domicile ;\n- leur droit dLdM^accès aux données les concernant ;\n-  leur  droit  de  revenir,  à tout moment, sur lLdM^acceptation\ndu traitement ;\n- leur droit de sLdM^opposer au traitement de leurs données à\ncaractère personnel ;\n-  la  durée  de  conservation  des  données  à  caractère\npersonnel ;\n- une description sommaire des mesures mises en °uvre\npour garantir la sécurité des données à caractère personnel .\n- le pays vers lequel le responsable du traitement entend,\nle cas échéant, transférer les données à caractère personnel .\nLa  notification  sLdM^effectue  par  lettre  recommandée  avec\naccusé  de  réception  ou  par  nLdM^importe  quel  moyen  laissant\nune  trace ",
+   "article": "31",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 31",
+   "texte": "Article 31 (suite 2)\n écrite  dans  un délai dLdM^un mois au moins avant la\ndate  fixée  pour  le  traitement  des  données  à  caractère\npersonnel.\nSous-section II - Le droit dLdM^accès",
+   "article": "31",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 32",
+   "texte": "Article 32\nArt. 32. - Au sens de la présente loi, on entend par droit\ndLdM^accès,  le  droit  de  la  personne  concernée,  de  ses  héritiers\nou de son tuteur de consulter toutes les données à caractère\npersonnel  la  concernant,  ainsi  que  le  droit  de  les  corriger,\ncompléter,  rectifier,  mettre    à  jour,  modifier,  clarifier  ou\neffacer  lorsquLdM^elles  sLdM^avèrent  inexactes, équivoques, ou que\nleur traitement est interdit.\nLe droit dLdM^accès couvre également le droit dLdM^obtenir une\ncopie  des  données  dans  une  langue  claire  et  conforme  au\ncontenu des enregistrements, et sous une forme intelligible\nlorsquLdM^elles sont traitées à lLdM^aide de procédés automatisés.",
+   "article": "32",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 33",
+   "texte": "Article 33\nArt.  33.  -  On  ne  peut  préalablement  renoncer    au  droit\ndLdM^accès.",
+   "article": "33",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 34",
+   "texte": "Article 34\nArt.  34.  -  Le  droit  dLdM^accès  est  exercé  par  la  personne\nconcernée,  ses  héritiers  ou  son  tuteur  à  des  intervalles\nraisonnables et de façon non excessive.",
+   "article": "34",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 35",
+   "texte": "Article 35\nArt.  35.  -  La  limitation  du  droit  dLdM^accès  de  la  personne\nconcernée,  de  ses  héritiers  ou  de  son  tuteur  aux  données à\ncaractère personnel la concernant nLdM^est possible que dans les\ncas suivants :\n- lorsque le traitement des données à caractère personnel\nest  effectué  à  des  fins  scientifiques  et  à  condition  que  ces\ndonnées  nLdM^affectent  la  vie  privée  de  la  personne  concernée\nque dLdM^une façon limitée ;\n- si le motif recherché par la limitation du droit dLdM^accès\nest la protection de la personne concernée elle-même ou des\ntiers.",
+   "article": "35",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 36",
+   "texte": "Article 36\nArt.  36.  -  LorsquLdM^il  y  a  plusieurs  responsables  du\ntraitement des données à caractère personnel  ou lorsque le\ntraitement  est  effectué  par  un  sous-traitant,  le  droit  dLdM^accès\nest exercé auprès de chacun dLdM^eux.",
+   "article": "36",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 37",
+   "texte": "Article 37\nArt.  37.  -  Le  responsable  du  traitement  automatisé  des\ndonnées  à  caractère  personnel  et  le  sous-traitant  doivent\nmettre  en  °uvre  les  moyens  techniques  nécessaires    pour\npermettre à la personne concernée, à ses héritiers ou à son\ntuteur  lLdM^envoi  par  voie  électronique  de  sa  demande  de\nrectification,  de  modification,  de  correction,  ou\ndLdM^effacement des données à caractère personnel.",
+   "article": "37",
+   "page": 4,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 38",
+   "texte": "Article 38 (suite 1)\nArt.  38.  -  La  demande  dLdM^accès  est  présentée  par  la\npersonne concernée ou ses héritiers ou  son tuteur par écrit\nou  par  nLdM^importe  quel  moyen  laissant  une  trace  écrite.  La\npersonne  concernée,  ses  héritiers  ou  son  tuteur  peuvent\ndemander  de  la  même  manière  lLdM^obtention  de  copies  des\ndonnées dans un délai ne dépassant pas un mois à compter\nde  ladite demande.\nDans le cas oLdTc le responsable du traitement ou le sous-\ntraitant  refuse  de  permettre  à  la  personne  concernée,  à  ses\nhéritiers  ou  à  son  tuteur  la  consultation  des  données  à\ncaractère  personnel  requises,  ou  diffère  lLdM^accès  à  ces\ndonnées,  ou  refuse  de  leur  délivrer  une  copie  de  ces\ndonnées, la personne concernée, ses héritiers ou son tuteur\npeuvent  présenter  une  demande  à  lLdM^Instance  dans  un  délai\nmaximum dLdM^un mois à compter de la date du refus.\nLLdM^instance,  après  lLdM^audition  des  deux  parties  et\nlLdM^accomplissement  des  investigations  nécessaires,  peut\nordonner  la  consultation  des  informations  requises  ou  la\ndélivrance dLdM^une copie de ces informations ou lLdM^approbation\ndu  refus,  et  ce,  dans  un  délai  ne  dépassant  pas  un  mois  à\ncompter de la date de sa saisine.\nLa  personne  concernée,  ses  héritiers  ou  son  tuteur\npeuvent présenter à lLdM^Instance, le cas échéant, une demande\nafin  de  prendre  toutes  les  mesures  appropriées  pour\nempêcher  la  destruction  ou  la  dissimulation  des  données  ",
+   "article": "38",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 38",
+   "texte": "Article 38 (suite 2)\nà\ncaractère  personnel.  LLdM^instance  doit  statuer  sur  la  demande\ndans  un  délai  de  sept  jours  à  compter  de  la  date  de\nlLdM^introduction de la demande.\nLa  destruction  ou  la  dissimulation  de  ces  données  est\ninterdite dès la présentation de la demande.",
+   "article": "38",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 39",
+   "texte": "Article 39\nArt. 39. - En cas de litige sur lLdM^exactitude des données à\ncaractère personnel, le responsable du traitement et le sous-\ntraitant  doivent  mentionner  lLdM^existence  de  ce  litige  jusquLdM^à\nce quLdM^il y soit statué.",
+   "article": "39",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 40",
+   "texte": "Article 40\nArt.  40.  -  La  personne  concernée,  ses  héritiers  ou  son\ntuteur,  peut  demander  de  rectifier  les  données  à  caractère\npersonnel  la  concernant,  les  compléter,  les  modifier,  les\nclarifier,  les  mettre  à  jour,  les  effacer  lorsquLdM^elles  sLdM^avèrent\ninexactes,  incomplètes,  ou  ambigues,  ou  demander  leur\ndestruction  lorsque  leur  collecte  ou  leur  utilisation  a  été\neffectuée en violation de la présente loi.\nElle  peut  en  outre  demander,  sans  frais  et  après\nlLdM^accomplissement  des  procédures  requises,  la  délivrance\ndLdM^une copie des données à caractère personnel et indiquer ce\nqui nLdM^a pas été réalisé en ce qui concerne ces données.\nDans  ce  cas,  le  responsable  du  traitement  ou  le  sous-\ntraitant  doit  lui  délivrer  une  copie  des  données  demandées\ndans un délai ne dépassant pas un mois à compter de la date\nde la présentation de la demande.\nEn  cas  de  refus,  explicite  ou  implicite,  de  la  demande\nlLdM^Instance peut être saisie dans un délai ne dépassant pas un\nmois à partir de la date dLdM^expiration du délai mentionné au\nparagraphe précédent.",
+   "article": "40",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 41",
+   "texte": "Article 41\nArt.  41.  -  LLdM^instance  est  saisie  de  tout  litige  relatif  à\nlLdM^exercice du droit dLdM^accès.\nSous  réserve  des  délais  spécifiques  prévus  par  la\nprésente loi, lLdM^Instance doit rendre sa décision dans un délai\ndLdM^un mois à compter de la date de sa saisine.\nSous-section III - Le droit dLdM^opposition",
+   "article": "41",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 42",
+   "texte": "Article 42\nArt.  42.  -  La  personne  concernée,  ses  héritiers  ou  son\ntuteur,  a  le  droit  de  sLdM^opposer  à  tout  moment  au  traitement\ndes  données  à  caractère  personnel  le  concernant  pour  des\nraisons valables, légitimes et sérieuses, sauf dans les cas oLdTc\nle traitement est prévu par la loi ou est exigé par la nature\nde lLdM^obligation.\nEn  outre,  la  personne  concernée,  ses  héritiers  ou  son\ntuteur,  a  le  droit  de  sLdM^opposer  à  ce  que  les  données  à\ncaractère personnel la concernant soient communiquées aux\ntiers en vue de les exploiter à des fins publicitaires.\nLLdM^opposition suspend immédiatement le traitement.",
+   "article": "42",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 43",
+   "texte": "Article 43\nArt.  43.  -  LLdM^instance  Nationale  de  Protection  des\nDonnées  à  Caractère  Personnel  est  saisie  de  tout  litige\nrelatif à lLdM^exercice du droit dLdM^opposition.\nLLdM^instance doit rendre sa décision dans le délai prévu par\nlLdM^article 41 de la présente loi.\nLe  juge  de  la  famille  statue  sur  les  litiges  relatifs  à\nlLdM^opposition lorsque la personne concernée est un enfant.\nCHAPITRE III\nDe la collecte, conservation, effacement et destruction\ndes données à caractère personnel",
+   "article": "43",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 44",
+   "texte": "Article 44\nArt. 44. - La collecte des données à caractère personnel\nne  sLdM^effectue  quLdM^auprès  des  personnes  concernées\ndirectement.\nLa  collecte  des  données  à  caractère  personnel  opérée\nauprès des tiers nLdM^est admise quLdM^avec le consentement de la\npersonne  concernée,  de  ses  héritiers  ou  de  son  tuteur.  Le\nconsentement  nLdM^est  pas  requis  lorsque  la  collecte  des\ndonnées auprès des tiers est prévue par la loi, ou lorsque la\ncollecte  auprès  de  la  personne  concernée  implique  des\nefforts  disproportionnés,  ou  sLdM^il  sLdM^avère  manifestement  que\nla collecte nLdM^affecte pas ses intérêts légitimes, ou lorsque la\npersonne concernée est décédée.\nLorsque  la  personne  concernée  est  un  enfant,  les\ndispositions de lLdM^article 28 de la présente loi sLdM^appliquent.",
+   "article": "44",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 45",
+   "texte": "Article 45\nArt. 45. - Les données à caractère personnel doivent être\ndétruites  dès  lLdM^expiration  du  délai  fixé  à  sa  conservation\ndans  la  déclaration  ou  lLdM^autorisation  ou  les  lois  spécifiques\nou  en  cas  de  réalisation  des  finalités  pour  lesquelles  elles\nont  été  collectées  ou  lorsquLdM^elles  deviennent    inutiles  pour\nlLdM^activité  du  responsable  du  traitement.  Il  est  établi  un\nprocès-verbal  par  huissier  de  justice  et  en  présence  dLdM^un\nexpert désigné par lLdM^Instance.\nLes  honoraires  de  lLdM^expert  fixés  par  la  lLdM^Instance  et  les\nfrais de lLdM^huissier de justice sont à la charge du responsable\ndu traitement.",
+   "article": "45",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 46",
+   "texte": "Article 46\nArt.  46.  -  Les  données  à  caractère  personnel\ncommuniquées  ou  susceptibles  dLdM^être  communiquées  aux\npersonnes visées à lLdM^article 53 de la présente loi ne peuvent\nêtre  détruites  ou  radiées  quLdM^après  lLdM^obtention  de  lLdM^avis\ndesdites  personnes  ainsi  que  lLdM^autorisation  de  lLdM^Instance\nNationale de Protection des Données à caractère personnel.\nLLdM^Instance  statue  sur  la  demande  dans  un  délai  ne\ndépassant pas un mois à partir de son introduction.\nCHAPITRE IV\nDe la communication et du transfert des données à\ncaractère personnel",
+   "article": "46",
+   "page": 5,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 47",
+   "texte": "Article 47 (suite 1)\nArt. 47. - Il est interdit de communiquer des données à\ncaractère  personnel  aux  tiers  sans  le  consentement  exprès\ndonné par nLdM^importe quel moyen laissant une trace écrite, de\nla personne concernée, de ses héritiers ou de son tuteur sauf\nsi  ces  données  sont  nécessaires  à  lLdM^exercice  des  missions\nconfiées aux autorités publiques dans le cadre de la sécurité\npublique  ou  de  la  défense  nationale,  ou  sLdM^avèrent\nnécessaires à la mise en °uvre des poursuites pénales ou à\nlLdM^exécution  des  missions  dont  elles  sont  investies\nconformément aux lois et règlements en vigueur.\nLLdM^Instance peut autoriser la communication des données à\ncaractère  personnel  en  cas  du  refus,  écrit  et  explicite,  de  la\npersonne  concernée,  de  ses  héritiers  ou  de  son  tuteur\nlorsquLdM^une  telle  communication  sLdM^avère  nécessaire  pour  la\nréalisation de leurs intérêts vitaux, ou pour lLdM^accomplissement\ndes  recherches  et  études  historiques  ou  scientifiques,  ou\nencore en vue de lLdM^exécution dLdM^un contrat auquel la personne\nconcernée est partie, et ce, à condition que la personne à qui\nles  données  à  caractère  personnel  sont  communiquées\nsLdM^engage à mettre en °uvre toutes les garanties nécessaires à\nla  protection  des  données  et  des  droits  qui  sLdM^y  rattachent\nconformément  aux  directives  de  lLdM^Instance,  et  dLdM^assurer\nquLdM^elles  ne  seront  pas  utilisées  à  des  fins  autres  que  celles\npour lesquelles elles ont été c",
+   "article": "47",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 47",
+   "texte": "Article 47 (suite 2)\nommuniquées.\nLorsque  la  personne  concernée  est  un  enfant,  les\ndispositions de lLdM^article 28 de la présente loi sLdM^appliquent.",
+   "article": "47",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 48",
+   "texte": "Article 48\nArt.  48.  -  La  demande  dLdM^autorisation  est  présentée  à\nlLdM^Instance dans un délai ne dépassant pas un mois à compter\nde  la  date  du  refus  de  la  personne  concernée  de\ncommuniquer ses données à caractère personnel aux tiers.\nLLdM^Instance  statue  sur  la  demande  dans  un  délai  ne\ndépassant pas un mois à partir de son introduction.\nLLdM^Instance informe le demandeur de sa décision dans un\ndélai  de  quinze  jours  à  compter  de  la  date  de  la  prise  de\ndécision,  et  ce,  par  lettre  recommandée  avec  accusé  de\nréception ou par tout autre moyen laissant une trace écrite.",
+   "article": "48",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 49",
+   "texte": "Article 49\nArt.  49.  -  Les  données  à  caractère  personnel  traitées\npour des finalités particulières peuvent être communiquées\nen vue dLdM^être traitées une autre fois pour des fins historiques\nou scientifiques, à condition dLdM^obtenir le consentement de la\npersonne concernée, de ses héritiers ou de son tuteur, ainsi\nque  lLdM^autorisation  de  lLdM^Instance  Nationale  de Protection des\nDonnées à Caractère Personnel.\nLLdM^Instance  décide,  selon  les  cas,  de  supprimer  les\ndonnées  susceptibles  dLdM^identifier  la  personne  concernée  ou\nde les laisser.\nLorsque  la  personne  concernée  est  un  enfant,  les\ndispositions de lLdM^article 28 de la présente loi sLdM^appliquent.",
+   "article": "49",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 50",
+   "texte": "Article 50\nArt.  50.  -  Il  est  interdit,  dans  tous  les  cas,  de\ncommuniquer  ou  de  transférer  des  données  à  caractère\npersonnel vers un pays étranger lorsque ceci est susceptible\nde  porter  atteinte  à  la  sécurité  publique  ou  aux  intérêts\nvitaux de la Tunisie.",
+   "article": "50",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 51",
+   "texte": "Article 51\nArt.  51.  -  Le  transfert  vers  un  autre  pays  des  données\npersonnelles  faisant  lLdM^objet  dLdM^un  traitement  ou  destinées  à\nfaire lLdM^objet dLdM^un traitement, ne peut avoir lieu que si ce pays\nassure  un  niveau  de  protection  adéquat  apprécié  au  regard\nde  tous  les  éléments  relatifs  à  la  nature  des  données  à\ntransférer,  aux  finalités  de  leur  traitement,  à  la  durée  du\ntraitement envisagé, et le pays vers lequel les données vont\nêtre  transférées  ainsi  que  les  précautions  nécessaires  mises\nen  °uvre  pour  assurer  la  sécurité  des  données.  Dans  tous\nles  cas,  le  transfert  des  données  à  caractère  personnel  doit\nsLdM^effectuer  conformément  aux  conditions  prévues  par  la\nprésente loi.",
+   "article": "51",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 52",
+   "texte": "Article 52\nArt. 52. - Dans tous les cas, lLdM^obtention de lLdM^autorisation\nde  lLdM^Instance  pour  effectuer  le  transfert  des  données  à\ncaractère personnel vers lLdM^étranger est obligatoire.\nLLdM^Instance  doit  statuer  sur  la  demande  dLdM^autorisation\ndans  un  délai  maximum  dLdM^un  mois  à  partir  de  la\nprésentation de la demande.\nLorsque  les  données  à  caractère  personnel  à  transférer\nconcernent  un  enfant,  la  demande  est présentée au juge de\nla famille.\nCHAPITRE V\nDe quelques catégories particulières de traitement\nSection I - Du traitement des données à caractère\npersonnel par les personnes publiques",
+   "article": "52",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 53",
+   "texte": "Article 53\nArt.  53.  -  Les  dispositions  de  la  présente  section\nsLdM^appliquent au traitement des données à caractère personnel\nréalisé par les autorités publiques, les collectivités locales et\nles  établissements  publics  à  caractère  administratif  dans  le\ncadre de la sécurité publique ou de la défense nationale, ou\npour  procéder  aux  poursuites  pénales,  ou  lorsque  ledit\ntraitement sLdM^avère nécessaire à lLdM^exécution de leurs missions\nconformément aux lois en vigueur.\nLes  dispositions  de  la  présente  section  sLdM^appliquent,  en\noutre,  au  traitement  des  données  à  caractère  personnel\nréalisé par les établissements publics de santé ainsi que les\nétablissements  publics  nLdM^appartenant  pas  à  la  catégorie\nmentionnée  au  paragraphe  précédent,  dans  le  cadre  des\nmissions quLdM^ils assurent en disposant des prérogatives de la\npuissance  publique  conformément  à  la  législation  en\nvigueur.",
+   "article": "53",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 54",
+   "texte": "Article 54\nArt.  54.  -  Le  traitement  réalisé  par  les  personnes\nmentionnées  à  lLdM^article  précédent  nLdM^est  pas  soumis  aux\ndispositions prévues par les articles 7, 8, 13, 27, 28, 37, 44\net 49 de la présente loi.\nLe  traitement  réalisé  par  les  personnes  mentionnées  au\npremier  paragraphe  de  lLdM^article  53  de  la  présente  loi  nLdM^est\npas soumis également aux dispositions des articles 14, 15 et\n42 et aux dispositions de la quatrième section du cinquième\nchapitre de la présente loi.",
+   "article": "54",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 55",
+   "texte": "Article 55\nArt. 55. - Les personnes mentionnées à lLdM^article 53 de la\nprésente loi doivent rectifier, compléter, modifier, ou mettre\nà  jour  les  fichiers  dont  elles  disposent  ,  ainsi  que\nlLdM^effacement  des  données  à  caractère  personnel  contenues\ndans  ces  fichiers  si  la  personne  concernée,  le  tuteur  ou  les\nhéritiers  a  signalé  par  nLdM^importe  quel  moyen  laissant  une\ntrace écrite, lLdM^inexactitude ou lLdM^insuffisance de ces données.",
+   "article": "55",
+   "page": 6,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 56",
+   "texte": "Article 56\nArt.  56.  -  Le  droit  dLdM^accès  aux  données  à  caractère\npersonnel  traitées  par  les  personnes  mentionnées  à  lLdM^article\n53 ne peut être exercé.\nToutefois,  pour  les  données  traitées  par  les  personnes\nmentionnées dans le deuxième paragraphe de lLdM^article 53 de\nla  présente  loi,    la  personne  concernée,  son  tuteur,  ou  ses\nhéritiers  peuvent,  pour  des  raisons  valables,  demander  de\ncorriger,  de  compléter,  de  rectifier,  de  mettre  à  jour,  de\nmodifier,  ou  dLdM^effacer  les  données  lorsquLdM^elles  sLdM^avèrent\ninexactes et quLdM^ils en ont pris connaissance.",
+   "article": "56",
+   "page": 7,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 57",
+   "texte": "Article 57\nArt.  57.  -  Il  est  interdit  aux  personnes  mentionnées  à\nlLdM^article 53 de la présente loi de communiquer des données à\ncaractère  personnel  aux  personnes  privées  sans  le\nconsentement  exprès  de  la  personne  concernée,  de  son\ntuteur  ou  de ses héritiers, donné par nLdM^importe quel moyen\nlaissant une trace écrite. Lorsque la personne concernée est\nun  enfant,  les  dispositions  de  lLdM^article  28 de la présente loi\nsLdM^appliquent.  Les  autres  communications  demeurent\nsoumises aux dispositions des lois spécifiques en vigueur.",
+   "article": "57",
+   "page": 7,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 58",
+   "texte": "Article 58\nArt.  58.  -  La  personne  concernée,  son  tuteur,  ou  ses\nhéritiers  peuvent    sLdM^opposer  au  traitement  des  données  à\ncaractère personnel effectué par les personnes mentionnées\nau deuxième paragraphe de lLdM^article 53  de la présente loi si\nun  tel  traitement  est  contraire  aux  dispositions  de  la\nprésente loi qui lui sont applicables.",
+   "article": "58",
+   "page": 7,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 59",
+   "texte": "Article 59\nArt.  59.  -  LLdM^instance  Nationale  de  Protection  des\nDonnées à Caractère Personnel est saisie, sur demande de la\npersonne  concernée,  son  tuteur    ou  ses  héritiers,  de  tout\nlitige  relatif  à  lLdM^application  des  dispositions  du  deuxième\nparagraphe de lLdM^article 56 et de lLdM^article 58 de la présente loi.\nElle  doit  rendre  sa  décision  dans  un  délai  dLdM^un  mois  à\ncompter de la date de sa saisine.",
+   "article": "59",
+   "page": 7,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 60",
+   "texte": "Article 60\nArt.  60.  -  En  cas  de  dissolution  ou  de  fusion  des\npersonnes  mentionnées  à  lLdM^article  53  de  la  présente  loi,\nlLdM^autorité de tutelle doit prendre les mesures nécessaires à la\nconservation  et  la  protection  des  données  traitées  par  la\npersonne dissoute ou fusionnée.\nLLdM^autorité de tutelle peut décider de détruire les données\nà  caractère  personnel  ou  de    les  communiquer  si  elle  juge\nque ces données sont utiles pour une exploitation à des fins\nhistoriques et scientifiques.\nUn  procès-verbal  administratif  est,  dans  tous  les  cas,\ndressé.",
+   "article": "60",
+   "page": 7,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 61",
+   "texte": "Article 61\nArt.  61.  -  Les  personnes  mentionnées  à  lLdM^article  53  de  la\nprésente loi doivent détruire les données à caractère personnel\nsi  le  délai  de    leur  conservation  déterminé  par  les  lois\nspécifiques  a  expiré  ou  si  le  but  pour  lequel  elles  ont  été\ncollectées a été réalisé. Il en est de même si lesdites données ne\nsont  plus  nécessaires  à  lLdM^activité  poursuivie  selon  les  lois  en\nvigueur.  Un procès-verbal administratif est dressé.\nSection II - Du traitement des données à caractère\npersonnel relatives à la santé",
+   "article": "61",
+   "page": 7,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 62",
+   "texte": "Article 62\nArt.  62. -  Sans  préjudice  des  dispositions  prévues  dans\nlLdM^article  14  de  la  présente  loi,  les  données  à  caractère\npersonnel  relatives  à  la  santé  peuvent  faire  lLdM^objet  dLdM^un\ntraitement dans les cas suivants :\n1.  lorsque  la  personne  concernée,  ses  héritiers  ou    son\ntuteur,  a  donné  son  consentement  à  un  tel  traitement.\nLorsque  la  personne  concernée  est  un  enfant,  les\ndispositions de lLdM^article 28 de la présente loi sLdM^appliquent ;\n2. lorsque le traitement est nécessaire à la réalisation de\nfinalités prévues par la loi ou les règlements ;\n3.  lorsque  le  traitement  sLdM^avère  nécessaire  pour  le\ndéveloppement  et  la  protection  de  la  santé  publique  entre\nautres pour la recherche sur les maladies ;\n4.  lorsquLdM^il  sLdM^avère  des  circonstances  que  le  traitement\nest  bénéfique  pour  la  santé  de  la  personne  concernée  ou\nquLdM^il  est  nécessaire,  à  des  fins  préventives  ou\nthérapeutiques, pour le suivi de son état de santé ;\n5.  lorsque  le  traitement  sLdM^effectue  dans  le  cadre  de  la\nrecherche scientifique dans le domaine de la santé.",
+   "article": "62",
+   "page": 7,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 63",
+   "texte": "Article 63\nArt. 63. - Le traitement des données à caractère personnel\nrelatives  à  la  santé  ne  peut  être  mis  en  °uvre  que  par  des\nmédecins  ou  des  personnes  soumises,  en  raison  de  leur\nfonction, à lLdM^obligation de garder le secret professionnel.\nLes  médecins  peuvent  communiquer  les  données  à\ncaractère  personnel  en  leur  possession  à  des  personnes  ou\ndes  établissements  effectuant  de  la  recherche  scientifique\ndans  le  domaine  de  la  santé  suite  à  une  demande  émanant\nde  ces  personnes  ou  établissements,  et  sur  la  base  dLdM^une\nautorisation  de  lLdM^Instance   Nationale  de  Protection  des\nDonnées à Caractère Personnel.\nLLdM^instance  doit  statuer  sur  la  demande  dLdM^autorisation\ndans un délai maximum dLdM^un mois à compter de la date de\nla présentation de la demande.",
+   "article": "63",
+   "page": 7,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 64",
+   "texte": "Article 64\nArt.  64.  -  Le  traitement  ne  peut  dépasser  la  durée\nnécessaire  pour  la  réalisation  du  but  pour  lequel  il  est\neffectué.",
+   "article": "64",
+   "page": 7,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 65",
+   "texte": "Article 65\nArt.  65.  -  LLdM^instance  peut,  lors  de  la  délivrance  de\nlLdM^autorisation  visée  au  deuxième  paragraphe  de  lLdM^article  63\nde  la  présente  loi,  fixer  les  précautions  et  les  mesures\ndevant  être  mises  en  °uvre  pour  assurer  la  protection  des\ndonnées à caractère personnel relatives à la santé.\nElle  peut  interdire  la  diffusion  des  données  à  caractère\npersonnel relatives à la santé.\nSection III. - Du traitement des données à caractère\npersonnel dans le cadre de la recherche scientifique",
+   "article": "65",
+   "page": 7,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 66",
+   "texte": "Article 66\nArt.  66.  -  Les  données  à  caractère  personnel  collectées\nou  enregistrées  aux  fins  de  la  recherche  scientifique  ne\npeuvent être traitées ou utilisées quLdM^à des fins de recherche\nscientifique.",
+   "article": "66",
+   "page": 7,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 67",
+   "texte": "Article 67\nArt. 67. - Les données à caractère personnel ne doivent pas\ncontenir  des  éléments  susceptibles  de  révéler  lLdM^identité  de  la\npersonne  concernée  lorsque  les  exigences  de  la  recherche\nscientifique le permettent. Les données concernant la situation\ndLdM^une personne physique identifiée ou identifiable doivent être\nenregistrées distinctement et ne peuvent être rassemblées avec\nles  données  concernant  la  personne  que  si  elles  sLdM^avèrent\nnécessaires à des fins de recherche.",
+   "article": "67",
+   "page": 7,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 68",
+   "texte": "Article 68\nArt. 68. - La diffusion des données à caractère personnel\nfaisant lLdM^objet dLdM^un traitement dans le cadre de la recherche\nscientifique  ne  peut  avoir  lieu  que  lorsque  la  personne\nconcernée,  ses  héritiers  ou  son  tuteur,  ont  donné  leur\nconsentement exprès  par nLdM^importe quel moyen laissant une\ntrace  écrite ;  ou  lorsque  cette  diffusion  sLdM^avère  nécessaire\npour la présentation des résultats de recherche relatifs à des\névénements  ou  des  phénomènes  existant  au  moment  de\nladite présentation.\nLorsque  la  personne  concernée  est  un  enfant,  les\ndispositions de lLdM^article 28 de la présente loi sLdM^appliquent.\nSection IV - Du traitement des données à caractère\npersonnel à des fins de vidéo-surveillance",
+   "article": "68",
+   "page": 7,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 69",
+   "texte": "Article 69\nArt.  69.  -  Sous  réserve  de  la  législation  en  vigueur,\nlLdM^utilisation des moyens de vidéo-surveillance est soumise à\nune  autorisation  préalable  de  lLdM^Instance  Nationale  de\nProtection des Données à Caractère Personnel.\nLLdM^Instance  doit  statuer  sur  la  demande  dLdM^autorisation\ndans un délai maximum dLdM^un mois à partir de la date de la\nprésentation de ladite demande.",
+   "article": "69",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 70",
+   "texte": "Article 70\nArt.  70.  -  Les  moyens  de  surveillance  mentionnés  à\nlLdM^article précédent ne peuvent être utilisés que dans les lieux\nsuivants :\n1. les lieux ouverts au public et leurs entrées ;\n2.  les  parkings,  les  moyens  de  transport  public,  les\nstations, les ports maritimes et les aéroports ;\n3. les lieux de travail collectifs.",
+   "article": "70",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 71",
+   "texte": "Article 71\nArt. 71. - Les moyens de vidéo-surveillance mentionnés\nà  lLdM^article  précédent  ne  peuvent  être  utilisés  dans  les  lieux\nindiqués  dans  lLdM^article  précédent  que  sLdM^ils  sont  nécessaires\npour  assurer  la  sécurité  des  personnes,  la  prévention  des\naccidents,  la  protection  des  biens  ou  lLdM^organisation  de\nlLdM^entrée et de la sortie de ces espaces.\nDans tous les cas, les enregistrements vidéo ne peuvent\nêtre accompagnés dLdM^enregistrements sonores.",
+   "article": "71",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 72",
+   "texte": "Article 72\nArt.  72.  -  Le  public  doit  être  informé  dLdM^une  manière\nclaire  et  permanente  de  lLdM^existence  de  moyens  de  vidéo-\nsurveillance.",
+   "article": "72",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 73",
+   "texte": "Article 73\nArt.  73.  -  Il  est  interdit  de  communiquer  les\nenregistrements  vidéo  collectés  à  des  fins  de  surveillance\nsauf dans les cas suivants :\n1.  lorsque  la  personne  concernée,  ses  héritiers  ou  son\ntuteur,  ont  donné  leur  consentement.  Lorsque  la  personne\nconcernée est un enfant, les dispositions de lLdM^article 28 de la\nprésente loi sLdM^appliquent ;\n2.  lorsque  la  communication  est  nécessaire  à  lLdM^exercice\ndes missions dévolues aux autorités publiques ;\n3.  lorsque  la  communication  sLdM^avère  nécessaire  pour  la\nconstatation,  la  découverte  ou  la  poursuite  dLdM^infractions\npénales.",
+   "article": "73",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 74",
+   "texte": "Article 74\nArt. 74. - Les enregistrements vidéo doivent être détruits\nlorsquLdM^ils  ne  sont  plus  nécessaires  à  la  réalisation  des\nfinalités  pour  lesquelles  ils  ont  été  effectués  ou  lorsque\nlLdM^intérêt  de  la  personne  concernée  exige  sa  suppression  à\nmoins  que  ces  enregistrements  ne  sLdM^avèrent  utiles  pour  la\nrecherche et les poursuites dLdM^infractions pénales.\nCHAPITRE VI\nLLdM^instance  Nationale de Protection des Données à\nCaractère Personnel",
+   "article": "74",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 75",
+   "texte": "Article 75\nArt. 75. - Il est institué, en vertu de la présente loi, une\nInstance  dénommée D LLdM^Instance  Nationale  de  Protection\ndes  Données  à  Caractère  Personnel »  disposant  de  la\npersonnalité  morale  et  jouissant  de  lLdM^autonomie  financière.\nSon siège est fixé à Tunis.\nLe  budget  de  lLdM^Instance  est  rattaché  au  budget  du\nministère chargé des Droits de lLdM^Homme.\nLes  modalités  de  fonctionnement  de  lLdM^Instance  sont\nfixées par décret.",
+   "article": "75",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 76",
+   "texte": "Article 76\nArt.  76.  -  LLdM^Instance  Nationale  de  Protection  des\nDonnées  à  Caractère  Personnel  est  chargée  des  missions\nsuivantes :\n-  accorder  les  autorisations,  recevoir  les  déclarations pour\nla  mise  en  °uvre  du  traitement  des  données  à  caractère\npersonnel, ou les retirer dans les cas prévus par la présente loi ;\n-  recevoir  les  plaintes  portées  dans  le  cadre  de  la\ncompétence qui lui est attribuée en vertu de la présente loi ;\n- déterminer les garanties indispensables et les mesures\nappropriées  pour  la  protection  des  données  à  caractère\npersonnel ;\n-  accéder  aux  données  à  caractère  personnel  faisant\nlLdM^objet dLdM^un traitement afin de procéder à leur vérification, et\ncollecter les renseignements indispensables à lLdM^exécution de\nses missions ;\n-  donner  son  avis  sur  tout  sujet  en  relation  avec  les\ndispositions de la présente loi ;\n- élaborer des règles de conduite relatives au traitement\ndes données à caractère personnel ;\n-  participer  aux  activités  de  recherche,  de  formation  et\ndLdM^étude  en  rapport  avec  la  protection  des  données  à\ncaractère  personnel,  et  dLdM^une  manière  générale  à  toute\nactivité ayant un rapport avec son domaine dLdM^intervention.",
+   "article": "76",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 77",
+   "texte": "Article 77\nArt.  77.  -  LLdM^instance  peut  procéder  aux  investigations\nrequises  en  recueillant  les  déclarations  de  toute  personne\ndont lLdM^audition est jugée utile et en ordonnant de procéder à\ndes  constatations  dans  les  locaux  et  lieux  oLdTc  a  eu  lieu  le\ntraitement  à  lLdM^exception  des  locaux  dLdM^habitation.  LLdM^Instance\npeut se faire assister, dans le cadre de ses missions, par les\nagents assermentés du ministère chargé des technologies de\nla  communication  pour  effectuer  des  recherches  et  des\nexpertises spécifiques, ou par des experts judiciaires, ou par\ntoute personne jugeant utile sa participation.\nLLdM^Instance  doit  informer  le  procureur  de  la  République\nterritorialement compétent de toutes les infractions dont elle\na eu connaissance dans le cadre de son travail.\nLe secret professionnel ne peut être opposé à lLdM^instance.",
+   "article": "77",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 78",
+   "texte": "Article 78\nArt. 78. - LLdM^Instance est composée ainsi :\n-  un  président  choisi  parmi  les  personnalités\ncompétentes dans le domaine ;\n-  un  membre  choisi  parmi  les  membres  de  la  Chambre\ndes Députés ;\n-  un  membre  choisi  parmi  les  membres  de  la  Chambre\ndes Conseillers.\n- un représentant du Premier ministère ;\n- deux magistrats de troisième grade ;\n- deux magistrats du tribunal administratif ;\n- un représentant du Ministère de lLdM^Intérieur ;\n- un représentant du Ministère de la Défense Nationale ;\n- un représentant du Ministère chargé des Technologies\nde la Communication ;\n-  un  chercheur  du  Ministère  chargé  de  la  Recherche\nScientifique ;\n- un médecin du Ministère chargé de la Santé Publique ;\n-  un  membre  du  Comité  Supérieur  des  Droits  de\nlLdM^Homme et des Libertés Fondamentales ;\n-  un  membre  choisi  parmi  les  experts  en  matière  de\ntechnologies de la communication ;\nLe président et les membres de lLdM^Instance sont désignés,\npour trois ans, par décret.",
+   "article": "78",
+   "page": 8,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 79",
+   "texte": "Article 79\nArt.  79.  -  Il  est  interdit  au  président  de  LLdM^Instance  et  à\nses  membres  dLdM^avoir,  directement  ou  indirectement,  des\nintérêts  dans  toute  entreprise qui exerce  ses activités dans\nle domaine du traitement des données à caractère personnel\nsoit dLdM^une façon automatisée, soit dLdM^une façon manuelle.",
+   "article": "79",
+   "page": 9,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 80",
+   "texte": "Article 80\nArt.  80.  -  Le  président  et  les  membres  de  LLdM^Instance\ndoivent  sauvegarder  le  caractère  secret  des  données  à\ncaractère  personnel  et  des  informations  dont  ils  ont  eu\nconnaissance à raison de leur qualité, et ce, même après la\nperte de cette qualité sauf dispositions contraires de la loi.",
+   "article": "80",
+   "page": 9,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 81",
+   "texte": "Article 81\nArt.  81.  -  LLdM^instance  peut  décider  après  audition  du\nresponsable  du  traitement    ou  du  sous-traitant  de  retirer\nlLdM^autorisation ou dLdM^interdire le traitement sLdM^il a porté atteinte\naux obligations prévues par la présente loi.\nLes  procédures  du  retrait  de  lLdM^autorisation  ou  de\nlLdM^interdiction du traitement sont fixées par décret.",
+   "article": "81",
+   "page": 9,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 82",
+   "texte": "Article 82\nArt.  82.  -  Les  décisions  de  lLdM^Instance  sont  motivées  et\nnotifiées aux personnes concernées par  huissier de justice.\nLes décisions de lLdM^Instance sont susceptibles de recours\ndevant  la  cour  dLdM^appel  de  Tunis  dans  un  délai  dLdM^un  mois  à\npartir  de  leur  notification.  Il  est  statué  sur  le  recours selon\nles  dispositions  du  Code  de  procédure  civile  et\ncommerciale.\nLes décisions de lLdM^Instance sont exécutées nonobstant le\nrecours formulé à leur encontre. Le premier président de la\ncour dLdM^appel de Tunis peut ordonner en référé la suspension\nde  leur  exécution  jusquLdM^à  ce  quLdM^il  soit  statué  sur  le  recours\nlorsque  cette  exécution  est  susceptible  de  causer  un\npréjudice irréversible. La décision ordonnant la suspension\nnLdM^est susceptible dLdM^aucune voie de recours. La cour saisie de\nlLdM^affaire  doit  statuer  sur  le  recours  dans  un  délai  ne\ndépassant pas trois mois à compter de la date de sa saisine.\nLes  arrêts  rendus  par  la  cour  dLdM^appel  de  Tunis  sont\nsusceptibles  de  pourvoi  en  cassation  devant  la  cour  de\ncassation.",
+   "article": "82",
+   "page": 9,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 83",
+   "texte": "Article 83\nArt. 83. - LLdM^auteur de la requête  doit consigner les frais\ndLdM^expertise  et  de  notification  des  décisions  ainsi  que  les\ndifférents  frais  nécessaires  déterminés  par  le  président  de\nlLdM^Instance.",
+   "article": "83",
+   "page": 9,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 84",
+   "texte": "Article 84\nArt.  84.  -  Les  biens  mobiliers  ou  immobiliers  de  lLdM^Etat\nnécessaires à lLdM^exécution des missions de LLdM^Instance peuvent\nlui  être  attribués  par  affectation.  En  cas  de  dissolution  de\nLLdM^Instance,  ses  biens  se  transmettent  à  lLdM^Etat  qui  procède  à\nlLdM^exécution  des  obligations  et  des  engagements  de\nLLdM^Instance conformément à la législation en vigueur.",
+   "article": "84",
+   "page": 9,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 85",
+   "texte": "Article 85\nArt. 85. - LLdM^Instance transmet un rapport annuel sur son\nactivité au Président de la République.\nCHAPITRE VII\nDes sanctions",
+   "article": "85",
+   "page": 9,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 86",
+   "texte": "Article 86\nArt. 86. - Est puni dLdM^un emprisonnement de deux à cinq\nans et dLdM^une amende de cinq mille dinars à cinquante mille\ndinars, quiconque viole les dispositions de lLdM^article 50 de la\nprésente loi.\nLa tentative est punissable.",
+   "article": "86",
+   "page": 9,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 87",
+   "texte": "Article 87\nArt. 87. - Est puni dLdM^un emprisonnement de deux ans et\ndLdM^une  amende  de  dix  mille  dinars,  celui  qui  viole  les\ndispositions  de  lLdM^article  13  ainsi  que  le paragraphe premier\nde  lLdM^article  14,  le  paragraphe  premier  de  lLdM^article  28,  le\nparagraphe premier de lLdM^article 63 et les articles 70 et 71 de\nla présente loi.\nEst  puni  également  des  mêmes  peines  prévues  au\nparagraphe  précédent,  celui  qui  viole  les  dispositions  du\nparagraphe premier de lLdM^article 27 ainsi que les articles 31,\n44 et 68 de la présente loi.",
+   "article": "87",
+   "page": 9,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 88",
+   "texte": "Article 88\nArt.  88.  -  Est  puni  dLdM^un  an  dLdM^emprisonnement  et  dLdM^une\namende de dix mille dinars, celui qui porte une personne à\ndonner son consentement pour le traitement de ses données\npersonnelles en utilisant la fraude, la violence ou la menace.",
+   "article": "88",
+   "page": 9,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 89",
+   "texte": "Article 89\nArt.  89.  -  Est  puni  dLdM^un  an  dLdM^emprisonnement  et  dLdM^une\namende  de  cinq  mille  dinars,  celui  qui  intentionnellement\ncommunique  des  données  à  caractère  personnel  pour  réaliser\nun profit pour son compte personnel ou le compte dLdM^autrui ou\npour causer un préjudice à la personne concernée.",
+   "article": "89",
+   "page": 9,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 90",
+   "texte": "Article 90\nArt.  90.  -  Est  puni  dLdM^un  an  dLdM^emprisonnement  et  dLdM^une\namende de cinq mille dinars, quiconque :\n- effectue intentionnellement un traitement des données\nà caractère personnel sans présenter la déclaration prévue à\nlLdM^article  7  ou  sans  lLdM^obtention  de  lLdM^autorisation  prévue  aux\narticles 15 et 69 de la présente loi, ou continue dLdM^effectuer le\ntraitement des données après lLdM^interdiction de traitement ou\nle retrait de lLdM^autorisation.\n- diffuse les données à caractère personnel relatives à la\nsanté  nonobstant  lLdM^interdiction  de  lLdM^Instance  mentionnée  au\ndeuxième paragraphe de lLdM^article 65 de la présente loi ;\n- transfert les données à caractère personnel à lLdM^étranger\nsans lLdM^autorisation de lLdM^Instance ;\n- communique les données à caractère personnel sans le\nconsentement  de  la  personne  concernée  ou  lLdM^accord  de\nlLdM^Instance dans les cas prévus par la présente loi.",
+   "article": "90",
+   "page": 9,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 91",
+   "texte": "Article 91\nArt.  91.  -  Est  puni  dLdM^un  an  dLdM^emprisonnement  et  dLdM^une\namende  de  cinq  mille  dinars,  le  responsable  du  traitement\nou  le  sous-traitant  qui  continue  de  traiter  des  données  à\ncaractère  personnel  malgré  lLdM^opposition  de  la  personne\nconcernée  faite  conformément  aux  dispositions  de  lLdM^article\n42 de la présente loi.",
+   "article": "91",
+   "page": 9,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 92",
+   "texte": "Article 92\nArt.  92.  -  Est  puni  de  huit  mois  dLdM^emprisonnement  et\ndLdM^une  amende  de  trois  mille  dinars,  le  responsable  du\ntraitement ou le sous-traitant qui  intentionnellement limite\nou entrave lLdM^exercice du droit dLdM^accès dans les cas autres que\nceux prévus à lLdM^article 35 de la présente loi.",
+   "article": "92",
+   "page": 9,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 93",
+   "texte": "Article 93\nArt.  93.  -  Est  puni  de  trois  mois  dLdM^emprisonnement  et\ndLdM^une  amende  de  trois  mille  dinars  quiconque  diffuse\nintentionnellement  des  données  à  caractère  personnel,  à\nlLdM^occasion  de  leur  traitement,  dLdM^une  manière  qui  nuit  à  la\npersonne concernée ou à sa vie privée.\nLa  peine  est  dLdM^un  mois  dLdM^emprisonnement  et  dLdM^une\namende de mille dinars lorsque la diffusion a été effectuée\nsans lLdM^intention de nuire.\nLa  personne  concernée  peut  demander  au  tribunal\ndLdM^ordonner la publication dLdM^un extrait du jugement dans un\nou  plusieurs  journaux  quotidiens,  paraissant  en  Tunisie\nchoisis par la personne concernée. Les frais de publication\nsont supportés par le condamné.\nLes  poursuites  ne  peuvent  être  déclenchées  quLdM^à  la\ndemande  de la personne concernée.\nLe  désistement  arrête  la  poursuite,  le  procès  ou\nlLdM^exécution de la peine.",
+   "article": "93",
+   "page": 9,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 94",
+   "texte": "Article 94\nArt.  94.  -  Est  puni  de  trois  mois  dLdM^emprisonnement  et\ndLdM^une  amende  de  mille  dinars  quiconque  viole  les\ndispositions  des  articles  12,  18,  et  19,  ainsi  que  les\nparagraphes  premier  et  deuxième  de  lLdM^article  20,  et  les\narticles 21, 37, 45, 64 et 74 de la présente loi.\nEst  puni  également  des  mêmes  peines  prévues  au\nparagraphe précédent  quiconque  collecte  des données  à\ncaractère   personnel  à des fins illégitimes ou contraires à\nlLdM^ordre  public  ou  traite  intentionnellement  des  données  à\ncaractère  personnel  inexactes,  non  mises  à  jour  ou  qui  ne\nsont pas nécessaires à lLdM^activité de traitement.",
+   "article": "94",
+   "page": 10,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 95",
+   "texte": "Article 95\nArt. 95. - Est puni dLdM^une amende de dix mille dinars, la\npersonne  a  qui  les  données  ont  été  communiquées  qui  ne\nrespecte pas les garanties et les mesures que lLdM^Instance lui a\nfixées  conformément  aux  dispositions  du  deuxième\nparagraphe  de  lLdM^article  47  et  du  premier  paragraphe  de\nlLdM^article 65 de la présente loi.",
+   "article": "95",
+   "page": 10,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 96",
+   "texte": "Article 96\nArt.  96.  -  Est  puni  dLdM^une  amende  de  cinq  mille  dinars,\nquiconque :\n- entrave le travail de LLdM^Instance Nationale de Protection\ndes  Données  à  Caractère  Personnel  en  lLdM^empêchant\ndLdM^effectuer  les  investigations  ou  en  refusant  de  délivrer  les\ndocuments requis ;\n- communique de mauvaise foi à lLdM^Instance ou notifie à\nla personne concernée, intentionnellement, des informations\ninexactes.",
+   "article": "96",
+   "page": 10,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 97",
+   "texte": "Article 97\nArt.  97.  -  LLdM^article  254  du  Code  pénal  sLdM^applique  au\nresponsable  du  traitement,  au  sous-traitant,  à  leurs  agents,\nau  président  de  lLdM^Instance  et  à  ses membres qui divulguent\nle contenu des données à caractère personnel sauf dans les\ncas prévus par la loi.",
+   "article": "97",
+   "page": 10,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 98",
+   "texte": "Article 98\nArt.  98.  -  Est  puni  dLdM^une  amende  de  mille  dinars,  le\nresponsable  du  traitement,  le  sous-traitant,  le  syndic  de\nfaillite ou le liquidateur qui viole les dispositions de lLdM^article\n24 de la présente loi.",
+   "article": "98",
+   "page": 10,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 99",
+   "texte": "Article 99\nArt.  99.  -  Est  puni  dLdM^une  amende  de  mille  dinars,  le\nresponsable  du  traitement  ou  le  sous-traitant  qui  viole  les\ndispositions de  lLdM^article 39 de la présente loi.",
+   "article": "99",
+   "page": 10,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 100",
+   "texte": "Article 100\nArt.  100.  -  Outre  les  peines  prévues  par  les  articles\nprécédents de la présente loi, le tribunal peut, dans tous les\ncas,  décider  de  retirer  lLdM^autorisation  du  traitement  ou  de\nsuspendre le traitement.",
+   "article": "100",
+   "page": 10,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 101",
+   "texte": "Article 101\nArt.  101.  -  Lorsque  le  contrevenant  est  une  personne\nmorale,  les  peines  prévues  ci-dessus  sont  applicable\npersonnellement  et  selon  les  cas  au  dirigeant    légal  ou  de\nfait de la personne morale dont la responsabilité concernant\nles actes accomplis a été établie.",
+   "article": "101",
+   "page": 10,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 102",
+   "texte": "Article 102\nArt.  102.  -  Les  infractions  prévues  dans  ce  chapitre  sont\nconstatées  par les officiers de police judiciaire mentionnés aux\nnuméros 1 à 4 de lLdM^article 10 du Code de procédure pénale, et\npar  les  agents  assermentés  du  ministère  chargé  des\ntechnologies  de  la  communication;  les  procès-verbaux  sont\nétablis conformément aux procédures prévues par ledit code.",
+   "article": "102",
+   "page": 10,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 103",
+   "texte": "Article 103\nArt.  103.  -  Il  peut  être  procédé  à  la  médiation  pénale\ndans  les  infractions  prévues  au  deuxième  paragraphe  de\nlLdM^article 87, ainsi que les articles 89 et 91  de la présente loi\nconformément au neuvième chapitre du quatrième livre du\nCode de procédure pénale.\nDispositions diverses",
+   "article": "103",
+   "page": 10,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 104",
+   "texte": "Article 104\nArt. 104. - Sont abrogées les dispositions contraires à la\nprésente loi et notamment les articles 38, 41 et 42 de la loi\nn°  2000-83  du  9  aoLdUMt  2000  relative  aux  échanges  et    au\ncommerce électroniques.",
+   "article": "104",
+   "page": 10,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 105",
+   "texte": "Article 105\nArt.  105.  -  Les  personnes  effectuant  une  activité  de\ntraitement des données à caractère personnel à la date de la\npromulgation de la présente loi doivent se conformer à ses\ndispositions  dans  un  délai  dLdM^un  an  à  compter  de  la  date  de\nson entrée en vigueur.\nLa  présente  loi  organique  sera  publiée  au  Journal\nOfficiel de la République Tunisienne et exécutée comme loi\nde lLdM^Etat.\nTunis, le 27 juillet 2004.",
+   "article": "105",
+   "page": 10,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

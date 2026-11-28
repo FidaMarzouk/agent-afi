@@ -35,13 +35,14 @@ def init_db_cmd() -> None:
 
 
 @app.command()
-def ingest() -> None:
-    """Indexe le référentiel documentaire (data/corpus/manifest.yaml)."""
+def ingest(complet: bool = typer.Option(True, help="Inclure la collecte HAICOP (manifest_collecte.yaml)")) -> None:
+    """Indexe le référentiel documentaire (data/corpus/manifest.yaml, et la collecte par défaut)."""
     from core.db import make_engine, make_session_factory
-    from rag.ingest import ingest_corpus
+    from rag.ingest import MANIFESTE_COLLECTE, MANIFESTE_PRINCIPAL, ingest_corpus
 
+    noms = (MANIFESTE_PRINCIPAL, MANIFESTE_COLLECTE) if complet else (MANIFESTE_PRINCIPAL,)
     with make_session_factory(make_engine(get_settings().database_url))() as s:
-        stats = ingest_corpus(s)
+        stats = ingest_corpus(s, manifestes=noms)
     console.print(f"Indexé : {stats['documents']} documents, {stats['passages']} passages.")
 
 

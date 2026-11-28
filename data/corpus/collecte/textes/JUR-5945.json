@@ -1,0 +1,72 @@
+{
+ "id": "JUR-5945",
+ "titre": "31 décembre 2020 Décret gouvernemental n° 2020-1061 du 30 décembre 2020, portant application de l’article 22 (ter) de la loi n° 89-9 du 1er février 1989",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/5945.pdf",
+ "empreinte_original": "0ea048b12ec9fd77f7f529b17707962b13b57e0276f1cea8a056aeaf57c75c0c",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/5945/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier - L’exception mentionnée à\nl’article 22 (ter) de la loi n° 89-9 du 1er février 1989\nrelative aux participations, entreprises et\nétablissements publics est appliquée aux entreprises\npubliques conformément au tableau prévu par l’article\n2 du présent décret gouvernemental.",
+   "article": "1",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2 - La liste des entreprises publiques et les\nobligations sujet de l’exception mentionnée à l’article\npremier du présent décret gouvernemental est fixée\nconformément au tableau suivant :\nDécrets et arrêtés\nLes articles exceptés L’entreprise concernée\nDe l’article 18 à l’article 22  Société les ciments de Bizerte\nDe l’article 18 à l’article 22  Société les ciments d’Oum El Kelil (CIOK)\nDe l’article 18 à l’article 22  Société Tunisienne de sidérurgie «El Fouledh»\nDe l’article 18 à l’article 22  Société Nationale de Distribution des Pétroles (SNDP)\nDe l’article 18 à l’article 22  Groupe Chimique Tunisien (GCT)\nDe l’article 18 à l’article 22 et  l’article 11  (bis) Compagnie Tunisienne de Forage (CTF)\nDe l’article 18 à l’article 22  Société tunisienne de l’Air (TUNISAIR)\nDe l’article 18 à l’article 22  Compagnie Tunisienne de Navigation (CTN)\nDe l’article 18 à l’article 22  Société Générale d’Entreprise de Matériel et des Travaux (SOMATRA – GET)\nDe l’article 18 à l’article 22  Société des Industries Pharmaceutiques de Tunisie\nDe l’article 18 à l’article 22 L’office National des postes",
+   "article": "2",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 3",
+   "texte": "Article 3\nArt. 3 - Le contrôleur d’Etat est chargé de la\nvérification du respect des entreprises publiques\nconcernées des procédures régissant les marchés et les\nrecrutements. Le contrôleur d’Etat assiste\nobligatoirement aux réunions des commissions\nchargées des marchés et des recrutements. Il est\négalement invité à assister à toutes les commissions\ndu conseil d’administration en tant qu’observateur.\nLe contrôleur d’Etat peut émettre un avis et ses\nremarques sur toutes les questions applicables au\ndomaine de l’exception dans l’entreprise ainsi que\ncelles relatives à l’application de la législation et\nrèglementations régissant la gestion de l’entreprise.\nDans le cas échéant, le contrôleur d’Etat peut\nexprimer ses réserves et oppositions motivées sur les\ndécisions objet d’approbation. A cet égard, il est\nobligatoire d’énoncer ces réserves et oppositions\nexplicitement au procès-verbal du conseil\nd’administration.\nLa décision sujet des réserves et oppositions doit\nêtre présentée au conseil d’administration.",
+   "article": "3",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 4",
+   "texte": "Article 4\nArt. 4 - Les entreprises publiques, concernées par\nl’exception citée dans l’article 22 (ter) relatif à\nl’application des articles 18, 19, 20, 21, 22 de la loi n°\n89-9 du 1er février 1989 susvisée, sont appelées à\nétablir des manuels de procédures fixant les\nconditions de l’élaboration, la conclusion, l’exécution,\nle paiement et la clôture de ses marchés et achats\nselon les principes de l’égalité, de la concurrence et de\nla transparence et des règles assurant leur efficacité et\nleur bonne gouvernance. Ces manuels sont soumis à\nl’approbation préalable du conseil d’administration de\nl’entreprise.",
+   "article": "4",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 5",
+   "texte": "Article 5\nArt. 5 - Les entreprises publiques, concernées par\nl’exception citée dans l’article 22 (ter) relatif à\nl’application de l’article 11 (bis) de la loi n° 89-9 du\n1er février 1989 susvisée, sont appelées à respecter les\nprincipes de compétence, de mérite et de transparence\nlors du recrutement et à adopter un manuel de\nprocédure interne qui consacre ces principes.",
+   "article": "5",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 6",
+   "texte": "Article 6\nArt. 6 - La législation et les règlements en vigueur\ndans le domaine des marchés et des recrutements\ndemeurent applicables jusqu’à l’approbation par le\nconseil d’administration des entreprises concernées\ndes manuels de procédures prévus par les articles 4 et\n5 du présent décret gouvernemental.",
+   "article": "6",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 7",
+   "texte": "Article 7\nArt. 7 - Le présent décret gouvernemental sera\nTunis, le 30 décembre 2020.",
+   "article": "7",
+   "page": 2,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}

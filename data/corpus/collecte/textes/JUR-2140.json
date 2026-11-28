@@ -1,0 +1,27 @@
+{
+ "id": "JUR-2140",
+ "titre": "15 juillet 2016 Arrêté du ministre de l’équipement, de l’habitat et de l’aménagement du territoire du 13 Juillet 2016",
+ "source": "/Users/cha3chouta/afi-scraper/data/juridique/pdf/2140.pdf",
+ "empreinte_original": "3c1cb273b8111490a3a4b24a3d6ac0cecab678838a5670ceff342cb5fdbe0e69",
+ "lien": "https://www.marchespublics.gov.tn/fr/legislations/2140/download",
+ "chunks": [
+  {
+   "kind": "article",
+   "titre": "Article 1",
+   "texte": "Article 1\nArticle premier  - Est approuvé, le cahier des\ncharges relatif à l’exercice de l’activité  des  micro\nentreprises, créées dans le cadre des programmes\nnationaux d'incitation des diplômés de l’enseignement\nsupérieur dans le domaine de bâtiments et de travaux\npublics annexé au présent arrêté , et ce, dans les\nspécialités suivantes :\n1- Travaux de signalisation horizontale et\nverticale et équipements de la route.\n2- Travaux de nettoyage et  d’embellissement de\nl’environnement routier et travaux de curage  et entretien\ndes espaces verts et des ouvrages hydrauliques.\n3- Réparation des bords des routes.",
+   "article": "1",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  },
+  {
+   "kind": "article",
+   "titre": "Article 2",
+   "texte": "Article 2\nArt. 2 - Le présent arrêté sera publié au Journal\nOfficiel de la République Tunisienne.\nTunis, le 13 juillet 2016.\nLe ministre de l'équipement, de l’habitat\net de l’aménagement du territoire\nMohamed Salah Arfaoui\nVu\nLe Chef du Gouvernement\nHabib Essid\n\nPour la légalisation de la signature : le président de la municipalité                          ISSN.0330.7921                          Certifié conforme : le président directeur général de l'I.O.R.T",
+   "article": "2",
+   "page": 1,
+   "qa_statut": null,
+   "assertions": {}
+  }
+ ]
+}
