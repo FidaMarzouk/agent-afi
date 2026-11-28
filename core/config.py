@@ -45,6 +45,11 @@ class Settings(BaseSettings):
     # Boîte de dépôt : seul dossier depuis lequel import_file peut lire (pas de chemin arbitraire).
     inbox_dir: Path = ROOT_DIR / "var" / "inbox"
     max_import_mo: int = 20
+    # Sécurité de l'API : limites par minute et par utilisateur connecté ; cookie Secure derrière HTTPS uniquement.
+    rate_limit_chat_min: int = 30
+    rate_limit_upload_min: int = 10
+    rate_limit_login_min: int = 10
+    session_cookie_secure: bool = False
 
     @field_validator("llm_api_key", "llm_base_url", mode="before")
     @classmethod

@@ -32,15 +32,15 @@ from security.reserved import RESERVED_ACTIONS, refusal
 
 
 class Tour(BaseModel):
-    role: str  # "user" | "assistant"
-    contenu: str
+    role: str = Field(max_length=20)  # "user" | "assistant"
+    contenu: str = Field(max_length=8000)
 
 
 class ChatIn(BaseModel):
     conversation_id: str | None = None
-    historique: list[Tour] = Field(default_factory=list)
+    historique: list[Tour] = Field(default_factory=list, max_length=50)
     message: str = Field(min_length=1, max_length=4000)
-    user_id: str
+    user_id: str | None = None  # ignoré par l'API : l'utilisateur vient de la session
 
 
 class ChatOut(ReponseSousAgent):

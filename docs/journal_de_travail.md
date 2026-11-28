@@ -527,6 +527,18 @@ Conséquence pour l'étape 8 : le code route et calcule (comme le routage déter
 comprendre une demande hors des intentions connues et à rédiger à partir du résultat structuré, avec un délai maximal
 et un repli déterministe. Démo : `LLM_PROVIDER=fake` tant que la rédaction n'est pas fiable.
 
+### Quatre chantiers avant les étapes 8 à 10 (28/11/2026, soir)
+
+| Chantier | PR | Contenu | Vérification |
+|---|---|---|---|
+| Style des réponses | #4 | Une phrase hors périmètre dans la langue du message (fr, en, ar, tunisien, arabizi) ; anglais et arabizi mieux détectés ; cadre FR / EN / AR (`agents/orchestrator/cadre.py`) ; conclusion d'abord, détail sur demande | 228 tests |
+| Charte UI | #5 | Palette et logo de la charte AFI, verre, contraste ≥ 4,5:1, RTL, téléphone, finitions (copier, Ctrl+K, recherche, notification N2) | captures FR / AR, bureau et téléphone (`scripts/capture_ui.py`, Edge headless : Claude Browser absent de la session) |
+| Garde-fous de bout en bout | #6 | N3 en 5 langues (nouvelle action `valider_decompte`), contournement, article inexistant, droits, import piégé, DG sans droit de validation | `data/eval/garde_fous.yaml` : 40/40 (`docs/rapport_garde_fous.md`) ; 271 tests |
+| Sécurité | #7 | Connexion par comptes FICTIFS (scrypt, cookie HttpOnly SameSite=Strict), identité côté serveur seulement, CSP et en-têtes, limites de débit, refus avant lecture (origine, taille), décision N2 atomique, ports Docker sur 127.0.0.1, `cryptography` 50.0.0 (pip-audit) | 297 tests + 10 d'intégration ; audit `security-auditor` (0 critique, 0 élevé) ; `docs/securite.md` |
+
+Outils : agents `cavecrew-reviewer` (revue PR #1) et `security-auditor` (audit local) ; `pip-audit` via `uvx`
+(aucune dépendance ajoutée). Points ouverts : auto-validation N2, mot de passe de démonstration commun.
+
 ## 4. Prochaines étapes
 
 | N° | Étape | Ce que l'équipe pourra en faire |
