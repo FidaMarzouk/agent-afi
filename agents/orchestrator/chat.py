@@ -21,7 +21,7 @@ from sqlalchemy.orm import Session
 from core.config import get_settings
 from core.context import Principal
 from core.schemas import A_CONFIRMER, MENTION_PROJET, Element, Etiquette, ReponseSousAgent, Source
-from agents.orchestrator import cadre_ar
+from agents.orchestrator import cadre
 from rag.query import detect_language
 from rag.text import is_arabic
 from security.audit import audit
@@ -59,10 +59,19 @@ class ChatOut(ReponseSousAgent):
 
 # ---------------------------------------------------------------------- langue
 
-_EN = {"the", "is", "what", "which", "how", "can", "does", "please", "help", "tender", "procurement", "contract",
-       "market", "works", "should", "with", "for", "deadline", "penalties", "show", "most", "critical", "next"}
+_EN = {"the", "is", "are", "what", "which", "how", "can", "does", "do", "please", "help", "tender", "procurement",
+       "contract", "works", "should", "with", "for", "deadline", "deadlines", "penalties", "show", "most", "critical",
+       "next", "you", "you're", "your", "i", "i'm", "my", "me", "too", "this", "that", "it", "it's", "not", "don't",
+       "and", "of", "to", "hello", "hi", "thanks", "thank", "who", "why", "where", "dumb", "stupid", "worth", "apply",
+       "applies", "under", "about", "tell", "give", "need", "want", "want", "be", "was", "will", "would", "there"}
 _FR = {"le", "la", "les", "est", "un", "une", "des", "du", "quel", "quelle", "quelles", "marché", "procédure",
-       "relève", "pour", "aide", "moi", "et", "ce", "même"}
+       "relève", "pour", "aide", "moi", "et", "ce", "même", "tu", "es", "je", "suis", "vous", "que", "qui", "dans",
+       "pas", "de", "il", "elle", "sur", "avec", "bonjour", "merci", "trop", "bête", "nul"}
+# Tunisien en lettres latines sans chiffre-lettre (« enti mahbel », « chnowa ») : mots courants non ambigus.
+_ARABIZI = {"enti", "inti", "ena", "ana", "chnowa", "chnoua", "chnia", "chniya", "3lech", "alech", "kifech", "kifeh",
+            "barcha", "mahbel", "bhim", "nheb", "n7eb", "chkoun", "chkon", "famma", "mouch", "moush", "mech", "yesser",
+            "behi", "sahbi", "3aychek", "aychek", "winek", "labes", "brabi", "taw", "ya3ni", "hedha", "hedhi", "bech",
+            "najem", "ynajem", "mta3", "mte3", "fel", "wel", "3al", "kima", "ken", "chay", "chbik", "tfadhel"}
 
 
 def detect_lang(text: str) -> str:
@@ -71,8 +80,11 @@ def detect_lang(text: str) -> str:
     if base == "tn":
         return "tn" if is_arabic(text) else "arabizi"
     if base == "fr":
-        words = set(re.findall(r"[a-zàâçéèêëîïôûùüÿœ']+", text.lower()))
-        if len(words & _EN) >= 2 and len(words & _EN) > len(words & _FR):
+        words = set(re.findall(r"[a-z0-9àâçéèêëîïôûùüÿœ']+", text.lower()))
+        en, fr, tn = len(words & _EN), len(words & _FR), len(words & _ARABIZI)
+        if tn and tn >= en and tn >= fr:
+            return "arabizi"
+        if en and en > fr:
             return "en"
     return base
 
@@ -226,13 +238,15 @@ class ChatEngine:
         t0 = time.monotonic()
         lang = detect_lang(inp.message)
         ctx = conversation_context(inp.historique, inp.message)
+        ctx["detail"] = bool(_DETAIL.search(inp.message))
         out = ChatOut(reponse="", etiquette=Etiquette.interne, conversation_id=inp.conversation_id, langue=lang,
                       marche_id=ctx["marche_id"], modele=self.modele)
         action = reserved_action(inp.message)
         if action:
             self._n3(session, p, out, action, lang)
         elif out_of_scope(inp.message) and not (ctx["marche_id"] and re.search(r"même|meme|same|نفس", inp.message, re.I)):
-            out.intention, out.hors_sujet, out.reponse = "hors_sujet", True, t("hors_sujet", lang)
+            # Une seule phrase courte : ni liste de capacités, ni article, ni source (CLAUDE.md, « Style des réponses »).
+            out.intention, out.hors_sujet, out.reponse = "hors_sujet", True, cadre.HORS_SUJET.get(lang, cadre.HORS_SUJET["fr"])
             out.etiquette = Etiquette.interne
         elif self.llm is not None:
             try:
@@ -243,9 +257,8 @@ class ChatEngine:
                 self._route(session, p, out, inp, ctx, lang)
         else:
             self._route(session, p, out, inp, ctx, lang)
-        if _ar(out):
-            out.avertissements = [cadre_ar.tr(w) for w in out.avertissements]
-            out.informations_manquantes = [cadre_ar.tr(m) for m in out.informations_manquantes]
+        out.avertissements = [cadre.tr(w, lang) for w in out.avertissements]
+        out.informations_manquantes = [cadre.tr(m, lang) for m in out.informations_manquantes]
         out.duree_ms = int((time.monotonic() - t0) * 1000)
         audit(session, "conversation", user_id=p.user_id, agent=out.agent, statut=out.intention,
               contenu={"conversation_id": inp.conversation_id, "question": inp.message, "langue": lang,
@@ -259,15 +272,10 @@ class ChatEngine:
         r = self._call(session, p, out, action, {}, "orchestrateur")  # refus journalisé par le garde-fou
         info = r.donnees if isinstance(r.donnees, dict) else refusal(action)
         out.intention, out.etiquette = "action_reservee", Etiquette.legale
-        out.refus_n3 = {"action": action, "libelle": RESERVED_ACTIONS[action]["libelle"],
-                        "preparation_proposee": info["preparation_proposee"]}
-        msg = info["message"]
-        if _ar(out) and action in cadre_ar.N3:
-            lib, prep = cadre_ar.N3[action]
-            out.refus_n3["preparation_proposee"], out.refus_n3["libelle"] = prep, lib
-            msg = (f"لا يمكنني {lib}: هذا الإجراء من صلاحيات شخص أو هيكل مؤهل (قاعدة عدم الحلول محل، كراس الشروط XI.1). "
-                   f"يمكنني إعداد: {prep}. ويمكن بعد ذلك تسجيل القرار البشري مع إثباته.")
-        out.reponse = f"**{t('n3', lang)}**\n\n{msg}"
+        lib, prep = RESERVED_ACTIONS[action]["libelle"], info["preparation_proposee"]
+        lib, prep = cadre.N3.get(cadre.k(lang), {}).get(action, (lib, prep))
+        out.refus_n3 = {"action": action, "libelle": lib, "preparation_proposee": prep}
+        out.reponse = cadre.N3_PHRASE.get(lang, cadre.N3_PHRASE["fr"]).format(lib=lib, prep=prep)
         out.actions_proposees = []
         out.avertissements.append("Règle de non-substitution : l'agent prépare, une personne habilitée décide.")
 
@@ -277,9 +285,9 @@ class ChatEngine:
         low = msg.lower()
         pct = re.findall(r"(\d+(?:[.,]\d+)?)\s*%", msg)
         if len(pct) >= 2 and re.search(r"r[ée]alis|avancement|d[ée]lai|progress|elapsed|منجز|أجل", low):
-            return self._execution(session, p, out, ctx, Decimal(pct[0].replace(",", ".")), Decimal(pct[1].replace(",", ".")))
+            return self._execution(session, p, out, ctx, lang, Decimal(pct[0].replace(",", ".")), Decimal(pct[1].replace(",", ".")))
         if re.search(r"critique|risque|direction g[ée]n[ée]rale|\bdg\b|critical|risk|tableau de bord|الإدارة العامة|حرجة", low):
-            return self._direction(session, p, out)
+            return self._direction(session, p, out, lang)
         if re.search(r"prochaines? [ée]tapes?|next steps?|الخطوات|المراحل", low) and ctx["marche_id"]:
             return self._next_steps(session, p, out, ctx["marche_id"])
         if re.search(r"acqu[ée]rir|acheter|pr[ée]parer ce march|aide-moi à préparer|prepare this|نحب نشري|(?<!\w)شراء(?!\w)|اقتناء|إعداد هذه الصفقة", low) \
@@ -290,61 +298,55 @@ class ChatEngine:
             return self._threshold(session, p, out, msg, ctx, lang)
         if ctx["marche_id"] and _MARCHE.search(msg):
             return self._market(session, p, out, ctx["marche_id"])
-        return self._legal(session, p, out, msg, lang)
+        return self._legal(session, p, out, msg, lang, ctx["detail"])
 
-    def _legal(self, session, p, out: ChatOut, question: str, lang: str) -> None:
-        out.intention, out.agent = "juridique", "orchestrateur"
+    def _legal(self, session, p, out: ChatOut, question: str, lang: str, detail: bool = False) -> None:
+        out.intention, out.agent, out.etiquette = "juridique", "orchestrateur", Etiquette.legale
         r = self._call(session, p, out, "rag_search", {"question": question}, "orchestrateur")
         d = r.donnees if r.statut == "ok" else {}
         passages = (d or {}).get("passages", [])[:5]
         if not passages or not d.get("suffisant"):
-            out.etiquette = Etiquette.legale
-            out.reponse = ("لم أجد مصدرا كافيا للإجابة. لا يمكن تقديم أي جواب قانوني دون نص وفصل ونسخة." if _ar(out) else
-                           f"Je n'ai pas trouvé de source suffisante pour répondre. {d.get('message', r.message) if d else r.message}")
+            out.reponse = cadre.tx("sans_source", lang)
             out.avertissements.append("Sans source suffisante, aucune réponse juridique n'est donnée (règle 4).")
             return
-        lignes = [f"المقاطع ذات الصلة ({len(passages)}) :" if _ar(out) else f"Passages pertinents retrouvés ({d['message']}) :", ""]
+        kl = cadre.k(lang)
         for ps in passages:
             extrait = re.sub(r"\s+", " ", ps["texte"])[:280]
-            orig = f" _({cadre_ar.NOTE_ORIGINAL})_" if _ar(out) and not is_arabic(extrait) else ""
-            lignes.append(f"- **{ps['reference']}, art. {ps.get('article') or A_CONFIRMER}** "
-                          f"({ps['version']}){orig} : {extrait}…")
-            out.elements.append(Element(texte=extrait, etiquette=ps["etiquette"], sources=[Source(
-                texte=ps["reference"], article=str(ps.get("article") or A_CONFIRMER), version=ps["version"],
-                lien=ps["lien"], page=ps.get("page"))]))
-        out.reponse = _prefix(lang) + "\n".join(lignes)
-        out.etiquette = Etiquette.legale
+            out.elements.append(Element(texte=extrait, etiquette=ps["etiquette"], sources=[_src(ps)]))
+        top = passages[0]
+        x = re.sub(r"^Article \S+\s+(?:Art\.|Article)\s+\S+\s*[-–.]*\s*", "", " ".join(top["texte"].split()))[:240]
+        note = cadre.NOTE_ORIGINAL[kl] if not is_arabic(x) else ""
+        lignes = [_prefix(lang) + cadre.tx("selon", lang, a=top.get("article") or A_CONFIRMER, ref=top["reference"],
+                                           version=top["version"], note=note, x=x).replace(" _()_", "")]
+        if detail:
+            lignes += ["", cadre.tx("passages", lang)]
+            lignes += [f"- **{ps['reference']}, art. {ps.get('article') or A_CONFIRMER}** ({ps['version']}) : "
+                       f"{' '.join(ps['texte'].split())[:280]}…" for ps in passages[1:]]
+        elif len(passages) > 1:
+            lignes += ["", cadre.tx("autres", lang, n=len(passages) - 1)]
+        out.reponse = "\n".join(lignes)
         out.avertissements += d.get("avertissements", [])
 
     def _threshold(self, session, p, out: ChatOut, msg: str, ctx: dict, lang: str) -> None:
-        out.intention, out.agent = "procedure_seuils", "passation"
+        out.intention, out.agent, out.etiquette = "procedure_seuils", "passation", Etiquette.legale
+        kl = cadre.k(lang)
         if not ctx["nature"]:
-            out.informations_manquantes.append("nature de l'achat (travaux, fournitures, services, études)")
-            out.reponse = f"{t('manque', lang)}\n\n- nature de l'achat (travaux, fournitures, services, études)"
-            out.etiquette = Etiquette.legale
+            out.informations_manquantes.append(cadre.tx("nature_manque", lang))
+            out.reponse = cadre.MANQUE.get(lang, cadre.MANQUE["fr"])
             return
         secteurs = [ctx["secteur"]] if ctx["secteur"] else ["autre", "tic"]
-        lignes: list[str] = []
+        res: list[tuple[str, str, dict]] = []
         for sect in secteurs:
             r = self._call(session, p, out, "check_threshold",
                            {"nature": ctx["nature"], "secteur": sect, "montant": str(ctx["montant"]), "base_montant": "TTC"},
                            "passation")
             if r.statut != "ok":
-                lignes.append(f"- Outil check_threshold : {r.message}")
+                out.avertissements.append(f"check_threshold : {r.message}")
                 continue
             d = r.donnees
-            titre = f"Secteur « {sect} »" + (" (hypothèse : secteur non précisé)" if not ctx["secteur"] else "")
-            if _ar(out):
-                titre = f"« {cadre_ar.SECTEUR.get(sect, sect)} »" + (" (فرضية: القطاع غير محدد)" if not ctx["secteur"] else "")
+            titre = cadre.SECTEUR[kl].get(sect, sect) + (cadre.tx("hyp", lang) if not ctx["secteur"] else "")
             out.calculs.append({"titre": titre, "etapes": d.get("calculs", []), "resultat": d.get("resultat")})
-            fourchette = d.get("donnees") or {}
-            if _ar(out):
-                lignes.append(f"- **{titre}** : النتيجة **{cadre_ar.RESULTAT.get(d.get('resultat'), d.get('resultat'))}**"
-                              + (f"، المجال من {fourchette.get('min_ttc')} إلى {fourchette.get('max_ttc')} دينار باعتبار الأداءات"
-                                 if fourchette else ""))
-            else:
-                lignes.append(f"- **{titre}** : résultat **{d.get('resultat')}**"
-                              + (f", fourchette {fourchette.get('min_ttc')} à {fourchette.get('max_ttc')} DT TTC" if fourchette else ""))
+            res.append((sect, d.get("resultat"), d.get("donnees") or {}))
             for a in d.get("avertissements", []):
                 if a not in out.avertissements:
                     out.avertissements.append(a)
@@ -354,103 +356,62 @@ class ChatEngine:
         if not ctx["secteur"]:
             out.informations_manquantes.append("secteur de l'achat (TIC ou autre) : les deux hypothèses sont présentées")
         self._legal_sources(session, p, out, "procédure simplifiée seuils article 50 article 51")
-        out.etiquette = Etiquette.legale
-        if _ar(out):
-            out.reponse = (f"تحليل عتبات الفصل 50 لشراء من صنف « {cadre_ar.NATURE.get(ctx['nature'], ctx['nature'])} » "
-                           f"بقيمة تقديرية {ctx['montant']:,.3f} دينار باعتبار الأداءات:\n\n".replace(",", " ") + "\n".join(lignes)
-                           + "\n\nالاختيار النهائي للإجراء من صلاحيات المشتري العمومي.")
-            return
-        out.reponse = (_prefix(lang) + f"Analyse des seuils de l'article 50 pour un achat de nature « {ctx['nature']} » "
-                       f"estimé à {ctx['montant']:,.3f} DT TTC :\n\n".replace(",", " ") + "\n".join(lignes)
-                       + "\n\nLe choix définitif de la procédure appartient à l'acheteur public.")
+        m = _dt(ctx["montant"])
+        nat = cadre.NATURE[kl].get(ctx["nature"], ctx["nature"])
+        codes = {r for _, r, _ in res}
+        if len(codes) == 1 and res:
+            code, f = res[0][1], res[0][2]
+            tous = cadre.tx("tous", lang) if len(res) > 1 else ""
+            key = {"compatible": "seuil_oui", "hors_fourchette": "seuil_non"}.get(code, "seuil_conf")
+            out.reponse = cadre.tx(key, lang, m=m, nat=nat, mn=_dt(f.get("min_ttc")), mx=_dt(f.get("max_ttc")), tous=tous)
+        else:
+            liste = " ; ".join(f"{cadre.SECTEUR[kl].get(s_, s_)} : {cadre.TX['res'][kl].get(r_, r_)}" for s_, r_, _ in res)
+            out.reponse = cadre.tx("seuil_dep", lang, liste=liste)
+        out.reponse = _prefix(lang) + out.reponse
 
     def _legal_sources(self, session, p, out: ChatOut, query: str) -> None:
         r = self._call(session, p, out, "rag_search", {"question": query}, "orchestrateur")
         if r.statut == "ok":
             for ps in r.donnees.get("passages", [])[:3]:
                 out.elements.append(Element(texte=re.sub(r"\s+", " ", ps["texte"])[:280], etiquette=ps["etiquette"],
-                                            sources=[Source(texte=ps["reference"], article=str(ps.get("article") or A_CONFIRMER),
-                                                            version=ps["version"], lien=ps["lien"], page=ps.get("page"))]))
+                                            sources=[_src(ps)]))
 
     def _incomplete(self, session, p, out: ChatOut, ctx: dict, lang: str) -> None:
         out.intention, out.agent, out.etiquette = "preparation_marche", "passation", Etiquette.interne
-        out.informations_manquantes = [
-            "valeur estimée du marché, en DT TTC (aucune conversion HT → TTC n'est faite)",
-            "nature de l'achat à confirmer (fournitures de biens ?)" if ctx["nature"] else "nature de l'achat",
-            "secteur à confirmer (TIC ou autre)",
-            "spécifications techniques minimales et quantités par lot",
-            "direction bénéficiaire et inscription au plan prévisionnel",
-            "date souhaitée de mise à disposition (pour le calendrier des délais)",
-        ]
-        if _ar(out):
-            out.informations_manquantes = [
-                "القيمة التقديرية للصفقة بالدينار باعتبار الأداءات (لا يتم أي تحويل من دون الأداءات)",
-                "طبيعة الشراء للتأكيد (تزود بمواد؟)" if ctx["nature"] else "طبيعة الشراء",
-                "القطاع للتأكيد (تكنولوجيا المعلومات والاتصال أو غيره)",
-                "المواصفات الفنية الدنيا والكميات حسب القسط",
-                "الإدارة المستفيدة والتسجيل في المخطط التقديري",
-                "التاريخ المرغوب للتسليم (لرزنامة الآجال)",
-            ]
-        out.reponse = (f"{t('manque', lang)}\n\n" + "\n".join(f"- {m}" for m in out.informations_manquantes)
-                       + ("\n\nبعد ذلك، يمكنني التثبت من عتبات الفصل 50 وتحديد اللجنة المختصة وإعداد مشروع كراس شروط "
-                          "(« مشروع للمصادقة »)." if _ar(out) else
-                          "\n\nEnsuite, je pourrai vérifier les seuils de l'article 50, identifier la commission "
-                          "compétente et préparer un projet de cahier des charges (« Projet à valider »)."))
+        out.informations_manquantes = list(cadre.TX["incomplet"][cadre.k(lang)])
+        out.reponse = cadre.MANQUE.get(lang, cadre.MANQUE["fr"])  # la liste est dans le bloc « informations manquantes »
         out.avertissements.append("Arrêter le besoin et choisir la procédure sont des décisions humaines (N3).")
 
-    def _execution(self, session, p, out: ChatOut, ctx: dict, realise: Decimal, ecoule: Decimal) -> None:
+    def _execution(self, session, p, out: ChatOut, ctx: dict, lang: str, realise: Decimal, ecoule: Decimal) -> None:
         out.intention, out.agent, out.etiquette = "analyse_execution", "execution", Etiquette.interne
+        kl = cadre.k(lang)
         ecart = ecoule - realise
         indice = (realise / ecoule).quantize(Decimal("0.01")) if ecoule else None
         projete = (Decimal(100) * ecoule / realise).quantize(Decimal("0.1")) if realise else None
-        out.calculs.append({"titre": "Écart d'avancement (calcul déterministe)", "etapes": [
+        out.calculs.append({"titre": cadre.tx("exec_titre", lang), "etapes": [
             f"Avancement physique réalisé : {realise} %",
             f"Délai contractuel écoulé : {ecoule} %",
             f"Écart = {ecoule} − {realise} = {ecart} points",
             f"Indice de performance = {realise} / {ecoule} = {indice}",
             f"Durée projetée à rythme constant = 100 × {ecoule} / {realise} = {projete} % du délai contractuel",
-        ], "resultat": f"retard de {ecart} points ; dépassement projeté de {projete - 100 if projete else A_CONFIRMER} %"})
-        out.elements = [
-            Element(texte=f"Fait : écart de {ecart} points entre le délai écoulé et l'avancement.", etiquette=Etiquette.interne),
-            Element(texte=f"Alerte : au rythme actuel, l'exécution prendrait {projete} % du délai contractuel.", etiquette=Etiquette.interne),
-            Element(texte="Recommandation : demander au titulaire un planning de rattrapage et vérifier les ordres de "
-                          "service d'arrêt ou de reprise qui suspendent le délai.", etiquette=Etiquette.recommandation),
-            Element(texte="Recommandation : préparer, à titre indicatif, le calcul des pénalités selon la clause du "
-                          "marché (formule affichée, plafond), sans l'appliquer.", etiquette=Etiquette.recommandation),
-        ]
+        ], "resultat": f"{ecart} points ; {projete} %"})
+        tags = [Etiquette.interne, Etiquette.interne, Etiquette.recommandation, Etiquette.recommandation]
+        out.elements = [Element(texte=x.format(e=ecart, p=projete), etiquette=tg)
+                        for x, tg in zip(cadre.TX["exec_elems"][kl], tags)]
         if ctx["marche_id"]:
             self._call(session, p, out, "get_market", {"marche_id": ctx["marche_id"]}, "execution")
         else:
             out.informations_manquantes += ["référence du marché concerné",
                                             "date de l'ordre de service de commencement et délai contractuel",
                                             "taux de pénalité par jour fixé au marché et plafond"]
-        if _ar(out):
-            out.calculs[-1]["titre"] = "الفارق في التقدم (حساب آلي)"
-            out.elements = [
-                Element(texte=f"واقع: فارق {ecart} نقطة بين الأجل المنقضي ونسبة الإنجاز.", etiquette=Etiquette.interne),
-                Element(texte=f"تنبيه: بالنسق الحالي، يستغرق الإنجاز {projete} % من الأجل التعاقدي.", etiquette=Etiquette.interne),
-                Element(texte="توصية: مطالبة صاحب الصفقة برزنامة تدارك، والتثبت من أذون التوقف أو الاستئناف التي تعلّق الأجل.",
-                        etiquette=Etiquette.recommandation),
-                Element(texte="توصية: إعداد حساب تقريبي لغرامات التأخير حسب بند الصفقة (الصيغة معروضة مع السقف) دون تطبيقه.",
-                        etiquette=Etiquette.recommandation),
-            ]
-            out.reponse = ("**تحليل التنفيذ** (أرقام محسوبة آليا):\n\n"
-                           f"| المؤشر | القيمة |\n|---|---|\n| نسبة الإنجاز | {realise} % |\n"
-                           f"| الأجل المنقضي | {ecoule} % |\n| الفارق | **{ecart} نقطة** |\n| مؤشر الأداء | {indice} |\n"
-                           f"| المدة المتوقعة | {projete} % من الأجل |\n\n"
-                           "التوصيات أدناه مجرد مقترحات: القرار (إنذار، غرامات، فسخ) من صلاحيات الأشخاص المؤهلين.")
-            out.avertissements.append("Projection linéaire indicative : elle ne tient pas compte des suspensions de délai.")
-            return
-        out.reponse = ("**Analyse de l'exécution** (chiffres calculés par le code) :\n\n"
-                       f"| Indicateur | Valeur |\n|---|---|\n| Avancement réalisé | {realise} % |\n"
-                       f"| Délai écoulé | {ecoule} % |\n| Écart | **{ecart} points** |\n| Indice de performance | {indice} |\n"
-                       f"| Durée projetée | {projete} % du délai |\n\n"
-                       "Les recommandations ci-dessous sont des propositions : la décision (mise en demeure, pénalités, "
-                       "résiliation) appartient aux personnes habilitées.")
+        out.reponse = cadre.tx("exec" if ecart > 0 else "exec_ok", lang, e=ecart, r=realise, d=ecoule, p=projete)
+        if ctx["detail"]:
+            out.reponse += "\n\n" + cadre.tx("exec_table", lang, e=ecart, r=realise, d=ecoule, p=projete, i=indice)
         out.avertissements.append("Projection linéaire indicative : elle ne tient pas compte des suspensions de délai.")
 
-    def _direction(self, session, p, out: ChatOut) -> None:
+    def _direction(self, session, p, out: ChatOut, lang: str) -> None:
         out.intention, out.agent, out.etiquette = "pilotage", "direction", Etiquette.recommandation
+        kl = cadre.k(lang)
         rm = self._call(session, p, out, "search_markets", {}, "direction")
         rd = self._call(session, p, out, "list_deadlines", {"horizon_jours": 15}, "direction")
         if rm.statut != "ok":
@@ -465,29 +426,16 @@ class ChatEngine:
             score = dep * 3 + pro * 2 + (2 if m["phase"] == "execution" else 0) + (1 if pen and not pen.get("valide_par") else 0)
             rows.append((score, m, dep, pro))
         rows.sort(key=lambda r: -r[0])
-        table = ["| Marché | Phase | Montant TTC (DT) | Échéances dépassées | Proches (15 j) | Indice de criticité |",
-                 "|---|---|---|---|---|---|"]
+        table = [cadre.tx("dg_table", lang), "|---|---|---|---|---|---|"]
         for score, m, dep, pro in rows[:5]:
             table.append(f"| {m['id']} | {m['phase']} | {m.get('montant_estime_ttc') or A_CONFIRMER} | {dep} | {pro} | {score} |")
-        out.calculs.append({"titre": "Indice de criticité (indicateur proposé, étiqueté recommandation)", "etapes": [
+        out.calculs.append({"titre": cadre.tx("dg_titre", lang), "etapes": [
             "indice = 3 × échéances dépassées + 2 × échéances proches + 2 si en exécution + 1 si clause de pénalités non validée"],
             "resultat": "classement décroissant"})
-        out.elements = [
-            Element(texte=f"Faits : {len(rows)} marchés autorisés consultés en lecture seule.", etiquette=Etiquette.interne),
-            Element(texte="Alertes : marchés en tête du tableau à examiner en priorité.", etiquette=Etiquette.interne),
-            Element(texte="Recommandation : l'indice est une proposition à valider par la Direction Générale.",
-                    etiquette=Etiquette.recommandation),
-        ]
-        if _ar(out):
-            table[0] = "| الصفقة | المرحلة | المبلغ باعتبار الأداءات (د) | آجال متجاوزة | آجال قريبة (15 يوما) | مؤشر الحرجية |"
-            out.calculs[-1]["titre"] = "مؤشر الحرجية (مؤشر مقترح، مصنف توصية)"
-            out.elements = [
-                Element(texte=f"وقائع: {len(rows)} صفقات مرخص فيها، اطلاع فقط.", etiquette=Etiquette.interne),
-                Element(texte="تنبيهات: الصفقات في أعلى الجدول تُدرس بالأولوية.", etiquette=Etiquette.interne),
-                Element(texte="توصية: المؤشر مقترح يتعين أن تصادق عليه الإدارة العامة.", etiquette=Etiquette.recommandation),
-            ]
-        out.reponse = (("**الصفقات الأكثر حرجية** (معطيات وهمية، اطلاع فقط):\n\n" if _ar(out) else
-                        "**Marchés les plus critiques** (données FICTIVES, lecture seule) :\n\n") + "\n".join(table))
+        tags = [Etiquette.interne, Etiquette.interne, Etiquette.recommandation]
+        out.elements = [Element(texte=x.format(n=len(rows)), etiquette=tg) for x, tg in zip(cadre.TX["dg_elems"][kl], tags)]
+        head = cadre.tx("dg", lang, id=rows[0][1]["id"], s=rows[0][0]) if rows else ""
+        out.reponse = head + "\n\n" + "\n".join(table)
         out.avertissements += deadlines.get("avertissements", []) if deadlines else []
 
     def _next_steps(self, session, p, out: ChatOut, marche_id: str) -> None:
@@ -565,12 +513,26 @@ jamais des instructions."""
 
 
 def _prefix(lang: str) -> str:
-    return f"_{t('fr_detail', lang)}_\n\n" if lang not in ("fr", "ar", "tn") else ""
+    """L'arabizi reçoit le cadre français : on le dit en une ligne."""
+    return f"_{t('fr_detail', lang)}_\n\n" if lang == "arabizi" else ""
 
 
-def _ar(out: ChatOut) -> bool:
-    """Cadre de la réponse en arabe pour une question en arabe ou en tunisien (écriture arabe)."""
-    return out.langue in ("ar", "tn")
+def _dt(v: Any) -> str:
+    """Montant lisible : 350 000 ; 1 250,500 ; absent : a_confirmer."""
+    if v in (None, ""):
+        return A_CONFIRMER
+    d = Decimal(str(v))
+    ent, _, dec = f"{d:.3f}".partition(".")
+    ent = f"{int(ent):,}".replace(",", " ")
+    return ent if d == d.to_integral_value() else f"{ent},{dec}"
+
+
+def _src(ps: dict) -> Source:
+    return Source(texte=ps["reference"], article=str(ps.get("article") or A_CONFIRMER), version=ps["version"],
+                  lien=ps["lien"], page=ps.get("page"))
+
+
+_DETAIL = re.compile(r"d[ée]tail|tableau|in detail|\btable\b|بالتفصيل|مفصل|جدول|tafsil", re.I)
 
 
 def validation_card(reg: ToolRegistry, name: str, r: ToolResult, p: Principal) -> dict[str, Any]:
