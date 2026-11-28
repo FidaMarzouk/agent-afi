@@ -27,7 +27,9 @@ class Settings(BaseSettings):
     llm_base_url: str | None = None
     llm_temperature: float = 0.0
     # Niveaux de confidentialité autorisés vers le moteur LLM configuré (règle 10).
-    llm_allowed_confidentiality: list[str] = Field(default_factory=lambda: ["public", "fictif"])
+    # Niveaux : public, interne, confidentiel. Une donnée FICTIVE est autorisée si llm_allow_fictif.
+    llm_allowed_confidentiality: list[str] = Field(default_factory=lambda: ["public"])
+    llm_allow_fictif: bool = True
 
     # RAG : "fake" pour les tests, "bge" pour BGE-M3 / bge-reranker-v2-m3.
     embedding_provider: str = "fake"

@@ -1,0 +1,85 @@
+# Marchés FICTIFS pour le hackathon. Montants, dates, clauses, formules : tout est inventé
+# et marqué FICTIF. Ils ne reflètent aucun marché réel de l'AFI.
+- id: M-FICTIF-2026-001
+  objet: "FICTIF - Travaux d'aménagement de la voirie d'une zone industrielle fictive"
+  nature: travaux
+  secteur: autre
+  montant_estime_ttc: "350000.000"
+  procedure: null            # non choisie : décision humaine
+  phase: preparation
+  direction: DIR-AMENAGEMENT-FICTIF
+  confidentialite: interne
+  date_limite_offres: null
+  contrat:
+    note: FICTIF
+
+- id: M-FICTIF-2026-002
+  objet: "FICTIF - Études et mise en place d'un système d'information de suivi foncier"
+  nature: etudes
+  secteur: tic
+  montant_estime_ttc: "150000.000"
+  procedure: simplifiee     # FICTIF : choix humain supposé déjà acté
+  phase: evaluation
+  direction: DIR-INFORMATIQUE-FICTIF
+  confidentialite: confidentiel
+  date_limite_offres: "2026-11-10"
+  contrat:
+    note: FICTIF
+    methodologie_publiee:
+      source: "Cahier des charges FICTIF M-FICTIF-2026-002, art. 12 (FICTIF)"
+      criteres:
+        - {code: C1, libelle: "Méthodologie proposée", ponderation: 40, seuil: null}
+        - {code: C2, libelle: "Références du bureau", ponderation: 20, seuil: null}
+        - {code: C3, libelle: "Offre financière", ponderation: 40, seuil: null}
+
+- id: M-FICTIF-2025-003
+  objet: "FICTIF - Travaux de réseaux d'assainissement d'une zone industrielle fictive"
+  nature: travaux
+  secteur: autre
+  montant_estime_ttc: "480000.000"
+  procedure: simplifiee
+  phase: execution
+  direction: DIR-AMENAGEMENT-FICTIF
+  confidentialite: interne
+  date_limite_offres: "2025-03-14"
+  contrat:
+    note: FICTIF
+    titulaire: "Entreprise FICTIVE A"
+    montant_marche_ttc: "472500.000"
+    date_ordre_service_commencement: "2025-06-02"
+    delai_execution: {valeur: 180, unite: jours_calendaires, source: "CCAP FICTIF art. 8"}
+    penalites:
+      statut: FICTIF_valide_pour_tests
+      source: "CCAP FICTIF art. 15"
+      formule: "montant_marche_ttc * taux_par_jour * jours_retard"
+      taux_par_jour: "0.001"
+      plafond_pct: "5"
+      valide_par: null
+
+- id: M-FICTIF-2024-004
+  objet: "FICTIF - Fourniture de mobilier de bureau"
+  nature: fournitures_biens
+  secteur: autre
+  montant_estime_ttc: "250000.000"
+  procedure: simplifiee
+  phase: reglement_definitif
+  direction: DIR-FINANCES-FICTIF
+  confidentialite: interne
+  date_limite_offres: "2024-04-05"
+  contrat:
+    note: FICTIF
+    titulaire: "Société FICTIVE B"
+    date_reception_definitive: "2026-09-15"
+
+- id: M-FICTIF-2026-005
+  objet: "FICTIF - Fournitures informatiques pour la direction financière"
+  nature: fournitures_biens
+  secteur: tic
+  montant_estime_ttc: "180000.000"
+  procedure: null
+  phase: programmation
+  direction: DIR-FINANCES-FICTIF
+  confidentialite: confidentiel
+  date_limite_offres: null
+  contrat:
+    note: FICTIF

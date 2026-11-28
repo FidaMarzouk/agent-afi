@@ -46,3 +46,25 @@ def _isolated_settings(request, monkeypatch, tmp_path):
     get_settings.cache_clear()
     yield
     get_settings.cache_clear()
+
+
+@pytest.fixture
+def session():
+    """Base SQLite en mémoire, chargée avec les données FICTIVES."""
+    from core.db import init_db, make_engine, make_session_factory
+    from core.fixtures import load_fixtures
+
+    engine = make_engine("sqlite:///:memory:")
+    init_db(engine)
+    s = make_session_factory(engine)()
+    load_fixtures(s)
+    yield s
+    s.close()
+    engine.dispose()
+
+
+@pytest.fixture
+def principal(session):
+    from core.context import load_principal
+
+    return lambda user_id, **kw: load_principal(session, user_id, **kw)

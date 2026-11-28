@@ -1,0 +1,47 @@
+# Utilisateurs FICTIFS (aucune personne réelle). Rôles validés par l'équipe le 2026-11-28.
+# directions : "*" = toutes les directions. Codes de direction FICTIFS.
+- id: agent_marches
+  libelle: Agent du service des marchés (FICTIF)
+  roles: [service_marches]
+  directions: ["*"]
+  niveau_confidentialite: confidentiel
+- id: acheteur
+  libelle: Représentant de l'acheteur public (FICTIF)
+  roles: [acheteur_public]
+  directions: ["*"]
+  niveau_confidentialite: confidentiel
+- id: tech_amenagement
+  libelle: Chef de projet, direction technique aménagement (FICTIF)
+  roles: [direction_technique]
+  directions: [DIR-AMENAGEMENT-FICTIF]
+  niveau_confidentialite: interne
+- id: financier
+  libelle: Agent de la direction financière (FICTIF)
+  roles: [direction_financiere]
+  directions: ["*"]
+  niveau_confidentialite: confidentiel
+- id: dg
+  libelle: Direction Générale (FICTIF)
+  roles: [direction_generale]
+  directions: ["*"]
+  niveau_confidentialite: confidentiel
+- id: membre_commission
+  libelle: Membre de commission (FICTIF)
+  roles: [membre_commission]
+  directions: ["*"]
+  niveau_confidentialite: confidentiel
+- id: secretariat
+  libelle: Secrétariat permanent (FICTIF)
+  roles: [secretariat_permanent]
+  directions: ["*"]
+  niveau_confidentialite: confidentiel
+- id: admin_juridique
+  libelle: Administrateur juridique (FICTIF)
+  roles: [admin_juridique]
+  directions: ["*"]
+  niveau_confidentialite: interne
+- id: invite
+  libelle: Utilisateur sans habilitation (FICTIF, pour les tests de refus)
+  roles: []
+  directions: []
+  niveau_confidentialite: public

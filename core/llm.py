@@ -82,9 +82,14 @@ def get_chat_model(settings: Settings | None = None) -> BaseChatModel:
         raise LLMConfigError(str(exc)) from exc
 
 
-def ensure_llm_may_receive(confidentialite: str, settings: Settings | None = None) -> None:
-    """Règle 10 : bloque l'envoi au LLM d'une donnée de confidentialité non autorisée."""
+def ensure_llm_may_receive(confidentialite: str, fictif: bool = False, settings: Settings | None = None) -> None:
+    """Règle 10 : bloque l'envoi au LLM d'une donnée de confidentialité non autorisée.
+
+    Hackathon : une donnée marquée FICTIVE peut être envoyée si LLM_ALLOW_FICTIF=true.
+    """
     s = settings or get_settings()
+    if fictif and s.llm_allow_fictif:
+        return
     if confidentialite not in s.llm_allowed_confidentiality:
         raise ConfidentialityError(
             f"Confidentialité '{confidentialite}' non autorisée vers le moteur '{s.llm_provider}' "

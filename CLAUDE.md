@@ -7,6 +7,7 @@ notamment par le décret n° 2018-416 (projet de révision en cours → règles 
 Un orchestrateur confie les tâches à trois sous-agents (Passation, Exécution, Direction Générale en lecture seule),
 appuyés sur un RAG et des outils. Projet de hackathon (1 jour) : **textes publics et données fictives uniquement**.
 
+Journal d'équipe (à tenir à jour à chaque étape) : `docs/journal_de_travail.md`.
 Sources (ordre de priorité en cas de conflit) : consignes de mission (périmètre) > `docs/cahier de charges.pdf`
 (métier) > `docs/architecture.md` (conception). Points ouverts et conflits : `docs/points_ouverts.md`.
 
@@ -59,7 +60,7 @@ autre machine. En local : `make test` uniquement.
 | N° | Étape | État |
 |---|---|---|
 | 1 | Squelette, CLAUDE.md, Docker, configuration, interface LLM + faux LLM | ✅ fait (tests unitaires OK ; Docker non exécuté localement) |
-| 2 | Schémas, base, 3 à 5 marchés fictifs, lecture selon droits | à faire |
+| 2 | Schémas, base, 5 marchés fictifs, lecture selon droits | ✅ fait |
 | 3 | Registre d'outils, droits, garde-fou, journal | à faire |
 | 4 | Règles : seuils, commissions, quorum | à faire |
 | 5 | Délais D01–D15 | à faire |

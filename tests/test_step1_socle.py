@@ -41,7 +41,7 @@ def test_env_example_loads_and_defaults_to_fake(tmp_path):
 
     s = Settings(_env_file=ROOT_DIR / ".env.example")
     assert s.llm_provider == "fake" and s.llm_api_key is None
-    assert s.llm_allowed_confidentiality == ["public", "fictif"]
+    assert s.llm_allowed_confidentiality == ["public"] and s.llm_allow_fictif is True
 
 
 def test_real_provider_requires_model_and_key():
@@ -62,9 +62,13 @@ def test_fake_llm_is_scripted_and_records_calls():
 
 def test_confidential_data_blocked_from_llm():
     ensure_llm_may_receive("public")
-    ensure_llm_may_receive("fictif")
+    ensure_llm_may_receive("confidentiel", fictif=True)  # donnée fictive : autorisée (hackathon)
     with pytest.raises(ConfidentialityError):
         ensure_llm_may_receive("confidentiel")
+    with pytest.raises(ConfidentialityError):
+        ensure_llm_may_receive("interne")
+    with pytest.raises(ConfidentialityError):
+        ensure_llm_may_receive("confidentiel", fictif=True, settings=Settings(llm_allow_fictif=False))
 
 
 def test_network_is_blocked_in_unit_tests():
