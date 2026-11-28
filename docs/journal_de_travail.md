@@ -77,7 +77,7 @@ puis `uv sync --extra <fournisseur>`.
 **Vérification** : `make test`. Docker n'a pas été exécuté sur la machine de développement (pas de Docker
 installé) : `make up && make test-docker` reste à lancer sur une autre machine.
 
-### Étape 2 : schémas, base, marchés fictifs
+### Étape 2 : schémas, base, marchés fictifs (commit `b0f67d4`)
 
 **Objectif** : une base de marchés fictifs, lisible **uniquement selon les droits**.
 
@@ -111,6 +111,62 @@ installé) : `make up && make test-docker` reste à lancer sur une autre machine
 
 **Vérification** : `make test` ; tests dans `tests/test_step2_donnees.py` (accès par direction, par niveau,
 utilisateur sans droit, messages indistincts, contexte immuable).
+
+### Étape 3 : registre d'outils, garde-fou, journal
+
+**Objectif** : aucun outil ne peut être appelé sans passer par un contrôle unique ; une action N2 ne s'exécute
+qu'après accord humain sur ses paramètres exacts ; une action réservée (N3) est impossible.
+
+| Élément | Fichier | Rôle |
+|---|---|---|
+| Garde-fou | `security/guard.py` | `ToolRegistry.call` : point d'appel unique ; `approve_validation` : décision humaine |
+| Actions réservées | `security/reserved.py` | Liste N3, refus expliqué + préparation proposée, noms d'outils interdits |
+| Journal | `security/audit.py` | Ajout seul, chaîné par empreintes SHA-256, `verify_chain` |
+| Outils marchés | `tools/markets/tools.py` | `search_markets`, `get_market` (N1), `update_market`, `log_event` (N2) |
+| Outils workflow | `tools/workflow/tools.py` | `request_validation` (N1), `record_decision` (N2) |
+| Habilitations | `rules/habilitations_decisions.yaml` | Qui peut être auteur de quelle décision (**FICTIF**) |
+| Registre | `tools/registry.py` | `build_registry()` assemble tous les outils |
+
+**Comment se déroule un appel** :
+
+```mermaid
+sequenceDiagram
+    participant A as Agent (LLM)
+    participant G as Garde-fou
+    participant H as Humain habilité
+    participant T as Outil
+    A->>G: call(outil, paramètres)
+    G->>G: outil connu ? agent autorisé ? rôle autorisé ? paramètres valides ?
+    alt N1
+        G->>T: exécution
+        T-->>G: résultat typé
+    else N2, première demande
+        G->>G: aperçu + empreinte SHA-256 des paramètres
+        G-->>A: validation_requise (rien n'est modifié)
+        H->>G: approve_validation (API/CLI, pas un outil)
+        A->>G: call(outil, mêmes paramètres, validation_id)
+        G->>G: approuvée ? même empreinte ? marché inchangé ? non déjà utilisée ?
+        G->>T: exécution
+    end
+    G->>G: journal (chaque appel, refus compris)
+```
+
+**Garanties testées** (`tests/test_step3_garde_fou.py`, 41 tests) :
+
+- N2 sans validation : la base est inchangée ; validation en attente ou rejetée : refus ; validation à usage unique.
+- Validation liée aux **paramètres exacts** : modifier un montant après accord oblige à redemander.
+- Si le marché a changé entre l'aperçu et l'exécution, refus.
+- Seuls les rôles validateurs peuvent approuver ; la DG (lecture seule), un chef de projet ou un invité ne le peuvent pas.
+- `update_market` ne touche jamais `procedure`, `phase` ni le titulaire : ce sont des décisions humaines.
+- Toute tentative « attribuer », « signer », « payer », « notifier »… (en français ou en anglais) est refusée
+  avec explication ; il est même impossible d'**enregistrer** un outil portant un tel nom.
+- `record_decision` n'enregistre qu'une décision déjà prise par un auteur habilité, avec une preuve, non datée
+  dans le futur.
+- Journal : chaque appel est tracé (utilisateur, agent, outil, paramètres, statut, validation) ; modifier ou
+  supprimer une entrée est refusé ; une altération directe en base est détectée par la chaîne d'empreintes.
+
+**Bon à savoir** : un défaut réel a été trouvé et corrigé pendant les tests. SQLite ne conserve pas le fuseau
+horaire, ce qui cassait la chaîne d'empreintes ; l'horodatage est désormais normalisé en UTC avant calcul.
 
 ## 4. Prochaines étapes
 

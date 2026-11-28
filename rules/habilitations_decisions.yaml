@@ -1,0 +1,19 @@
+# Qui peut être AUTEUR d'une décision humaine enregistrée par record_decision.
+# FICTIF : les circuits d'approbation, de signature et de notification de l'AFI ne sont pas fournis
+# (cahier des charges, section XIV, point 16). À remplacer par les décisions de désignation réelles.
+statut: en_attente_de_validation
+fictif: true
+source: {texte: "Paramétrage FICTIF hackathon", article: a_confirmer, version: "0.1", lien: a_confirmer}
+auteurs_habilites:
+  arreter_besoin: [acheteur_public]
+  choisir_procedure: [acheteur_public]
+  evaluer_offres: [membre_commission]
+  proposer_attribution: [membre_commission]
+  attribuer: [acheteur_public]
+  eliminer: [membre_commission]
+  avis_controle: [membre_commission]
+  approuver: [acheteur_public]
+  signer: [acheteur_public]
+  notifier: [acheteur_public]
+  ordonnancer: [acheteur_public]
+  payer: [direction_financiere]

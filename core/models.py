@@ -55,3 +55,68 @@ class MarketEvent(Base):
     details: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     saisi_par: Mapped[str] = mapped_column(String(64))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class AuditLog(Base):
+    """Journal d'audit en ajout seul, chaîné par empreintes (voir security/audit.py)."""
+
+    __tablename__ = "audit_logs"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    horodatage: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    user_id: Mapped[str | None] = mapped_column(String(64))
+    agent: Mapped[str | None] = mapped_column(String(40))
+    type: Mapped[str] = mapped_column(String(40))  # appel_outil, validation, question, reponse, refus...
+    outil: Mapped[str | None] = mapped_column(String(80))
+    statut: Mapped[str | None] = mapped_column(String(40))
+    contenu: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    hash_precedent: Mapped[str] = mapped_column(String(64))
+    hash: Mapped[str] = mapped_column(String(64))
+
+
+class Validation(Base):
+    """Demande de validation humaine d'un appel N2, liée aux paramètres exacts."""
+
+    __tablename__ = "validations"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    outil: Mapped[str] = mapped_column(String(80))
+    agent: Mapped[str] = mapped_column(String(40))
+    parametres: Mapped[dict[str, Any]] = mapped_column(JSON)
+    empreinte_parametres: Mapped[str] = mapped_column(String(64))
+    apercu: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    roles_validateurs: Mapped[list[str]] = mapped_column(JSON, default=list)
+    demande_par: Mapped[str] = mapped_column(String(64))
+    statut: Mapped[str] = mapped_column(String(20), default="en_attente")  # en_attente|approuvee|rejetee|executee
+    decide_par: Mapped[str | None] = mapped_column(String(64))
+    motif: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class Decision(Base):
+    """Décision HUMAINE enregistrée (l'agent ne décide jamais) avec auteur et preuve."""
+
+    __tablename__ = "decisions"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    market_id: Mapped[str] = mapped_column(ForeignKey("markets.id"))
+    type_decision: Mapped[str] = mapped_column(String(40))
+    auteur_id: Mapped[str] = mapped_column(String(64))
+    date_decision: Mapped[date] = mapped_column(Date)
+    preuve_reference: Mapped[str] = mapped_column(String(300))
+    preuve_empreinte: Mapped[str | None] = mapped_column(String(64))
+    enregistre_par: Mapped[str] = mapped_column(String(64))
+    validation_id: Mapped[str | None] = mapped_column(String(36))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class HumanRequest(Base):
+    """Demande adressée à une personne habilitée (request_validation)."""
+
+    __tablename__ = "human_requests"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    market_id: Mapped[str | None] = mapped_column(String(64))
+    destinataire_role: Mapped[str] = mapped_column(String(40))
+    objet: Mapped[str] = mapped_column(Text)
+    details: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    statut: Mapped[str] = mapped_column(String(20), default="en_attente")
+    cree_par: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

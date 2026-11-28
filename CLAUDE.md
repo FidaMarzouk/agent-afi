@@ -44,6 +44,9 @@ make api                     # API locale sur :8000
 LLM : copier `.env.example` en `.env`, renseigner `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`.
 
 ## Conventions
+- Ajouter un outil : un module `tools/<domaine>/tools.py` avec `register(reg)` déclarant un `ToolSpec`
+  (nom, description, schémas Pydantic entrée/sortie, niveau, agents, rôles ; N2 : `preview` et `validator_roles`),
+  puis l'ajouter dans `tools/registry.py`. Un handler refuse avec `ToolRefused`. Jamais d'outil pour une action N3.
 - Python 3.11, FastAPI, Pydantic v2, SQLAlchemy 2, LangGraph (sans `langgraph-supervisor`), pytest. Versions fixées
   dans `pyproject.toml` (vérifiées sur PyPI le 2026-11-28).
 - Code, identifiants et messages métier en français ; noms d'outils en anglais (contrat de la mission).
@@ -61,7 +64,7 @@ autre machine. En local : `make test` uniquement.
 |---|---|---|
 | 1 | Squelette, CLAUDE.md, Docker, configuration, interface LLM + faux LLM | ✅ fait (tests unitaires OK ; Docker non exécuté localement) |
 | 2 | Schémas, base, 5 marchés fictifs, lecture selon droits | ✅ fait |
-| 3 | Registre d'outils, droits, garde-fou, journal | à faire |
+| 3 | Registre d'outils, droits, garde-fou, journal | ✅ fait |
 | 4 | Règles : seuils, commissions, quorum | à faire |
 | 5 | Délais D01–D15 | à faire |
 | 6 | RAG | à faire |
