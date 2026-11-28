@@ -142,3 +142,31 @@ def test_upload_refuse_format(client):
 def test_utilisateur_inconnu(client):
     r = client.post("/api/chat", json={"message": "bonjour", "user_id": "pirate"})
     assert r.status_code == 403
+
+
+def test_upload_fichier_modifie_apres_apercu_refuse(client, tmp_path):
+    """L'approbation N2 porte sur le contenu vu dans l'aperçu (empreinte), pas seulement sur le nom du fichier."""
+    from docx import Document
+
+    path = tmp_path / "cdc_modif.docx"
+    d = Document()
+    d.add_paragraph("Cahier des charges FICTIF, version vue par le validateur.")
+    d.save(path)
+    r = client.post("/api/upload", data={"user_id": "tech_amenagement"}, files={"fichier": ("cdc_modif.docx", path.read_bytes())})
+    v = r.json()["validation"]
+    # même nom pendant la validation : refusé
+    assert client.post("/api/upload", data={"user_id": "tech_amenagement"},
+                       files={"fichier": ("cdc_modif.docx", b"autre")}).status_code == 409
+    from core.config import get_settings
+    (get_settings().inbox_dir / "cdc_modif.docx").write_bytes(b"contenu substitue")  # substitution sur disque
+    ok = client.post(f"/api/validations/{v['validation_id']}", json={"user_id": "agent_marches", "approuve": True}).json()
+    assert ok["statut"] == "refuse" and "a changé" in ok["message"]
+
+
+def test_upload_nom_reserve_windows(client):
+    assert client.post("/api/upload", data={"user_id": "agent_marches"}, files={"fichier": ("CON.pdf", b"%PDF")}).status_code == 400
+
+
+def test_validations_en_attente_filtrees_par_droits(client):
+    r = client.get("/api/validations", params={"user_id": "dg"})
+    assert r.status_code == 200 and all(v["peut_valider"] or v.get("demande_par") == "dg" for v in r.json())

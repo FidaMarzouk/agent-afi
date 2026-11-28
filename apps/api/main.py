@@ -119,6 +119,11 @@ async def upload(fichier: UploadFile = File(...), user_id: str = Form(...), marc
     name = re.sub(r"[^\w.\- ]", "_", Path(fichier.filename or "").name).strip()
     if not name or Path(name).suffix.lower() not in FORMATS:
         raise HTTPException(400, "Formats acceptés : PDF, DOCX, XLSX.")
+    if re.fullmatch(r"(con|prn|aux|nul|com\d|lpt\d)", Path(name).stem, re.I):  # noms de périphériques Windows
+        raise HTTPException(400, "Nom de fichier réservé.")
+    if any(v.outil == "import_file" and (v.parametres or {}).get("fichier") == name for v in
+           session.scalars(select(Validation).where(Validation.statut == "en_attente"))):
+        raise HTTPException(409, "Un import de ce fichier attend déjà une validation : renommez le fichier.")
     data = await fichier.read(s.max_import_mo * 1024 * 1024 + 1)
     if len(data) > s.max_import_mo * 1024 * 1024:
         raise HTTPException(413, f"Fichier trop volumineux (> {s.max_import_mo} Mo).")
@@ -162,7 +167,8 @@ def decide(validation_id: str, inp: DecisionIn, session: Session = Depends(get_s
 @app.get("/api/validations")
 def pending(user_id: str, session: Session = Depends(get_session)) -> list[dict]:
     p = _principal(session, user_id)
-    rows = session.scalars(select(Validation).where(Validation.statut == "en_attente")).all()
+    rows = [v for v in session.scalars(select(Validation).where(Validation.statut == "en_attente"))
+            if v.demande_par == p.user_id or set(p.roles) & set(v.roles_validateurs)]  # pas d'aperçu hors de ses droits
     return [{"validation_id": v.id, "outil": v.outil, "apercu": v.apercu, "demande_par": v.demande_par,
              "peut_valider": bool(set(p.roles) & set(v.roles_validateurs))} for v in rows]
 
