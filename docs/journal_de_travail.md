@@ -505,6 +505,28 @@ Fusion avec `origin/main` : aucun commit à intégrer, `0fef835` (corpus réel, 
   (`ecart_cahier`), « à valider par un juriste ». `docs/points_ouverts.md` C13 mis à jour. Tests : **212 réussis**.
 - Outils : aucun skill ni agent ; Claude Browser absent de la session : interface vérifiée par l'API (mêmes appels que la page).
 
+### Étape 0 : vérifications sur la machine Windows (28/11/2026, soir)
+
+| Vérification | Résultat |
+|---|---|
+| Outils | Python 3.12.10, uv 0.11.23, Docker 29.9.2 ; `make` absent (commandes `uv run`) |
+| Tests unitaires | 222 réussis (référence après les correctifs de l'interface) |
+| Intégration PostgreSQL + pgvector (jamais exécutés jusqu'ici) | **8 réussis, 2 échecs** : `cosine_distance` absent, car le `TypeDecorator` `EmbeddingType` masquait le comparateur de pgvector. Correctif : comparateur qui expose l'opérateur `<=>` (`core/models.py`). Après correctif : **10/10** |
+| Tous les tests dans Docker (`docker compose --profile test run --rm --build tests`) | **225 réussis** (unitaires + intégration, pgvector compris) |
+| Dépôt | privé (`gh repo view --json visibility`) |
+
+**Mesure du moteur local** (Ollama, RTX A2000 4 Go ; modèle en partie sur le GPU : 2,3 Go en VRAM sur 3,5 Go) :
+
+| Modèle | Réponse simple sans outil | Chat avec outils (5 questions tn / ar / fr / arabizi / en) |
+|---|---|---|
+| `qwen3:4b` (réflexion active) | > 120 s, interrompu | inutilisable |
+| `qwen3:4b-instruct-2507-q4_K_M` (contexte 4096 par défaut) | 5 à 9 s | **échec** : 5 402 tokens de schémas d'outils > 4 096 ; repli déterministe |
+| `afi-qwen3-4b` (même modèle, `num_ctx` 8192, `ollama/Modelfile`) | 5 à 9 s | 9 à 48 s ; outils appelés à bon escient (check_threshold, rag_search, identify_commission) ; **rédaction inutilisable** : JSON brut quand la boucle s'arrête sur un résultat d'outil, ou « a_confirmer » seul |
+
+Conséquence pour l'étape 8 : le code route et calcule (comme le routage déterministe actuel) ; le LLM ne sert qu'à
+comprendre une demande hors des intentions connues et à rédiger à partir du résultat structuré, avec un délai maximal
+et un repli déterministe. Démo : `LLM_PROVIDER=fake` tant que la rédaction n'est pas fiable.
+
 ## 4. Prochaines étapes
 
 | N° | Étape | Ce que l'équipe pourra en faire |
