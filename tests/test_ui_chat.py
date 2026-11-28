@@ -89,6 +89,11 @@ def test_continuite_meme_marche_et_correction():
     assert ctx["marche_id"] == "M-FICTIF-2026-001" and str(ctx["montant"]) == "450000"
 
 
+@pytest.mark.parametrize("texte", ["ach8al b 350 alf dinar", "أشغال بـ 350 ألف دينار", "travaux de 350 mille DT"])
+def test_montant_tunisien_arabizi(texte):
+    assert str(conversation_context([], texte)["montant"]) == "350000"
+
+
 def test_prochaines_etapes_via_historique(client):
     r = ask(client, "Et concernant ce même marché, quelles sont les prochaines étapes ?",
             historique=[{"role": "user", "contenu": "Parle-moi du marché M-FICTIF-2026-001"}])

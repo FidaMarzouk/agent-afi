@@ -156,7 +156,7 @@ def out_of_scope(text: str) -> bool:
 # ---------------------------------------------------------------------- contexte de conversation
 
 _MARCHE = re.compile(r"M-FICTIF-\d{4}-\d{3}", re.I)
-_MONTANT = re.compile(r"(\d{1,3}(?:[  .]\d{3})+|\d+(?:[.,]\d+)?)\s*(?:000\s*)?(k\s*)?(dt|dinars?|tnd|د\.?ت|دينار)", re.I)
+_MONTANT = re.compile(r"(\d{1,3}(?:[  .]\d{3})+|\d+(?:[.,]\d+)?)\s*(?:000\s*)?((?:k|mille|alf|ألف|الف)\s*)?(dt|dinars?|tnd|د\.?ت|دينار)", re.I)
 _NATURES = [
     ("travaux", re.compile(r"travaux|works|ach8al|achghal|أشغال|اشغال", re.I)),
     ("fournitures_biens", re.compile(r"fourniture|acqu[ée]rir|acheter|ordinateur|mobilier|équipement|supplies|تزود|شراء", re.I)),
