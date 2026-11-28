@@ -66,7 +66,7 @@ autre machine. En local : `make test` uniquement.
 | 2 | Schémas, base, 5 marchés fictifs, lecture selon droits | ✅ fait |
 | 3 | Registre d'outils, droits, garde-fou, journal | ✅ fait |
 | 4 | Règles : seuils, commissions, quorum, gel des critères | ✅ fait |
-| 5 | Délais D01–D15 | à faire |
+| 5 | Délais D01–D15 | ✅ fait |
 | 6 | RAG | à faire |
 | 7 | Fichiers : import, extraction, brouillons, export | à faire |
 | 8 | Orchestrateur + Passation, parcours CLI | à faire |

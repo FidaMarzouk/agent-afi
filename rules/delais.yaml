@@ -1,0 +1,198 @@
+# Référentiel des délais D01 à D15.
+# Origine : cahier des charges AFI (version de travail du 13/11/2026), section VI et annexe 2.
+# Règle : tout paramètre non écrit dans la source vaut a_confirmer. Le moteur ne donne alors AUCUNE date,
+# sauf hypothèse de démonstration fournie explicitement (affichée comme non juridique).
+# Champs : duree (nombre | a_confirmer | fixee_par_acte), unite (jours_ouvrables | jours_calendaires | a_confirmer),
+# sens (apres = échéance après le déclencheur ; avant = date limite avant la date de référence),
+# borne (maximum | minimum | exact), exige_completude (objet du constat humain requis), actif.
+id: DELAIS
+type: delais
+version: "cdc-2026-11-13"
+statut: en_attente_de_validation
+date_effet: a_confirmer
+date_fin: null
+valide_par: null
+texte_reference: "Décret gouvernemental n° 2014-1039 du 13 mars 2014, tel que modifié notamment par le décret n° 2018-416"
+lien_reference: "https://www.lois.tn/doc/16035?text=fr"
+valeurs_par_defaut:
+  inclusion_jour_initial: a_confirmer
+  report_jour_non_ouvrable: a_confirmer
+  mode_suspension: a_confirmer
+  responsable: a_confirmer
+  destinataires: a_confirmer
+  escalade: a_confirmer
+  actif: true
+delais:
+  - id: D01
+    intitule: "Convocation des membres de la commission d'achats spécifique avant l'ouverture"
+    phase: ouverture
+    categorie: reglementaire
+    article: "51"
+    declencheur: "date d'ouverture des offres"
+    piece: "convocation datée"
+    duree: 3
+    unite: jours_ouvrables
+    sens: avant
+    borne: minimum
+  - id: D02
+    intitule: "Publicité et réception des offres, procédure simplifiée"
+    phase: publicite
+    categorie: reglementaire
+    article: "51"
+    declencheur: "publication de l'avis"
+    piece: "avis publié"
+    duree: fixee_par_acte          # délai raisonnable fixé par l'acheteur public : aucune valeur par défaut
+    unite: a_confirmer
+    sens: apres
+    borne: minimum
+  - id: D03
+    intitule: "Délai de publication d'un appel d'offres"
+    phase: publicite
+    categorie: reglementaire
+    article: "53"
+    declencheur: "publication de l'avis d'appel d'offres"
+    piece: "avis publié"
+    duree: a_confirmer             # version consolidée à lire (règle générale et réduction en cas d'urgence)
+    unite: a_confirmer
+    sens: apres
+    borne: minimum
+  - id: D04
+    intitule: "Convocation des membres de la commission d'ouverture des offres"
+    phase: ouverture
+    categorie: reglementaire
+    article: "58"
+    declencheur: "date fixée pour l'ouverture des offres"
+    piece: "convocation datée"
+    duree: 3
+    unite: a_confirmer
+    sens: avant
+    borne: minimum
+  - id: D05
+    intitule: "Délai pour fournir les documents manquants"
+    phase: ouverture
+    categorie: reglementaire
+    article: "60"
+    declencheur: "invitation écrite du soumissionnaire"
+    piece: "lettre d'invitation"
+    duree: fixee_par_acte          # fixé par la commission compétente selon la nature du marché
+    unite: a_confirmer
+    sens: apres
+    borne: maximum
+  - id: D06
+    intitule: "Avis de la commission de contrôle sur le rapport d'évaluation"
+    phase: controle
+    categorie: reglementaire
+    article: "72"
+    declencheur: "réception d'un dossier complet avec les documents et éclaircissements requis"
+    piece: "constat de complétude"
+    exige_completude: dossier_controle
+    duree: 20
+    unite: a_confirmer
+    sens: apres
+    borne: maximum
+  - id: D07
+    intitule: "Délai de réalisation des prestations"
+    phase: execution
+    categorie: contractuel
+    article: "83"
+    declencheur: "ordre de service de commencement ou événement contractuel"
+    piece: "ordre de service"
+    duree: contrat                 # lu dans le marché (clause, CCAG, avenants)
+    unite: contrat
+    sens: apres
+    borne: maximum
+  - id: D08
+    intitule: "Constatation et acceptation des décomptes provisoires de travaux"
+    phase: reglement
+    categorie: reglementaire
+    article: "101"
+    declencheur: a_confirmer       # non précisé par le cahier des charges
+    piece: "décompte provisoire"
+    duree: 8
+    unite: a_confirmer
+    sens: apres
+    borne: maximum
+  - id: D09
+    intitule: "Constatation des prestations de fournitures et services"
+    phase: reglement
+    categorie: reglementaire
+    article: "101"
+    declencheur: "livraison"
+    piece: "bon ou PV de livraison"
+    duree: 15
+    unite: a_confirmer
+    sens: apres
+    borne: maximum
+  - id: D10
+    intitule: "Notification des motifs empêchant l'acompte ou le paiement pour solde"
+    phase: reglement
+    categorie: reglementaire
+    article: "102"
+    declencheur: "constatation"
+    piece: "PV de constatation"
+    duree: 15
+    unite: a_confirmer
+    sens: apres
+    borne: maximum
+  - id: D11
+    intitule: "Mandatement ou émission de l'acte équivalent"
+    phase: reglement
+    categorie: reglementaire
+    article: "103"
+    declencheur: "constatation des droits ou régularisation du dossier"
+    piece: "constatation des droits"
+    duree: 30
+    variante: {condition: cas_particulier, duree: 45, statut: a_confirmer, note: "cas particulier prévu par le texte, non décrit"}
+    unite: a_confirmer
+    sens: apres
+    borne: maximum
+  - id: D12
+    intitule: "Paiement par le comptable public ou l'agent habilité"
+    phase: reglement
+    categorie: reglementaire
+    article: "103"
+    declencheur: "réception de l'ordre de paiement avec toutes les pièces justificatives"
+    piece: "ordre de paiement et pièces"
+    exige_completude: ordre_paiement
+    duree: 15
+    unite: a_confirmer
+    sens: apres
+    borne: maximum
+  - id: D13
+    intitule: "Soumission du règlement définitif à la commission de contrôle compétente"
+    phase: reglement_definitif
+    categorie: reglementaire
+    article: "104"
+    declencheur: "réception définitive"
+    piece: "PV de réception définitive"
+    duree: 90
+    unite: a_confirmer
+    sens: apres
+    borne: maximum
+  - id: D14
+    intitule: "Examen du règlement définitif par la commission de contrôle"
+    phase: reglement_definitif
+    categorie: reglementaire
+    article: "104"
+    declencheur: "réception de toutes les pièces et éclaircissements requis"
+    piece: "constat de complétude"
+    exige_completude: reglement_definitif
+    duree: 20
+    unite: a_confirmer
+    sens: apres
+    borne: exact
+  - id: D15
+    intitule: "Établissement / transmission du rapport d'évaluation (délai INTERNE AFI)"
+    phase: evaluation
+    categorie: interne
+    article: null
+    source_interne: "Note de la Direction générale : référence et date à fournir"
+    declencheur: "réception ou transfert du dossier complet par le secrétariat"
+    piece: "constat de complétude"
+    exige_completude: dossier_evaluation_secretariat
+    duree: 15
+    unite: jours_ouvrables
+    sens: apres
+    borne: maximum
+    actif: false                   # INACTIF tant qu'une note DG n'est pas versée et validée (activate_rule)
+    activation_requise: [note_reference, note_date, point_depart, service_responsable, suspensions]

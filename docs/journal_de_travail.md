@@ -168,7 +168,7 @@ sequenceDiagram
 **Bon à savoir** : un défaut réel a été trouvé et corrigé pendant les tests. SQLite ne conserve pas le fuseau
 horaire, ce qui cassait la chaîne d'empreintes ; l'horodatage est désormais normalisé en UTC avant calcul.
 
-### Étape 4 : règles (seuils art. 50, commissions, quorum, gel des critères)
+### Étape 4 : règles (seuils art. 50, commissions, quorum, gel des critères) (commit `9d206a7`)
 
 **Objectif** : répondre de façon déterministe et sourcée à « ce marché relève-t-il de la procédure simplifiée ? »,
 « quelle commission est compétente ? », « la séance est-elle régulière ? », sans jamais inventer.
@@ -210,6 +210,73 @@ Montant strictement compris dans la fourchette → compatible
 **Vérification** : `tests/test_step4_regles.py` (43 tests) : 7 points testés autour de chaque borne pour les quatre
 catégories (avec variantes biens/services), commissions distinctes, quorum avec le jour férié fictif du 18/11/2026,
 gel des critères, choix de version selon la date et non-application d'un projet.
+
+### Étape 5 : moteur de délais D01 à D15
+
+**Objectif** : calculer une échéance de façon vérifiable (déclencheur, source, méthode, étapes), sans jamais
+présumer un mode de calcul que la source n'écrit pas.
+
+| Élément | Fichier | Rôle |
+|---|---|---|
+| Référentiel | `rules/delais.yaml` | D01 à D15 : catégorie, article, déclencheur, pièce, durée, unité, sens, borne, inclusion du jour initial, report, suspensions, responsable, destinataires, escalade |
+| Moteur | `tools/deadlines/engine.py` | Calcul pur, pas à pas ; jours ouvrables / calendaires ; ajustements |
+| Calendrier | `tools/deadlines/calendar.py` | Jours ouvrables lundi–vendredi, jours fériés FICTIFS |
+| Outils | `tools/deadlines/tools.py` | `compute_deadline`, `list_deadlines` (N1) ; `confirm_completeness`, `apply_suspension`, `activate_rule` (N2) |
+| Tables | `core/models.py` | `completeness`, `suspensions`, `rule_activations`, `deadline_computations` (historique) |
+
+**Statuts possibles d'une échéance** :
+
+| Statut | Sens | Date produite ? |
+|---|---|---|
+| `calcule` | Tous les paramètres viennent de la source (ex. délai contractuel D07) | oui |
+| `hypothese_demonstration` | Un paramètre `a_confirmer` a été fourni comme hypothèse explicite, affichée « non juridique » | oui, signalée |
+| `a_confirmer` | Unité, inclusion du jour initial, durée ou déclencheur non écrits dans la source | **non** |
+| `en_attente_declencheur` | Date ou pièce du déclencheur manquante | non |
+| `bloque_completude` | Le délai exige un dossier complet et aucun constat humain daté n'existe | non |
+| `inactif` | D15 sans note DG validée | non |
+
+**Règles appliquées** :
+
+- Le cahier écrit « 20 jours », « 90 jours »… sans préciser calendaires ou ouvrables : unité `a_confirmer`. Même
+  D01 (« 3 jours ouvrables ») ne précise pas si le jour de l'acte compte. **La plupart des délais réglementaires ne
+  donnent donc une date qu'avec une hypothèse de démonstration** : c'est voulu, conforme à la consigne.
+- **Dossier complet** (D06, D12, D14, D15) : seul un constat humain daté avec la liste des pièces
+  (`confirm_completeness`, validé N2) déclenche le délai ; une date saisie à la main est refusée.
+- **D13 et D14 sont séparés** : D13 part de la réception définitive (90 jours) ; D14 part du constat de complétude
+  du dossier (20 jours). La réception définitive ne déclenche jamais D14.
+- **D15** reste `inactif` tant que l'administrateur juridique n'a pas activé la règle (`activate_rule`, N2, validé par
+  un administrateur juridique) avec référence et date de la note DG, point de départ, service responsable et
+  suspensions. Il est toujours étiqueté `interne` et « pas un délai prévu par le décret ».
+- **D02 et D05** n'ont aucune valeur par défaut : il faut la durée fixée par l'acheteur ou la commission, avec sa pièce.
+- **Suspensions et prorogations** : uniquement sur pièce datée et validée (`apply_suspension`, N2). Une prorogation
+  ajoute des jours ; une suspension exige en plus un mode de computation (non écrit → `a_confirmer`).
+- **Historique** : chaque calcul est conservé ; un recalcul pointe vers le précédent (`remplace_id`) sans l'effacer.
+- **Calcul à une date passée** (`date_calcul`) : seuls les constats, activations et pièces connus à cette date
+  sont pris en compte.
+- `list_deadlines` classe les dernières échéances en dépassées / proches / autres / sans échéance, selon les droits ;
+  l'horizon « proche » (5 jours par défaut) est un paramètre **indicatif**.
+
+**Exemple réel** : D13 (règlement définitif) du marché fictif M-FICTIF-2024-004, au 28/11/2026.
+
+Sans hypothèse :
+
+```text
+statut : a_confirmer
+manque : paramètre à confirmer : unite ; paramètre à confirmer : inclusion_jour_initial
+```
+
+Avec l'hypothèse de démonstration (jours calendaires, jour initial exclu, pas de report) :
+
+```text
+Déclencheur : réception définitive le 2026-09-15 (pièce : fiche marché (date_reception_definitive) ; origine : contrat)
+Durée : 90 jours calendaires ; jour du déclencheur exclu → décompte à partir du 2026-09-16
+Échéance (90e jour décompté, en jours calendaires) : 2026-12-14
+Situation au 2026-11-28 : en_cours
+Résultat calculé avec une hypothèse de démonstration, non juridique : unite, inclusion_jour_initial, report_jour_non_ouvrable.
+```
+
+**Vérification** : `tests/test_step5_delais.py` (25 tests). Un défaut a été trouvé et corrigé pendant les tests :
+deux fonctions portaient le même nom dans `tools/deadlines/tools.py`, la seconde masquant la première.
 
 ## 4. Prochaines étapes
 

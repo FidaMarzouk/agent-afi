@@ -17,6 +17,9 @@ Mise à jour : 2026-11-28. Tant qu'un point n'est pas confirmé, le paramètre v
 - Commission d'évaluation : article de fondement `a_confirmer` (le cahier renvoie aux art. 63 à 71).
 - Procédure autre que simplifiée : organe compétent pour avenant, litige et proposition d'attribution non paramétré.
 - Gel des critères : fondé sur la section VIII du cahier (étiquette `interne`) en attendant l'article exact.
+- Délais : inclusion du jour initial, report d'une échéance tombant un jour non ouvrable et mode d'application des
+  suspensions non écrits → `a_confirmer` pour tous les délais (sauf clauses contractuelles qui les précisent).
+- Une suspension prolonge l'échéance du nombre de jours suspendus (seul mode pris en charge : `report_duree`, à valider).
 - Habilitations des auteurs de décisions (`rules/habilitations_decisions.yaml`) : FICTIVES.
 
 ## Données manquantes (à fournir par l'AFI ou l'équipe)

@@ -47,7 +47,7 @@
     titulaire: "Entreprise FICTIVE A"
     montant_marche_ttc: "472500.000"
     date_ordre_service_commencement: "2025-06-02"
-    delai_execution: {valeur: 180, unite: jours_calendaires, source: "CCAP FICTIF art. 8"}
+    delai_execution: {valeur: 180, unite: jours_calendaires, source: "CCAP FICTIF art. 8", inclusion_jour_initial: false, report_jour_non_ouvrable: false}
     penalites:
       statut: FICTIF_valide_pour_tests
       source: "CCAP FICTIF art. 15"

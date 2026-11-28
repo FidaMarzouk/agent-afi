@@ -120,3 +120,67 @@ class HumanRequest(Base):
     statut: Mapped[str] = mapped_column(String(20), default="en_attente")
     cree_par: Mapped[str] = mapped_column(String(64))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class Completeness(Base):
+    """Constat HUMAIN, daté, de la complétude d'un dossier, avec la liste des pièces."""
+
+    __tablename__ = "completeness"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    market_id: Mapped[str] = mapped_column(ForeignKey("markets.id"))
+    objet: Mapped[str] = mapped_column(String(60))
+    date_constat: Mapped[date] = mapped_column(Date)
+    pieces: Mapped[list[str]] = mapped_column(JSON)
+    constate_par: Mapped[str] = mapped_column(String(64))
+    validation_id: Mapped[str | None] = mapped_column(String(36))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class Suspension(Base):
+    """Suspension ou prorogation d'un délai, sur pièce datée et validée (apply_suspension, N2)."""
+
+    __tablename__ = "suspensions"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    market_id: Mapped[str] = mapped_column(ForeignKey("markets.id"))
+    code_delai: Mapped[str] = mapped_column(String(10))
+    type: Mapped[str] = mapped_column(String(20))  # suspension | prorogation
+    date_debut: Mapped[date | None] = mapped_column(Date)
+    date_fin: Mapped[date | None] = mapped_column(Date)
+    jours: Mapped[int | None] = mapped_column(Integer)
+    piece: Mapped[str] = mapped_column(String(300))
+    date_piece: Mapped[date] = mapped_column(Date)
+    saisi_par: Mapped[str] = mapped_column(String(64))
+    validation_id: Mapped[str | None] = mapped_column(String(36))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class RuleActivation(Base):
+    """Activation d'une règle interne (ex. D15) sur la base d'une note DG validée."""
+
+    __tablename__ = "rule_activations"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    code_regle: Mapped[str] = mapped_column(String(20))
+    note_reference: Mapped[str] = mapped_column(String(200))
+    note_date: Mapped[date] = mapped_column(Date)
+    point_depart: Mapped[str] = mapped_column(Text)
+    service_responsable: Mapped[str] = mapped_column(String(200))
+    suspensions: Mapped[str] = mapped_column(Text)
+    active_par: Mapped[str] = mapped_column(String(64))
+    validation_id: Mapped[str | None] = mapped_column(String(36))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class DeadlineComputation(Base):
+    """Historique des échéances calculées : jamais supprimé ; un recalcul remplace sans effacer."""
+
+    __tablename__ = "deadline_computations"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    market_id: Mapped[str] = mapped_column(ForeignKey("markets.id"))
+    code_delai: Mapped[str] = mapped_column(String(10))
+    statut: Mapped[str] = mapped_column(String(30))
+    echeance: Mapped[date | None] = mapped_column(Date)
+    date_calcul: Mapped[date] = mapped_column(Date)
+    detail: Mapped[dict[str, Any]] = mapped_column(JSON)
+    calcule_par: Mapped[str] = mapped_column(String(64))
+    remplace_id: Mapped[int | None] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
