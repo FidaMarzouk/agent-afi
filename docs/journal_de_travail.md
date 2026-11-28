@@ -297,6 +297,84 @@ Configuration dans `.env` (voir `.env.example`). Les tests unitaires n'utilisent
 citer le décret. C'est attendu : le LLM n'est jamais la source juridique. Les réponses juridiques viendront du RAG
 (étape 6), avec texte, article, version et lien.
 
+### Étape 6 : RAG (référentiel juridique sourcé)
+
+**Objectif** : retrouver les bons passages, dans la bonne version, avec leur rang juridique, sans jamais exposer un
+document hors des droits de l'utilisateur, et refuser de répondre quand la source manque.
+
+| Élément | Fichier | Rôle |
+|---|---|---|
+| Corpus | `data/corpus/manifest.yaml`, `data/corpus/fictif/*.md` | 10 documents **FICTIFS** et leurs métadonnées (type, référence, organisme, dates, version, date d'effet / de fin, statut, lien, confidentialité, marché) |
+| Texte | `rag/text.py` | Normalisation arabe (tachkil, alef, ى, ه final) et française (accents), racinisation légère |
+| Découpage | `rag/chunking.py` | Par article (`Article 50`, `الفصل 50`) ; paire question-réponse entière ; section ; tableau avec en-têtes répétés |
+| Ingestion | `rag/ingest.py` | Empreinte SHA-256 du fichier, passages, vecteurs ; `uv run afi ingest` |
+| Embeddings | `rag/embeddings.py` | `fake` (tests) ou BGE-M3 + bge-reranker-v2-m3 exécutés localement |
+| Requête | `rag/query.py`, `rag/lexique_tunisien.yaml` | Détection fr / ar / tunisien ; reformulation en requêtes arabe ET française (lexique de démonstration, ou LLM) |
+| Recherche | `rag/search.py` | Filtres, hybride, RRF, reranking, hiérarchie, contradictions, ONMP, suffisance, article exact, citations |
+| Outils | `tools/legal/tools.py` | `rag_search`, `get_article` (tous), `verify_citations` (orchestrateur) |
+| Évaluation | `rag/evaluation.py`, `data/corpus/questions_eval.yaml` | 13 questions FR / AR / tunisien avec l'article attendu |
+
+**Pipeline d'une recherche** :
+
+```mermaid
+flowchart LR
+    Q[Question] --> L[Langue + reformulation<br/>tunisien → arabe + français]
+    L --> F[Filtres AVANT recherche<br/>droits, confidentialité, marché,<br/>date des faits, statut ≠ projet]
+    F --> K[Mots-clés<br/>PostgreSQL arabic/french]
+    F --> V[Vecteurs<br/>pgvector]
+    K --> R[Fusion RRF]
+    V --> R
+    R --> RR[Reranking]
+    RR --> H[Hiérarchie, contradictions,<br/>questions ONMP sans réponse]
+    H --> S[Passages sourcés + suffisance<br/>+ trace pour verify_citations]
+```
+
+**Test réel de la recherche arabe sous PostgreSQL** (PostgreSQL 14 temporaire, à la demande de la mission) :
+
+| Constat | Conséquence |
+|---|---|
+| Config `simple` (défaut) : الصفقة ne trouve pas الصفقات ; « بالإجراءات » reste un mot | **Insuffisante** |
+| Config `arabic` (Snowball) : préfixes, pluriels, diacritiques, hamza OK | Retenue pour les passages arabes |
+| `arabic` ne rapproche pas ة / ه | Normalisation maison : ه final → ة avant indexation et requête |
+| `french` ne retire pas les accents | Normalisation maison : accents retirés avant indexation |
+
+Le test `tests/test_integration_rag.py` le prouve sur base réelle : 7 tests réussis, dont celui qui démontre
+l'insuffisance de `simple` ; le test vectoriel est sauté faute de pgvector local (à exécuter avec Docker).
+
+**Comportements garantis** (`tests/test_step6_rag.py`, 26 tests) :
+
+- **Hiérarchie** : texte réglementaire (`legale`) > doctrine ONMP/HAICOP (`recommandation`, « pas un texte
+  réglementaire ») > interne AFI (`interne`) > contractuel (`contractuelle`). Les passages sont présentés dans cet ordre.
+- **Version selon la date des faits** : au 01/06/2016, l'article 50 retrouvé est la version FICTIF-v1 ; au
+  28/11/2026, la version FICTIF-v2.
+- **Projet de texte** : jamais dans les passages ; seulement « signalé pour information, jamais appliqué ».
+- **Contradiction** : la note DG fictive (600 000 DT) contraire à l'article 50 n'est pas présentée comme applicable ;
+  la contradiction est exposée, **non tranchée**, et une demande est créée pour l'administrateur juridique.
+- **ONMP** : une question sans réponse n'est jamais une source ; elle est affichée « ne constitue PAS une position de
+  l'ONMP ». Une réponse est contextualisée (« cas particulier, le texte prime »).
+- **Sans source** : `suffisant = false`, message « Source insuffisante », aucune source.
+- **Droits** : un utilisateur sans rôle n'a aucun accès ; un document confidentiel d'un marché n'est jamais
+  retrouvé par un utilisateur sans droit sur ce marché ou de niveau insuffisant ; les documents contractuels sont
+  isolés par marché.
+- **Citations** : `verify_citations` compare chaque citation (texte, article, version) aux passages réellement
+  retournés par la recherche, conservés côté serveur ; un article mentionné sans passage (ex. « article 99 ») est rejeté.
+- **Trilingue** : 13/13 questions retrouvent l'article attendu dans les 5 premiers passages réglementaires, langue
+  correctement détectée.
+
+**Limites à connaître** :
+
+- Le corpus est minuscule (18 passages FICTIFS) : le score 13/13 n'est pas représentatif. À mesurer de nouveau sur
+  les textes officiels (objectif ≥ 85 %).
+- Les embeddings `fake` ne sont pas multilingues : la recherche croisée arabe ↔ français repose ici sur la
+  reformulation. BGE-M3 (multilingue) est prévu en configuration cible.
+- La détection de contradictions s'appuie sur des assertions déclarées dans les documents
+  (`<!-- regle: cle=valeur -->`). Pour le corpus réel, ces assertions devront être posées (ou proposées par le LLM
+  puis validées par un juriste).
+
+**Ajouter les textes officiels** : déposer le fichier (Markdown avec titres `## Article N` / `## الفصل N`) dans
+`data/corpus/`, ajouter son entrée dans `manifest.yaml` (`fictif: false`), retirer les documents FICTIFS
+correspondants, puis `uv run afi ingest`. (L'import PDF / DOCX arrive à l'étape 7.)
+
 ## 4. Prochaines étapes
 
 | N° | Étape | Ce que l'équipe pourra en faire |

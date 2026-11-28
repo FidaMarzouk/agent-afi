@@ -68,3 +68,12 @@ def principal(session):
     from core.context import load_principal
 
     return lambda user_id, **kw: load_principal(session, user_id, **kw)
+
+
+@pytest.fixture
+def rag_session(session):
+    """Base de test avec le corpus FICTIF ingéré (embeddings factices, sans réseau)."""
+    from rag.ingest import ingest_corpus
+
+    ingest_corpus(session)
+    return session

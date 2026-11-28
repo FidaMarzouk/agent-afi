@@ -30,6 +30,8 @@ class Settings(BaseSettings):
     # Niveaux : public, interne, confidentiel. Une donnée FICTIVE est autorisée si llm_allow_fictif.
     llm_allowed_confidentiality: list[str] = Field(default_factory=lambda: ["public"])
     llm_allow_fictif: bool = True
+    # Mode hackathon : tout contenu saisi (questions, documents) est réputé FICTIF.
+    donnees_fictives: bool = True
 
     # RAG : "fake" pour les tests, "bge" pour BGE-M3 / bge-reranker-v2-m3.
     embedding_provider: str = "fake"

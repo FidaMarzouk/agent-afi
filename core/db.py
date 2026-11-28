@@ -16,10 +16,24 @@ def make_engine(url: str) -> Engine:
     return create_engine(url)
 
 
+def vector_available(engine: Engine) -> bool:
+    if engine.dialect.name != "postgresql":
+        return True  # JSON en test
+    with engine.begin() as conn:
+        try:
+            conn.exec_driver_sql("CREATE EXTENSION IF NOT EXISTS vector")
+        except Exception:
+            pass
+    with engine.connect() as conn:
+        return bool(conn.exec_driver_sql("SELECT 1 FROM pg_extension WHERE extname='vector'").first())
+
+
 def init_db(engine: Engine) -> None:
+    """Crée les tables. Sans pgvector, la table des vecteurs est omise (recherche par mots-clés seule)."""
     import core.models  # noqa: F401  enregistre les tables
 
-    Base.metadata.create_all(engine)
+    tables = [t for t in Base.metadata.sorted_tables if t.name != "chunk_embeddings" or vector_available(engine)]
+    Base.metadata.create_all(engine, tables=tables)
 
 
 def make_session_factory(engine: Engine) -> sessionmaker[Session]:

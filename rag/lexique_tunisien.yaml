@@ -1,0 +1,22 @@
+# Lexique de DÉMONSTRATION tunisien / français / arabe (non exhaustif, à enrichir par l'équipe métier).
+# Sert à reformuler une question en requêtes arabe et française sans LLM (tests) et en repli.
+marqueurs_tunisiens: [ynajem, najem, najjem, yemchi, ymchi, chnowa, chnoua, chneya, kifech, kifach, 9adech, qaddech,
+  bech, besh, barcha, tawa, famma, fama, mta3, mte3, n7eb, nheb, yesser, ينجم, نجم, يمشي, شنوة, شنية, كيفاش, قداش,
+  باش, برشا, توة, فما, متاع, نحب]
+termes:
+  - {formes: ["procédure simplifiée", "procedure simplifiee", "simplifiée", "simplifiee", "simplifié", "msahla",
+              "مبسطة", "مبسط", "الإجراءات المبسطة"], fr: "procédure simplifiée", ar: "الإجراءات المبسطة"}
+  - {formes: [travaux, "ach8al", "achghal", "chantier", "أشغال", "الأشغال", "خدمة"], fr: travaux, ar: "الأشغال"}
+  - {formes: ["marché", marche, "sfa9a", "safqa", "صفقة", "الصفقة", "صفقات"], fr: "marché", ar: "الصفقة"}
+  - {formes: [seuil, seuils, fourchette, montant, "valeur estimée", "dinar", "dinars", dt, "دينار", "مبلغ", "قيمة"],
+     fr: "seuil valeur estimée", ar: "القيمة التقديرية"}
+  - {formes: [commission, "lajna", "لجنة", "اللجنة"], fr: commission, ar: "لجنة"}
+  - {formes: [convocation, "استدعاء"], fr: convocation, ar: "استدعاء"}
+  - {formes: ["règlement définitif", "reglement definitif", "الختم النهائي"], fr: "règlement définitif", ar: "الختم النهائي"}
+  - {formes: ["réception définitive", "reception definitive", "القبول النهائي"], fr: "réception définitive", ar: "القبول النهائي"}
+  - {formes: [délai, delai, "ajal", "آجال", "أجل"], fr: "délai", ar: "أجل"}
+  - {formes: [pénalités, penalites, "khatiya", "خطايا", "غرامات"], fr: "pénalités de retard", ar: "خطايا التأخير"}
+  - {formes: [études, etudes, "دراسات"], fr: "études", ar: "الدراسات"}
+  - {formes: [informatique, tic, "إعلامية"], fr: "informatique TIC", ar: "الإعلامية"}
+  - {formes: [président, president, "رئيس"], fr: "président", ar: "رئيس"}
+  - {formes: [ouverture, "fat7", "فتح"], fr: "ouverture des offres", ar: "فتح العروض"}

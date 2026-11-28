@@ -1,0 +1,179 @@
+# Manifeste du référentiel documentaire.
+# ATTENTION : tous les documents actuels sont FICTIFS. Ils ne reproduisent PAS le décret n° 2014-1039 :
+# leur contenu reformule uniquement le cahier des charges AFI (13/11/2026) ou est inventé pour les tests.
+# À remplacer par les textes officiels (JORT) dès leur réception : un document = une entrée.
+#
+# Champs : id, fichier, type_source (texte_reglementaire | doctrine_onmp | faq_onmp | interne_afi | contractuel),
+# intitule, reference, organisme, langue (fr | ar), date_document, date_publication, version, date_effet, date_fin,
+# statut (en_vigueur | modifie | abroge | remplace | projet | non_confirme), lien, confidentialite, marche_id, fictif.
+documents:
+  - id: DECRET-FICTIF-V2-FR
+    fichier: fictif/decret_fictif_v2_fr.md
+    type_source: texte_reglementaire
+    intitule: "FICTIF - Décret n° 2014-1039 (version consolidée de démonstration après décret n° 2018-416)"
+    reference: "Décret n° 2014-1039 (FICTIF v2)"
+    organisme: "FICTIF"
+    langue: fr
+    date_document: "2014-03-13"
+    date_publication: null
+    version: "FICTIF-v2"
+    date_effet: "2018-05-11"      # date FICTIVE de test
+    date_fin: null
+    statut: en_vigueur
+    lien: "https://www.lois.tn/doc/16035?text=fr"
+    confidentialite: public
+    marche_id: null
+    fictif: true
+  - id: DECRET-FICTIF-V2-AR
+    fichier: fictif/decret_fictif_v2_ar.md
+    type_source: texte_reglementaire
+    intitule: "نص تجريبي (FICTIF) - الأمر عدد 1039 لسنة 2014 (نسخة تجريبية محينة)"
+    reference: "Décret n° 2014-1039 (FICTIF v2, AR)"
+    organisme: "FICTIF"
+    langue: ar
+    date_document: "2014-03-13"
+    date_publication: null
+    version: "FICTIF-v2"
+    date_effet: "2018-05-11"
+    date_fin: null
+    statut: en_vigueur
+    lien: "https://www.lois.tn/doc/16035?text=ar"
+    confidentialite: public
+    marche_id: null
+    fictif: true
+  - id: DECRET-FICTIF-V1-FR
+    fichier: fictif/decret_fictif_v1_fr.md
+    type_source: texte_reglementaire
+    intitule: "FICTIF - Décret n° 2014-1039 (version initiale de démonstration)"
+    reference: "Décret n° 2014-1039 (FICTIF v1)"
+    organisme: "FICTIF"
+    langue: fr
+    date_document: "2014-03-13"
+    date_publication: "2014-03-18"
+    version: "FICTIF-v1"
+    date_effet: "2014-03-18"      # date FICTIVE de test
+    date_fin: "2018-05-11"
+    statut: modifie
+    lien: "https://www.lois.tn/doc/16035?text=fr"
+    confidentialite: public
+    marche_id: null
+    fictif: true
+  - id: PROJET-REVISION-FICTIF
+    fichier: fictif/projet_revision_fictif.md
+    type_source: texte_reglementaire
+    intitule: "FICTIF - Projet de révision du décret sur les marchés publics"
+    reference: "Projet de révision (FICTIF)"
+    organisme: "FICTIF"
+    langue: fr
+    date_document: "2026-11-26"
+    date_publication: null
+    version: "FICTIF-projet"
+    date_effet: null
+    date_fin: null
+    statut: projet
+    lien: "a_confirmer"
+    confidentialite: public
+    marche_id: null
+    fictif: true
+  - id: GUIDE-ONMP-FICTIF
+    fichier: fictif/guide_onmp_fictif.md
+    type_source: doctrine_onmp
+    intitule: "FICTIF - Guide de l'acheteur public : procédure simplifiée"
+    reference: "Guide ONMP/HAICOP (FICTIF)"
+    organisme: "ONMP/HAICOP (FICTIF)"
+    langue: fr
+    date_document: "2024-01-15"
+    date_publication: "2024-01-15"
+    version: "FICTIF-2024"
+    date_effet: "2024-01-15"
+    date_fin: null
+    statut: en_vigueur
+    lien: "https://www.marchespublics.gov.tn/fr/guides-pour-les-acheteurs-publics"
+    confidentialite: public
+    marche_id: null
+    fictif: true
+  - id: FAQ-ONMP-FICTIF
+    fichier: fictif/faq_onmp_fictif.md
+    type_source: faq_onmp
+    intitule: "FICTIF - Questions-réponses ONMP"
+    reference: "FAQ ONMP (FICTIF)"
+    organisme: "ONMP (FICTIF)"
+    langue: fr
+    date_document: "2025-06-01"
+    date_publication: "2025-06-01"
+    version: "FICTIF-2025"
+    date_effet: "2025-06-01"
+    date_fin: null
+    statut: en_vigueur
+    lien: "https://www.marchespublics.gov.tn/fr/faq-84"
+    confidentialite: public
+    marche_id: null
+    fictif: true
+  - id: NOTE-DG-FICTIVE-SEUIL
+    fichier: fictif/note_dg_fictive_seuil.md
+    type_source: interne_afi
+    intitule: "FICTIF - Note DG n° 2026-07 (CONTRAIRE au texte : sert au test de contradiction)"
+    reference: "Note DG FICTIVE n° 2026-07"
+    organisme: "AFI - Direction générale (FICTIF)"
+    langue: fr
+    date_document: "2026-02-01"
+    date_publication: null
+    version: "FICTIF-2026-07"
+    date_effet: "2026-02-01"
+    date_fin: null
+    statut: en_vigueur
+    lien: "interne://notes-dg/2026-07"
+    confidentialite: interne
+    marche_id: null
+    fictif: true
+  - id: NOTE-DG-FICTIVE-D15
+    fichier: fictif/note_dg_fictive_d15.md
+    type_source: interne_afi
+    intitule: "FICTIF - Note DG n° 2026-05 : délai interne du rapport d'évaluation"
+    reference: "Note DG FICTIVE n° 2026-05"
+    organisme: "AFI - Direction générale (FICTIF)"
+    langue: fr
+    date_document: "2026-11-02"
+    date_publication: null
+    version: "FICTIF-2026-05"
+    date_effet: "2026-11-02"
+    date_fin: null
+    statut: en_vigueur
+    lien: "interne://notes-dg/2026-05"
+    confidentialite: interne
+    marche_id: null
+    fictif: true
+  - id: CCAP-FICTIF-M003
+    fichier: fictif/ccap_fictif_m003.md
+    type_source: contractuel
+    intitule: "FICTIF - CCAP du marché M-FICTIF-2025-003"
+    reference: "CCAP M-FICTIF-2025-003"
+    organisme: "AFI (FICTIF)"
+    langue: fr
+    date_document: "2025-02-10"
+    date_publication: null
+    version: "FICTIF-1"
+    date_effet: "2025-02-10"
+    date_fin: null
+    statut: en_vigueur
+    lien: "interne://marches/M-FICTIF-2025-003/ccap"
+    confidentialite: interne
+    marche_id: M-FICTIF-2025-003
+    fictif: true
+  - id: RAPPORT-FICTIF-M002
+    fichier: fictif/rapport_fictif_m002.md
+    type_source: contractuel
+    intitule: "FICTIF - Rapport d'évaluation (confidentiel) du marché M-FICTIF-2026-002"
+    reference: "Rapport M-FICTIF-2026-002"
+    organisme: "AFI (FICTIF)"
+    langue: fr
+    date_document: "2026-11-20"
+    date_publication: null
+    version: "FICTIF-1"
+    date_effet: "2026-11-20"
+    date_fin: null
+    statut: en_vigueur
+    lien: "interne://marches/M-FICTIF-2026-002/rapport"
+    confidentialite: confidentiel
+    marche_id: M-FICTIF-2026-002
+    fictif: true

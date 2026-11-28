@@ -20,6 +20,10 @@ Mise à jour : 2026-11-28. Tant qu'un point n'est pas confirmé, le paramètre v
 - Délais : inclusion du jour initial, report d'une échéance tombant un jour non ouvrable et mode d'application des
   suspensions non écrits → `a_confirmer` pour tous les délais (sauf clauses contractuelles qui les précisent).
 - Une suspension prolonge l'échéance du nombre de jours suspendus (seul mode pris en charge : `report_duree`, à valider).
+- RAG : la doctrine ONMP/HAICOP est étiquetée `recommandation` (les quatre étiquettes de la mission ne prévoient
+  pas « doctrine ») avec la nature « éclairage, pas un texte réglementaire ». À confirmer.
+- RAG : la contradiction est détectée sur des assertions déclarées (`<!-- regle: cle=valeur -->`) ; méthode à
+  industrialiser avec le corpus réel.
 - Habilitations des auteurs de décisions (`rules/habilitations_decisions.yaml`) : FICTIVES.
 
 ## Données manquantes (à fournir par l'AFI ou l'équipe)

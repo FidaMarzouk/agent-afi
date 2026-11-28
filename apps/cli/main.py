@@ -21,6 +21,30 @@ def info() -> None:
     console.print(table)
 
 
+@app.command("init-db")
+def init_db_cmd() -> None:
+    """Crée les tables et charge les données FICTIVES (utilisateurs, marchés)."""
+    from core.db import init_db, make_engine, make_session_factory
+    from core.fixtures import load_fixtures
+
+    engine = make_engine(get_settings().database_url)
+    init_db(engine)
+    with make_session_factory(engine)() as s:
+        load_fixtures(s)
+    console.print("Base initialisée avec les données FICTIVES.")
+
+
+@app.command()
+def ingest() -> None:
+    """Indexe le référentiel documentaire (data/corpus/manifest.yaml)."""
+    from core.db import make_engine, make_session_factory
+    from rag.ingest import ingest_corpus
+
+    with make_session_factory(make_engine(get_settings().database_url))() as s:
+        stats = ingest_corpus(s)
+    console.print(f"Indexé : {stats['documents']} documents, {stats['passages']} passages.")
+
+
 @app.command()
 def version() -> None:
     """Affiche la version."""

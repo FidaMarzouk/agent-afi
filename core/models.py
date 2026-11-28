@@ -184,3 +184,82 @@ class DeadlineComputation(Base):
     calcule_par: Mapped[str] = mapped_column(String(64))
     remplace_id: Mapped[int | None] = mapped_column(Integer)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+# ============================================================================ RAG
+from sqlalchemy.types import TypeDecorator  # noqa: E402
+
+
+class EmbeddingType(TypeDecorator):
+    """Vecteur : pgvector sur PostgreSQL, JSON ailleurs (tests SQLite)."""
+
+    impl = JSON
+    cache_ok = True
+
+    def load_dialect_impl(self, dialect):
+        if dialect.name == "postgresql":
+            from pgvector.sqlalchemy import Vector
+
+            from core.config import get_settings
+
+            return dialect.type_descriptor(Vector(get_settings().embedding_dim))
+        return dialect.type_descriptor(JSON())
+
+
+class Document(Base):
+    """Document du référentiel, avec son empreinte et ses métadonnées (manifeste)."""
+
+    __tablename__ = "documents"
+    id: Mapped[str] = mapped_column(String(80), primary_key=True)
+    fichier: Mapped[str] = mapped_column(String(300))
+    empreinte: Mapped[str] = mapped_column(String(64))
+    meta: Mapped[dict[str, Any]] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class Chunk(Base):
+    """Passage indexé (article, paire question-réponse, section, tableau avec en-têtes)."""
+
+    __tablename__ = "chunks"
+    id: Mapped[str] = mapped_column(String(120), primary_key=True)
+    doc_id: Mapped[str] = mapped_column(ForeignKey("documents.id"))
+    type_source: Mapped[str] = mapped_column(String(40))
+    rang: Mapped[int] = mapped_column(Integer)
+    intitule: Mapped[str] = mapped_column(Text)
+    reference: Mapped[str] = mapped_column(String(200))
+    organisme: Mapped[str | None] = mapped_column(String(200))
+    kind: Mapped[str] = mapped_column(String(20))  # article | qa | section | table
+    article: Mapped[str | None] = mapped_column(String(40))
+    page: Mapped[int | None] = mapped_column(Integer)
+    langue: Mapped[str] = mapped_column(String(5))
+    ts_config: Mapped[str] = mapped_column(String(20))
+    version: Mapped[str] = mapped_column(String(80))
+    date_effet: Mapped[date | None] = mapped_column(Date)
+    date_fin: Mapped[date | None] = mapped_column(Date)
+    statut: Mapped[str] = mapped_column(String(30))
+    lien: Mapped[str] = mapped_column(String(300))
+    confidentialite: Mapped[str] = mapped_column(String(20))
+    marche_id: Mapped[str | None] = mapped_column(String(64))
+    fictif: Mapped[bool] = mapped_column(Boolean, default=True)
+    qa_statut: Mapped[str | None] = mapped_column(String(20))  # repondue | sans_reponse
+    assertions: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    texte: Mapped[str] = mapped_column(Text)
+    texte_norm: Mapped[str] = mapped_column(Text)
+
+
+class ChunkEmbedding(Base):
+    __tablename__ = "chunk_embeddings"
+    chunk_id: Mapped[str] = mapped_column(ForeignKey("chunks.id"), primary_key=True)
+    embedding: Mapped[list[float]] = mapped_column(EmbeddingType)
+
+
+class RagSearch(Base):
+    """Trace d'une recherche : sert de vérité côté serveur pour verify_citations."""
+
+    __tablename__ = "rag_searches"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[str] = mapped_column(String(64))
+    question: Mapped[str] = mapped_column(Text)
+    filtres: Mapped[dict[str, Any]] = mapped_column(JSON)
+    chunk_ids: Mapped[list[str]] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

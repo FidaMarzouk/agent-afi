@@ -39,6 +39,8 @@ make up                      # PostgreSQL + pgvector + API via Docker
 make test-integration        # tests marqués `integration` (base requise)
 make test-docker             # tous les tests dans Docker
 uv run afi info              # CLI : configuration (clé masquée)
+uv run afi init-db           # tables + données FICTIVES
+uv run afi ingest            # indexation du corpus (data/corpus/manifest.yaml)
 make api                     # API locale sur :8000
 ```
 LLM : copier `.env.example` en `.env`, renseigner `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`.
@@ -70,7 +72,7 @@ autre machine. En local : `make test` uniquement.
 | 3 | Registre d'outils, droits, garde-fou, journal | ✅ fait |
 | 4 | Règles : seuils, commissions, quorum, gel des critères | ✅ fait |
 | 5 | Délais D01–D15 | ✅ fait |
-| 6 | RAG | à faire |
+| 6 | RAG | ✅ fait (PostgreSQL plein texte vérifié ; pgvector à vérifier sous Docker) |
 | 7 | Fichiers : import, extraction, brouillons, export | à faire |
 | 8 | Orchestrateur + Passation, parcours CLI | à faire |
 | 9 | Exécution + Direction | à faire |
