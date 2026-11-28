@@ -58,6 +58,9 @@ Installer `uv sync --extra openai`. Le `.env` réel est dans `agent-afi/` (ignor
 - Code, identifiants et messages métier en français ; noms d'outils en anglais (contrat de la mission).
 - Données métier (seuils, délais, commissions) dans `rules/*.yaml` avec `statut: en_attente_de_validation`.
 - Tout contenu fictif est marqué `FICTIF`. Jamais d'article reconstitué de mémoire.
+- Corpus réel : `data/corpus/` (sources dans `docs/sources_disponibles.md`) ; corpus FICTIF de test des mécanismes :
+  `tests/corpus_fictif/`. Un conflit cahier des charges / texte publié n'est jamais tranché dans le code
+  (`conflit_texte_publie` dans les règles) : voir `docs/points_ouverts.md`.
 - Tests unitaires : réseau bloqué par `tests/conftest.py`, `.env` ignoré, `LLM_PROVIDER=fake`.
 - Aucun secret dans le dépôt (`.env` ignoré par git).
 
@@ -73,7 +76,7 @@ autre machine. En local : `make test` uniquement.
 | 3 | Registre d'outils, droits, garde-fou, journal | ✅ fait |
 | 4 | Règles : seuils, commissions, quorum, gel des critères | ✅ fait |
 | 5 | Délais D01–D15 | ✅ fait |
-| 6 | RAG | ✅ fait (PostgreSQL plein texte vérifié ; pgvector à vérifier sous Docker) |
+| 6 | RAG | ✅ fait, corpus RÉEL intégré (décrets 2014-1039 et 2018-416, FAQ ONMP) ; pgvector à vérifier sous Docker |
 | 7 | Fichiers : import, extraction, brouillons, export | ✅ fait |
 | 8 | Orchestrateur + Passation, parcours CLI | à faire |
 | 9 | Exécution + Direction | à faire |

@@ -6,11 +6,12 @@ import pytest
 
 from core.models import AuditLog, HumanRequest
 from rag.chunking import chunk_markdown
-from rag.evaluation import evaluate
+from rag.evaluation import evaluate, load_questions
 from rag.ingest import ManifestError, load_manifest
 from rag.query import LexiconRewriter, detect_language
 from rag.text import normalize, tokens
 from security.guard import CallContext
+from tests.conftest import TEST_CORPUS
 from tools.registry import build_registry
 
 REG = build_registry()
@@ -70,7 +71,7 @@ def test_arabic_normalization_and_stemming():
 
 
 def test_manifest_has_required_metadata_and_is_validated(tmp_path):
-    for d in load_manifest():
+    for d in load_manifest(TEST_CORPUS):
         assert d["fictif"] is True and d["version"] and d["statut"] and "confidentialite" in d
     (tmp_path / "manifest.yaml").write_text("documents:\n  - {id: X, fichier: absent.md}\n", encoding="utf-8")
     with pytest.raises(ManifestError):
@@ -92,7 +93,7 @@ def test_tunisian_rewritten_to_arabic_and_french():
 
 
 def test_trilingual_question_set_finds_expected_articles(rag_session, principal):
-    report = evaluate(rag_session, principal("agent_marches"))
+    report = evaluate(rag_session, principal("agent_marches"), load_questions(TEST_CORPUS / "questions_eval.yaml"))
     assert {d["langue_attendue"] for d in report["details"]} == {"fr", "ar", "tn"}
     assert all(d["langue_detectee"] == d["langue_attendue"] for d in report["details"])
     assert report["taux"] >= 0.85, [d for d in report["details"] if not d["ok"]]

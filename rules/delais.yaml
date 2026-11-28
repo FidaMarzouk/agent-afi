@@ -7,13 +7,14 @@
 # borne (maximum | minimum | exact), exige_completude (objet du constat humain requis), actif.
 id: DELAIS
 type: delais
-version: "cdc-2026-11-13"
+version: "texte-initial-2014"
 statut: en_attente_de_validation
 date_effet: a_confirmer
 date_fin: null
 valide_par: null
-texte_reference: "Décret gouvernemental n° 2014-1039 du 13 mars 2014, tel que modifié notamment par le décret n° 2018-416"
-lien_reference: "https://www.lois.tn/doc/16035?text=fr"
+texte_reference: "Décret n° 2014-1039 du 13 mars 2014"
+version_reference: "JORT n° 22 du 18/03/2014 (texte initial)"
+lien_reference: "https://www.marchespublics.gov.tn/fr/legislations/2105/download"
 valeurs_par_defaut:
   inclusion_jour_initial: a_confirmer
   report_jour_non_ouvrable: a_confirmer
@@ -28,6 +29,7 @@ delais:
     phase: ouverture
     categorie: reglementaire
     article: "51"
+    conflit_texte_publie: "Le cahier des charges (section IV) indique pour la commission d'achats spécifique : convocation au moins 3 jours ouvrables avant l'ouverture, majorité des membres dont le président, séance le jour de la date limite. L'article 51 publié (JORT n° 22, texte initial) prévoit : au moins 4 membres dont le président, réunion en présence de TOUS les membres, sans délai de convocation. Les règles du cahier correspondent à l'article 58 (commission d'ouverture). Version consolidée à vérifier par le juriste avant toute conclusion."
     declencheur: "date d'ouverture des offres"
     piece: "convocation datée"
     duree: 3
@@ -49,10 +51,11 @@ delais:
     intitule: "Délai de publication d'un appel d'offres"
     phase: publicite
     categorie: reglementaire
-    article: "53"
-    declencheur: "publication de l'avis d'appel d'offres"
+    article: "53"                  # art. 53 publié (2014), paragraphes 1 à 3 remplacés par le décret 2018-416 (art. 1) : 30 jours maintenus
+    declencheur: "publication de l'avis d'appel à la concurrence"
     piece: "avis publié"
-    duree: a_confirmer             # version consolidée à lire (règle générale et réduction en cas d'urgence)
+    duree: 30                      # « trente (30) jours au moins avant la date limite de réception des offres »
+    variante: {condition: cas_particulier, duree: 15, statut: texte, note: "délai ramené à 15 jours en cas d'urgence dûment justifiée (art. 53)"}
     unite: a_confirmer
     sens: apres
     borne: minimum
@@ -64,7 +67,7 @@ delais:
     declencheur: "date fixée pour l'ouverture des offres"
     piece: "convocation datée"
     duree: 3
-    unite: a_confirmer
+    unite: jours_ouvrables         # art. 58 publié : « au minimum trois jours ouvrables »
     sens: avant
     borne: minimum
   - id: D05

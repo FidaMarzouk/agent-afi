@@ -14,6 +14,7 @@ from rag.embeddings import FakeEmbedder, FakeReranker
 from rag.ingest import ingest_corpus
 from rag.query import LexiconRewriter
 from rag.search import SearchEngine, _keyword_ranking, _vector_ranking, prefilter
+from tests.conftest import TEST_CORPUS
 
 pytestmark = pytest.mark.integration
 
@@ -26,7 +27,7 @@ def pg():
     init_db(engine)
     s = make_session_factory(engine)()
     load_fixtures(s)
-    ingest_corpus(s, embedder=FakeEmbedder(get_settings().embedding_dim))
+    ingest_corpus(s, TEST_CORPUS, embedder=FakeEmbedder(get_settings().embedding_dim))
     yield s
     s.close()
     engine.dispose()
@@ -72,3 +73,15 @@ def test_postgres_vector_search_when_pgvector_present(pg):
     from datetime import date
     q = FakeEmbedder(get_settings().embedding_dim).embed(["seuils procédure simplifiée travaux"])[0]
     assert _vector_ranking(pg, prefilter(pg, p, date(2026, 11, 28)), q)
+
+
+def test_postgres_real_decree_french_keyword_search(pg):
+    """Décret réel (JORT) : la recherche plein texte française retrouve les articles attendus."""
+    from datetime import date
+    ingest_corpus(pg, embedder=FakeEmbedder(get_settings().embedding_dim))
+    p = load_principal(pg, "agent_marches")
+    conds = prefilter(pg, p, date(2026, 11, 28))
+    for query, article in (("procédure simplifiée valeur estimée travaux", "50"),
+                           ("règlement définitif réception définitive quatre-vingt-dix jours", "104")):
+        ids = _keyword_ranking(pg, conds, query)
+        assert article in _articles(pg, ids[:5]), (query, _articles(pg, ids[:5]))

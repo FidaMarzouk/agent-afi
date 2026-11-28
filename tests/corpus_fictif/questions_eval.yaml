@@ -1,0 +1,16 @@
+# Jeu d'évaluation trilingue (arabe, français, tunisien en lettres arabes et latines).
+# article_attendu : article qui doit figurer parmi les 5 premiers passages réglementaires.
+# Sur le corpus FICTIF actuel. À enrichir avec les textes officiels.
+- {id: FR-01, langue: fr, question: "Quels sont les seuils de la procédure simplifiée pour les travaux ?", article_attendu: "50"}
+- {id: FR-02, langue: fr, question: "Dans quel délai la commission de contrôle donne-t-elle son avis sur le rapport d'évaluation ?", article_attendu: "72"}
+- {id: FR-03, langue: fr, question: "Quel est le délai de soumission du règlement définitif après la réception définitive ?", article_attendu: "104"}
+- {id: FR-04, langue: fr, question: "Qui convoque les membres de la commission d'ouverture des offres ?", article_attendu: "58"}
+- {id: FR-05, langue: fr, question: "Quel est le rôle de la commission d'achats spécifique aux marchés à procédure simplifiée ?", article_attendu: "51"}
+- {id: AR-01, langue: ar, question: "ما هي حدود القيمة التقديرية للأشغال في الإجراءات المبسطة؟", article_attendu: "50"}
+- {id: AR-02, langue: ar, question: "ما هو أجل عرض الختم النهائي على لجنة مراقبة الصفقات؟", article_attendu: "104"}
+- {id: AR-03, langue: ar, question: "ما هي مهام لجنة الشراءات الخاصة بالصفقات المبرمة حسب الإجراءات المبسطة؟", article_attendu: "51"}
+- {id: TN-01, langue: tn, question: "marché de travaux de 350 000 DT : ynajem yemchi fi el procédure simplifiée ?", article_attendu: "50"}
+- {id: TN-02, langue: tn, question: "chnowa el seuil mta3 el procédure simplifiée lel travaux ?", article_attendu: "50"}
+- {id: TN-03, langue: tn, question: "صفقة أشغال ب 350 ألف دينار ينجم يمشي بالإجراءات المبسطة؟", article_attendu: "50"}
+- {id: TN-04, langue: tn, question: "قداش الأجل متاع الختم النهائي بعد القبول النهائي؟", article_attendu: "104"}
+- {id: TN-05, langue: tn, question: "el lajna mta3 el procédure simplifiée chnowa ta3mel ?", article_attendu: "51"}

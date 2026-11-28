@@ -19,7 +19,9 @@ TS_CONFIG = {"ar": "arabic", "fr": "french"}
 
 AR_STOP = {"في", "من", "على", "الى", "إلى", "عن", "ان", "أن", "او", "أو", "مع", "هل", "ما", "هذا", "هذه", "التي", "الذي"}
 FR_STOP = {"le", "la", "les", "de", "des", "du", "un", "une", "et", "ou", "a", "au", "aux", "en", "pour", "par", "sur",
-           "dans", "est", "sont", "que", "qui", "ce", "cette", "il", "elle", "peut", "l", "d", "s", "se", "son", "sa"}
+           "dans", "est", "sont", "que", "qui", "ce", "cette", "il", "elle", "peut", "l", "d", "s", "se", "son", "sa",
+           "quel", "quelle", "quels", "quelles", "combien", "comment", "pourquoi", "quoi", "doit", "doivent", "t",
+           "ils", "elles", "leur", "leurs", "ses", "ou", "y", "ne", "pas", "-il", "-elle"}
 
 
 def is_arabic(text: str) -> bool:

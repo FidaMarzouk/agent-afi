@@ -34,9 +34,17 @@ def _src(texte: str, article: Any, version: Any = A_CONFIRMER, lien: Any = A_CON
 
 
 # ====================================================================== classification
+def _unavailable(exc: Exception) -> RuleOut:
+    return RuleOut(resultat=A_CONFIRMER, etiquette=Etiquette.legale, informations_manquantes=[str(exc)],
+                   avertissements=["Aucune règle paramétrée applicable à cette date : aucune conclusion."])
+
+
 def classify_purchase(repo: RuleRepository, nature: str | None, secteur: str | None,
                       intitule: str | None = None, date_reference: date | None = None) -> RuleOut:
-    rule = repo.get("SEUILS-ART50", date_reference)
+    try:
+        rule = repo.get("SEUILS-ART50", date_reference)
+    except RuleUnavailable as exc:
+        return _unavailable(exc)
     src = Source(**rule["source"])
     manque = []
     if nature not in NATURES:
@@ -64,8 +72,11 @@ def classify_purchase(repo: RuleRepository, nature: str | None, secteur: str | N
 # ====================================================================== seuils art. 50
 def check_threshold(repo: RuleRepository, nature: str | None, secteur: str | None, montant: Any,
                     base_montant: str | None = "TTC", date_reference: date | None = None) -> RuleOut:
+    try:
+        rule = repo.get("SEUILS-ART50", date_reference)
+    except RuleUnavailable as exc:
+        return _unavailable(exc)
     cls = classify_purchase(repo, nature, secteur, date_reference=date_reference)
-    rule = repo.get("SEUILS-ART50", date_reference)
     sources = [Source(**rule["source"])] + [Source(**s) for s in rule.get("sources_complementaires", [])]
     warns = list(dict.fromkeys(cls.avertissements + [CHOIX_HUMAIN]))
     manque = list(cls.informations_manquantes)
@@ -133,8 +144,9 @@ def identify_commission(repo: RuleRepository, procedure: str | None, operation: 
         )
     c = found[0]
     article = (c.get("articles_complementaires") or {}).get(operation, c["article"])
-    src = _src(rule["texte_reference"], article, lien=rule["lien_reference"])
+    src = _src(rule["texte_reference"], article, rule.get("version_reference", A_CONFIRMER), rule["lien_reference"])
     donnees = {"code": c["code"], "denomination": c["denomination"], "precaution": c["precaution"],
+               "composition": c.get("composition", A_CONFIRMER),
                "organes_a_ne_pas_confondre": autres}
     resultat = "identifiee"
     manque = []
@@ -167,7 +179,7 @@ def check_quorum(repo: RuleRepository, commission: str, *, date_convocation: dat
     if r is None:
         return RuleOut(resultat=A_CONFIRMER, etiquette=Etiquette.legale, avertissements=warns,
                        informations_manquantes=[f"règles de convocation et de quorum pour « {commission} » : non paramétrées"])
-    src = _src(rule["texte_reference"], r["article"], lien=rule["lien_reference"])
+    src = _src(rule["texte_reference"], r["article"], rule.get("version_reference", A_CONFIRMER), rule["lien_reference"])
     cal = calendar or Calendar.load(repo)
     if cal.fictif:
         warns.append("Calendrier des jours fériés FICTIF : résultat de démonstration.")
@@ -233,7 +245,26 @@ def check_quorum(repo: RuleRepository, commission: str, *, date_convocation: dat
         statuts["seance"] = "conforme" if same else "non_conforme"
 
     warns.append("Contrôle d'aide : la régularité de la séance est appréciée par la commission et l'acheteur public.")
-    return RuleOut(resultat=_worst(list(statuts.values())), etiquette=Etiquette.legale, donnees={"controles": statuts},
+    resultat = _worst(list(statuts.values()))
+    donnees: dict[str, Any] = {"controles": statuts}
+    if r.get("conflit_texte_publie"):
+        # Deux lectures possibles : on montre les deux, on ne tranche pas.
+        tp = r.get("texte_publie", {})
+        pub: dict[str, str] = {}
+        if membres_total is None or membres_presents is None:
+            pub["quorum"] = A_CONFIRMER
+        else:
+            ok = membres_total >= tp.get("membres_min", 0) and (membres_presents == membres_total if tp.get("presence_tous_membres") else True)
+            pub["quorum"] = "conforme" if ok else "non_conforme"
+            calculs.append(f"Lecture du texte publié : {membres_presents}/{membres_total} présents, minimum {tp.get('membres_min')} "
+                           f"membres, présence de tous requise → {pub['quorum']}")
+        donnees["controles_selon_texte_publie"] = pub
+        donnees["conflit"] = r["conflit_texte_publie"]
+        warns.insert(0, "CONFLIT DE SOURCES non tranché : " + r["conflit_texte_publie"])
+        both_fail = resultat == "non_conforme" and pub.get("quorum") == "non_conforme"
+        resultat = "non_conforme" if both_fail else A_CONFIRMER
+        manque.append("arbitrage juridique entre le cahier des charges et le texte publié (art. 51)")
+    return RuleOut(resultat=resultat, etiquette=Etiquette.legale, donnees=donnees,
                    sources=[src], calculs=calculs, informations_manquantes=manque, avertissements=warns)
 
 

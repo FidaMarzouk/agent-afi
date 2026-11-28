@@ -38,7 +38,7 @@ def test_threshold_bounds(nature, secteur, lo, hi):
     for montant, attendu in cases.items():
         out = engine.check_threshold(REPO, nature, secteur, f"{montant:.3f}")
         assert out.resultat == attendu, (nature, secteur, montant, out.resultat)
-        assert out.sources[0].article == "50" and out.sources[0].version == "a_confirmer"
+        assert out.sources[0].article == "50" and out.sources[0].version == "JORT n° 22 du 18/03/2014 (texte initial)"
         assert any("acheteur public" in w for w in out.avertissements)
 
 
@@ -101,8 +101,8 @@ def test_commissions_are_never_merged():
     controle = engine.identify_commission(REPO, "autre", "avis_rapport_evaluation")
     names = {ouverture.donnees["code"], evaluation.donnees["code"], controle.donnees["code"]}
     assert names == {"commission_ouverture", "commission_evaluation", "commission_controle"}
-    assert ouverture.sources[0].article == "58"
-    assert evaluation.resultat == "identifiee_fondement_a_confirmer"
+    assert ouverture.sources[0].article == "58" and "3 membres" in ouverture.donnees["composition"]
+    assert evaluation.resultat == "identifiee" and evaluation.sources[0].article == "63"   # art. 63 publié
     assert "Commission d'ouverture des offres" in evaluation.donnees["organes_a_ne_pas_confondre"]
 
 
@@ -139,35 +139,61 @@ QUORUM_OK = dict(date_ouverture=date(2026, 11, 23), date_limite_offres=date(2026
     (date(2026, 11, 19), "non_conforme"),   # au plus 2
 ])
 def test_convocation_three_working_days(convocation, attendu):
-    out = engine.check_quorum(REPO, "commission_achats_specifique", date_convocation=convocation, **QUORUM_OK)
+    """Commission d'ouverture (art. 58 publié : « au minimum trois jours ouvrables »)."""
+    out = engine.check_quorum(REPO, "commission_ouverture", date_convocation=convocation, **QUORUM_OK)
     assert out.donnees["controles"]["convocation"] == attendu
     assert out.resultat == attendu
-    assert out.calculs and out.sources[0].article == "51"
+    assert out.calculs and out.sources[0].article == "58"
+
+
+@pytest.mark.parametrize("convocation,attendu_cahier,attendu_final", [
+    (date(2026, 11, 16), "conforme", "a_confirmer"),        # conforme selon le cahier, mais conflit avec l'art. 51 publié
+    (date(2026, 11, 19), "non_conforme", "non_conforme"),   # non conforme selon les DEUX lectures (3/5 présents)
+])
+def test_specific_commission_conflict_between_cahier_and_published_text(convocation, attendu_cahier, attendu_final):
+    out = engine.check_quorum(REPO, "commission_achats_specifique", date_convocation=convocation, **QUORUM_OK)
+    assert out.donnees["controles"]["convocation"] == attendu_cahier
+    assert out.donnees["controles_selon_texte_publie"]["quorum"] == "non_conforme"   # le texte publié exige tous les membres
+    assert out.resultat == attendu_final
+    assert out.avertissements[0].startswith("CONFLIT DE SOURCES non tranché")
+    assert any("arbitrage juridique" in m for m in out.informations_manquantes)
+
+
+def test_specific_commission_all_members_present_still_a_confirmer():
+    kw = {**QUORUM_OK, "membres_total": 4, "membres_presents": 4}
+    out = engine.check_quorum(REPO, "commission_achats_specifique", date_convocation=date(2026, 11, 16), **kw)
+    assert out.donnees["controles_selon_texte_publie"]["quorum"] == "conforme"
+    assert out.resultat == "a_confirmer"   # jamais « conforme » tant que le conflit n'est pas arbitré
 
 
 @pytest.mark.parametrize("presents,president,attendu", [(3, True, "conforme"), (2, True, "non_conforme"),
                                                         (3, False, "non_conforme"), (5, False, "non_conforme")])
 def test_majority_and_president(presents, president, attendu):
     kw = {**QUORUM_OK, "membres_presents": presents, "president_present": president}
-    out = engine.check_quorum(REPO, "commission_achats_specifique", date_convocation=date(2026, 11, 16), **kw)
+    out = engine.check_quorum(REPO, "commission_ouverture", date_convocation=date(2026, 11, 16), **kw)
     assert out.donnees["controles"]["quorum"] == attendu
 
 
 def test_session_must_be_on_deadline_day():
     kw = {**QUORUM_OK, "date_limite_offres": date(2026, 11, 20)}
-    out = engine.check_quorum(REPO, "commission_achats_specifique", date_convocation=date(2026, 11, 16), **kw)
+    out = engine.check_quorum(REPO, "commission_ouverture", date_convocation=date(2026, 11, 16), **kw)
     assert out.donnees["controles"]["seance"] == "non_conforme" and out.resultat == "non_conforme"
 
 
-def test_opening_commission_never_conforme_while_rules_missing():
+def test_opening_commission_rules_come_from_published_article_58():
     out = engine.check_quorum(REPO, "commission_ouverture", date_convocation=date(2026, 11, 2), **QUORUM_OK)
-    assert out.resultat == "a_confirmer" and out.sources[0].article == "58"
-    assert out.donnees["controles"]["quorum"] == "a_confirmer"
+    assert out.resultat == "conforme" and out.sources[0].article == "58"
+    assert out.sources[0].version == "JORT n° 22 du 18/03/2014 (texte initial)"
+
+
+def test_unknown_commission_quorum_is_a_confirmer():
+    out = engine.check_quorum(REPO, "commission_evaluation", date_convocation=date(2026, 11, 2), **QUORUM_OK)
+    assert out.resultat == "a_confirmer"
 
 
 def test_quorum_outside_calendar_coverage():
     kw = {**QUORUM_OK, "date_ouverture": date(2030, 1, 10), "date_limite_offres": date(2030, 1, 10)}
-    out = engine.check_quorum(REPO, "commission_achats_specifique", date_convocation=date(2030, 1, 2), **kw)
+    out = engine.check_quorum(REPO, "commission_ouverture", date_convocation=date(2030, 1, 2), **kw)
     assert out.donnees["controles"]["convocation"] == "a_confirmer"
 
 
@@ -238,3 +264,9 @@ def test_rule_tools_through_guard(session, principal):
     tech = CallContext(session, principal("tech_amenagement"), "passation")
     assert reg.call(tech, "check_criteria_freeze", {"marche_id": "M-FICTIF-2026-002", "date_proposition": "2026-11-20",
                                                      "criteres_proposes": []}).statut == "refuse"
+
+
+def test_threshold_before_entry_into_force_is_a_confirmer():
+    """Art. 193 : décret en vigueur au 1er juin 2014 ; aucune règle paramétrée avant."""
+    out = engine.check_threshold(REPO, "travaux", "autre", "350000", date_reference=date(2014, 5, 1))
+    assert out.resultat == "a_confirmer" and out.informations_manquantes

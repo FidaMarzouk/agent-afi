@@ -29,16 +29,22 @@ class FakeEmbedder:
         self.dim = dim
 
     def _one(self, text: str) -> list[float]:
-        v = [0.0] * self.dim
-        t = f"  {normalize(text)}  "
-        for i in range(len(t) - 2):
-            h = int(hashlib.md5(t[i : i + 3].encode("utf-8")).hexdigest()[:8], 16)
-            v[h % self.dim] += 1.0
-        n = math.sqrt(sum(x * x for x in v)) or 1.0
-        return [x / n for x in v]
+        return list(_fake_vector(text, self.dim))
 
     def embed(self, texts: list[str]) -> list[list[float]]:
         return [self._one(t) for t in texts]
+
+
+@lru_cache(maxsize=8192)
+def _fake_vector(text: str, dim: int) -> tuple[float, ...]:
+    """Trigrammes de caractères hachés, normalisés L2 (mis en cache : le corpus réel est réindexé à chaque test)."""
+    v = [0.0] * dim
+    t = f"  {normalize(text)}  "
+    for i in range(len(t) - 2):
+        h = int(hashlib.md5(t[i : i + 3].encode("utf-8")).hexdigest()[:8], 16)
+        v[h % dim] += 1.0
+    n = math.sqrt(sum(x * x for x in v)) or 1.0
+    return tuple(x / n for x in v)
 
 
 class FakeReranker:

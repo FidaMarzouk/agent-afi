@@ -3,6 +3,18 @@
 Mise à jour : 2026-11-28. Tant qu'un point n'est pas confirmé, le paramètre vaut `a_confirmer` et l'agent l'affiche.
 
 ## Conflits entre sources
+
+### ⚠️ C13 : article 51, commission d'achats spécifique (cahier des charges contre texte publié) : À ARBITRER
+| Point | Cahier des charges (section IV) | Décret 2014-1039 publié (JORT n° 22, texte initial) |
+|---|---|---|
+| Réunion | majorité des membres dont le président | présence de **tous** les membres (au moins 4 dont le président) |
+| Convocation | au moins 3 jours ouvrables avant l'ouverture | aucun délai prévu à l'art. 51 |
+| Séance | le jour de la date limite de réception des offres | non mentionné à l'art. 51 |
+Les règles du cahier sont celles de l'**art. 58** (commission d'ouverture). Hypothèses : confusion dans le cahier, ou
+modification ultérieure de l'art. 51 absente de notre corpus. Traitement actuel : les deux versions sont affichées ;
+`check_quorum` (commission d'achats spécifique) et D01 ne concluent jamais « conforme » ni ne donnent de date tant que
+le conflit n'est pas arbitré par un juriste (seul un échec selon les deux lectures est affirmé).
+
 | Réf. | Conflit | Traitement retenu |
 |---|---|---|
 | C5 | Tests exigés (version selon date, contradiction, ONMP, complétude, suspension, D15) sans outil dédié dans la liste du core | Fonctions internes de `rag_search` / `compute_deadline` + outils N2 `confirm_completeness`, `apply_suspension`, `activate_rule` (rôle `admin_juridique`) |
@@ -25,6 +37,15 @@ Mise à jour : 2026-11-28. Tant qu'un point n'est pas confirmé, le paramètre v
 - RAG : la contradiction est détectée sur des assertions déclarées (`<!-- regle: cle=valeur -->`) ; méthode à
   industrialiser avec le corpus réel.
 - Habilitations des auteurs de décisions (`rules/habilitations_decisions.yaml`) : FICTIVES.
+
+## Points issus du texte publié (à confirmer)
+- Décret 2018-416, art. 3 : TUNEPS obligatoire au 01/09/2018 (ministères, établissements publics à caractère non
+  administratif, entreprises publiques) ou au 01/09/2019 (établissements publics, collectivités locales) : **catégorie de l'AFI ?**
+- Décret 2018-416, art. 1 (art. 53 §1-3) : date d'effet non précisée ; borne retenue : publication (11/05/2018).
+- Art. 191 (transitoire) : un dossier suit la réglementation en vigueur à la date de **publication de son appel à la
+  concurrence** : c'est la « date des faits » à utiliser pour choisir la version.
+- Art. 50 : « De … à … » : inclusion des bornes toujours non tranchée par le texte (`a_confirmer` maintenu).
+- Texte consolidé non établi : un article modifié est affiché dans sa version d'origine avec le passage modificatif.
 
 ## Données manquantes (à fournir par l'AFI ou l'équipe)
 - Textes officiels : décret 2014-1039 consolidé et 2018-416 (FR, AR). En attendant : documents `FICTIF`.

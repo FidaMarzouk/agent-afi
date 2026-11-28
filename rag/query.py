@@ -54,11 +54,12 @@ class LexiconRewriter:
                 ar_terms.append(entry["ar"])
         digits = [w for w in WORD.findall(normalize(text)) if w.isdigit()]
         variantes: list[tuple[str, str]] = [(text, lang)]
-        if lang in ("tn", "ar") or fr_terms:
+        # Reformulation uniquement vers les AUTRES langues : une variante de même langue, pauvre, dilue le classement.
+        if lang in ("tn", "ar") and fr_terms:
             fr = " ".join(fr_terms + digits)
             if fr.strip():
                 variantes.append((fr, "fr"))
-        if lang in ("tn", "fr") or ar_terms:
+        if lang in ("tn", "fr") and ar_terms:
             ar = " ".join(ar_terms + digits)
             if ar.strip():
                 variantes.append((ar, "ar"))

@@ -2,14 +2,15 @@
 # Origine : cahier des charges AFI, section III et IV ; ton de prudence repris tel quel.
 id: COMMISSIONS
 type: commissions
-version: "cdc-2026-11-13"
+version: "texte-initial-2014"
 statut: en_attente_de_validation
 date_effet: a_confirmer
 date_fin: null
 valide_par: null
 origine: "Cahier des charges AFI, sections III, IV et VI (version de travail du 13/11/2026)"
-texte_reference: "Décret gouvernemental n° 2014-1039 du 13 mars 2014, tel que modifié notamment par le décret n° 2018-416"
-lien_reference: "https://www.lois.tn/doc/16035?text=fr"
+texte_reference: "Décret n° 2014-1039 du 13 mars 2014"
+version_reference: "JORT n° 22 du 18/03/2014 (texte initial)"
+lien_reference: "https://www.marchespublics.gov.tn/fr/legislations/2105/download"
 commissions:
   - code: commission_achats_specifique
     denomination: "Commission d'achats spécifique aux marchés à procédure simplifiée"
@@ -17,17 +18,19 @@ commissions:
     etiquette: legale
     competences:
       simplifiee: [ouverture, evaluation, proposition_attribution, avenant, probleme_litige]
+    composition: "au moins 4 membres dont le président, désignés par décision de l'acheteur public (art. 51 publié)"
     precaution: "Propose l'attribution à l'acheteur public ; l'agent ne propose jamais l'attribution à sa place."
   - code: commission_ouverture
     denomination: "Commission d'ouverture des offres"
     article: "58"
     etiquette: legale
+    composition: "commission permanente de 3 membres dont le président, présidée par le représentant de l'acheteur public (art. 58 publié)"
     competences:
       autre: [ouverture]
     precaution: "Ne pas lui attribuer l'évaluation lorsque celle-ci relève d'une commission d'évaluation."
   - code: commission_evaluation
     denomination: "Commission d'évaluation des offres"
-    article: a_confirmer          # le cahier renvoie aux art. 63 à 71 « selon procédure et version applicable »
+    article: "63"                 # art. 63 publié : « commission d'évaluation des offres désignée par décision de l'acheteur public »
     etiquette: legale
     competences:
       autre: [evaluation]

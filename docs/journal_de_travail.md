@@ -371,11 +371,10 @@ l'insuffisance de `simple` ; le test vectoriel est sauté faute de pgvector loca
   (`<!-- regle: cle=valeur -->`). Pour le corpus réel, ces assertions devront être posées (ou proposées par le LLM
   puis validées par un juriste).
 
-**Ajouter les textes officiels** : déposer le fichier (Markdown avec titres `## Article N` / `## الفصل N`) dans
-`data/corpus/`, ajouter son entrée dans `manifest.yaml` (`fictif: false`), retirer les documents FICTIFS
-correspondants, puis `uv run afi ingest`. (L'import PDF / DOCX arrive à l'étape 7.)
+**Ajouter un texte officiel** : voir l'étape 6 bis (PDF du JORT avec `format: pdf_articles` et ses bornes
+`extraction: {debut, fin}` dans `data/corpus/manifest.yaml`), puis `uv run afi ingest`.
 
-### Étape 7 : fichiers (import, extraction, contrôle, projets, export)
+### Étape 7 : fichiers (import, extraction, contrôle, projets, export) (commit `f575f05`)
 
 **Objectif** : un dossier entre (PDF, DOCX, XLSX), il est contrôlé, un rapport sort (DOCX, PDF, XLSX), toujours
 marqué « Projet à valider » ; le contenu importé n'est jamais une instruction.
@@ -426,6 +425,58 @@ marqué « Projet à valider » ; le contenu importé n'est jamais une instructi
 **Vérification** : `tests/test_step7_fichiers.py` (17 tests), dont le critère d'acceptation « un dossier entre, un
 rapport sort ». Deux défauts trouvés et corrigés : curseur PDF non ramené à la marge (fpdf2), case de tableau vide
 (`None`) dans le PV.
+
+### Étape 6 bis : intégration du corpus RÉEL (décrets du JORT, FAQ ONMP)
+
+**Contexte** : la responsable a fourni la collecte du portail HAICOP / ONMP (`afi-scraper/data`, 1,1 Go). Elle a été
+examinée source par source (voir `docs/sources_disponibles.md`) : seuls les textes de qualité suffisante sont intégrés.
+
+| Élément | Fichier | Rôle |
+|---|---|---|
+| Corpus réel | `data/corpus/officiel/` + `data/corpus/manifest.yaml` | Décret 2014-1039, décret 2018-416, FAQ ONMP (44 Q/R), copiés tels quels |
+| Lecteur officiel | `rag/official.py` | PDF du JORT → articles ; FAQ JSON → paires question-réponse |
+| Liens de modification | `rag/ingest.py` (`modifications` du manifeste) | « modifié par » / « modifie », sans reconstituer de texte consolidé |
+| Corpus de test | `tests/corpus_fictif/` | Les documents FICTIFS de mécanisme (versions v1/v2, projet, note contradictoire) quittent le corpus réel |
+| Évaluation réelle | `data/corpus/questions_eval.yaml` | 14 questions FR / AR / tunisien, articles attendus vérifiés dans le texte publié |
+| Sources | `docs/sources_disponibles.md` | Ce qui est intégré, ce qui ne l'est pas et pourquoi |
+
+**Extraction du décret 2014-1039** : l'extrait du JORT contient d'autres textes (avec leurs propres « Article
+premier ») : le décret est délimité par son intitulé et « Tunis, le 13 mars 2014. ». Variantes typographiques
+gérées (« Art. 3. - », « Art. 52 Les… »). Un article n'est reconnu que si son numéro suit le précédent : les articles
+cités dans le texte (ex. « Article 77 – (deuxième paragraphe) » dans le 2018-416) n'ouvrent pas de passage.
+Résultat : **194 articles sur 194**, page de chaque article. Le rattachement au titre / chapitre / section a été
+essayé puis **retiré** : les intitulés du JORT sont trop irréguliers et donnaient des rattachements faux (art. 104
+classé sous « Sous-traitance »).
+
+**Ce que le texte publié a changé dans les règles** (toujours `en_attente_de_validation`) :
+
+| Règle | Avant (cahier des charges) | Maintenant (texte publié) |
+|---|---|---|
+| Seuils art. 50 | valeurs du cahier | **mêmes valeurs, vérifiées** par un test automatique sur le texte ; date d'effet 01/06/2014 (art. 193) |
+| Commission d'évaluation | article `a_confirmer` | art. 63 |
+| Commission d'ouverture / D04 | « 3 jours », unité inconnue, quorum inconnu | art. 58 : 3 jours **ouvrables**, majorité dont le président, séance le jour de la date limite |
+| D03 publication | `a_confirmer` | art. 53 : 30 jours au moins, 15 en cas d'urgence dûment justifiée (unité toujours non écrite) |
+| Commission d'achats spécifique / D01 | majorité + président, convocation 3 jours ouvrables | **CONFLIT** : l'art. 51 publié exige la présence de tous les membres et ne prévoit pas de délai de convocation. Non tranché, voir `docs/points_ouverts.md` (C13) |
+
+Les tests des étapes 4 et 5 qui encodaient l'absence de source ont été mis à jour pour vérifier le nouveau
+comportement (12 tests) ; le calcul « avant » de D01 est désormais testé sur D04 (mêmes dates).
+
+**Recherche sur le corpus réel** : deux défauts révélés par les vraies données et corrigés :
+
+1. La FAQ (arabe) évinçait le décret (français) pour une question en arabe : chaque variante de langue garantit
+   maintenant ses meilleurs candidats avant la fusion.
+2. Des reformulations d'un seul mot (« délai », « أجل ») donnaient 100 % de recouvrement : leur poids dépend désormais
+   de la part de la question qu'elles couvrent ; mots interrogatifs ignorés ; ex æquo départagés par la fusion.
+
+Évaluation : **13/14 (93 %)** sur le corpus réel (objectif 85 %), 13/13 sur le corpus fictif. Échec restant :
+« entrée en vigueur du décret » (art. 193) : laissé tel quel, sans ajustement ad hoc.
+
+**Exemple réel** : `get_article(53)` renvoie le texte initial (JORT n° 22, p. 14) avec la modification : « Décret
+gouvernemental n° 2018-416, art. 1 : paragraphes 1, 2 et 3 abrogés et remplacés ; date d'effet : a_confirmer ;
+texte consolidé non établi ». `get_article(50)` au 31/05/2014 : introuvable (décret pas encore en vigueur).
+
+**Vérification** : `tests/test_step6b_corpus_reel.py` (10 tests) ; intégration PostgreSQL relancée (8 réussis,
+vecteurs sautés faute de pgvector local).
 
 ## 4. Prochaines étapes
 

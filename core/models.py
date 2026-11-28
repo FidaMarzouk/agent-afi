@@ -235,6 +235,7 @@ class Chunk(Base):
     ts_config: Mapped[str] = mapped_column(String(20))
     version: Mapped[str] = mapped_column(String(80))
     date_effet: Mapped[date | None] = mapped_column(Date)
+    date_effet_certaine: Mapped[bool] = mapped_column(Boolean, default=True)
     date_fin: Mapped[date | None] = mapped_column(Date)
     statut: Mapped[str] = mapped_column(String(30))
     lien: Mapped[str] = mapped_column(String(300))
@@ -243,6 +244,8 @@ class Chunk(Base):
     fictif: Mapped[bool] = mapped_column(Boolean, default=True)
     qa_statut: Mapped[str | None] = mapped_column(String(20))  # repondue | sans_reponse
     assertions: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    # Liens de modification : « modifié par … » (texte de base) ou « modifie … » (texte modificatif).
+    modifications: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
     texte: Mapped[str] = mapped_column(Text)
     texte_norm: Mapped[str] = mapped_column(Text)
 

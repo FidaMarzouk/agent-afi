@@ -3,22 +3,24 @@
 # À vérifier sur la version consolidée publiée au JORT avant toute validation.
 id: SEUILS-ART50
 type: seuils_procedure_simplifiee
-version: "cdc-2026-11-13"
+version: "texte-initial-2014"
 statut: en_attente_de_validation
-date_effet: a_confirmer
+date_effet: "2014-06-01"      # art. 193 du décret n° 2014-1039
 date_fin: null
 valide_par: null
-origine: "Cahier des charges AFI, section IV (version de travail du 13/11/2026)"
+origine: "Cahier des charges AFI, section IV ; valeurs VÉRIFIÉES identiques au texte publié (JORT n° 22, art. 50, p. 13) le 28/11/2026"
 source:
-  texte: "Décret gouvernemental n° 2014-1039 du 13 mars 2014, tel que modifié notamment par le décret n° 2018-416"
+  texte: "Décret n° 2014-1039 du 13 mars 2014"
   article: "50"
-  version: a_confirmer
-  lien: "https://www.lois.tn/doc/16035?text=fr"
+  version: "JORT n° 22 du 18/03/2014 (texte initial)"
+  lien: "https://www.marchespublics.gov.tn/fr/legislations/2105/download"
+  page: 13
 sources_complementaires:
-  - texte: "Décret gouvernemental n° 2014-1039 du 13 mars 2014, tel que modifié notamment par le décret n° 2018-416"
+  - texte: "Décret n° 2014-1039 du 13 mars 2014"
     article: "51"
-    version: a_confirmer
-    lien: "https://www.lois.tn/doc/16035?text=fr"
+    version: "JORT n° 22 du 18/03/2014 (texte initial)"
+    lien: "https://www.marchespublics.gov.tn/fr/legislations/2105/download"
+    page: 14
 base_montant: TTC
 unite: DT
 bornes_incluses: a_confirmer
@@ -48,6 +50,6 @@ categories:
     min_ttc: 50000
     max_ttc: 100000
 avertissements:
-  - "Fourchettes à vérifier sur la version consolidée applicable (cahier des charges, section IV)."
+  - "Fourchettes vérifiées sur le texte initial publié (JORT n° 22) ; modifications ultérieures éventuelles à vérifier sur la version consolidée."
   - "Seuils inférieurs, marchés au-dessus des plafonds et exceptions : non paramétrés (a_confirmer)."
   - "Le choix définitif de la procédure appartient à l'acheteur public."

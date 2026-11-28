@@ -123,7 +123,8 @@ def compute_for_market(ctx: CallContext, inp: ComputeIn) -> DeadlineOut:
     for s in ctx.session.scalars(select(Suspension).where(Suspension.market_id == m.id, Suspension.code_delai == inp.code)):
         x.adjustments.append(Adjustment(s.type, s.piece, s.date_piece, s.date_debut, s.date_fin, s.jours))
 
-    out = compute(rule, defaults, x, Calendar.load(_repo()), as_of, data["texte_reference"], data["lien_reference"])
+    out = compute(rule, defaults, x, Calendar.load(_repo()), as_of, data["texte_reference"], data["lien_reference"],
+                  data.get("version_reference", "a_confirmer"))
     out.avertissements = list(dict.fromkeys(out.avertissements))
 
     # historique : on conserve tout, un nouveau calcul remplace sans effacer

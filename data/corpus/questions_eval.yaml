@@ -1,16 +1,17 @@
-# Jeu d'évaluation trilingue (arabe, français, tunisien en lettres arabes et latines).
-# article_attendu : article qui doit figurer parmi les 5 premiers passages réglementaires.
-# Sur le corpus FICTIF actuel. À enrichir avec les textes officiels.
+# Jeu d'évaluation trilingue sur le corpus RÉEL (décret n° 2014-1039, JORT n° 22 du 18/03/2014).
+# article_attendu : vérifié dans le texte publié (voir docs/journal_de_travail.md). Doit figurer parmi les
+# 5 premiers passages réglementaires.
 - {id: FR-01, langue: fr, question: "Quels sont les seuils de la procédure simplifiée pour les travaux ?", article_attendu: "50"}
-- {id: FR-02, langue: fr, question: "Dans quel délai la commission de contrôle donne-t-elle son avis sur le rapport d'évaluation ?", article_attendu: "72"}
-- {id: FR-03, langue: fr, question: "Quel est le délai de soumission du règlement définitif après la réception définitive ?", article_attendu: "104"}
-- {id: FR-04, langue: fr, question: "Qui convoque les membres de la commission d'ouverture des offres ?", article_attendu: "58"}
-- {id: FR-05, langue: fr, question: "Quel est le rôle de la commission d'achats spécifique aux marchés à procédure simplifiée ?", article_attendu: "51"}
+- {id: FR-02, langue: fr, question: "Quel est le rôle de la commission d'achats spécifique aux marchés à procédure simplifiée ?", article_attendu: "51"}
+- {id: FR-03, langue: fr, question: "Combien de jours avant la date limite de réception des offres l'avis d'appel à la concurrence doit-il être publié ?", article_attendu: "53"}
+- {id: FR-04, langue: fr, question: "Qui préside la commission d'ouverture des offres et quand convoque-t-il ses membres ?", article_attendu: "58"}
+- {id: FR-05, langue: fr, question: "La commission d'ouverture peut-elle demander aux soumissionnaires les documents manquants ?", article_attendu: "60"}
+- {id: FR-06, langue: fr, question: "Dans quel délai les commissions de contrôle notifient-elles leur avis sur le rapport d'évaluation ?", article_attendu: "72"}
+- {id: FR-07, langue: fr, question: "Dans quel délai le comptable public doit-il payer après réception de l'ordre de paiement ?", article_attendu: "103"}
+- {id: FR-08, langue: fr, question: "Quel est le délai de soumission du règlement définitif à la commission de contrôle des marchés ?", article_attendu: "104"}
+- {id: FR-09, langue: fr, question: "À partir de quelle date le décret portant réglementation des marchés publics entre-t-il en vigueur ?", article_attendu: "193"}
 - {id: AR-01, langue: ar, question: "ما هي حدود القيمة التقديرية للأشغال في الإجراءات المبسطة؟", article_attendu: "50"}
 - {id: AR-02, langue: ar, question: "ما هو أجل عرض الختم النهائي على لجنة مراقبة الصفقات؟", article_attendu: "104"}
-- {id: AR-03, langue: ar, question: "ما هي مهام لجنة الشراءات الخاصة بالصفقات المبرمة حسب الإجراءات المبسطة؟", article_attendu: "51"}
 - {id: TN-01, langue: tn, question: "marché de travaux de 350 000 DT : ynajem yemchi fi el procédure simplifiée ?", article_attendu: "50"}
-- {id: TN-02, langue: tn, question: "chnowa el seuil mta3 el procédure simplifiée lel travaux ?", article_attendu: "50"}
-- {id: TN-03, langue: tn, question: "صفقة أشغال ب 350 ألف دينار ينجم يمشي بالإجراءات المبسطة؟", article_attendu: "50"}
-- {id: TN-04, langue: tn, question: "قداش الأجل متاع الختم النهائي بعد القبول النهائي؟", article_attendu: "104"}
-- {id: TN-05, langue: tn, question: "el lajna mta3 el procédure simplifiée chnowa ta3mel ?", article_attendu: "51"}
+- {id: TN-02, langue: tn, question: "صفقة أشغال ب 350 ألف دينار ينجم يمشي بالإجراءات المبسطة؟", article_attendu: "50"}
+- {id: TN-03, langue: tn, question: "9adech el ajal mta3 el règlement définitif ba3d el réception définitive ?", article_attendu: "104"}

@@ -103,13 +103,14 @@ def _units_backward(cal: Calendar, start: date, n: int, ouvrables: bool) -> date
 
 
 def compute(rule: dict[str, Any], defaults: dict[str, Any], inp: Inputs, cal: Calendar, date_calcul: date,
-            texte_reference: str, lien_reference: str) -> DeadlineOut:
+            texte_reference: str, lien_reference: str, version_reference: str = A_CONFIRMER) -> DeadlineOut:
     r = {**defaults, **rule}
     if r["categorie"] == "interne":
         src = Source(texte=(inp.activation or {}).get("note_reference") or r.get("source_interne", A_CONFIRMER),
                      article="note interne", version=str((inp.activation or {}).get("note_date", A_CONFIRMER)))
     else:
-        src = Source(texte=texte_reference, article=str(r.get("article") or A_CONFIRMER), lien=lien_reference)
+        src = Source(texte=texte_reference, article=str(r.get("article") or A_CONFIRMER), lien=lien_reference,
+                     version=version_reference)
     out = DeadlineOut(code=r["id"], intitule=r["intitule"], categorie=r["categorie"],
                       etiquette=ETIQUETTES[r["categorie"]], statut=A_CONFIRMER, sens=r["sens"], borne=r["borne"],
                       date_calcul=date_calcul, source=src)
@@ -167,7 +168,10 @@ def compute(rule: dict[str, Any], defaults: dict[str, Any], inp: Inputs, cal: Ca
     else:
         if inp.cas_particulier and r.get("variante"):
             v = r["variante"]
-            out.avertissements.append(f"Cas particulier : {v['note']} ; durée {v['duree']} jours à confirmer.")
+            if v.get("statut") == A_CONFIRMER:
+                out.avertissements.append(f"Cas particulier : {v['note']} ; durée {v['duree']} jours à confirmer.")
+            else:
+                out.avertissements.append(f"Cas particulier retenu : {v['note']} (à justifier par une pièce).")
             duree = param("duree", A_CONFIRMER if v.get("statut") == A_CONFIRMER else v["duree"], origine_src)
         else:
             duree = param("duree", duree, origine_src)
@@ -186,6 +190,11 @@ def compute(rule: dict[str, Any], defaults: dict[str, Any], inp: Inputs, cal: Ca
         mode = param("mode_suspension", r["mode_suspension"], origine_src)
         if mode not in (None, "report_duree"):
             missing.append("mode_suspension (seul « report_duree » est pris en charge)")
+
+    # ---------------------------------------------------------------- conflit de sources (jamais levé par hypothèse)
+    if r.get("conflit_texte_publie"):
+        out.avertissements.insert(0, "CONFLIT DE SOURCES non tranché : " + r["conflit_texte_publie"])
+        missing.append("arbitrage juridique du conflit entre le cahier des charges et le texte publié")
 
     # ---------------------------------------------------------------- déclencheur
     if inp.trigger is None:

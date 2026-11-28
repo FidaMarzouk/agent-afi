@@ -63,11 +63,19 @@ def test_unit_not_in_source_gives_no_date(run, session, code):
     assert out["statut"] in ("a_confirmer", "bloque_completude")
 
 
-def test_d01_working_days_but_initial_day_inclusion_unknown(run):
+def test_d01_blocked_by_source_conflict_even_with_hypothesis(run):
     base = {"date_declencheur": "2026-11-23", "piece_declencheur": "Avis FICTIF : ouverture le 23/11/2026"}
-    assert deadline(run, "D01", M_PS, **base)["statut"] == "a_confirmer"
-    incl = deadline(run, "D01", M_PS, **base, hypothese={"inclusion_jour_initial": True}, date_calcul="2026-11-10")
-    excl = deadline(run, "D01", M_PS, **base, hypothese={"inclusion_jour_initial": False}, date_calcul="2026-11-10")
+    out = deadline(run, "D01", M_PS, **base, hypothese={"inclusion_jour_initial": True})
+    assert out["statut"] == "a_confirmer" and out["echeance"] is None
+    assert out["avertissements"][0].startswith("CONFLIT DE SOURCES non tranché")
+
+
+def test_d04_working_days_but_initial_day_inclusion_unknown(run):
+    """D04 : art. 58 publié, « au minimum trois jours ouvrables » ; inclusion du jour de convocation non écrite."""
+    base = {"date_declencheur": "2026-11-23", "piece_declencheur": "Avis FICTIF : ouverture le 23/11/2026"}
+    assert deadline(run, "D04", M_PS, **base)["statut"] == "a_confirmer"
+    incl = deadline(run, "D04", M_PS, **base, hypothese={"inclusion_jour_initial": True}, date_calcul="2026-11-10")
+    excl = deadline(run, "D04", M_PS, **base, hypothese={"inclusion_jour_initial": False}, date_calcul="2026-11-10")
     assert (incl["echeance"], excl["echeance"]) == ("2026-11-17", "2026-11-16")  # 18/11 = férié FICTIF
     assert incl["statut"] == "hypothese_demonstration"
     assert HYPOTHESE_LABEL in incl["avertissements"][0]
@@ -84,10 +92,15 @@ def test_d02_has_no_default_duration(run):
     assert out["echeance"] == "2026-11-23" and out["parametres"]["duree"]["origine"].startswith("fixé par l'acte")
 
 
-def test_d03_needs_consolidated_version(run):
-    out = deadline(run, "D03", M_PS, date_declencheur="2026-11-02", piece_declencheur="Avis FICTIF",
-                   hypothese={"unite": "jours_calendaires", "inclusion_jour_initial": False, "report_jour_non_ouvrable": False})
-    assert out["statut"] == "a_confirmer" and "duree" in out["parametres"]
+def test_d03_thirty_days_from_published_article_53(run):
+    """D03 : art. 53 publié, 30 jours au moins (15 en cas d'urgence dûment justifiée) ; unité non écrite."""
+    base = {"date_declencheur": "2026-11-02", "piece_declencheur": "Avis FICTIF"}
+    assert deadline(run, "D03", M_PS, **base)["statut"] == "a_confirmer"
+    out = deadline(run, "D03", M_PS, **base, hypothese=HYP_CAL)
+    assert out["parametres"]["duree"]["valeur"] == 30 and out["echeance"] == "2026-12-02"
+    assert out["source"]["article"] == "53" and out["source"]["version"] == "JORT n° 22 du 18/03/2014 (texte initial)"
+    urg = deadline(run, "D03", M_PS, **base, hypothese=HYP_CAL, cas_particulier=True)
+    assert urg["echeance"] == "2026-11-17" and any("urgence" in w for w in urg["avertissements"])
 
 
 def test_d08_trigger_unknown_and_d11_special_case(run):

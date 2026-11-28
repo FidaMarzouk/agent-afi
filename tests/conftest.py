@@ -9,7 +9,11 @@ import socket
 
 import pytest
 
+from pathlib import Path
+
 from core.config import Settings, get_settings
+
+TEST_CORPUS = Path(__file__).parent / "corpus_fictif"
 
 _real_connect = socket.socket.connect
 
@@ -74,6 +78,15 @@ def principal(session):
 @pytest.fixture
 def rag_session(session):
     """Base de test avec le corpus FICTIF ingéré (embeddings factices, sans réseau)."""
+    from rag.ingest import ingest_corpus
+
+    ingest_corpus(session, TEST_CORPUS)
+    return session
+
+
+@pytest.fixture
+def official_session(session):
+    """Base de test avec le corpus RÉEL (décrets du JORT, FAQ ONMP) + documents FICTIFS des marchés."""
     from rag.ingest import ingest_corpus
 
     ingest_corpus(session)

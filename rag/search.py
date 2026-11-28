@@ -60,6 +60,7 @@ class Passage(BaseModel):
     fictif: bool
     qa_statut: str | None = None
     avertissement: str | None = None
+    modifications: list[dict[str, Any]] = Field(default_factory=list)
 
     def source(self) -> Source:
         return Source(texte=self.reference, article=self.article or self.kind_label(), version=self.version,
@@ -97,6 +98,21 @@ def to_passage(c: Chunk, score: float = 0.0) -> Passage:
                            "le texte réglementaire prime.")
     elif c.type_source == "doctrine_onmp":
         p.avertissement = "Éclairage administratif : ne remplace pas le texte réglementaire."
+    notes = []
+    if c.type_source == "texte_reglementaire" and not c.date_effet_certaine:
+        notes.append(f"Date d'effet non certaine (au plus tôt le {c.date_effet}) : à confirmer.")
+    for m in c.modifications or []:
+        if m["sens"] == "modifie_par":
+            notes.append(f"Article modifié par {m['reference']}, art. {m['article']} ({m['nature']} ; date d'effet : "
+                         f"{m['date_effet']}). Texte consolidé non établi : lire les deux passages.")
+        else:
+            notes.append(f"Ce passage modifie {m['reference']}, art. {m['article']} ({m['nature']} ; date d'effet : "
+                         f"{m['date_effet']}).")
+        if m.get("note"):
+            notes.append(m["note"])
+    if notes:
+        p.avertissement = " ".join(filter(None, [p.avertissement] + notes))
+    p.modifications = list(c.modifications or [])
     return p
 
 
@@ -228,19 +244,39 @@ class SearchEngine:
                marche_id: str | None = None, types: list[str] | None = None) -> SearchOut:
         date_ref = date_reference or date.today()
         conds = prefilter(session, p, date_ref, marche_id, types)
-        rankings: list[list[str]] = []
+        # Fusion par variante (mots-clés + vecteurs), puis fusion globale. Chaque variante (langue) garantit ses
+        # meilleurs candidats : sinon la langue majoritaire du corpus évince l'autre (constaté sur le corpus réel).
+        per_variant: list[dict[str, float]] = []
         for text, _lang in q.variantes:
-            rankings.append(_keyword_ranking(session, conds, text))
-            rankings.append(_vector_ranking(session, conds, self.embedder.embed([text])[0]))
-        fused = rrf(rankings)
-        candidates = sorted(fused, key=fused.get, reverse=True)[:20]
+            per_variant.append(rrf([_keyword_ranking(session, conds, text),
+                                    _vector_ranking(session, conds, self.embedder.embed([text])[0])]))
+        fused: dict[str, float] = defaultdict(float)
+        for pv in per_variant:
+            for cid, v in pv.items():
+                fused[cid] += v
+        candidates: list[str] = []
+        for pv in per_variant:
+            for cid in sorted(pv, key=pv.get, reverse=True)[:8]:
+                if cid not in candidates:
+                    candidates.append(cid)
+        for cid in sorted(fused, key=fused.get, reverse=True):
+            if len(candidates) >= 30:
+                break
+            if cid not in candidates:
+                candidates.append(cid)
         chunks = {c.id: c for c in session.scalars(select(Chunk).where(Chunk.id.in_(candidates)))}
+        top_fused = max((fused[c] for c in candidates), default=1.0) or 1.0
+        # Une reformulation pèse selon la part de la question qu'elle couvre : une variante d'un mot ne doit pas
+        # donner 100 % de recouvrement (constaté : « أجل » faisait remonter toute la FAQ).
+        n_orig = max(1, len(set(tokens(q.original))))
+        weights = [1.0] + [min(1.0, len(set(tokens(t))) / n_orig) for t, _ in q.variantes[1:]]
         scored = []
         for cid in candidates:
             c = chunks[cid]
-            s = max(self.reranker.score(text, [c.texte])[0] for text, _ in q.variantes)
+            s = max(w * self.reranker.score(text, [c.texte])[0] for w, (text, _) in zip(weights, q.variantes))
             if s >= self.min_score:
-                scored.append((c, s))
+                # score final : reranking, départagé par la fusion (évite les ex æquo des longs articles)
+                scored.append((c, round(0.7 * s + 0.3 * fused[cid] / top_fused, 4)))
         scored.sort(key=lambda x: x[1], reverse=True)
         selected = scored[: self.k]
 
@@ -312,7 +348,11 @@ def get_article(session: Session, p: Principal, article: str, *, date_reference:
                              page=first.page).model_dump(),
             "statut": first.statut, "date_effet": first.date_effet, "date_fin": first.date_fin, "fictif": first.fictif,
             "autres_langues": sorted(langues - {first.langue}),
+            "modifications": [{**m, "texte_modificatif": (session.get(Chunk, m["chunk_id"]).texte if m.get("chunk_id") else None)}
+                              for m in (first.modifications or [])],
             "avertissements": (["Texte FICTIF de démonstration."] if first.fictif else []) +
+                              (["Article modifié : le texte affiché est la version d'origine ; voir « modifications » "
+                                "(texte consolidé non établi)."] if first.modifications else []) +
                               ["Version à vérifier sur le texte publié au JORT."]}
 
 

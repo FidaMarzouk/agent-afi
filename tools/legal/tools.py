@@ -68,6 +68,7 @@ class ArticleOut(BaseModel):
     date_fin: date | None = None
     fictif: bool | None = None
     autres_langues: list[str] = Field(default_factory=list)
+    modifications: list[dict[str, Any]] = Field(default_factory=list)
     avertissements: list[str] = Field(default_factory=list)
     message: str | None = None
 
