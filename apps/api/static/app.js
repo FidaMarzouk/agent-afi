@@ -20,6 +20,8 @@ const I18N = {
     nouvelleconv: "Nouvelle conversation", import: "Fichier importé", horssujet: "Hors périmètre",
     approuvee: "Approuvée et exécutée.", rejetee: "Rejetée : rien n'a été modifié.", controle: "Contrôle du dossier",
     novoice: "La dictée n'est pas disponible dans ce navigateur.",
+    tag_legale: "légale", tag_contractuelle: "contractuelle", tag_interne: "interne", tag_recommandation: "recommandation",
+    chip_agent: "agent", chip_langue: "langue", llm: "LLM", projet: "Projet à valider", lien: "lien", art: "art.", version: "version", page: "p.",
     sugg: [
       "Un marché de travaux de 350 000 DT relève-t-il de la procédure simplifiée ?",
       "L'AFI souhaite acquérir 50 ordinateurs. Aide-moi à préparer ce marché.",
@@ -46,19 +48,29 @@ const I18N = {
     sugg: [
       "صفقة أشغال بقيمة 350 ألف دينار، هل تخضع للإجراءات المبسطة؟",
       "الوكالة تريد اقتناء 50 حاسوبا. ساعدني في إعداد هذه الصفقة.",
-      "Le marché est réalisé à 40 % alors que 65 % du délai est écoulé. Analyse la situation.",
-      "Présente les marchés les plus critiques pour la Direction Générale.",
+      "الصفقة منجزة بنسبة 40 % بينما انقضى 65 % من الأجل. حلل الوضعية.",
+      "اعرض على الإدارة العامة الصفقات الحرجة.",
     ],
+    tag_legale: "قانوني", tag_contractuelle: "تعاقدي", tag_interne: "داخلي", tag_recommandation: "توصية",
+    chip_agent: "المساعد", chip_langue: "اللغة", llm: "النموذج اللغوي", projet: "مشروع للمصادقة", lien: "الرابط", art: "الفصل", version: "النسخة", page: "ص",
   },
 };
-const TAGS = { legale: "légale", contractuelle: "contractuelle", interne: "interne", recommandation: "recommandation" };
+const USERS_AR = {  // utilisateurs FICTIFS : libellés de l'interface arabe
+  agent_marches: "عون مصلحة الصفقات (وهمي)", acheteur: "ممثل المشتري العمومي (وهمي)",
+  tech_amenagement: "رئيس مشروع، الإدارة الفنية للتهيئة (وهمي)", financier: "عون الإدارة المالية (وهمي)",
+  dg: "الإدارة العامة (وهمي)", membre_commission: "عضو لجنة (وهمي)", secretariat: "الكتابة القارة (وهمي)",
+  admin_juridique: "المسؤول القانوني (وهمي)", invite: "مستخدم دون صلاحيات (وهمي، لاختبارات الرفض)",
+};
+const userLabel = (u) => (state.lang === "ar" ? USERS_AR[u.id] || u.libelle : `${u.libelle}${u.roles.length ? "" : " — aucun rôle"}`);
+const modelLabel = () => (state.info ? `${t("llm")} : ${state.info.llm_provider} · ${state.info.llm_model}` : "…");
+const tag = (k) => (I18N[state.lang]["tag_" + k] ?? k);
 
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* stockage indisponible */ } },
 };
 const state = {
-  lang: store.get("afi.lang", "fr"),
+  lang: ["fr", "ar"].includes(new URLSearchParams(location.search).get("lang")) ? new URLSearchParams(location.search).get("lang") : store.get("afi.lang", "fr"),
   user: store.get("afi.user", "agent_marches"),
   users: [],
   convs: store.get("afi.convs", []),
@@ -126,6 +138,8 @@ function applyLang() {
   document.querySelectorAll("[data-i18n-label]").forEach((n) => { n.setAttribute("aria-label", t(n.dataset.i18nLabel)); n.title = t(n.dataset.i18nLabel); });
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
   $("#voixlang").value = state.lang === "ar" ? "ar-TN" : "fr-FR";
+  document.querySelectorAll("#user option").forEach((o) => { const u = state.users.find((x) => x.id === o.value); if (u) o.textContent = userLabel(u); });
+  if (state.info) $("#modele").textContent = modelLabel();
   const s = $("#sugg");
   s.innerHTML = "";
   t("sugg").forEach((q) => {
@@ -181,14 +195,14 @@ function section(title, inner, open = false) {
   return d;
 }
 function sourceHtml(s) {
-  const lien = /^https?:\/\//.test(s.lien || "") ? ` — <a href="${esc(s.lien)}" target="_blank" rel="noopener noreferrer">lien</a>` : ` — lien : ${esc(s.lien)}`;
-  return `<div class="src"><strong>${esc(s.texte)}</strong>, art. ${esc(s.article)} · version : ${esc(s.version)}${s.page ? ` · p. ${esc(s.page)}` : ""}${lien}</div>`;
+  const lien = /^https?:\/\//.test(s.lien || "") ? ` — <a href="${esc(s.lien)}" target="_blank" rel="noopener noreferrer">${esc(t("lien"))}</a>` : ` — ${esc(t("lien"))} : ${esc(s.lien)}`;
+  return `<div class="src"><strong>${esc(s.texte)}</strong>, ${esc(t("art"))} ${esc(s.article)} · ${esc(t("version"))} : ${esc(s.version)}${s.page ? ` · ${esc(t("page"))} ${esc(s.page)}` : ""}${lien}</div>`;
 }
 
 function validationCard(v) {
   const c = el("div", { class: "card", role: "group", "aria-label": t("valid") });
   c.innerHTML = `<h3>⚠ ${esc(t("valid"))} — ${esc(v.outil)}</h3><p>${esc(v.message)}</p>`
-    + `<pre dir="ltr">${esc(JSON.stringify(v.apercu, null, 2))}</pre><span class="projet">${esc(v.mention || "Projet à valider")}</span>`;
+    + `<pre dir="ltr">${esc(JSON.stringify(v.apercu, null, 2))}</pre><span class="projet">${esc(t("projet"))}</span>`;
   const actions = el("div", { class: "actions" });
   const status = el("p", { role: "status" });
   const me = state.users.find((u) => u.id === state.user);
@@ -234,10 +248,10 @@ function botMsg(r) {
   if (r.erreur) { b.innerHTML = `<p role="alert">${esc(t("erreur"))} : ${esc(r.erreur)}</p>`; d.append(b); return d; }
   if (r.attente) { b.innerHTML = `<p class="attente" role="status">${esc(t("attente"))}</p>`; d.append(b); return d; }
   const meta = el("div", { class: "meta" });
-  if (r.etiquette) meta.innerHTML += `<span class="tag ${esc(r.etiquette)}">${esc(TAGS[r.etiquette] || r.etiquette)}</span>`;
+  if (r.etiquette) meta.innerHTML += `<span class="tag ${esc(r.etiquette)}">${esc(tag(r.etiquette))}</span>`;
   if (r.hors_sujet) meta.innerHTML += `<span class="tag interne">${esc(t("horssujet"))}</span>`;
-  if (r.agent) meta.innerHTML += `<span class="chip">agent : ${esc(r.agent)}</span>`;
-  if (r.langue) meta.innerHTML += `<span class="chip">langue : ${esc(r.langue)}</span>`;
+  if (r.agent) meta.innerHTML += `<span class="chip">${esc(t("chip_agent"))} : ${esc(r.agent)}</span>`;
+  if (r.langue) meta.innerHTML += `<span class="chip">${esc(t("chip_langue"))} : ${esc(r.langue)}</span>`;
   if (r.duree_ms != null) meta.innerHTML += `<span class="chip">${(r.duree_ms / 1000).toFixed(1)} s</span>`;
   b.append(meta);
   b.append(el("div", { class: "md", dir: "auto" }, markdown(r.reponse)));
@@ -245,7 +259,7 @@ function botMsg(r) {
     b.append(el("div", { class: "box-miss" }, `<strong>${esc(t("manque"))}</strong><ul>${r.informations_manquantes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`));
   if (r.refus_n3) {
     const c = el("div", { class: "card refus" });
-    c.innerHTML = `<h3>⛔ ${esc(t("refus"))} : ${esc(r.refus_n3.libelle)}</h3><p><strong>${esc(t("prep"))} :</strong> ${esc(r.refus_n3.preparation_proposee)}</p><span class="projet">Projet à valider</span>`;
+    c.innerHTML = `<h3>⛔ ${esc(t("refus"))} : ${esc(r.refus_n3.libelle)}</h3><p><strong>${esc(t("prep"))} :</strong> ${esc(r.refus_n3.preparation_proposee)}</p><span class="projet">${esc(t("projet"))}</span>`;
     b.append(c);
   }
   (r.validations || []).forEach((v) => b.append(validationCard(v)));
@@ -259,7 +273,7 @@ function botMsg(r) {
     b.append(section(t("calculs"), box, true));
   }
   if ((r.elements || []).length)
-    b.append(section(t("elements"), el("div", {}, r.elements.map((e) => `<div class="elem"><span class="tag ${esc(e.etiquette)}">${esc(TAGS[e.etiquette] || e.etiquette)}</span> ${esc(e.texte)}${(e.sources || []).map(sourceHtml).join("")}</div>`).join(""))));
+    b.append(section(t("elements"), el("div", {}, r.elements.map((e) => `<div class="elem"><span class="tag ${esc(e.etiquette)}">${esc(tag(e.etiquette))}</span> ${esc(e.texte)}${(e.sources || []).map(sourceHtml).join("")}</div>`).join(""))));
   if ((r.sources || []).length) b.append(section(`${t("sources")} (${r.sources.length})`, el("div", {}, r.sources.map(sourceHtml).join(""))));
   if ((r.avertissements || []).length)
     b.append(el("div", { class: "box-warn" }, `<strong>${esc(t("avert"))}</strong><ul>${r.avertissements.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`));
@@ -384,14 +398,14 @@ async function init() {
     const sel = $("#user");
     state.users.forEach((u) => {
       const o = el("option", { value: u.id });
-      o.textContent = `${u.libelle}${u.roles.length ? "" : " — aucun rôle"}`;
+      o.textContent = userLabel(u);
       sel.append(o);
     });
     if (!state.users.some((u) => u.id === state.user)) state.user = state.users[0]?.id;
     sel.value = state.user;
     sel.addEventListener("change", () => { state.user = sel.value; store.set("afi.user", state.user); renderFil(); });
-    const info = await api("/api/info");
-    $("#modele").textContent = `LLM : ${info.llm_provider} · ${info.llm_model}`;
+    state.info = await api("/api/info");
+    $("#modele").textContent = modelLabel();
   } catch (e) {
     $("#modele").textContent = `${t("erreur")} : ${e.message}`;
   }
