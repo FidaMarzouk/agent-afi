@@ -112,7 +112,7 @@ installé) : `make up && make test-docker` reste à lancer sur une autre machine
 **Vérification** : `make test` ; tests dans `tests/test_step2_donnees.py` (accès par direction, par niveau,
 utilisateur sans droit, messages indistincts, contexte immuable).
 
-### Étape 3 : registre d'outils, garde-fou, journal
+### Étape 3 : registre d'outils, garde-fou, journal (commit `07cddae`)
 
 **Objectif** : aucun outil ne peut être appelé sans passer par un contrôle unique ; une action N2 ne s'exécute
 qu'après accord humain sur ses paramètres exacts ; une action réservée (N3) est impossible.
@@ -167,6 +167,49 @@ sequenceDiagram
 
 **Bon à savoir** : un défaut réel a été trouvé et corrigé pendant les tests. SQLite ne conserve pas le fuseau
 horaire, ce qui cassait la chaîne d'empreintes ; l'horodatage est désormais normalisé en UTC avant calcul.
+
+### Étape 4 : règles (seuils art. 50, commissions, quorum, gel des critères)
+
+**Objectif** : répondre de façon déterministe et sourcée à « ce marché relève-t-il de la procédure simplifiée ? »,
+« quelle commission est compétente ? », « la séance est-elle régulière ? », sans jamais inventer.
+
+| Élément | Fichier | Rôle |
+|---|---|---|
+| Règles versionnées | `rules/seuils_art50.yaml`, `rules/commissions.yaml`, `rules/quorum.yaml` | Données du cahier des charges, `statut: en_attente_de_validation` |
+| Calendrier | `rules/calendrier.yaml` | Lundi–vendredi ; jours fériés **FICTIFS** en attendant la liste officielle |
+| Référentiel | `tools/rules/repository.py` | Choisit la version selon la date des faits ; un `projet` n'est jamais appliqué |
+| Moteur | `tools/rules/engine.py` | Fonctions pures, chaque résultat avec `calculs` (pas à pas), `sources`, manques, avertissements |
+| Outils | `tools/rules/tools.py` | `classify_purchase`, `check_threshold`, `identify_commission`, `check_quorum`, `check_criteria_freeze` (N1) |
+
+**Comportements à connaître** :
+
+- **Seuils** : `compatible` seulement si le montant est **strictement** dans la fourchette. Égal à une borne :
+  `a_confirmer` (inclusion des bornes non confirmée). Hors fourchette : `hors_fourchette`, **aucune autre procédure
+  n'est déduite**. Montant HT : refusé (`a_confirmer`, pas de conversion). L'intitulé seul ne classe jamais.
+  Chaque réponse cite les art. 50 et 51, version `a_confirmer`, et rappelle que le choix est humain.
+- **Commissions** : six organes distincts, jamais fusionnés. Procédure simplifiée → commission d'achats spécifique
+  (art. 51) pour ouverture, évaluation, proposition, avenants, litiges. Autre procédure → commission d'ouverture
+  (art. 58), commission d'évaluation (article `a_confirmer`). Commission de contrôle (art. 72, et 104 pour le
+  règlement définitif) : seuils de compétence `a_confirmer`. Cas non paramétré → `a_confirmer`.
+- **Quorum** : le texte dit « au moins 3 jours ouvrables » sans préciser si le jour de convocation compte. Le moteur
+  calcule **les deux interprétations** : `conforme` si la plus stricte suffit, `non_conforme` si même la plus
+  favorable échoue, sinon `a_confirmer`. Même logique pour la commission d'ouverture dont l'unité n'est pas écrite.
+- **Gel des critères** : compare critères, sous-critères, pondérations et seuils proposés à la méthodologie
+  publiée. Écart après la date limite → `non_conforme` et bloqué ; écart avant ou le jour même → `a_confirmer`.
+  Source : cahier des charges section VIII, étiquetée `interne` (fondement réglementaire à rattacher).
+
+**Exemple réel (démo)** : `check_threshold(travaux, autre, 350 000)` →
+
+```text
+nature = travaux, secteur = autre → catégorie « Travaux » (règle SEUILS-ART50)
+Fourchette art. 50 pour « Travaux » : 200 000 à 500 000 DT TTC
+Montant estimé : 350 000.000 DT TTC
+Montant strictement compris dans la fourchette → compatible
+```
+
+**Vérification** : `tests/test_step4_regles.py` (43 tests) : 7 points testés autour de chaque borne pour les quatre
+catégories (avec variantes biens/services), commissions distinctes, quorum avec le jour férié fictif du 18/11/2026,
+gel des critères, choix de version selon la date et non-application d'un projet.
 
 ## 4. Prochaines étapes
 

@@ -1,0 +1,15 @@
+# Calendrier de computation des jours ouvrables.
+# FICTIF : la liste officielle des jours fériés n'est pas encore fournie. Les dates ci-dessous sont
+# INVENTÉES pour les tests et ne correspondent à aucun jour férié réel.
+id: CALENDRIER
+type: calendrier
+version: "fictif-0.1"
+statut: FICTIF
+fictif: true
+jours_non_ouvrables_semaine: [samedi, dimanche]   # décision équipe 2026-11-28 : lundi à vendredi
+couverture: {debut: "2024-01-01", fin: "2027-12-31"}
+jours_feries:
+  - {date: "2025-06-11", libelle: "Jour férié FICTIF A"}
+  - {date: "2026-03-11", libelle: "Jour férié FICTIF B"}
+  - {date: "2026-11-18", libelle: "Jour férié FICTIF C"}
+  - {date: "2027-02-10", libelle: "Jour férié FICTIF D"}

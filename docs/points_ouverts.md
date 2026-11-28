@@ -9,6 +9,16 @@ Mise à jour : 2026-11-28. Tant qu'un point n'est pas confirmé, le paramètre v
 | C6 | `get_article` : architecture sans la DG, mission « tous » | Mission appliquée : tous |
 | C12 | Évaluation : art. 63 à 71 (§2.1) contre 63 à 67 (phase 6) ; art. 163 cité sans outil | Signalé ; aucun outil art. 163 dans le core |
 
+## Interprétations prudentes retenues dans le code (à valider par un juriste)
+- Seuils art. 50 : montant égal à une borne → `a_confirmer` ; hors fourchette → aucune procédure déduite.
+- Convocation (art. 51 et 58) : inclusion du jour de convocation non écrite → les deux calculs sont faits ; seul un
+  résultat identique dans les deux cas est affirmé.
+- Commission d'ouverture (art. 58) : unité du délai de 3 jours et règle de quorum non fournies → jamais « conforme ».
+- Commission d'évaluation : article de fondement `a_confirmer` (le cahier renvoie aux art. 63 à 71).
+- Procédure autre que simplifiée : organe compétent pour avenant, litige et proposition d'attribution non paramétré.
+- Gel des critères : fondé sur la section VIII du cahier (étiquette `interne`) en attendant l'article exact.
+- Habilitations des auteurs de décisions (`rules/habilitations_decisions.yaml`) : FICTIVES.
+
 ## Données manquantes (à fournir par l'AFI ou l'équipe)
 - Textes officiels : décret 2014-1039 consolidé et 2018-416 (FR, AR). En attendant : documents `FICTIF`.
 - Unités de computation (calendaires / ouvrables) de D04, D06, D08 à D14 : `a_confirmer`.

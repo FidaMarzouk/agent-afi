@@ -1,0 +1,22 @@
+# Convocation, quorum et date de séance par commission.
+id: QUORUM
+type: quorum
+version: "cdc-2026-11-13"
+statut: en_attente_de_validation
+date_effet: a_confirmer
+date_fin: null
+valide_par: null
+origine: "Cahier des charges AFI, sections IV et VI (version de travail du 13/11/2026)"
+texte_reference: "Décret gouvernemental n° 2014-1039 du 13 mars 2014, tel que modifié notamment par le décret n° 2018-416"
+lien_reference: "https://www.lois.tn/doc/16035?text=fr"
+regles:
+  commission_achats_specifique:
+    article: "51"
+    convocation: {delai_min: 3, unite: jours_ouvrables, avant: date_ouverture, inclusion_jour_convocation: a_confirmer}
+    quorum: {majorite_des_membres: true, president_obligatoire: true}
+    seance: {le_jour_de: date_limite_offres}
+  commission_ouverture:
+    article: "58"
+    convocation: {delai_min: 3, unite: a_confirmer, avant: date_ouverture, inclusion_jour_convocation: a_confirmer}
+    quorum: a_confirmer
+    seance: a_confirmer

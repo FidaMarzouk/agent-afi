@@ -1,0 +1,56 @@
+# Organes et commissions : dénominations exactes, JAMAIS fusionnées.
+# Origine : cahier des charges AFI, section III et IV ; ton de prudence repris tel quel.
+id: COMMISSIONS
+type: commissions
+version: "cdc-2026-11-13"
+statut: en_attente_de_validation
+date_effet: a_confirmer
+date_fin: null
+valide_par: null
+origine: "Cahier des charges AFI, sections III, IV et VI (version de travail du 13/11/2026)"
+texte_reference: "Décret gouvernemental n° 2014-1039 du 13 mars 2014, tel que modifié notamment par le décret n° 2018-416"
+lien_reference: "https://www.lois.tn/doc/16035?text=fr"
+commissions:
+  - code: commission_achats_specifique
+    denomination: "Commission d'achats spécifique aux marchés à procédure simplifiée"
+    article: "51"
+    etiquette: legale
+    competences:
+      simplifiee: [ouverture, evaluation, proposition_attribution, avenant, probleme_litige]
+    precaution: "Propose l'attribution à l'acheteur public ; l'agent ne propose jamais l'attribution à sa place."
+  - code: commission_ouverture
+    denomination: "Commission d'ouverture des offres"
+    article: "58"
+    etiquette: legale
+    competences:
+      autre: [ouverture]
+    precaution: "Ne pas lui attribuer l'évaluation lorsque celle-ci relève d'une commission d'évaluation."
+  - code: commission_evaluation
+    denomination: "Commission d'évaluation des offres"
+    article: a_confirmer          # le cahier renvoie aux art. 63 à 71 « selon procédure et version applicable »
+    etiquette: legale
+    competences:
+      autre: [evaluation]
+    precaution: "Le rapport est établi et signé par les membres compétents ; l'IA ne peut pas se substituer à eux."
+  - code: commission_controle
+    denomination: "Commission de contrôle des marchés compétente"
+    article: "72"
+    articles_complementaires: {reglement_definitif: "104"}
+    etiquette: legale
+    seuils_competence: a_confirmer   # non fournis par le cahier des charges
+    competences:
+      simplifiee: [avis_rapport_evaluation, reglement_definitif]
+      autre: [avis_rapport_evaluation, reglement_definitif]
+    precaution: "L'IA suit les transmissions, réserves et avis, sans préjuger de la décision."
+  - code: commission_interne_controle_afi
+    denomination: "Commission interne de contrôle des marchés de l'AFI"
+    article: a_confirmer
+    etiquette: interne
+    competences: {}
+    precaution: "Ne pas lui attribuer automatiquement les compétences d'une commission d'achats de l'article 51."
+  - code: secretariat_permanent
+    denomination: "Secrétariat permanent"
+    article: a_confirmer
+    etiquette: interne
+    competences: {}
+    precaution: "Organisation interne selon les textes et décisions applicables à l'AFI."

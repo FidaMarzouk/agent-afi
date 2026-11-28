@@ -1,0 +1,53 @@
+# Seuils de la procédure simplifiée (article 50), valeur estimée TTC, en dinars tunisiens.
+# Origine : cahier des charges AFI (version de travail du 13/11/2026), section IV.
+# À vérifier sur la version consolidée publiée au JORT avant toute validation.
+id: SEUILS-ART50
+type: seuils_procedure_simplifiee
+version: "cdc-2026-11-13"
+statut: en_attente_de_validation
+date_effet: a_confirmer
+date_fin: null
+valide_par: null
+origine: "Cahier des charges AFI, section IV (version de travail du 13/11/2026)"
+source:
+  texte: "Décret gouvernemental n° 2014-1039 du 13 mars 2014, tel que modifié notamment par le décret n° 2018-416"
+  article: "50"
+  version: a_confirmer
+  lien: "https://www.lois.tn/doc/16035?text=fr"
+sources_complementaires:
+  - texte: "Décret gouvernemental n° 2014-1039 du 13 mars 2014, tel que modifié notamment par le décret n° 2018-416"
+    article: "51"
+    version: a_confirmer
+    lien: "https://www.lois.tn/doc/16035?text=fr"
+base_montant: TTC
+unite: DT
+bornes_incluses: a_confirmer
+categories:
+  - code: travaux
+    libelle: "Travaux"
+    natures: [travaux]
+    secteurs: [tic, autre]
+    min_ttc: 200000
+    max_ttc: 500000
+  - code: etudes_fournitures_tic
+    libelle: "Études et fournitures de biens ou services, secteur informatique et TIC"
+    natures: [etudes, fournitures_biens, services]
+    secteurs: [tic]
+    min_ttc: 100000
+    max_ttc: 200000
+  - code: fournitures_services_autres
+    libelle: "Fournitures de biens ou services, autres secteurs"
+    natures: [fournitures_biens, services]
+    secteurs: [autre]
+    min_ttc: 100000
+    max_ttc: 300000
+  - code: etudes_autres
+    libelle: "Études, autres secteurs"
+    natures: [etudes]
+    secteurs: [autre]
+    min_ttc: 50000
+    max_ttc: 100000
+avertissements:
+  - "Fourchettes à vérifier sur la version consolidée applicable (cahier des charges, section IV)."
+  - "Seuils inférieurs, marchés au-dessus des plafonds et exceptions : non paramétrés (a_confirmer)."
+  - "Le choix définitif de la procédure appartient à l'acheteur public."
