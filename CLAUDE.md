@@ -65,9 +65,12 @@ Installer `uv sync --extra openai`. Le `.env` réel est dans `agent-afi/` (ignor
 - Tests unitaires : réseau bloqué par `tests/conftest.py`, `.env` ignoré, `LLM_PROVIDER=fake`.
 - Aucun secret dans le dépôt (`.env` ignoré par git).
 
-## Machine de développement
-Mac Intel 2 cœurs / 8 Go, macOS 12, sans Docker : les tests d'intégration et les modèles BGE sont exécutés sur une
-autre machine. En local : `make test` uniquement.
+## Machines de développement
+- Mac Intel 2 cœurs / 8 Go, macOS 12, sans Docker (Iheb) : `make test` uniquement.
+- PC Windows 11, 31,7 Go de RAM, GPU RTX A2000 4 Go (Sifu) : Python 3.12, uv 0.11, Docker 29.9 ; pas de `make`
+  (utiliser les commandes `uv run …` du Makefile). Docker, PostgreSQL + pgvector et Ollama y tournent.
+  Intégration : `DATABASE_URL=postgresql+psycopg://afi:afi@localhost:5432/afi uv run pytest -q -m integration`
+  après `docker compose up -d db` (le service `api` prend le port 8000).
 
 ## Avancement
 | N° | Étape | État |
@@ -90,7 +93,8 @@ indicateurs DG proposés et étiquetés `recommandation`.
 
 ## Décisions du 28/11 au soir (Sifu)
 - **LLM** : le moteur de travail est local, via Ollama (Qwen3 4B instruct sans réflexion, API compatible OpenAI sur
-  `http://localhost:11434/v1`, `LLM_PROVIDER=openai`) ; Claude Haiku 5.5 via OpenRouter ne sert qu'aux essais ;
+  `http://localhost:11434/v1`, `LLM_PROVIDER=openai`, modèle `afi-qwen3-4b` créé par `ollama/Modelfile` : contexte
+  8192, car les schémas des outils dépassent les 4096 par défaut ; `qwen3:4b` avec réflexion : > 120 s, écarté) ; Claude Haiku 5.5 via OpenRouter ne sert qu'aux essais ;
   les tests restent en `fake`. Détails et repli : `PROMPT_SESSION.md`, section LLM.
 - **Langues** : l'agent comprend et répond en français, arabe, anglais, tunisien et arabizi (grille du jury) ;
   interface en français et en arabe (RTL).
