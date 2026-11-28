@@ -1,5 +1,7 @@
 # Sources disponibles et état d'intégration
 
+> Rapport détaillé (méthode, raisons de chaque choix, effets sur les règles) : `docs/rapport_donnees.md`.
+
 Collecte du portail HAICOP / ONMP (marchespublics.gov.tn) du 27/11/2026, dossier `afi-scraper/data/` (1,1 Go,
 231 899 fichiers). Examen du 28/11/2026. Seules les sources utiles au référentiel juridique ont été examinées ;
 les appels d'offres, résultats et projets annuels (≈ 231 000 JSON) sont des données de marchés, pas des textes.

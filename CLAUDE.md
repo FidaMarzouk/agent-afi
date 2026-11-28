@@ -58,7 +58,7 @@ Installer `uv sync --extra openai`. Le `.env` réel est dans `agent-afi/` (ignor
 - Code, identifiants et messages métier en français ; noms d'outils en anglais (contrat de la mission).
 - Données métier (seuils, délais, commissions) dans `rules/*.yaml` avec `statut: en_attente_de_validation`.
 - Tout contenu fictif est marqué `FICTIF`. Jamais d'article reconstitué de mémoire.
-- Corpus réel : `data/corpus/` (sources dans `docs/sources_disponibles.md`) ; corpus FICTIF de test des mécanismes :
+- Corpus réel : `data/corpus/` (sources dans `docs/sources_disponibles.md`, choix expliqués dans `docs/rapport_donnees.md`) ; corpus FICTIF de test des mécanismes :
   `tests/corpus_fictif/`. Un conflit cahier des charges / texte publié n'est jamais tranché dans le code
   (`conflit_texte_publie` dans les règles) : voir `docs/points_ouverts.md`.
 - Tests unitaires : réseau bloqué par `tests/conftest.py`, `.env` ignoré, `LLM_PROVIDER=fake`.
