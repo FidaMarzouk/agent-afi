@@ -18,7 +18,8 @@ class Settings(BaseSettings):
     app_env: str = "dev"
 
     # Base de données (PostgreSQL + pgvector via docker compose).
-    database_url: str = "postgresql+psycopg://afi:afi@localhost:5432/afi"
+    # 127.0.0.1 et non localhost : la base n'écoute que sur IPv4 (S-00) ; sous Windows, localhost essaie ::1 (60 s).
+    database_url: str = "postgresql+psycopg://afi:afi@127.0.0.1:5432/afi"
 
     # LLM interchangeable. "fake" = faux LLM déterministe, sans réseau.
     llm_provider: str = "fake"

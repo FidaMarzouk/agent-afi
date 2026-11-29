@@ -38,7 +38,7 @@
 2. Copier le dossier `afi` reçu à part (clause de pénalités, plan 2026) dans `data/corpus/afi/`. Ne jamais le
    commiter (il est dans `.gitignore`).
 3. Base de données : PostgreSQL via Docker (`docker compose up -d db`), puis dans `.env` :
-   `DATABASE_URL=postgresql+psycopg://afi:afi@localhost:5432/afi`. Sans Docker (Mac), garder
+   `DATABASE_URL=postgresql+psycopg://afi:afi@127.0.0.1:5432/afi`. Sans Docker (Mac), garder
    `sqlite:///var/afi_demo.db` : tout fonctionne, sans la recherche plein texte PostgreSQL.
 4. Construire la base :
    ```bash

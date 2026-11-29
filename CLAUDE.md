@@ -70,7 +70,7 @@ Installer `uv sync --extra openai`. Le `.env` réel est dans `agent-afi/` (ignor
 - Mac Intel 2 cœurs / 8 Go, macOS 12, sans Docker (Iheb) : `make test` uniquement.
 - PC Windows 11, 31,7 Go de RAM, GPU RTX A2000 4 Go (Sifu) : Python 3.12, uv 0.11, Docker 29.9 ; pas de `make`
   (utiliser les commandes `uv run …` du Makefile). Docker, PostgreSQL + pgvector et Ollama y tournent.
-  Intégration : `DATABASE_URL=postgresql+psycopg://afi:afi@localhost:5432/afi uv run pytest -q -m integration`
+  Intégration : `DATABASE_URL=postgresql+psycopg://afi:afi@127.0.0.1:5432/afi uv run pytest -q -m integration`
   après `docker compose up -d db` (le service `api` prend le port 8000).
 
 ## Avancement

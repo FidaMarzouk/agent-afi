@@ -38,10 +38,12 @@ Connexion `agent_marches` (FICTIF). Script de démo, pannes et replis : `docs/CH
 | Parcours navigateur (`scripts/parcours_ui.py`) | **15/15** à 1440, 1024, 768 et 390 px ; 0 erreur console ; aucun bouton mort |
 | Sécurité | 0 critique ; 1 élevée corrigée ; 90 tests de sécurité réussis |
 
-Incident observé : juste après un redémarrage, les premières réponses ont dépassé 90 s une fois (chargement des
-modèles, Ollama en partie sur le processeur, 45 % CPU / 55 % GPU). Corrigé par le préchauffage hors ligne, l'indicateur
-`/health` « pret » attendu par le script, et une génération d'un jeton au démarrage d'Ollama ; parcours rejoué
-ensuite : 15/15 (15 à 18 s).
+Incident observé et corrigé : après la correction de sécurité S-00 (base liée à 127.0.0.1 seulement), chaque
+nouvelle connexion à la base via `localhost` prenait 60 s (Windows essaie d'abord `::1`, IPv6). Effet : premières
+réponses de plus de 90 s après chaque redémarrage. Correction : `DATABASE_URL` en `127.0.0.1` (`.env`,
+`.env.example`, `core/config.py`, docs) et test `test_base_jointe_en_ipv4`. Parcours rejoué juste après un
+redémarrage : 15/15 (15 à 17 s). **Si ton `.env` local contient encore `@localhost:5432`, remplace par `@127.0.0.1:5432`.**
+Le tag `cp2` a été posé avant cette correction ; la version à utiliser est `main` (tag `cp2.1`), sans push forcé.
 
 ## Ce qui manque
 
@@ -68,7 +70,7 @@ Détail et autres options : `docs/DECISIONS_NUIT.md`.
 
 ## Les 5 premières choses à vérifier
 
-1. Lancer `scripts/demarrer_demo.ps1` et dérouler le script de démo de `docs/CHECKPOINT-2.md` en entier.
+1. Vérifier dans `.env` : `DATABASE_URL=…@127.0.0.1:5432/afi` (pas `localhost`). Puis lancer `scripts/demarrer_demo.ps1` et dérouler le script de démo de `docs/CHECKPOINT-2.md` en entier.
 2. Tester la voix au micro (liste ci-dessous), surtout l'arabe et le tunisien ; si c'est mauvais, essayer
    `STT_MODELE_TN=modeles/whisper-tn-int8` (meilleur, ~10 s) dans `.env`.
 3. Décider des corrections de sécurité moyennes (`security/REMEDIATION_PLAN.md`, ~15 lignes, sans effet sur la démo).
