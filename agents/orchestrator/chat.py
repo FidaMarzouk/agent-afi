@@ -334,6 +334,11 @@ class ChatEngine:
         pct = re.findall(r"(\d+(?:[.,]\d+)?)\s*%", msg)
         if len(pct) >= 2 and re.search(r"r[ée]alis|avancement|d[ée]lai|progress|elapsed|منجز|أجل", low):
             return self.execution.analyse_avancement(session, p, out, ctx, lang, Decimal(pct[0].replace(",", ".")), Decimal(pct[1].replace(",", ".")))
+        tableau_joint = any(f["format"] in ("xlsx", "xls", "ods", "csv") for f in ctx.get("fichiers_joints", []))
+        if _OFFRES.search(low) and (ctx["marche_id"] or tableau_joint):
+            return self.passation.comparaison_offres(session, p, out, ctx, lang)
+        if _SUIVI_OFFRES.search(low) and ctx["marche_id"]:
+            return self.passation.suivi_offres(session, p, out, ctx, lang)
         if _PLAN.search(low):
             return self._plan(session, p, out, msg, lang, ctx["detail"])
         if re.search(r"critique|risque|direction g[ée]n[ée]rale|\bdg\b|critical|risk|tableau de bord|الإدارة العامة|حرجة", low):
@@ -483,6 +488,10 @@ class ChatEngine:
             out.avertissements.append("Aucune source retrouvée : cette réponse n'a pas de valeur juridique (règle 4).")
 
 
+_OFFRES = re.compile(r"compar\w*\s+(les\s+|des\s+)?offres|tableau comparatif|anormalement bas|contr[ôo]les? arithm|"
+                     r"erreurs? de calcul|compare\s+(the\s+)?(bids|offers)|abnormally low|مقارنة\s+العروض|منخفض[ةا]? بشكل غير عادي")
+_SUIVI_OFFRES = re.compile(r"[ée]claircissement|plis\s+re[çc]us|suivi\s+des\s+(offres|plis)|clarification|"
+                           r"توضيح|الإيضاحات|العروض الواردة")
 _PLAN = re.compile(r"plan (?:annuel |pr[ée]visionnel)|programme pr[ée]visionnel|procurement plan|annual plan|"
                    r"الخطة التقديرية|المخطط التقديري|البرنامج التقديري|برنامج الشراءات|plan 20\d\d|خطة 20\d\d", re.I)
 _PLAN_TX = {

@@ -12,10 +12,11 @@ def build_registry() -> ToolRegistry:
     from tools.documents import tools as documents
     from tools.legal import tools as legal
     from tools.markets import tools as markets
+    from tools.offers import tools as offers
     from tools.rules import tools as rules
     from tools.workflow import tools as workflow
 
     reg = ToolRegistry()
-    for module in (markets, workflow, rules, deadlines, legal, documents, conversation, data_exports, execution, dashboard):
+    for module in (markets, workflow, rules, deadlines, legal, documents, conversation, data_exports, execution, dashboard, offers):
         module.register(reg)
     return reg

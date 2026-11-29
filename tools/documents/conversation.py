@@ -169,7 +169,9 @@ def parse_nombre(v: str) -> Decimal | None:
     if "," in s and "." in s:
         s = s.replace(".", "").replace(",", ".") if s.rfind(",") > s.rfind(".") else s.replace(",", "")
     elif "," in s:
-        s = s.replace(",", ".") if len(s.split(",")[-1]) != 3 else s.replace(",", "")
+        # « 1 200,000 » (milliers par espace) : virgule décimale, format tunisien en millimes ; « 12,000 » seul : milliers
+        espace = bool(re.search(r"\d[^\d,.]+\d{3},", str(v)))
+        s = s.replace(",", ".") if len(s.split(",")[-1]) != 3 or espace else s.replace(",", "")
     try:
         return Decimal(s)
     except InvalidOperation:

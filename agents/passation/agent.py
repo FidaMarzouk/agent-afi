@@ -19,8 +19,9 @@ class PassationAgent(SousAgent):
                "dossier, gel des critères, délais de passation, projets de PV et de rapports, suivi des marchés en "
                "préparation. Le choix de la procédure et l'attribution restent humains.")
     delegation = ("Confier au sous-agent Passation : seuils de la procédure simplifiée, procédure, commission, quorum, "
-                  "dossier et cahier des charges, critères, délais de passation, PV d'ouverture, préparation d'un marché.")
-    outils = ("rag_search", "get_article", "search_plan", "classify_purchase", "check_threshold", "identify_commission", "check_quorum",
+                  "dossier et cahier des charges, critères, délais de passation, PV d'ouverture, tableau comparatif et contrôles "
+                  "arithmétiques des offres, offres anormalement basses, suivi des plis et éclaircissements, préparation d'un marché.")
+    outils = ("rag_search", "get_article", "search_plan", "compare_offers", "track_offers", "classify_purchase", "check_threshold", "identify_commission", "check_quorum",
               "check_dossier", "check_criteria_freeze", "compute_deadline", "list_deadlines", "search_markets", "get_market",
               "extract_fields", "draft_minutes", "draft_report", "export_file", "generer_fichier", "request_validation",
               "lister_fichiers", "decrire_fichier", "chercher_dans_fichier", "calculer_tableau")
@@ -107,3 +108,60 @@ class PassationAgent(SousAgent):
                                    if k in ("objet", "nature", "secteur", "montant_estime_ttc", "procedure", "phase",
                                             "direction", "date_limite_offres")])
 
+
+    # ---------------- analyse des offres (cahier des charges § VIII) : le code compare, la commission évalue
+    def _absorber(self, out: ChatOut, d: dict, titre: str) -> None:
+        if d.get("calculs"):
+            out.calculs.append({"titre": titre, "etapes": d["calculs"], "resultat": d.get("resultat")})
+        for k in ("avertissements", "informations_manquantes"):
+            for x in d.get(k, []):
+                if x not in getattr(out, k):
+                    getattr(out, k).append(x)
+
+    def comparaison_offres(self, session, p, out: ChatOut, ctx: dict, lang: str) -> None:
+        out.intention, out.agent, out.etiquette = "comparaison_offres", "passation", Etiquette.interne
+        params: dict = {"marche_id": ctx["marche_id"]} if ctx.get("marche_id") else {}
+        tableaux = [f for f in ctx.get("fichiers_joints", []) if f["format"] in ("xlsx", "xls", "ods", "csv")]
+        if tableaux and not params:
+            params["fichier_id"] = tableaux[-1]["fichier_id"]
+        if not params:
+            out.informations_manquantes.append("marché concerné (ex. M-FICTIF-2026-002) ou tableau des offres joint")
+            out.reponse = "Indiquez le marché ou joignez le tableau des offres (Excel / CSV) pour préparer la comparaison."
+            return
+        r = self.call(session, p, out, "compare_offers", params)
+        if r.statut != "ok":
+            out.reponse = r.message
+            return
+        d = r.donnees
+        self._absorber(out, d, "Contrôles arithmétiques des offres")
+        offres = d["donnees"]["offres"]
+        tab = ["| Ordre | Soumissionnaire | Montant écrit (DT) | Montant recalculé (DT) | Écart estimation | Signalements |",
+               "|---|---|---|---|---|---|"]
+        for o in sorted(offres, key=lambda x: (x["ordre_financier"] is None, x["ordre_financier"] or 0)):
+            tab.append(f"| {o['ordre_financier'] or '—'} | {o['soumissionnaire']} | {o['montant_lu'] or A_CONFIRMER} | "
+                       f"{o['montant_recalcule']} | {o['ecart_estimation_pct']} % | "
+                       f"{' ; '.join(o['signalements'] + o['erreurs_calcul']) or 'aucun'} |")
+        out.reponse = f"{d['resultat']}\n\n" + "\n".join(tab) + \
+            "\n\nOrdre croissant des montants corrigés proposés (art. 63) : la commission arrête la correction, " \
+            "le classement et la proposition."
+
+    def suivi_offres(self, session, p, out: ChatOut, ctx: dict, lang: str) -> None:
+        out.intention, out.agent, out.etiquette = "suivi_offres", "passation", Etiquette.interne
+        if not ctx.get("marche_id"):
+            out.informations_manquantes.append("marché concerné")
+            out.reponse = "Indiquez le marché (ex. M-FICTIF-2026-002) pour suivre ses plis et éclaircissements."
+            return
+        r = self.call(session, p, out, "track_offers", {"marche_id": ctx["marche_id"]})
+        if r.statut != "ok":
+            out.reponse = r.message
+            return
+        d = r.donnees
+        self._absorber(out, d, "Suivi des plis")
+        dd = d["donnees"]
+        lignes = ["| Pli | Dépôt | Dans les délais |", "|---|---|---|"]
+        lignes += [f"| {x['soumissionnaire']} | {x['date_depot']} | {'oui' if x['dans_les_delais'] is True else 'NON' if x['dans_les_delais'] is False else A_CONFIRMER} |"
+                   for x in dd["plis"]]
+        dem = ["| Demande | Candidat | Objet | Statut |", "|---|---|---|---|"]
+        dem += [f"| {x.get('id')} ({x.get('date_demande')}) | {x.get('candidat') or '—'} | {x.get('objet', '')} | "
+                f"{'répondue le ' + x['date_reponse'] if x['date_reponse'] else 'en attente'} |" for x in dd["demandes"]]
+        out.reponse = d["resultat"] + "\n\n" + "\n".join(lignes) + ("\n\n" + "\n".join(dem) if dd["demandes"] else "")

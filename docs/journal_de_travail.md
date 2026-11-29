@@ -581,6 +581,14 @@ Vérification : 347 tests (dont 5 dans `tests/test_sous_agents.py`).
 - **Tests** : 303 réussis ; les plus lents : `test_base_donnees.py` (évaluation complète 68 s, intégrité 25 s).
   Navigateur (Edge headless, `agent_marches`) : article 51 sourcé, plan 2026, refus N3.
 
+### Point 3 : analyse des offres (29/11/2026)
+
+Outils `compare_offers` et `track_offers` (sous-agent Passation, N1) : contrôles arithmétiques, écarts à l'estimation,
+offres potentiellement anormalement basses (seuil du cahier des charges seulement, jamais inventé : l'art. 65 n'en fixe
+pas), pièces manquantes, plis hors délai (art. 62), suivi des éclaircissements. Aucun outil d'élimination, de
+classement souverain ni de négociation. Lecture des montants au format tunisien (« 1 200,000 » = 1 200 DT).
+Détail : `docs/offres.md`. Vérification : 364 tests (dont 8 dans `tests/test_offres.py`).
+
 ## 4. Prochaines étapes
 
 | N° | Étape | Ce que l'équipe pourra en faire |
