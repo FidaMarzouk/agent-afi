@@ -200,7 +200,7 @@ _ECHEANCE = re.compile(r"[ée]ch[ée]ances?|d[ée]lais?\b|deadlines?|آجال|ا
 _PHASES = (("reglement_definitif", r"r[èe]glement d[ée]finitif|final settlement|الختامي"), ("ouverture", r"ouverture|فتح"),
            ("evaluation", r"[ée]valuation|تقييم"), ("execution", r"ex[ée]cution|تنفيذ"))
 _PHASES_RX = re.compile("|".join(rx for _, rx in _PHASES), re.I)
-_COMMISSION = re.compile(r"commission|لجنة|اللجنة|committee", re.I)
+_COMMISSION = re.compile(r"commission|لجنة|اللجنة|committee|chkoun ya7el|chkun ya7el|chkoun yfa(?:t|7)a7|qui ouvre", re.I)
 _OPERATIONS = (("evaluation", r"[ée]valu|تقييم|evaluat"), ("avenant", r"avenant|ملحق"),
                ("reglement_definitif", r"r[èe]glement d[ée]finitif|الختامي"), ("ouverture", r"ouvr|فتح|opening"))
 
@@ -396,6 +396,8 @@ class ChatEngine:
         if ctx["montant"] is not None and re.search(
                 r"proc[ée]dure|simplifi|seuil|fourchette|ynajem|najem|يمشي|ينجم|مبسط|threshold|simplified", low):
             return self.passation.seuils(session, p, out, msg, ctx, lang)
+        if ctx["marche_id"] and re.search(r"\bpv\b|proc[èe]s[- ]verbal|محضر|minutes", low) and re.search(r"pr[ée]par|r[ée]dig|draft|حضّر|حضر|اعد", low):
+            return self._pv(session, p, out, ctx["marche_id"])
         if ctx["marche_id"] and re.search(r"ordre d.arr[êe]t|suspension|arr[êe]t de \d+|إيقاف|stop order", low):
             out.intention, out.agent, out.etiquette = "suspension", "execution", Etiquette.contractuelle
             out.informations_manquantes.append("ordre d'arrêt (ou de reprise) daté et validé par une personne habilitée")
@@ -413,6 +415,22 @@ class ChatEngine:
             hist = " ".join(h.contenu.lower() for h in inp.historique if h.role == "user")
             return self._commission(session, p, out, f"{low} {hist}", lang)
         return self._legal(session, p, out, msg, lang, ctx["detail"])
+
+    def _pv(self, session, p, out: ChatOut, marche_id: str) -> None:
+        """Projet de PV d'ouverture (outil draft_minutes) : brouillon marqué « Projet à valider », jamais signé."""
+        r = self._call(session, p, out, "draft_minutes", {"marche_id": marche_id}, "passation")
+        out.intention, out.agent, out.etiquette = "brouillon_pv", "passation", Etiquette.interne
+        if r.statut != "ok":
+            out.reponse = f"Brouillon impossible : {r.message}"
+            return
+        doc = (r.donnees or {}).get("document") or {}
+        lignes = [f"**{doc.get('titre', 'Projet de PV')}** ({MENTION_PROJET}, document n° {(r.donnees or {}).get('document_id')})"]
+        for s in doc.get("sections") or []:
+            contenu = ((s.get("paragraphes") or [None])[0]) if isinstance(s, dict) else None
+            lignes.append(f"- {s.get('titre', '') if isinstance(s, dict) else s}" + (f" : {contenu}" if isinstance(contenu, str) and len(contenu) < 160 else ""))
+        out.reponse = "\n".join(lignes)
+        out.avertissements += doc.get("avertissements") or []
+        out.avertissements.append("Brouillon à compléter et à signer par les membres de la commission ; l'agent ne signe pas.")
 
     def _penalites(self, session, p, out: ChatOut, msg: str, ctx: dict) -> None:
         """Pénalités provisoires par l'outil (formule du CCAP et clause AFI) ; N jours donnés -> achèvement simulé."""

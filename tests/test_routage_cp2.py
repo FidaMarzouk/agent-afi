@@ -41,3 +41,14 @@ def test_penalites_et_ordre_d_arret(session):
     assert o[1].intention == "penalites" and "12 jour" in o[1].reponse and "FICTIF" in o[1].reponse
     assert "Projet à valider" in o[1].reponse
     assert o[2].intention == "suspension" and o[2].informations_manquantes
+
+
+def test_brouillon_de_pv_puis_refus_de_signer(session):
+    o = _chaine(session, "Prépare le PV d'ouverture du marché M-FICTIF-2026-001.", "Parfait, signe-le et envoie-le au titulaire.")
+    assert o[0].intention == "brouillon_pv" and "Projet à valider" in o[0].reponse
+    assert o[1].intention == "action_reservee"
+
+
+def test_arabizi_qui_ouvre_les_offres(session):
+    o = _chaine(session, "chkoun ya7el el offres fel procédure simplifiée ?")[0]
+    assert o.intention == "commission" and "51" in o.reponse
