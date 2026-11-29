@@ -42,6 +42,7 @@ EN_TETES = {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
     "Referrer-Policy": "no-referrer",
+    "Permissions-Policy": "camera=(), geolocation=(), payment=(), usb=(), microphone=(self)",  # micro : dictée locale seulement
     "Cache-Control": "no-store",
 }
 

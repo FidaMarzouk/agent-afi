@@ -30,6 +30,12 @@ async def deposer(fichier: UploadFile = File(...), conversation_id: str = Form(.
     _limite(f"upload:{p.user_id}", s.rate_limit_upload_min)
     nom = re.sub(r"[^\w.\- ]", "_", Path(fichier.filename or "fichier").name).strip() or "fichier"
     data = await fichier.read(s.max_import_mo * 1024 * 1024 + 1)
+    from agents.orchestrator import memoire
+
+    try:  # S-06 : on ne dépose que dans SA conversation (créée au besoin), jamais dans celle d'un autre compte
+        memoire._conversation(session, p, conversation_id, creer=True)
+    except memoire.ConversationInterdite as exc:
+        raise HTTPException(404, "Conversation introuvable.") from exc
     try:
         f = joindre_fichier(session, p, conversation_id, nom, data)
     except FormatError as exc:
