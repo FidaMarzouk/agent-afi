@@ -39,6 +39,12 @@ class PassationAgent(SousAgent):
             out.informations_manquantes.append(cadre.tx("nature_manque", lang))
             out.reponse = cadre.MANQUE.get(lang, cadre.MANQUE["fr"])
             return
+        if re.search(r"hors[ -]taxes?|\bH\.?T\.?(?:VA)?\b|excl(?:uding)? tax", msg, re.I) and not re.search(r"\bTTC\b", msg):
+            # Les seuils de l'art. 50 sont en TTC : l'agent ne convertit jamais lui-même (taux de TVA non fourni).
+            out.informations_manquantes.append("montant TTC (les seuils de l'article 50 sont exprimés TTC ; "
+                                               "l'agent ne convertit pas un montant hors taxes)")
+            out.reponse = cadre.MANQUE.get(lang, cadre.MANQUE["fr"])
+            return
         secteurs = [ctx["secteur"]] if ctx["secteur"] else ["autre", "tic"]
         res: list[tuple[str, str, dict]] = []
         for sect in secteurs:

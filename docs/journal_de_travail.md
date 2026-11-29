@@ -649,3 +649,18 @@ Vérification : 347 tests (dont 5 dans `tests/test_sous_agents.py`).
   du modèle source (6,2 Go) en cours, mesure de vitesse ajoutée au rapport si elle aboutit.
 - **Tests** : 371 réussis (dont 4 nouveaux cas de routage) ; `tests/conftest.py` isole aussi les réglages voix
   (`STT_PROVIDER=fake`, `.env` ignoré).
+
+### CP2, lot 2 : mode réel avec Ollama, qualité et temps de réponse (29/11/2026, nuit, branche `lot2-mode-reel`)
+
+- **Mesure du chemin initial** (le LLM appelait les outils) : remplacé, car trop lent (jusqu'à 300 s mesurées la
+  veille) ; nouvelle formule : le code route et calcule, le LLM local rédige seulement, avec contrôle des nombres
+  et de la fidélité au brouillon, repli déterministe (25 s). Détail et tableau : `docs/rapport_mode_reel.md`.
+- **Constat grave corrigé** : sur une question arabe sans source, le LLM inventait une commission ; désormais pas de
+  rédaction sans source, et une rédaction trop éloignée du brouillon est refusée (test `test_redaction_inventee_rejetee`).
+- **Routage complété** (plan de test du 28/11) : relances (« Et s'il… », « Pardon… », « Résume-moi ça… »), montant hors
+  taxes (TTC demandé), commission compétente (règle paramétrée), échéances du règlement définitif (90 et 20 jours
+  séparés), pénalités pour N jours de retard, ordre d'arrêt (pièce datée demandée). Tests : `tests/test_routage_cp2.py`.
+- **Résultats** : 27 questions, 93 % sous 15 s (médiane 6,7 s) ; 17 rédigées par le LLM, 7 en secours, 3 refus ou hors
+  sujet déterministes ; garde-fous 40/40 ; questions_eval 13/14. Streaming non fait.
+- **Badge** : « LLM local actif » ou « mode secours » (jamais « fake »), mis à jour à chaque réponse.
+- **Restent KO ou partiels** : arabizi, brouillon de PV demandé en conversation, « article 250 », note DG non citée.

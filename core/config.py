@@ -26,6 +26,11 @@ class Settings(BaseSettings):
     llm_api_key: SecretStr | None = None
     llm_base_url: str | None = None
     llm_temperature: float = 0.0
+    # redaction (défaut, CP2) : le code route et calcule, le LLM rédige seulement la réponse ; agents : le LLM appelle
+    # les sous-agents et les outils (jusqu'à 300 s par question avec le modèle local : réservé aux essais).
+    llm_mode: str = "redaction"
+    llm_timeout_s: float = 25.0  # au-delà : réponse déterministe affichée (mode secours)
+    llm_max_tokens: int = 300
     # Niveaux de confidentialité autorisés vers le moteur LLM configuré (règle 10).
     # Niveaux : public, interne, confidentiel. Une donnée FICTIVE est autorisée si llm_allow_fictif.
     llm_allowed_confidentiality: list[str] = Field(default_factory=lambda: ["public"])
