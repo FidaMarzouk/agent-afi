@@ -1,0 +1,22 @@
+# Indicateurs du tableau de bord de la Direction Générale (BF16 : « chaque indicateur est défini et traçable »).
+# Définitions PROPOSÉES par l'équipe (étiquette « recommandation ») : à valider par la DG. Les valeurs sont des
+# FAITS calculés par le code sur la base (étiquette « interne »), avec la liste des éléments qui les composent.
+id: INDICATEURS-DG
+type: indicateurs
+version: "propose-2026-11-29"
+statut: en_attente_de_validation
+date_effet: a_confirmer
+date_fin: null
+valide_par: null
+horizon_echeances_proches_jours: 15      # paramètre INDICATIF d'alerte, pas un délai légal
+indicateurs:
+  K01: {libelle: "Marchés par phase", unite: "marchés", formule: "nombre de marchés visibles, regroupés par phase"}
+  K02: {libelle: "Montant estimé par phase", unite: "DT TTC", formule: "somme des montants estimés TTC, regroupés par phase"}
+  K03: {libelle: "Échéances dépassées", unite: "échéances", formule: "dernière échéance calculée de chaque délai (borne maximale ou exacte) antérieure à la date de calcul"}
+  K04: {libelle: "Échéances proches", unite: "échéances", formule: "dernières échéances comprises entre la date de calcul et date de calcul + horizon"}
+  K05: {libelle: "Marchés en retard d'exécution", unite: "marchés", formule: "marchés en phase d'exécution dont l'échéance contractuelle D07 est dépassée"}
+  K06: {libelle: "Pénalités de retard potentielles", unite: "DT", formule: "somme des pénalités calculées (compute_penalties) des marchés en retard ; provisoires tant que la formule n'est pas validée"}
+  K07: {libelle: "Délai moyen constatation → mandatement", unite: "jours calendaires écoulés", formule: "moyenne, sur les décomptes mandatés, du nombre de jours entre constatation (ou régularisation) et mandatement"}
+  K08: {libelle: "Décisions et validations en attente", unite: "éléments", formule: "validations N2 en attente + demandes adressées à une personne habilitée non traitées"}
+  K09: {libelle: "Plan prévisionnel : montant total", unite: "kDT", formule: "somme des coûts estimés des lignes du plan (données internes)"}
+  K10: {libelle: "Plan prévisionnel : publications prévues dans les 30 jours", unite: "lignes", formule: "lignes du plan dont le jalon « publication » tombe dans le mois courant ou le suivant"}

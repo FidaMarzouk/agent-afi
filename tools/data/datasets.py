@@ -130,7 +130,29 @@ def _articles(session: Session, p: Principal, f: dict) -> list[dict]:
     return out
 
 
+def _indicateurs(session: Session, p: Principal, f: dict) -> list[dict]:
+    from security.guard import CallContext
+    from tools.dashboard.tools import KpiIn, compute_kpis
+
+    if not p.roles:
+        raise DatasetRefused("Aucun droit.")
+    out = compute_kpis(CallContext(session, p, "direction"), KpiIn())
+    rows = []
+    for k in out["indicateurs"]:
+        rows.append({"code": k["code"], "libelle": k["libelle"], "valeur": str(k["valeur"]), "unite": k.get("unite"),
+                     "formule": k.get("formule"), "perimetre": k.get("perimetre"),
+                     "elements": "; ".join(str(e) for e in (k.get("elements") or []))[:30000],
+                     "anomalies": " ; ".join(k.get("avertissements") or [])})
+    return rows
+
+
 CATALOGUE: dict[str, Jeu] = {j.nom: j for j in [
+    Jeu("indicateurs", "Tableau de bord de la Direction Générale", "Indicateurs K01 à K10 avec formule et éléments (traçabilité)",
+        [Colonne("code", "Code"), Colonne("libelle", "Indicateur"), Colonne("valeur", "Valeur"), Colonne("unite", "Unité"),
+         Colonne("formule", "Définition"), Colonne("perimetre", "Périmètre"), Colonne("elements", "Éléments (traçabilité)"),
+         Colonne("anomalies", "Avertissements")],
+        {}, "Base de l'agent (définitions proposées, à valider par la DG)", _indicateurs, "interne",
+        ["Définitions des indicateurs proposées par l'équipe : à valider par la Direction Générale."]),
     Jeu("plan_annuel", "Plan prévisionnel annuel des marchés", "Lignes du plan prévisionnel (AO et consultations), jalons et anomalies",
         [Colonne("id", "Identifiant"), Colonne("categorie", "Catégorie"), Colonne("numero", "N°", "nombre"),
          Colonne("objet", "Objet"), Colonne("cout_estime_kdt", "Coût estimé (kDT)", "nombre"),
