@@ -66,6 +66,12 @@ T = {
     "export": {"fr": "Brouillon n° {n} exporté en {fmt} (Projet à valider) : [télécharger]({lien})",
                "en": "Draft no. {n} exported as {fmt} (draft to be validated): [download]({lien})",
                "ar": "تم تصدير المسودة عدد {n} بصيغة {fmt} (مشروع للمصادقة): [تحميل]({lien})"},
+    "kpi_tete": {"fr": "Indicateurs de pilotage de la Direction Générale au {d} (définitions à valider par la DG) :",
+                 "en": "Directorate General steering indicators at {d} (definitions to be validated by the DG):",
+                 "ar": "مؤشرات القيادة للإدارة العامة بتاريخ {d} (التعريفات تنتظر مصادقة الإدارة العامة):"},
+    "kpi_entete": {"fr": "| Code | Indicateur | Valeur | Formule | Périmètre |",
+                   "en": "| Code | Indicator | Value | Formula | Scope |",
+                   "ar": "| الرمز | المؤشر | القيمة | طريقة الاحتساب | النطاق |"},
     "a_valider": {"fr": "Procédure proposée selon l'art. 50 : à valider par l'AFI.",
                   "en": "Procedure proposed under art. 50: to be validated by AFI.",
                   "ar": "الإجراء المقترح حسب الفصل 50: يتعين أن تصادق عليه الوكالة."},
@@ -97,6 +103,43 @@ LIBELLES = {
     "evaluation": {"en": "evaluation", "ar": "تقييم العروض"},
     "execution": {"en": "execution", "ar": "التنفيذ"},
 }
+
+
+PHASES = {
+    "programmation": {"fr": "Programmation", "en": "Planning", "ar": "البرمجة"},
+    "preparation": {"fr": "Préparation", "en": "Preparation", "ar": "الإعداد"},
+    "publicite": {"fr": "Publicité", "en": "Advertising", "ar": "الإشهار"},
+    "ouverture": {"fr": "Ouverture des offres", "en": "Bid opening", "ar": "فتح العروض"},
+    "evaluation": {"fr": "Évaluation des offres", "en": "Bid evaluation", "ar": "تقييم العروض"},
+    "controle": {"fr": "Contrôle", "en": "Review", "ar": "المراقبة"},
+    "attribution": {"fr": "Attribution", "en": "Award", "ar": "الإسناد"},
+    "execution": {"fr": "Exécution", "en": "Execution", "ar": "التنفيذ"},
+    "reglement": {"fr": "Règlement", "en": "Settlement", "ar": "الخلاص"},
+    "reglement_definitif": {"fr": "Règlement définitif", "en": "Final settlement", "ar": "الختم النهائي"},
+}
+
+
+def phase(code, lang: str) -> str:
+    """Libellé lisible d'une phase (code inconnu : rendu tel quel, jamais inventé)."""
+    return PHASES.get(str(code), {}).get(k(lang), str(code).replace("_", " ")) if code else "a_confirmer"
+
+
+def montant(v, unite: str = "DT") -> str:
+    """480000.000 -> « 480 000,000 DT » (3 décimales : millimes) ; valeur non numérique rendue telle quelle."""
+    from decimal import Decimal, InvalidOperation
+
+    try:
+        d = Decimal(str(v)).quantize(Decimal("0.001"))
+    except (InvalidOperation, ValueError):
+        return str(v)
+    ent, dec = f"{d:.3f}".split(".")
+    signe = "-" if ent.startswith("-") else ""
+    ent = ent.lstrip("-")
+    groupes = []
+    while ent:
+        groupes.insert(0, ent[-3:])
+        ent = ent[:-3]
+    return f"{signe}{' '.join(groupes)},{dec}" + (f" {unite}" if unite else "")
 
 
 def t(cle: str, lang: str, **kw) -> str:

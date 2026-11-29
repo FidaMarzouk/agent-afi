@@ -111,7 +111,7 @@ class PassationAgent(SousAgent):
             return
         m = r.donnees["marche"]
         out.reponse = "\n".join([f"**{m['id']}**", "", "| Champ | Valeur |", "|---|---|"]
-                                + [f"| {k} | {v if v is not None else A_CONFIRMER} |" for k, v in m.items()
+                                + [f"| {k} | {_lisible(k, v)} |" for k, v in m.items()
                                    if k in ("objet", "nature", "secteur", "montant_estime_ttc", "procedure", "phase",
                                             "direction", "date_limite_offres")])
 
@@ -236,3 +236,14 @@ class PassationAgent(SousAgent):
             if dd.get("echeance_avis"):
                 t.append(f"\nAvis attendu au plus tard le **{dd['echeance_avis']}** (art. 72).")
         out.reponse = d["resultat"] + "\n\n" + "\n".join(t)
+
+
+def _lisible(champ: str, v) -> str:
+    """Fiche marché : phase en clair, montant formaté (480 000,000 DT)."""
+    if v is None:
+        return A_CONFIRMER
+    if champ == "phase":
+        return cr.phase(v, "fr")
+    if champ.startswith("montant"):
+        return cr.montant(v)
+    return str(v)

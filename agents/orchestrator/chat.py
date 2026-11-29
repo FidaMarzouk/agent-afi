@@ -187,7 +187,8 @@ _DOMAINE = re.compile(
     r"avancement|retard|ex[ée]cution|passation|tableau de bord|journal|[ée]ch[ée]ance|r[ée]alis[ée]|alerte|escalad|"
     r"signal\w* (une |cette )?(erreur|r[ée]ponse)|r[ée]ponse (est )?(fausse|erron)|[ée]claircissement|\bplis?\b|"
     r"alert|overdue|wrong answer|تنبيه|خطأ في الإجابة|"
-    r"tender|procurement|contract|bid|penalt|deadline|supplier|purchase|"
+    r"tender|procurement|contract|bid|penalt|deadline|supplier|purchase|indicat|kpi|pilotage|steering|"
+    r"مؤشر|المؤشرات|مؤشرات|الإدارة العامة|الادارة العامة|المدير العام|القيادة|لوحة القيادة|"
     r"sfa9a|safqa|ach8al|achghal|msahla|"
     r"صفق|طلب عروض|عروض|آجال|أجل|خطايا|غرامات|لجنة|كراس|مناقصة|أشغال|اشغال|تزود|شراء|الوكالة|تنفيذ|مبسط",
     re.I,
@@ -237,6 +238,7 @@ def _document_precedent(historique: list[Tour]) -> int | None:
     return None
 
 
+_KPI = re.compile(r"indicateurs?|\bkpis?\b|tableau de bord|pilotage|steering|indicators?|مؤشر|المؤشرات|مؤشرات|لوحة القيادة", re.I)
 _TABLEAU = re.compile(r"tableau|r[ée]sum|table\b|جدول", re.I)
 
 
@@ -459,6 +461,8 @@ class ChatEngine:
             return self.passation.suivi_offres(session, p, out, ctx, lang)
         if _PLAN.search(low):
             return self._plan(session, p, out, msg, lang, ctx["detail"])
+        if _KPI.search(low):  # indicateurs de pilotage : compute_kpi (K01 à K10), pas le classement des marchés critiques
+            return self.direction.indicateurs(session, p, out, lang)
         if re.search(r"critique|risque|direction g[ée]n[ée]rale|\bdg\b|critical|risk|tableau de bord|الإدارة العامة|حرجة", low):
             return self.direction.synthese(session, p, out, lang)
         if re.search(r"prochaines? [ée]tapes?|next steps?|الخطوات|المراحل", low) and ctx["marche_id"]:
