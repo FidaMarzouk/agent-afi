@@ -35,8 +35,8 @@ export function Sidebar({ convs, currentId, onOpen, onNew, onRename, onDelete }:
     <div className="flex h-full flex-col">
       <div className="space-y-2 p-3">
         <button onClick={onNew} className="flex w-full items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2 text-sm font-medium hover:bg-surface-3">
-          <Plus aria-hidden className="size-4" /> Nouvelle conversation
-          <kbd className="ms-auto hidden rounded border border-line px-1 text-[11px] text-muted sm:inline">Ctrl K</kbd>
+          <Plus aria-hidden className="size-4 shrink-0" /> <span className="whitespace-nowrap">Nouvelle conversation</span>
+          <kbd className="ms-auto hidden rounded border border-line px-1 text-[10px] whitespace-nowrap text-muted sm:inline">Ctrl K</kbd>
         </button>
         <div className="relative">
           <Search aria-hidden className="pointer-events-none absolute start-2.5 top-1/2 size-4 -translate-y-1/2 text-muted" />

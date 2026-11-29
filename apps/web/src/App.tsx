@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { BarChart3, FileText, Gavel, LogOut, Menu, MessageSquare, Moon, PanelLeftClose, PanelLeftOpen, Plus, Sun, Wrench } from "lucide-react";
+import { BarChart3, FileText, Scale, Gavel, LogOut, Menu, MessageSquare, Moon, PanelLeftClose, PanelLeftOpen, Plus, Sun, Wrench } from "lucide-react";
 import { api, setOnUnauthorized, type Conv, type Me, type Reponse } from "./api";
 import { currentTheme, toggleTheme } from "./theme";
 import { Attente, BotMessage } from "./components/Message";
@@ -9,14 +9,15 @@ import { Sidebar } from "./components/Sidebar";
 import { Login } from "./components/Login";
 import { Palette, type Cmd } from "./components/Palette";
 import { Markdown } from "./markdown";
+import { Tricolore } from "./components/Tricolore";
 
 const CAS = [
-  { agent: "Passation", bord: "border-s-bleu", icon: <Gavel aria-hidden className="size-4" />, questions: [
+  { agent: "Passation", sous: "Procédure, seuils, dossier et commission", pastille: "bg-bleu", bord: "border-t-bleu", icon: <Gavel aria-hidden className="size-4" />, questions: [
     "Un marché de travaux de 350 000 DT relève-t-il de la procédure simplifiée ?",
     "L'AFI souhaite acquérir 50 ordinateurs. Aide-moi à préparer ce marché."] },
-  { agent: "Exécution", bord: "border-s-vert", icon: <Wrench aria-hidden className="size-4" />, questions: [
+  { agent: "Exécution", sous: "Avancement, retards et pénalités", pastille: "bg-vert", bord: "border-t-vert", icon: <Wrench aria-hidden className="size-4" />, questions: [
     "Le marché est réalisé à 40 % alors que 65 % du délai est écoulé. Analyse la situation."] },
-  { agent: "Direction Générale", bord: "border-s-orange", icon: <BarChart3 aria-hidden className="size-4" />, questions: [
+  { agent: "Direction Générale", sous: "Indicateurs et marchés critiques (lecture seule)", pastille: "bg-orange-brule", bord: "border-t-orange", icon: <BarChart3 aria-hidden className="size-4" />, questions: [
     "Présente les marchés les plus critiques pour la Direction Générale."] },
 ];
 
@@ -162,15 +163,24 @@ export default function App() {
   return (
     <div className="flex h-full flex-col">
       <a href="#saisie" className="sr-only focus:not-sr-only focus:fixed focus:start-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2">Aller à la saisie</a>
-      <header className="translucide relative z-10 flex h-14 shrink-0 items-center gap-2 border-b border-line px-3">
+      <header className="translucide relative z-10 flex h-16 shrink-0 items-center gap-2 border-b border-line px-3 lg:h-[88px] lg:px-5">
         <button className="rounded-lg p-2 text-muted hover:bg-surface-3 lg:hidden" aria-label="Ouvrir les conversations" aria-expanded={drawer} onClick={() => setDrawer(true)}><Menu aria-hidden className="size-5" /></button>
         <button className="hidden rounded-lg p-2 text-muted hover:bg-surface-3 lg:block" aria-label={collapsed ? "Déplier la barre latérale" : "Replier la barre latérale"} aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)}>
           {collapsed ? <PanelLeftOpen aria-hidden className="size-5" /> : <PanelLeftClose aria-hidden className="size-5" />}
         </button>
-        <img src="/static/brand/logo-afi.png" alt="AFI" className="h-8 w-auto rounded bg-white p-0.5" />
-        <h1 className="hidden truncate text-[15px] font-semibold sm:block">Agent des marchés publics</h1>
+        <img src="/static/brand/logo-afi.png" alt="AFI" className="h-10 w-auto rounded-lg bg-white p-0.5 lg:h-14" />
+        <span aria-hidden className="mx-1.5 hidden h-11 w-px bg-line sm:block" />
+        <span aria-hidden className="hidden size-11 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-bleu to-bleu-fonce text-white shadow-sm md:grid"><Scale className="size-5" /></span>
+        <div className="hidden min-w-0 sm:block">
+          <h1 className="truncate text-base font-bold tracking-wider text-bleu-fonce uppercase lg:text-2xl dark:text-ink">Agent des marchés publics</h1>
+          <div className="mt-0.5 flex items-center gap-2"><Tricolore /><p className="hidden truncate text-xs text-muted lg:block lg:text-sm">Passation, exécution et pilotage des marchés de l'AFI</p></div>
+        </div>
         <span className="rounded border border-line px-1.5 py-0.5 text-[11px] font-medium tracking-wide text-muted" title="Prototype : données fictives et textes publics uniquement">FICTIF</span>
-        <div className="ms-auto flex items-center gap-1">
+        <div className="ms-auto hidden border-e border-line pe-3 text-end leading-tight xl:block">
+          <p className="text-sm font-semibold text-bleu-fonce dark:text-ink">République tunisienne</p>
+          <p className="text-xs text-muted">Ministère de l'Industrie, des Mines et de l'Énergie</p>
+        </div>
+        <div className="ms-auto flex items-center gap-1 xl:ms-0">
           <span className="hidden items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-xs text-muted md:inline-flex" title={etat.modele}>
             <span aria-hidden className={`size-2 rounded-full ${couleur}`} /><span className="sr-only">État du modèle : </span>{libelleEtat}
           </span>
@@ -178,8 +188,8 @@ export default function App() {
           <button onClick={basculerTheme} aria-label={theme === "dark" ? "Passer au thème clair" : "Passer au thème sombre"} className="rounded-lg p-2 text-muted hover:bg-surface-3">
             {theme === "dark" ? <Sun aria-hidden className="size-5" /> : <Moon aria-hidden className="size-5" />}
           </button>
-          <span className="hidden max-w-40 truncate text-sm text-muted md:inline" title={me.roles.join(", ")}>{me.id}</span>
-          <button onClick={deconnexion} aria-label="Se déconnecter" className="rounded-lg p-2 text-muted hover:bg-surface-3"><LogOut aria-hidden className="size-5" /></button>
+          <span className="hidden max-w-40 truncate text-sm text-muted md:inline xl:hidden 2xl:inline" title={me.roles.join(", ")}>{me.id}</span>
+          <button onClick={deconnexion} aria-label={`Se déconnecter (${me.id})`} title={`Se déconnecter (${me.id})`} className="rounded-lg p-2 text-muted hover:bg-surface-3"><LogOut aria-hidden className="size-5" /></button>
         </div>
       </header>
       <div className="flex min-h-0 flex-1">
@@ -200,22 +210,29 @@ export default function App() {
         <main className="flex min-w-0 flex-1 flex-col">
           <div ref={fil} className="flex-1 overflow-y-auto" aria-live="polite">
             {!current?.messages?.length ? (
-              <section className="mx-auto max-w-3xl px-4 py-10 md:py-16">
-                <h2 className="halo text-2xl font-semibold tracking-tight md:text-3xl">Comment puis-je aider sur vos marchés ?</h2>
-                <p className="mt-2 max-w-xl text-muted">Passation, exécution, délais, textes et pilotage. L'agent prépare ; une personne habilitée décide.</p>
-                <div className="mt-8 grid gap-4 md:grid-cols-3">
-                  {CAS.map((g, gi) => (
-                    <motion.div key={g.agent} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.06 * gi, ease: [0.2, 0.8, 0.2, 1] }}>
-                      <h3 className="mb-2 flex items-center gap-2 text-xs font-semibold tracking-wide text-muted uppercase"><span className="text-accent">{g.icon}</span>{g.agent}</h3>
-                      <ul className="space-y-2">
-                        {g.questions.map((q) => (
-                          <li key={q}><button disabled={busy} onClick={() => send(q)}
-                            className={`w-full rounded-xl border border-s-4 border-line ${g.bord} bg-surface p-3 text-start text-sm shadow-sm transition-[transform,box-shadow,border-color] duration-200 ease-out-soft hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 disabled:opacity-50 motion-reduce:hover:translate-y-0`}>{q}</button></li>
-                        ))}
-                      </ul>
-                    </motion.div>
-                  ))}
+              <section className="mx-auto max-w-4xl space-y-4 px-4 py-8 md:py-10">
+                <div className="halo flex items-start gap-3">
+                  <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-bleu to-bleu-fonce text-white shadow-sm"><Scale className="size-5" /></span>
+                  <div className="rounded-2xl border border-line bg-surface px-5 py-4 shadow-sm">
+                    <h2 className="text-lg font-semibold text-bleu-fonce md:text-xl dark:text-ink">Comment puis-je aider sur vos marchés ?</h2>
+                    <p className="mt-1 text-[15px] text-muted">Passation, exécution, délais, textes et pilotage. Chaque réponse cite sa source ; l'agent prépare, une personne habilitée décide.</p>
+                  </div>
                 </div>
+                {CAS.map((g, gi) => (
+                  <motion.div key={g.agent} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.06 * gi, ease: [0.2, 0.8, 0.2, 1] }}
+                    className="rounded-2xl border border-line bg-surface p-4 shadow-sm transition-shadow hover:shadow-md md:p-5">
+                    <div className="flex items-center gap-3">
+                      <span className={`grid size-10 shrink-0 place-items-center rounded-full text-white ${g.pastille}`}>{g.icon}</span>
+                      <div><h3 className="font-semibold">{g.agent}</h3><p className="text-sm text-muted">{g.sous}</p></div>
+                    </div>
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {g.questions.map((q) => (
+                        <li key={q}><button disabled={busy} onClick={() => send(q)}
+                          className="rounded-xl border border-line-strong/60 bg-surface px-3.5 py-2 text-start text-sm font-medium text-bleu-fonce transition-[background-color,border-color,transform] hover:-translate-y-0.5 hover:border-accent hover:bg-accent-soft disabled:opacity-50 motion-reduce:hover:translate-y-0 dark:text-accent">{q}</button></li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                ))}
               </section>
             ) : (
               <div className="mx-auto max-w-3xl space-y-4 px-4 py-6">
