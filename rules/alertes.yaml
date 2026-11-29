@@ -1,0 +1,30 @@
+# Alertes et escalade (cahier des charges § VI et annexe 2.5) : rappel préalable, échéance imminente, échéance
+# atteinte, dépassement, escalade au responsable, information de la Direction générale selon habilitation.
+# Tous les seuils ci-dessous sont des PARAMÈTRES INTERNES PROPOSÉS (étiquette « recommandation ») : ils ne créent
+# aucun délai légal (« les seuils de rappel (par exemple 5 jours) sont des paramètres internes », § VI).
+id: ALERTES
+type: alertes
+version: "propose-2026-11-29"
+statut: en_attente_de_validation
+date_effet: a_confirmer
+date_fin: null
+valide_par: null
+niveaux:                       # jours restants avant l'échéance (négatif = jours de dépassement)
+  rappel: 5                    # exemple donné par le cahier des charges § VI
+  imminente: 2                 # proposé
+  # « echeance » = jour J ; « depassement » = après J (borne maximum ou exacte seulement)
+escalade:
+  responsable_des: depassement            # escalade au responsable dès le dépassement (proposé)
+  information_dg_apres_jours: 5           # information de la DG après 5 jours de dépassement (proposé)
+responsables_par_phase:        # rôle destinataire PROPOSÉ ; le responsable nominatif est a_confirmer (D01–D15)
+  publicite: service_marches
+  ouverture: secretariat_permanent
+  evaluation: membre_commission
+  controle: service_marches
+  execution: direction_technique
+  reglement: direction_financiere
+  reglement_definitif: service_marches
+  defaut: service_marches
+signalements:                  # signalement d'une réponse erronée (cahier des charges § XI)
+  validateurs: [admin_juridique]   # correction validée par un administrateur juridique (N2)
+  statuts: [ouvert, corrige, rejete]

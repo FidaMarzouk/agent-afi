@@ -589,6 +589,14 @@ pas), pièces manquantes, plis hors délai (art. 62), suivi des éclaircissement
 classement souverain ni de négociation. Lecture des montants au format tunisien (« 1 200,000 » = 1 200 DT).
 Détail : `docs/offres.md`. Vérification : 364 tests (dont 8 dans `tests/test_offres.py`).
 
+### Point 4 : alertes, escalade, signalement d'erreur (29/11/2026)
+
+`compute_alerts` (rappel, imminente, échéance, dépassement, escalade, information DG, avec fondement),
+`escalate_alert` (demande interne au rôle responsable, sans doublon, sans envoi externe), `report_error`,
+`list_error_reports`, `resolve_error_report` (N2, administrateur juridique ; historique conservé). Bouton « Signaler »
+dans l'interface. Seuils d'alerte : paramètres internes proposés (`rules/alertes.yaml`). Détail : `docs/alertes.md`.
+Vérification : 374 tests (dont 10 dans `tests/test_alertes.py`).
+
 ## 4. Prochaines étapes
 
 | N° | Étape | Ce que l'équipe pourra en faire |

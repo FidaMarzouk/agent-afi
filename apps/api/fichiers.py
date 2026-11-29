@@ -7,10 +7,11 @@ import re
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+from pydantic import BaseModel, Field
 from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
-from apps.api.main import _limite, current_user, get_session
+from apps.api.main import _limite, _registry, current_user, get_session
 from core.config import get_settings
 from core.context import Principal
 from core.models import GeneratedFile
@@ -87,3 +88,32 @@ def supprimer_conversation(conversation_id: str, session: Session = Depends(get_
     if not ok:
         raise HTTPException(404, "Conversation introuvable.")
     return {"supprimee": conversation_id}
+
+
+# ---------------------------------------------------------------------- signalement d'une réponse erronée (§ XI)
+class SignalementIn(BaseModel):
+    description: str = Field(min_length=5, max_length=4000)
+    reponse: str = Field("", max_length=20000)
+    question: str = Field("", max_length=8000)
+    conversation_id: str | None = Field(None, max_length=80)
+
+
+@router.post("/api/signalements")
+def signaler(inp: SignalementIn, session: Session = Depends(get_session), p: Principal = Depends(current_user)) -> dict:
+    from security.guard import CallContext
+
+    _limite(f"signalement:{p.user_id}", get_settings().rate_limit_chat_min)
+    r = _registry.call(CallContext(session, p, "orchestrateur"), "report_error", inp.model_dump())
+    if r.statut != "ok":
+        raise HTTPException(403, r.message)
+    return r.donnees
+
+
+@router.get("/api/signalements")
+def signalements(session: Session = Depends(get_session), p: Principal = Depends(current_user)) -> dict:
+    from security.guard import CallContext
+
+    r = _registry.call(CallContext(session, p, "orchestrateur"), "list_error_reports", {})
+    if r.statut != "ok":
+        raise HTTPException(403, r.message)
+    return r.donnees

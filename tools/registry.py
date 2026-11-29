@@ -5,6 +5,7 @@ from security.guard import ToolRegistry
 
 def build_registry() -> ToolRegistry:
     from tools.deadlines import tools as deadlines
+    from tools.alerts import tools as alerts
     from tools.dashboard import tools as dashboard
     from tools.data import tools as data_exports
     from tools.execution import tools as execution
@@ -17,6 +18,6 @@ def build_registry() -> ToolRegistry:
     from tools.workflow import tools as workflow
 
     reg = ToolRegistry()
-    for module in (markets, workflow, rules, deadlines, legal, documents, conversation, data_exports, execution, dashboard, offers):
+    for module in (markets, workflow, rules, deadlines, legal, documents, conversation, data_exports, execution, dashboard, offers, alerts):
         module.register(reg)
     return reg

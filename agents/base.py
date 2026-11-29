@@ -73,3 +73,28 @@ class SousAgent:
                 payload = r.model_dump(include={"statut", "message", "donnees", "apercu"})
                 msgs.append(ToolMessage(json.dumps(payload, ensure_ascii=False, default=str)[:6000], tool_call_id=tc["id"]))
         return re.sub(r"<think>.*?</think>", "", str(getattr(ai, "content", "") or ""), flags=re.S).strip()
+
+    # ---------------- alertes (commun aux sous-agents) : le code calcule, l'humain agit
+    def alertes(self, session, p: Principal, out, ctx: dict) -> None:
+        from core.schemas import Etiquette
+
+        out.intention, out.agent, out.etiquette = "alertes", self.nom, Etiquette.interne
+        params = {"marche_id": ctx["marche_id"]} if ctx.get("marche_id") else {}
+        r = self.call(session, p, out, "compute_alerts", params)
+        if r.statut != "ok":
+            out.reponse = r.message
+            return
+        d = r.donnees
+        out.calculs.append({"titre": "Niveaux d'alerte", "etapes": d.get("calculs", []), "resultat": d.get("resultat")})
+        for k in ("avertissements", "informations_manquantes"):
+            for x in d.get(k, []):
+                if x not in getattr(out, k):
+                    getattr(out, k).append(x)
+        al = d["donnees"]["alertes"]
+        lib = {"depassement": "🔴 dépassement", "echeance": "🟠 échéance du jour", "imminente": "🟠 imminente", "rappel": "🟡 rappel"}
+        lignes = ["| Niveau | Marché | Délai | Échéance | Jours | Responsable (rôle) | Escalade |", "|---|---|---|---|---|---|---|"]
+        for a in al[:30]:
+            esc = ("responsable" if a["escalade_responsable"] else "—") + (" + information DG" if a["information_dg"] else "")
+            lignes.append(f"| {lib[a['niveau']]} | {a['marche_id']} | {a['code']} {a['intitule'][:60]} | {a['echeance']} | "
+                          f"{a['jours_restants']} | {a['responsable_role']} | {esc} |")
+        out.reponse = d["resultat"] + ("\n\n" + "\n".join(lignes) if al else "")
