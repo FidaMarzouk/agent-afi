@@ -33,16 +33,28 @@ _NOMBRE = re.compile(r"\d+(?:[ .,  ]\d{3})*(?:[.,]\d+)?")
 _CHIFFRES_AR = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 
 
+def _court(n: str) -> str:
+    return n.rstrip("0").rstrip(".") if "." in n else n
+
+
+def _lectures(brut: str) -> list[str]:
+    """Lectures possibles d'un nombre écrit. « 1.234.567 » et « 350 000 » : milliers. « 4800.000 » (DT, millimes) :
+    4800 seulement. « 200.000 » : ambigu (200 dinars ou 200 000), les deux lectures."""
+    n = re.sub(r"[ \u202f\u00a0]", "", brut)
+    if re.fullmatch(r"\d{1,3}(?:[.,]\d{3}){2,}", n) or re.fullmatch(r"\d{1,3}(?:,\d{3})+", n):
+        return [re.sub(r"[.,]", "", n)]
+    if re.fullmatch(r"\d{1,3}\.\d{3}", n):
+        return [_court(n), n.replace(".", "")]
+    return [_court(n.replace(",", "."))]
+
+
+def _nombres_lus(texte: str) -> list[list[str]]:
+    return [_lectures(m.group(0)) for m in _NOMBRE.finditer(texte.translate(_CHIFFRES_AR))]
+
+
 def _nombres(texte: str) -> set[str]:
-    """Nombres normalisés (séparateurs de milliers retirés, virgule décimale -> point)."""
-    out = set()
-    for m in _NOMBRE.finditer(texte.translate(_CHIFFRES_AR)):
-        n = re.sub(r"[   ]", "", m.group(0))
-        if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", n) and not re.fullmatch(r"\d{1,3}[.,]\d{3}", n.replace(",", ".")) or                 re.fullmatch(r"\d{1,3}(?:,\d{3})+", n):  # 1.234.567 ou 1,234 : séparateurs de milliers
-            n = re.sub(r"[.,]", "", n)
-        n = n.replace(",", ".")  # sinon décimale : « 4800.000 » DT (millimes) = 4800, jamais 4 800 000
-        out.add(n.rstrip("0").rstrip(".") if "." in n else n)
-    return out
+    """Toutes les lectures des nombres du texte (séparateurs normalisés, virgule décimale -> point)."""
+    return {x for lus in _nombres_lus(texte) for x in lus}
 
 
 _MILLIERS = re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:ألف|الف|آلاف|الاف|mille|k\b)", re.I)
@@ -66,7 +78,8 @@ def verifier_redaction(texte: str, materiau: str) -> list[str]:
             taux |= {f"{float(n) / 100:g}", f"{float(n) * 100:g}"}
         except ValueError:
             pass
-    return sorted(n for n in _nombres(_avec_milliers(texte)) if n not in autorises and n not in taux)
+    admis = autorises | taux
+    return sorted(lus[0] for lus in _nombres_lus(_avec_milliers(texte)) if not set(lus) & admis)
 
 
 _MOT = re.compile(r"[^\W\d_]{5,}", re.U)
