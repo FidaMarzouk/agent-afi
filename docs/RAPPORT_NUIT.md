@@ -96,3 +96,21 @@ Cliquer le micro, parler, cliquer à nouveau ; vérifier le texte dans la zone d
 | 10 | bruit | phrase 1 avec du bruit de salle | texte proche ; sinon saisie au clavier |
 
 Temps attendu : environ 3 s par phrase (français, anglais) ; phrases mixtes : environ 6 s (deux modèles).
+
+## Où j'en suis (pause demandée par Sifu, 29/11/2026 vers 07:05)
+
+- **Terminé, fusionné dans `main` et poussé** : clôture du jalon 1, lots 1 à 6 du checkpoint 2, correctif de
+  connexion à la base (`127.0.0.1`), `docs/GUIDE_EQUIPE.md` (adresse de la base corrigée). Tags `cp2` puis `cp2.1`.
+  Rien n'est en cours : aucune branche ouverte avec du travail non fusionné.
+- **Serveur** : laissé démarré sur http://127.0.0.1:8000 (hors ligne, Ollama et BGE-M3 réels, modèles chargés).
+  Il s'arrête si cette session Claude Code se ferme ; sinon le relancer avec `scripts/demarrer_demo.ps1`.
+- **À reprendre à ESPRIT, dans l'ordre** :
+  1. vérifier `.env` (`DATABASE_URL=…@127.0.0.1:5432/afi`), lancer `scripts/demarrer_demo.ps1`, dérouler le script
+     de démo de `docs/CHECKPOINT-2.md` ;
+  2. tests au micro (tableau ci-dessus), surtout arabe, tunisien et phrases mixtes ;
+  3. décider des 4 corrections de sécurité moyennes (`security/REMEDIATION_PLAN.md`) et autoriser, si tu veux,
+     l'installation de `bandit`, `semgrep`, `pip-audit`, `gitleaks` ;
+  4. réponses partielles du plan de test (article 250, note DG, écart art. 51, réponses en français à des questions
+     en arabe quand la rédaction est refusée) ;
+  5. supprimer à la main `var/captures/apres/` et `C:\Users\HP\Desktop\version IHEB\dalila-ref`.
+- **Gel des fonctionnalités à 08:30** (consigne) : après, corrections seulement.
