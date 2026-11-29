@@ -738,3 +738,16 @@ Vérification : 374 tests (dont 10 dans `tests/test_alertes.py`).
 - **Correctif après le tag `cp2`** : la base liée à 127.0.0.1 (S-00) rendait `localhost` lent (60 s par connexion,
   IPv6 essayé d'abord) : premières réponses > 90 s après chaque redémarrage. `DATABASE_URL` passée en `127.0.0.1`
   partout ; test `test_base_jointe_en_ipv4` ; parcours 15/15 juste après redémarrage. Tag `cp2.1`.
+
+### Interface v2 (branche `ui-next`, 29/11/2026, 08:30-09:30)
+
+- **Pile** : Vite + React 19 + TypeScript + Tailwind CSS 4 + framer-motion + lucide-react dans `apps/web/`, servie par
+  FastAPI sur `/v2` (une ligne dans `apps/api/main.py`). Next.js écarté d'emblée : son export statique injecte des
+  scripts en ligne (`self.__next_f.push`) propres à chaque page, que la CSP actuelle bloque ; des empreintes sha256
+  demanderaient de modifier la CSP du serveur, hors du périmètre de cette session. Le build Vite n'a aucun script en ligne.
+- **Polices locales** sous licence OFL (Inter, Noto Kufi Arabic, paquets `@fontsource`), aucune ressource externe.
+- **Branché sur l'API existante** : connexion, historique par compte (groupé par date, recherche, renommer, supprimer,
+  reprise), chat, micro local (durée, niveau, transcription modifiable), pièce jointe (import N2), étiquette en clair,
+  sources repliables, tableaux, cartes N2, liens des brouillons, bouton « Détails », état du modèle, thèmes, Ctrl+K.
+- **Commandes** : `cd apps/web && npm install && npm run build` ; dev : `npm run dev` (proxy `/api` vers :8000,
+  ouvrir `http://localhost:5173/v2/`). Parcours : `python scripts/parcours_v2.py http://127.0.0.1:8000/v2/ 1440`.

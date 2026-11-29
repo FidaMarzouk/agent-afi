@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/noto-kufi-arabic";
+
+/* Charte AFI : bleus #0A6FA9 #17598B #04B4E3 #2C89AA ; accents #008D36 #E94E1B #CE651B #FFED00.
+   Couleurs à faible contraste (#2C89AA, #CE651B, #E94E1B) : bordures et pastilles, jamais le texte courant. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --font-sans: "Inter Variable", "Noto Kufi Arabic Variable", system-ui, sans-serif;
+  --color-bleu: #0A6FA9; --color-bleu-fonce: #17598B; --color-bleu-clair: #04B4E3; --color-bleu-moyen: #2C89AA;
+  --color-vert: #008D36; --color-orange: #E94E1B; --color-orange-brule: #CE651B; --color-jaune: #FFED00;
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-surface-2: var(--surface-2); --color-surface-3: var(--surface-3);
+  --color-line: var(--line); --color-line-strong: var(--line-strong); --color-ink: var(--ink); --color-muted: var(--muted);
+  --color-accent: var(--accent); --color-accent-ink: var(--accent-ink); --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok); --color-warn: var(--warn); --color-danger: var(--danger);
+  --ease-out-soft: cubic-bezier(.2, .8, .2, 1);
+}
+
+:root {
+  /* Jetons sémantiques (clair) : rôle de chaque jeton dans son nom */
+  --bg: #f3f6f9; --surface: #ffffff; --surface-2: #f7f9fb; --surface-3: #eaf1f6; --line: #d9e3ea; --line-strong: #7b93a4;
+  --ink: #12293d; --muted: #4a5f71; --accent: #0A6FA9; --accent-ink: #ffffff; --accent-soft: rgba(10, 111, 169, .10);
+  --ok: #00702b; --warn: #9a4a10; --danger: #b4320c;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0b1520; --surface: #111e2a; --surface-2: #0e1a25; --surface-3: #182a3a; --line: #223646; --line-strong: #5a7a90;
+  --ink: #e6eef4; --muted: #a3b6c5; --accent: #4aaee6; --accent-ink: #06121c; --accent-soft: rgba(74, 174, 230, .14);
+  --ok: #5fd08b; --warn: #f0a868; --danger: #ff9370;
+  color-scheme: dark;
+}
+
+html, body, #root { height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 15px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+::selection { background: var(--accent-soft); }
+
+.md p { margin: .4em 0; }
+.md ul, .md ol { margin: .4em 0; padding-inline-start: 1.3em; }
+.md ul { list-style: disc; } .md ol { list-style: decimal; }
+.md h3, .md h4 { font-weight: 600; margin: .8em 0 .3em; }
+.md code { font-size: .9em; background: var(--surface-3); padding: .1em .35em; border-radius: 4px; }
+.md table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.md th, .md td { border-bottom: 1px solid var(--line); padding: 6px 10px; text-align: start; vertical-align: top; }
+.md th { font-weight: 600; background: var(--surface-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

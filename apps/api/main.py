@@ -33,6 +33,7 @@ from core.llm import ETAT_LLM, prechauffer_llm_en_fond  # noqa: E402
 
 app.router.on_startup.append(prechauffer_llm_en_fond)  # modèle local chargé au démarrage (keep_alive long)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
+app.mount("/v2", StaticFiles(directory=Path(__file__).parents[1] / "web" / "dist", html=True, check_dir=False), name="v2")  # nouvelle interface (build Vite)
 COOKIE = "afi_session"
 SESSIONS = Sessions()
 LIMITES = RateLimiter()
