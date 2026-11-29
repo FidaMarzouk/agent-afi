@@ -9,8 +9,8 @@ from decimal import Decimal
 
 from agents.base import SousAgent
 from agents.orchestrator import cadre
-from agents.orchestrator.chat import ChatOut, _dt, _prefix, _src
-from core.schemas import A_CONFIRMER, Element, Etiquette
+from agents.orchestrator.chat import _OPERATIONS, ChatOut, _dt, _prefix, _src
+from core.schemas import A_CONFIRMER, MENTION_PROJET, Element, Etiquette
 
 
 class PassationAgent(SousAgent):
@@ -171,3 +171,41 @@ class PassationAgent(SousAgent):
         dem += [f"| {x.get('id')} ({x.get('date_demande')}) | {x.get('candidat') or '—'} | {x.get('objet', '')} | "
                 f"{'répondue le ' + x['date_reponse'] if x['date_reponse'] else 'en attente'} |" for x in dd["demandes"]]
         out.reponse = d["resultat"] + "\n\n" + "\n".join(lignes) + ("\n\n" + "\n".join(dem) if dd["demandes"] else "")
+
+    # ---------------- ajoutées par l'équipe (lots 0 à 6), déplacées depuis l'orchestrateur
+    def pv(self, session, p, out: ChatOut, marche_id: str) -> None:
+        """Projet de PV d'ouverture (outil draft_minutes) : brouillon marqué « Projet à valider », jamais signé."""
+        r = self.call(session, p, out, "draft_minutes", {"marche_id": marche_id})
+        out.intention, out.agent, out.etiquette = "brouillon_pv", "passation", Etiquette.interne
+        if r.statut != "ok":
+            out.reponse = f"Brouillon impossible : {r.message}"
+            return
+        doc = (r.donnees or {}).get("document") or {}
+        lignes = [f"**{doc.get('titre', 'Projet de PV')}** ({MENTION_PROJET}, document n° {(r.donnees or {}).get('document_id')})"]
+        for s in doc.get("sections") or []:
+            contenu = ((s.get("paragraphes") or [None])[0]) if isinstance(s, dict) else None
+            lignes.append(f"- {s.get('titre', '') if isinstance(s, dict) else s}" + (f" : {contenu}" if isinstance(contenu, str) and len(contenu) < 160 else ""))
+        out.reponse = "\n".join(lignes)
+        out.avertissements += doc.get("avertissements") or []
+        out.avertissements.append("Brouillon à compléter et à signer par les membres de la commission ; l'agent ne signe pas.")
+
+    def commission(self, session, p, out: ChatOut, low: str, lang: str) -> None:
+        """Commission compétente : règle paramétrée (identify_commission), jamais devinée par la recherche."""
+        operation = next((op for op, rx in _OPERATIONS if re.search(rx, low)), "ouverture")
+        procedure = "simplifiee" if re.search(r"simplifi|مبسط|مبسّط", low) else             "autre" if re.search(r"appel d.offres|طلب عروض|tender", low) else None
+        out.intention, out.agent, out.etiquette = "commission", "passation", Etiquette.legale
+        lignes = []
+        for proc in ([procedure] if procedure else ["simplifiee", "autre"]):  # procédure = choix humain : les deux cas
+            r = self.call(session, p, out, "identify_commission", {"procedure": proc, "operation": operation})
+            d = r.donnees if isinstance(r.donnees, dict) else {}
+            info = d.get("donnees") or {}
+            out.avertissements += [w for w in d.get("avertissements") or [] if w not in out.avertissements]
+            if info.get("denomination"):
+                art = (d.get("sources") or [{}])[0].get("article", A_CONFIRMER)
+                cas = "" if procedure else ("Procédure simplifiée : " if proc == "simplifiee" else "Autres procédures : ")
+                lignes.append(f"{cas}{info['denomination']} (art. {art}).")
+            else:
+                out.informations_manquantes += d.get("informations_manquantes") or []
+        out.reponse = " ".join(lignes) or "À confirmer : la commission compétente n'est pas paramétrée pour ce cas."
+        if not procedure and lignes:
+            out.informations_manquantes.append("procédure retenue par l'acheteur public (simplifiée ou autre)")

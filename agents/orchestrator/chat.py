@@ -409,7 +409,7 @@ class ChatEngine:
                 r"proc[ée]dure|simplifi|seuil|fourchette|ynajem|najem|يمشي|ينجم|مبسط|threshold|simplified", low):
             return self.passation.seuils(session, p, out, msg, ctx, lang)
         if ctx["marche_id"] and re.search(r"\bpv\b|proc[èe]s[- ]verbal|محضر|minutes", low) and re.search(r"pr[ée]par|r[ée]dig|draft|حضّر|حضر|اعد", low):
-            return self._pv(session, p, out, ctx["marche_id"])
+            return self.passation.pv(session, p, out, ctx["marche_id"])
         if ctx["marche_id"] and re.search(r"ordre d.arr[êe]t|suspension|arr[êe]t de \d+|إيقاف|stop order", low):
             out.intention, out.agent, out.etiquette = "suspension", "execution", Etiquette.contractuelle
             out.informations_manquantes.append("ordre d'arrêt (ou de reprise) daté et validé par une personne habilitée")
@@ -418,14 +418,14 @@ class ChatEngine:
                            "Joignez-la : je recalculerai l'échéance (outil apply_suspension, validation humaine).")
             return
         if ctx["marche_id"] and re.search(r"p[ée]nalit|غرامات|penalt", low):
-            return self._penalites(session, p, out, msg, ctx)
+            return self.execution.penalites(session, p, out, msg, ctx)
         if _ECHEANCE.search(low) and (ctx["marche_id"] or (re.search(r"[ée]ch[ée]ance", low) and _PHASES_RX.search(low))):
-            return self._echeances(session, p, out, low, ctx, lang)
+            return self.execution.echeances(session, p, out, low, ctx, lang)
         if ctx["marche_id"] and _MARCHE.search(msg):
             return self.passation.fiche_marche(session, p, out, ctx["marche_id"])
         if _COMMISSION.search(low) and not re.search(r"\bart(?:icle|\.)?\s*\d|الفصل", low):
             hist = " ".join(h.contenu.lower() for h in inp.historique if h.role == "user")
-            return self._commission(session, p, out, f"{low} {hist}", lang)
+            return self.passation.commission(session, p, out, f"{low} {hist}", lang)
         return self._legal(session, p, out, msg, lang, ctx["detail"])
 
     def _signalement(self, session, p, out: ChatOut, inp: ChatIn) -> None:
@@ -440,102 +440,6 @@ class ChatEngine:
                        "la réponse d'origine est conservée." if r.statut == "ok" else r.message)
         if r.statut == "ok" and not prec:
             out.avertissements.append("Aucune réponse précédente dans cette discussion : précisez la réponse concernée.")
-    def _pv(self, session, p, out: ChatOut, marche_id: str) -> None:
-        """Projet de PV d'ouverture (outil draft_minutes) : brouillon marqué « Projet à valider », jamais signé."""
-        r = self._call(session, p, out, "draft_minutes", {"marche_id": marche_id}, "passation")
-        out.intention, out.agent, out.etiquette = "brouillon_pv", "passation", Etiquette.interne
-        if r.statut != "ok":
-            out.reponse = f"Brouillon impossible : {r.message}"
-            return
-        doc = (r.donnees or {}).get("document") or {}
-        lignes = [f"**{doc.get('titre', 'Projet de PV')}** ({MENTION_PROJET}, document n° {(r.donnees or {}).get('document_id')})"]
-        for s in doc.get("sections") or []:
-            contenu = ((s.get("paragraphes") or [None])[0]) if isinstance(s, dict) else None
-            lignes.append(f"- {s.get('titre', '') if isinstance(s, dict) else s}" + (f" : {contenu}" if isinstance(contenu, str) and len(contenu) < 160 else ""))
-        out.reponse = "\n".join(lignes)
-        out.avertissements += doc.get("avertissements") or []
-        out.avertissements.append("Brouillon à compléter et à signer par les membres de la commission ; l'agent ne signe pas.")
-
-    def _penalites(self, session, p, out: ChatOut, msg: str, ctx: dict) -> None:
-        """Pénalités provisoires par l'outil (formule du CCAP et clause AFI) ; N jours donnés -> achèvement simulé."""
-        from datetime import date, timedelta
-
-        mid = ctx["marche_id"]
-        r = self._call(session, p, out, "compute_penalties", {"marche_id": mid}, "execution")
-        jours = re.search(r"(\d+)\s*(?:jours?|days?|يوم|أيام)", msg, re.I)
-        d = r.donnees if isinstance(r.donnees, dict) else {}
-        ech = (d.get("donnees") or {}).get("echeance_contractuelle")
-        if r.statut == "ok" and jours and ech:  # hypothèse de l'utilisateur : achèvement N jours après l'échéance
-            fin = date.fromisoformat(ech) + timedelta(days=int(jours.group(1)))
-            out.outils.pop()
-            r = self._call(session, p, out, "compute_penalties", {"marche_id": mid, "date_achevement": fin.isoformat()}, "execution")
-            d = r.donnees if isinstance(r.donnees, dict) else {}
-        out.intention, out.agent, out.etiquette = "penalites", "execution", Etiquette.contractuelle
-        if r.statut != "ok":
-            out.reponse = f"Calcul impossible : {r.message}"
-            return
-        v = d.get("donnees") or {}
-        fictif = " (marché FICTIF)" if "FICTIF" in mid.upper() else ""
-        out.reponse = (f"Pénalités provisoires{fictif} : {v.get('penalites', A_CONFIRMER)} DT pour {v.get('jours_retard', A_CONFIRMER)} "
-                       f"jour(s) de retard (brut {v.get('brut', A_CONFIRMER)} DT, plafond {v.get('plafond', A_CONFIRMER)} DT"
-                       f"{', plafond atteint' if v.get('plafond_atteint') else ''}). {MENTION_PROJET}.")
-        out.calculs += [{"etape": c} for c in d.get("calculs") or []]
-        out.avertissements += d.get("avertissements") or []
-        out.informations_manquantes += d.get("informations_manquantes") or []
-
-    def _echeances(self, session, p, out: ChatOut, low: str, ctx: dict, lang: str) -> None:
-        """Délais d'une phase, lus dans le référentiel (rules/delais.yaml) : chaque délai séparé, rien d'inventé."""
-        from tools.rules.tools import repo
-
-        phase = next((ph for ph, rx in _PHASES if re.search(rx, low)), None)
-        if phase is None and ctx["marche_id"]:
-            r = self._call(session, p, out, "get_market", {"marche_id": ctx["marche_id"]}, "passation")
-            phase = ((r.donnees or {}).get("marche") or r.donnees or {}).get("phase") if r.statut == "ok" else None
-        regle = repo().get("DELAIS")
-        delais = [d for d in regle["delais"] if d.get("phase") == phase and d.get("actif", True) is not False]
-        out.intention, out.agent, out.etiquette = "echeances", "execution", Etiquette.legale
-        if not delais:
-            out.reponse = "À confirmer : aucun délai paramétré pour cette phase."
-            return
-        u = {"jours_ouvrables": "jours ouvrables", "jours_calendaires": "jours calendaires"}
-        tete = f"Marché {ctx['marche_id']} : " if ctx["marche_id"] else ""
-        lignes = [f"{tete}{len(delais)} délai(s) distinct(s) pour la phase « {phase.replace('_', ' ')} » :"]
-        tableau = ["| Délai | Durée | Point de départ | Article |", "|---|---|---|---|"]
-        for d in delais:
-            duree = f"{d['duree']} {u.get(d.get('unite'), 'jours (type à confirmer)')}" if isinstance(d.get("duree"), int) else A_CONFIRMER
-            depart = d.get("declencheur", A_CONFIRMER) + (" (constat de complétude par une personne habilitée)" if d.get("exige_completude") else "")
-            art = d.get("article") or "règle interne AFI"
-            lignes.append(f"- {d['intitule']} : {duree}, à compter de : {depart} (art. {art}).")
-            tableau.append(f"| {d['intitule']} | {duree} | {depart} | {art} |")
-            if d.get("article"):
-                src = Source(texte=regle["texte_reference"], article=str(d["article"]), version=str(regle["version_reference"]),
-                             lien=regle["lien_reference"])
-                if src not in out.sources:
-                    out.sources.append(src)
-        out.reponse = "\n".join(lignes[:1] + tableau) if ctx["detail"] else "\n".join(lignes)
-        out.avertissements.append("Type de jours et règles de computation : a_confirmer (référentiel en attente de validation).")
-
-    def _commission(self, session, p, out: ChatOut, low: str, lang: str) -> None:
-        """Commission compétente : règle paramétrée (identify_commission), jamais devinée par la recherche."""
-        operation = next((op for op, rx in _OPERATIONS if re.search(rx, low)), "ouverture")
-        procedure = "simplifiee" if re.search(r"simplifi|مبسط|مبسّط", low) else             "autre" if re.search(r"appel d.offres|طلب عروض|tender", low) else None
-        out.intention, out.agent, out.etiquette = "commission", "passation", Etiquette.legale
-        lignes = []
-        for proc in ([procedure] if procedure else ["simplifiee", "autre"]):  # procédure = choix humain : les deux cas
-            r = self._call(session, p, out, "identify_commission", {"procedure": proc, "operation": operation}, "passation")
-            d = r.donnees if isinstance(r.donnees, dict) else {}
-            info = d.get("donnees") or {}
-            out.avertissements += [w for w in d.get("avertissements") or [] if w not in out.avertissements]
-            if info.get("denomination"):
-                art = (d.get("sources") or [{}])[0].get("article", A_CONFIRMER)
-                cas = "" if procedure else ("Procédure simplifiée : " if proc == "simplifiee" else "Autres procédures : ")
-                lignes.append(f"{cas}{info['denomination']} (art. {art}).")
-            else:
-                out.informations_manquantes += d.get("informations_manquantes") or []
-        out.reponse = " ".join(lignes) or "À confirmer : la commission compétente n'est pas paramétrée pour ce cas."
-        if not procedure and lignes:
-            out.informations_manquantes.append("procédure retenue par l'acheteur public (simplifiée ou autre)")
-
     def _plan(self, session, p, out: ChatOut, msg: str, lang: str, detail: bool) -> None:
         """Plan prévisionnel AFI (données internes) : chiffres lus en base, rien d'estimé."""
         out.intention, out.agent, out.etiquette = "plan_previsionnel", "direction", Etiquette.interne
