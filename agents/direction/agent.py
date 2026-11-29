@@ -19,7 +19,7 @@ class DirectionAgent(SousAgent):
                "décisions attendues, synthèses et exports. Lecture seule : séparer faits, alertes et recommandations.")
     delegation = ("Confier au sous-agent Direction Générale : tableau de bord, indicateurs, marchés critiques ou à risque, "
                   "décisions attendues, synthèse pour la DG.")
-    outils = ("compute_alerts", "report_error", "compute_kpi", "list_pending_decisions", "search_plan", "track_offers", "search_markets", "get_market", "list_deadlines", "rag_search",
+    outils = ("suivi_controle", "suivi_contractualisation", "compute_alerts", "report_error", "compute_kpi", "list_pending_decisions", "search_plan", "track_offers", "search_markets", "get_market", "list_deadlines", "rag_search",
               "draft_report", "generer_fichier", "lister_fichiers", "decrire_fichier", "calculer_tableau")
 
     def synthese(self, session, p, out: ChatOut, lang: str) -> None:

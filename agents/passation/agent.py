@@ -21,7 +21,7 @@ class PassationAgent(SousAgent):
     delegation = ("Confier au sous-agent Passation : seuils de la procédure simplifiée, procédure, commission, quorum, "
                   "dossier et cahier des charges, critères, délais de passation, PV d'ouverture, tableau comparatif et contrôles "
                   "arithmétiques des offres, offres anormalement basses, suivi des plis et éclaircissements, préparation d'un marché.")
-    outils = ("compute_alerts", "escalate_alert", "report_error", "rag_search", "get_article", "search_plan", "compare_offers", "track_offers", "classify_purchase", "check_threshold", "identify_commission", "check_quorum",
+    outils = ("suivi_controle", "suivi_contractualisation", "compute_alerts", "escalate_alert", "report_error", "rag_search", "get_article", "search_plan", "compare_offers", "track_offers", "classify_purchase", "check_threshold", "identify_commission", "check_quorum",
               "check_dossier", "check_criteria_freeze", "compute_deadline", "list_deadlines", "search_markets", "get_market",
               "extract_fields", "draft_minutes", "draft_report", "export_file", "generer_fichier", "request_validation",
               "lister_fichiers", "decrire_fichier", "chercher_dans_fichier", "calculer_tableau")
@@ -209,3 +209,24 @@ class PassationAgent(SousAgent):
         out.reponse = " ".join(lignes) or "À confirmer : la commission compétente n'est pas paramétrée pour ce cas."
         if not procedure and lignes:
             out.informations_manquantes.append("procédure retenue par l'acheteur public (simplifiée ou autre)")
+
+    # ---------------- BF10 / BF11 : suivi des étapes humaines, rapprochées aux pièces
+    def suivi_etapes(self, session, p, out: ChatOut, ctx: dict, outil: str) -> None:
+        out.intention, out.agent, out.etiquette = outil, "passation", Etiquette.interne
+        r = self.call(session, p, out, outil, {"marche_id": ctx["marche_id"]})
+        if r.statut != "ok":
+            out.reponse = r.message
+            return
+        d = r.donnees
+        self._absorber(out, d, "Suivi")
+        dd = d["donnees"]
+        if "etapes" in dd:
+            t = ["| Étape | Faite | Date | Pièce |", "|---|---|---|---|"]
+            t += [f"| {e['libelle']} | {'oui' if e['faite'] else 'NON'} | {e['date'] or '—'} | {e['piece'] or '—'} |" for e in dd["etapes"]]
+        else:
+            t = ["| Date | Étape | Pièce | Détail |", "|---|---|---|---|"]
+            t += [f"| {e.get('date')} | {e['type'].replace('_', ' ')} | {e.get('piece') or '⚠️ absente'} | "
+                  f"{e.get('manque') or e.get('objet') or e.get('sens') or e.get('commission') or ''} |" for e in dd["chronologie"]]
+            if dd.get("echeance_avis"):
+                t.append(f"\nAvis attendu au plus tard le **{dd['echeance_avis']}** (art. 72).")
+        out.reponse = d["resultat"] + "\n\n" + "\n".join(t)

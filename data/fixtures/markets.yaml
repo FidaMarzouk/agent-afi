@@ -59,6 +59,11 @@
         date_depot: "2026-11-11"
         montant_lu: "129000.000"
         pieces_fournies: ["offre financière signée", "attestation fiscale", "certificat de non faillite"]
+    suivi:                    # FICTIF : transmission du rapport d'évaluation à la commission de contrôle
+      - {type: transmission_controle, date: "2026-11-20", piece: "bordereau d'envoi n° 41 (FICTIF)", commission: "commission interne de contrôle (FICTIF)"}
+      - {type: dossier_incomplet, date: "2026-11-23", piece: "courrier n° 12 de la commission (FICTIF)", manque: "PV d'ouverture paraphé"}
+      - {type: complement_transmis, date: "2026-11-25", piece: "bordereau n° 44 (FICTIF)"}
+      - {type: reserves, date: "2026-11-27", piece: "note de la commission (FICTIF)", objet: "justification de l'écart de prix de Gamma"}
     eclaircissements:         # FICTIF
       - {id: E1, type: demande_eclaircissement, date_demande: "2026-10-28", candidat: "Bureau Beta FICTIF", objet: "Format attendu du schéma directeur", date_reponse: "2026-10-31"}
       - {id: E2, type: demande_precisions_offre, date_demande: "2026-11-20", candidat: "Gamma Conseil FICTIF", objet: "Justification des prix (offre basse, art. 65)", date_reponse: null}
@@ -74,6 +79,10 @@
   confidentialite: interne
   date_limite_offres: "2025-03-14"
   contrat:
+    suivi:                    # FICTIF : étapes après attribution
+      - {type: approbation, date: "2025-04-20", piece: "décision d'approbation n° 7 (FICTIF)"}
+      - {type: signature, date: "2025-04-25", piece: "marché signé (FICTIF)"}
+      - {type: notification, date: "2025-04-28", piece: "accusé de réception de la notification (FICTIF)"}
     note: FICTIF
     titulaire: "Entreprise FICTIVE A"
     montant_marche_ttc: "472500.000"

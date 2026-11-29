@@ -20,7 +20,7 @@ class ExecutionAgent(SousAgent):
                "(art. 105-111), règlement définitif (art. 104). Suivi seulement : jamais payer, restituer ni résilier.")
     delegation = ("Confier au sous-agent Exécution : avancement et retards, pénalités, décomptes et paiements, avenants, "
                   "garanties, réceptions, règlement définitif, délais d'exécution.")
-    outils = ("compute_alerts", "escalate_alert", "report_error", "compute_deadline", "list_deadlines", "apply_suspension", "compute_penalties", "track_payments",
+    outils = ("suivi_contractualisation", "compute_alerts", "escalate_alert", "report_error", "compute_deadline", "list_deadlines", "apply_suspension", "compute_penalties", "track_payments",
               "suivi_delais_decomptes", "check_amendment", "check_guarantee", "identify_commission", "get_market",
               "search_markets", "rag_search", "get_article", "draft_report", "generer_fichier", "request_validation",
               "lister_fichiers", "decrire_fichier", "chercher_dans_fichier", "calculer_tableau")

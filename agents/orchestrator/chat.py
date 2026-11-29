@@ -394,6 +394,10 @@ class ChatEngine:
         tableau_joint = any(f["format"] in ("xlsx", "xls", "ods", "csv") for f in ctx.get("fichiers_joints", []))
         if _OFFRES.search(low) and (ctx["marche_id"] or tableau_joint):
             return self.passation.comparaison_offres(session, p, out, ctx, lang)
+        if ctx["marche_id"] and re.search(r"commission de contr[ôo]le|r[ée]serves?|avis de la commission|transmis\w* (au|à la) contr[ôo]le|لجنة المراقبة", low):
+            return self.passation.suivi_etapes(session, p, out, ctx, "suivi_controle")
+        if ctx["marche_id"] and re.search(r"approbation|signature|notification|cautionnement d[ée]finitif|pr[êe]t [àa] d[ée]marrer|المصادقة|الإمضاء", low):
+            return self.passation.suivi_etapes(session, p, out, ctx, "suivi_contractualisation")
         if _SUIVI_OFFRES.search(low) and ctx["marche_id"]:
             return self.passation.suivi_offres(session, p, out, ctx, lang)
         if _PLAN.search(low):

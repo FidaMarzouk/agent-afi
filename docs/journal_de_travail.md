@@ -619,6 +619,14 @@ Vérification : 374 tests (dont 10 dans `tests/test_alertes.py`).
   (1,5 s par question) : configuration retenue**. FR-09 (art. 193) reste raté dans les trois cas.
 - **Garde-fous** : `docs/rapport_garde_fous.md` régénéré, 40/40. **Tests** : 304 réussis.
 
+### BF10 et BF11 : suivi du contrôle et de la contractualisation (29/11/2026)
+
+`suivi_controle` (transmissions, dossier incomplet, réserves, avis, échéance art. 72 depuis le dossier complet) et
+`suivi_contractualisation` (approbation, signature, notification, cautionnement définitif, rapprochés aux pièces ;
+ordre incohérent et pièce absente signalés). Lecture seule : événements (`log_event`), décisions (`record_decision`),
+constats de complétude, données FICTIVES `contrat.suivi`. Raccordement à la base réelle de l'AFI : hors cœur, après
+étude d'interopérabilité (connecteur en lecture seule). Tests : `tests/test_suivi_etapes.py` ; 414 tests.
+
 ## 4. Prochaines étapes
 
 | N° | Étape | Ce que l'équipe pourra en faire |
