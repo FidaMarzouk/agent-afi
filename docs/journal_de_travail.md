@@ -539,6 +539,14 @@ et un repli déterministe. Démo : `LLM_PROVIDER=fake` tant que la rédaction n'
 Outils : agents `cavecrew-reviewer` (revue PR #1) et `security-auditor` (audit local) ; `pip-audit` via `uvx`
 (aucune dépendance ajoutée). Points ouverts : auto-validation N2, mot de passe de démonstration commun.
 
+### Architecture : les sous-agents travaillent (29/11/2026)
+
+L'orchestrateur ne fait plus tout : il détecte la langue, refuse les actions N3, les contournements et le hors
+périmètre, répond aux questions juridiques simples, puis **délègue** au sous-agent compétent (`confier_<nom>`).
+Passation, Exécution et Direction ont chacun leur module, leurs outils (périmètre strict, refus journalisé) et leur
+boucle LLM ; un petit LLM local reçoit ainsi une dizaine d'outils au lieu de 38. Détail : `docs/architecture.md` §3.1.
+Vérification : 347 tests (dont 5 dans `tests/test_sous_agents.py`).
+
 ### Jalon 1 : données complètes d'Iheb intégrées, version de référence (29/11/2026, branche `integration-donnees`)
 
 - **Fusion** : `origin/main` était déjà dans `main` (collecte HAICOP 178dd1e, base consolidée 62ede39, contrôles

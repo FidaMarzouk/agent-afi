@@ -336,3 +336,81 @@ class PlanItem(Base):
     confidentialite: Mapped[str] = mapped_column(String(20), default="interne")
     source_fichier: Mapped[str] = mapped_column(String(300))
     source_empreinte: Mapped[str] = mapped_column(String(64))
+
+
+# ============================================================================ Fichiers de discussion et fichiers générés
+class ConversationFile(Base):
+    """Fichier joint à UNE discussion (jamais versé au référentiel) ; lisible par son seul propriétaire."""
+
+    __tablename__ = "conversation_files"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    conversation_id: Mapped[str] = mapped_column(String(80), index=True)
+    user_id: Mapped[str] = mapped_column(String(64))
+    nom: Mapped[str] = mapped_column(String(300))
+    format: Mapped[str] = mapped_column(String(10))
+    empreinte: Mapped[str] = mapped_column(String(64))
+    taille: Mapped[int] = mapped_column(Integer)
+    texte: Mapped[str] = mapped_column(Text)
+    pages: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
+    tableaux: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
+    ocr_requis: Mapped[bool] = mapped_column(Boolean, default=False)
+    avertissements: Mapped[list[str]] = mapped_column(JSON, default=list)
+    instructions_suspectes: Mapped[list[str]] = mapped_column(JSON, default=list)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class GeneratedFile(Base):
+    """Fichier produit à la demande (export d'un jeu de données) : téléchargeable par son seul demandeur."""
+
+    __tablename__ = "generated_files"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[str] = mapped_column(String(64))
+    jeu: Mapped[str] = mapped_column(String(60))
+    format: Mapped[str] = mapped_column(String(10))
+    nom: Mapped[str] = mapped_column(String(200))
+    filtres: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    chemin: Mapped[str] = mapped_column(String(500))
+    empreinte: Mapped[str] = mapped_column(String(64))
+    lignes: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+# ============================================================================ Mémoire des conversations
+class Conversation(Base):
+    """Conversation conservée côté serveur (source de vérité de l'historique), propre à un utilisateur."""
+
+    __tablename__ = "conversations"
+    id: Mapped[str] = mapped_column(String(80), primary_key=True)
+    user_id: Mapped[str] = mapped_column(String(64), index=True)
+    titre: Mapped[str] = mapped_column(String(200), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class ConversationMessage(Base):
+    """Un tour de conversation ; pour l'assistant, les faits structurés (sources, outils, refus) sont gardés."""
+
+    __tablename__ = "conversation_messages"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    conversation_id: Mapped[str] = mapped_column(ForeignKey("conversations.id"), index=True)
+    role: Mapped[str] = mapped_column(String(20))  # user | assistant
+    contenu: Mapped[str] = mapped_column(Text)
+    donnees: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+# ============================================================================ Exécution : décomptes et paiements
+class PaymentEvent(Base):
+    """Étape de traitement d'un décompte (suivi seulement : l'agent ne paie ni n'ordonnance jamais)."""
+
+    __tablename__ = "payment_events"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    market_id: Mapped[str] = mapped_column(ForeignKey("markets.id"), index=True)
+    decompte: Mapped[str] = mapped_column(String(60))
+    etape: Mapped[str] = mapped_column(String(30))  # terme_ou_demande | livraison | constatation | motifs_notifies | regularisation | mandatement | ordre_paiement_recu | paiement
+    date_etape: Mapped[date] = mapped_column(Date)
+    montant: Mapped[Decimal | None] = mapped_column(Numeric(14, 3))
+    piece: Mapped[str] = mapped_column(String(300))
+    saisi_par: Mapped[str] = mapped_column(String(64))
+    validation_id: Mapped[str | None] = mapped_column(String(36))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

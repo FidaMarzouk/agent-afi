@@ -17,6 +17,7 @@ dependencies = [
     "pyyaml==6.0.4",
     "python-docx==1.2.0",
     "openpyxl==3.1.5",
+    "xlrd==2.0.2",  # lecture des anciens classeurs Excel (.xls)
     "pypdf==7.2.0",
     # lecture des PDF chiffrés AES (guides HAICOP). 50.0.0 corrige PYSEC-2026-3552/3553/3554 (pip-audit, 28/11/2026) ;
     # 48.0.1 (vulnérable) reste sur macOS Intel : dernière version avec binaire pour cette plateforme (voir docs/securite.md).

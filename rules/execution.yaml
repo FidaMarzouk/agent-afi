@@ -1,0 +1,46 @@
+# Règles d'exécution des marchés : avenants, paiements et intérêts moratoires, garanties.
+# Source : décret n° 2014-1039, texte publié au JORT n° 22 du 18/03/2014 (lu le 29/11/2026).
+id: EXECUTION
+type: execution
+version: "texte-initial-2014"
+statut: en_attente_de_validation
+date_effet: "2014-06-01"
+date_fin: null
+valide_par: null
+texte_reference: "Décret n° 2014-1039 du 13 mars 2014"
+version_reference: "JORT n° 22 du 18/03/2014 (texte initial)"
+lien_reference: "https://www.marchespublics.gov.tn/fr/legislations/2105/download"
+avenants:
+  limite_variation_masse_defaut_pct: 20        # art. 84 : « faute de stipulation par les cahiers des charges »
+  delai_demande_resiliation_titulaire_jours: 45 # art. 84 : à compter de la réception de l'acte entraînant l'augmentation
+  articles:
+    modification_delai: "83"                    # avenant après avis de la commission de contrôle compétente
+    variation_masse: "84"
+    avenant_avis_prealable: "85"                # > 20 % ou changement de nature : projet d'avenant, avis préalable
+    indemnisation: "86"
+    modification_clauses: "87"                  # avenant écrit signé après approbation de la commission de contrôle
+paiements:
+  interets_moratoires:
+    articles: ["101", "102", "103"]
+    taux: "taux moyen du marché monétaire (TMM) publié par la Banque centrale de Tunisie"   # valeur à fournir
+    base_calcul: "montants dus au titre d'acomptes ou de paiement pour solde"
+    point_depart: "jour qui suit l'expiration du délai"
+    base_jours: a_confirmer                     # 365 / 360 : non écrit
+  mandatement_cas_particulier: {duree: 45, condition: "projets de bâtiments civils réalisés par le maître d'ouvrage délégué", article: "103"}
+garanties:
+  cautionnement_definitif:
+    article: "105"
+    plafond_sans_delai_garantie_pct: 3          # du montant initial + avenants
+    plafond_avec_delai_garantie_sans_retenue_pct: 10
+  retenue_garantie:
+    article: "110"
+    plafond_acomptes_pct: 10
+    plafond_cumul_avec_cautionnement_pct: 15
+  restitution:
+    article_cautionnement: "108"
+    sans_delai_garantie: {mois: 4, a_compter_de: "réception de la commande"}
+    avec_delai_garantie_sans_retenue: {mois: 4, a_compter_de: "réception définitive ou expiration du délai de garantie"}
+    avec_retenue_garantie: {mois: 1, a_compter_de: "réception provisoire ou définitive selon les clauses du marché"}
+    article_retenue: "111"
+    retenue: {mois: 4, a_compter_de: "réception définitive ou expiration du délai de garantie"}
+    condition: "le titulaire s'est acquitté de toutes ses obligations ; à défaut (avis motivé avant l'échéance), restitution par mainlevée de l'acheteur public seulement"

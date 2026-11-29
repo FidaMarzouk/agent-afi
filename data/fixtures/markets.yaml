@@ -48,13 +48,21 @@
     montant_marche_ttc: "472500.000"
     date_ordre_service_commencement: "2025-06-02"
     delai_execution: {valeur: 180, unite: jours_calendaires, source: "CCAP FICTIF art. 8", inclusion_jour_initial: false, report_jour_non_ouvrable: false}
+    montant_marche_ht: "400000.000"   # FICTIF
     penalites:
       statut: FICTIF_valide_pour_tests
       source: "CCAP FICTIF art. 15"
-      formule: "montant_marche_ttc * taux_par_jour * jours_retard"
+      formule: "assiette * taux_par_jour * jours_retard, plafonnée"
+      assiette: montant_marche_ht        # clause type AFI : montant hors TVA
       taux_par_jour: "0.001"
+      unite_retard: jours_calendaires
       plafond_pct: "5"
+      plafond_base: montant_final_ht     # clause type AFI : 5 % du montant final hors TVA
       valide_par: null
+    garanties:                           # FICTIF
+      cautionnement_definitif_pct: "3"
+      delai_garantie_mois: 12
+      retenue_garantie_pct: null
 
 - id: M-FICTIF-2024-004
   objet: "FICTIF - Fourniture de mobilier de bureau"
