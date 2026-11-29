@@ -246,8 +246,28 @@ _NATURES = [
 ]
 
 
+_UNITES = {"واحد": 1, "زوز": 2, "اثنين": 2, "ثلاثة": 3, "ثلاث": 3, "أربعة": 4, "اربعة": 4, "خمسة": 5, "ستة": 6, "سبعة": 7,
+           "ثمانية": 8, "ثمنية": 8, "تسعة": 9, "عشرة": 10, "عشرين": 20, "ثلاثين": 30, "أربعين": 40, "اربعين": 40,
+           "خمسين": 50, "ستين": 60, "سبعين": 70, "ثمانين": 80, "تسعين": 90, "مية": 100, "مائة": 100, "مئة": 100,
+           "ميتين": 200, "مائتين": 200, "ثلاثمية": 300, "ثلاثمائة": 300, "ربعمية": 400, "أربعمائة": 400, "خمسمية": 500,
+           "خمسمائة": 500, "ستمية": 600, "سبعمية": 700, "ثمنمية": 800, "تسعمية": 900}
+_NOMBRE_LETTRES = re.compile(r"((?:(?:ب|و)?(?:%s)\s*)+)\s*(?:ألف|الف|آلاف|الاف)\s*(?:دينار|د\.?ت)" % "|".join(
+    sorted(_UNITES, key=len, reverse=True)))
+
+
+def _montant_lettres(text: str) -> Decimal | None:
+    """« بمية وثمانين ألف دينار » -> 180 000 (dictée ou saisie en arabe ou en tunisien)."""
+    m = _NOMBRE_LETTRES.search(text)
+    if not m:
+        return None
+    total = 0
+    for mot in re.findall("|".join(sorted(_UNITES, key=len, reverse=True)), m.group(1)):
+        total += _UNITES[mot]
+    return Decimal(total * 1000) if total else None
+
+
 def _montant(text: str) -> Decimal | None:
-    found = None
+    found = _montant_lettres(text)
     for m in _MONTANT.finditer(text):
         raw = re.sub(r"[  .]", "", m.group(1)) if re.search(r"\d[  .]\d{3}", m.group(1)) else m.group(1)
         try:
@@ -397,6 +417,8 @@ class ChatEngine:
     def _route(self, session: Session, p: Principal, out: ChatOut, inp: ChatIn, ctx: dict, lang: str) -> None:
         msg = inp.message
         low = msg.lower()
+        if len(parties := self._parties(low, ctx)) >= 2:  # plusieurs demandes : chaque outil, chaque partie
+            return self._multi(session, p, out, inp, ctx, lang, parties)
         pct = re.findall(r"(\d+(?:[.,]\d+)?)\s*%", msg)
         if len(pct) >= 2 and re.search(r"r[ée]alis|avancement|d[ée]lai|progress|elapsed|منجز|أجل", low):
             return self.execution.analyse_avancement(session, p, out, ctx, lang, Decimal(pct[0].replace(",", ".")), Decimal(pct[1].replace(",", ".")))
@@ -425,7 +447,7 @@ class ChatEngine:
             return self.passation.preparation(session, p, out, ctx, lang)
         if ctx["montant"] is not None and re.search(
                 r"proc[ée]dure|simplifi|seuil|fourchette|ynajem|najem|يمشي|ينجم|مبسط|threshold|simplified", low):
-            return self.passation.seuils(session, p, out, msg, ctx, lang)
+            return self._eligibilite(session, p, out, msg, ctx, lang)
         if ctx["marche_id"] and re.search(r"\bpv\b|proc[èe]s[- ]verbal|محضر|minutes", low) and re.search(r"pr[ée]par|r[ée]dig|draft|حضّر|حضر|اعد", low):
             return self.passation.pv(session, p, out, ctx["marche_id"], lang)
         if ctx["marche_id"] and re.search(r"ordre d.arr[êe]t|suspension|arr[êe]t de \d+|إيقاف|stop order", low):
@@ -448,6 +470,45 @@ class ChatEngine:
             hist = " ".join(h.contenu.lower() for h in inp.historique if h.role == "user")
             return self.passation.commission(session, p, out, f"{low} {hist}", lang)
         return self._legal(session, p, out, msg, lang, ctx["detail"])
+
+    # ---------------- questions à plusieurs demandes (CP3)
+    @staticmethod
+    def _parties(low: str, ctx: dict) -> list[str]:
+        parties = []
+        if ctx["montant"] is not None and ctx["nature"]:
+            parties.append("eligibilite")
+        if _ECHEANCE.search(low) and (_PHASES_RX.search(low) or re.search(r"plis|العروض", low)):
+            parties.append("delais")
+        if _COMMISSION.search(low) and not re.search(r"quorum|نصاب", low):
+            parties.append("commission")
+        return parties
+
+    def _eligibilite(self, session, p, out: ChatOut, msg: str, ctx: dict, lang: str) -> None:
+        """Moteur d'éligibilité de l'art. 50 (check_threshold) : procédure proposée, à valider par l'AFI."""
+        self.passation.seuils(session, p, out, msg, ctx, lang)
+        if out.intention == "procedure_seuils" and out.sources:
+            out.reponse += " " + cr.t("a_valider", lang)
+
+    def _multi(self, session, p, out: ChatOut, inp: ChatIn, ctx: dict, lang: str, parties: list[str]) -> None:
+        low = inp.message.lower() + (" ouverture" if re.search(r"plis|فتح", inp.message.lower()) else "")
+        blocs = []
+        for partie in parties:
+            sous = ChatOut(reponse="", etiquette=Etiquette.legale, conversation_id=out.conversation_id, langue=out.langue,
+                           marche_id=out.marche_id, modele=out.modele)
+            if partie == "eligibilite":
+                self._eligibilite(session, p, sous, inp.message, ctx, lang)
+            elif partie == "delais":
+                self.execution.echeances(session, p, sous, low, ctx, lang)
+            else:
+                hist = " ".join(h.contenu.lower() for h in inp.historique if h.role == "user")
+                self.passation.commission(session, p, sous, f"{low} {hist}", lang)
+            blocs.append(f"**{cr.t('titre_' + partie, lang)}** : {sous.reponse}")
+            for champ in ("sources", "outils", "calculs", "avertissements", "informations_manquantes", "elements", "validations"):
+                for x in getattr(sous, champ):
+                    if x not in getattr(out, champ):
+                        getattr(out, champ).append(x)
+        out.reponse = "\n\n".join(blocs)
+        out.intention, out.agent, out.etiquette = "plusieurs_demandes", "passation", Etiquette.legale
 
     @staticmethod
     def _note_dg_d15(session, p) -> bool:

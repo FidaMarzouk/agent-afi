@@ -206,7 +206,9 @@ class PassationAgent(SousAgent):
             if info.get("denomination"):
                 art = (d.get("sources") or [{}])[0].get("article", A_CONFIRMER)
                 cas = "" if procedure else cr.t("proc_simpl" if proc == "simplifiee" else "proc_autres", lang)
-                lignes.append(f"{cas}{cr.lib(info['denomination'], lang)} (art. {art}).")
+                compo = f" {cr.t('composition', lang)} {info['composition']}." if info.get("composition") and \
+                    re.search(r"\bqui\b|شكون|chkoun|composition|membres|يحضر|who\b|attend", low) else ""
+                lignes.append(f"{cas}{cr.lib(info['denomination'], lang)} (art. {art}).{compo}")
             else:
                 out.informations_manquantes += d.get("informations_manquantes") or []
         out.reponse = " ".join(lignes) or cr.t("comm_conf", lang)

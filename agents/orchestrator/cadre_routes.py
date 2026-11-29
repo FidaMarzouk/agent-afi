@@ -63,6 +63,13 @@ T = {
     "d15_manque": {"fr": "non fourni : note de la Direction générale (référence et date)",
                    "en": "not provided: Directorate General note (reference and date)",
                    "ar": "غير مقدم: مذكرة الإدارة العامة (المرجع والتاريخ)"},
+    "a_valider": {"fr": "Procédure proposée selon l'art. 50 : à valider par l'AFI.",
+                  "en": "Procedure proposed under art. 50: to be validated by AFI.",
+                  "ar": "الإجراء المقترح حسب الفصل 50: يتعين أن تصادق عليه الوكالة."},
+    "titre_eligibilite": {"fr": "Procédure (art. 50)", "en": "Procedure (art. 50)", "ar": "الإجراء (الفصل 50)"},
+    "titre_delais": {"fr": "Délais", "en": "Deadlines", "ar": "الآجال"},
+    "titre_commission": {"fr": "Commission", "en": "Committee", "ar": "اللجنة"},
+    "composition": {"fr": "Composition :", "en": "Composition:", "ar": "التركيبة:"},
     "pv_signe": {"fr": "Brouillon à compléter et à signer par les membres de la commission ; l'agent ne signe pas.",
                  "en": "Draft to be completed and signed by the committee members; the agent does not sign.",
                  "ar": "مسودة يكملها ويمضيها أعضاء اللجنة؛ المساعد لا يمضي."},
@@ -83,6 +90,9 @@ LIBELLES = {
     "réception de toutes les pièces et éclaircissements requis": {
         "en": "receipt of all required documents and clarifications", "ar": "تسلم كل الوثائق والتوضيحات المطلوبة"},
     "reglement definitif": {"en": "final settlement", "ar": "الختم النهائي"},
+    "ouverture": {"en": "bid opening", "ar": "فتح العروض"},
+    "evaluation": {"en": "evaluation", "ar": "تقييم العروض"},
+    "execution": {"en": "execution", "ar": "التنفيذ"},
 }
 
 
