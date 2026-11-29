@@ -88,3 +88,29 @@ Le jeu d'évaluation complet de 40 phrases FICTIVES (10 `fr`, 10 `ar`, 10 `tn`, 
 - **Non mesuré, à faire au micro par l'équipe :** arabe standard, tunisien et phrases à alternance (AR+FR, TN+FR,
   FR+EN) : pas d'enregistrement humain ni de voix arabe de synthèse sur ce PC. Liste des tests manuels :
   `docs/RAPPORT_NUIT.md`.
+
+## 5. Voix réelle (Sifu, 29/11/2026, 08:55 à 09:05, micro du PC de démo)
+
+Enregistrements faits dans l'interface, gardés temporairement avec son accord (`STT_EVAL_DIR=var/eval_voix`, désactivé
+par défaut, dossier supprimé après l'évaluation). Phrases du tableau de `docs/RAPPORT_NUIT.md`.
+
+| Phrase | Combinaison du matin (small + small tunisien) | Retenue (small + whisper-tn-int8) |
+|---|---|---|
+| 1 français | juste (2,8 s) | inchangée (3,0 s) |
+| 2 anglais | juste (2,7 s) | inchangée (2,9 s) |
+| 3 arabe « ما هي اللجنة المختصة بفتح العروض » | « ما هي » mal écrit à chaque essai ; CER 15 %, WER 54 % | **CER 3 %, WER 12 %** (« ما هي » juste) ; 7,3 s |
+| 4 tunisien | CER 3 %, WER 33 % | CER 11 %, WER 25 % (« marché » en lettres latines) ; 9 s |
+| 5 arabe + français « … ال délai متاع ال réception définitive » | « délai » mal reconnu ; CER 30 %, WER 38 % ; une fois lue comme du polonais | **CER 11 %, WER 19 %** (« délai » juste) ; 7,4 à 8,6 s |
+| 6 tunisien + français | CER 51 % (français écrit en arabe) | **CER 20 %** (« pénalité de retard » en lettres latines) ; 8,5 s |
+| 7 français + anglais | juste | inchangée (deux modèles, 10 s) |
+| 8 silence | « Aucune parole » attendu | non retesté |
+
+- **Choix** : arabe et tunisien, même mêlés de français, vers `modeles/whisper-tn-int8` (repli automatique sur le small
+  tunisien si le dossier converti manque) ; détection incertaine hors arabe : les deux modèles, le modèle français /
+  anglais borné à fr ou en. Temps : 3 s (fr, en), 7 à 9 s (arabe, tunisien), 10 s (phrases mixtes fr+en).
+- **Hotwords complétés** (« ما هي », « délai ») : gain sur la phrase 3 avec le small, perte sur la phrase 5 : non retenus.
+- **Non comparé faute de temps** : détection par l'encodeur de `large-v3-turbo` (7 s de plus par phrase sur ce
+  processeur, mesuré cette nuit), VAD désactivé, normalisation du niveau. Le filtre VAD reste activé ; l'audio est
+  déjà converti en 16 kHz mono.
+- **Détection de langue du texte** (`detect_lang`) : phrases arabes mêlées de français classées « tunisien » (et non
+  arabizi ou français) ; arabizi reconnu avec deux marqueurs tunisiens ; tests sur les transcriptions réelles.

@@ -22,6 +22,32 @@ from core.config import get_settings
 from core.context import Principal
 from security.audit import audit
 
+def _garder_pour_evaluation(audio, texte: str, langue: str, modele: str, duree_ms: int, user_id: str) -> None:
+    """Évaluation sur voix réelle, avec l'accord de la personne : STT_EVAL_DIR (désactivé par défaut) garde l'audio
+    16 kHz mono et la transcription dans ce dossier (var/, ignoré par git), à supprimer après l'évaluation."""
+    import json
+    import os
+    import wave
+    from datetime import datetime
+    from pathlib import Path
+
+    dossier = os.environ.get("STT_EVAL_DIR")
+    if not dossier or audio is None:
+        return
+    import numpy as np
+
+    d = Path(dossier)
+    d.mkdir(parents=True, exist_ok=True)
+    nom = datetime.now().strftime("%H%M%S_%f")
+    with wave.open(str(d / f"{nom}.wav"), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(16000)
+        w.writeframes((np.clip(audio, -1, 1) * 32767).astype("<i2").tobytes())
+    (d / f"{nom}.json").write_text(json.dumps({"texte": texte, "langue": langue, "modele": modele, "duree_ms": duree_ms,
+                                               "user": user_id}, ensure_ascii=False), encoding="utf-8")
+
+
 router = APIRouter(on_startup=[lambda: prechauffer()])
 
 __all__ = ["router", "get_stt_settings", "reset_stt_cache"]
@@ -61,6 +87,7 @@ async def _handle_transcribe(
     else:
         raise HTTPException(500, f"STT_PROVIDER inconnu : {stt.stt_provider}")
     duree_ms = int((time.monotonic() - t0) * 1000)
+    _garder_pour_evaluation(audio, texte, langue_detectee, modele, duree_ms, p.user_id)
 
     audit(
         session,

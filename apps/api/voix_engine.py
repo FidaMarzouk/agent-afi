@@ -42,7 +42,10 @@ class VoixSettings(BaseSettings):
     # Choix du 29/11 (mesures sur ce PC, processeur int8, docs/rapport_voix.md) : les modèles « small » tiennent
     # la cible de 6 s ; large-v3-turbo (14 s) et whisper-tn-int8 (plus lent) restent réglables dans .env.
     stt_provider: str = Field(default="local")
-    stt_modele_tn: str = Field(default="TheBiggyBang/whisper-small-tunisian-derja-ct2")
+    # Mesuré le 29/11 sur voix réelle : whisper-tn-int8 garde « ما هي » et les mots français des phrases mixtes
+    # (CER 3 à 11 % contre 15 à 30 % pour le small tunisien), 7 à 9 s par phrase. Repli si le dossier converti manque.
+    stt_modele_tn: str = Field(default="modeles/whisper-tn-int8")
+    stt_modele_tn_repli: str = Field(default="TheBiggyBang/whisper-small-tunisian-derja-ct2")
     stt_modele_fr_en: str = Field(default="small")  # sert aussi à détecter la langue
     stt_max_secondes: int = Field(default=30, ge=1, le=120)
 
@@ -95,7 +98,7 @@ def prechauffer(stt: VoixSettings | None = None) -> threading.Thread | None:
     def _charger() -> None:
         from core.llm import ETAT_LLM
 
-        for nom in (stt.stt_modele_fr_en, stt.stt_modele_tn):
+        for nom in (stt.stt_modele_fr_en, modele_tn(stt)):
             try:
                 get_whisper_model(nom)
             except Exception:  # modèle absent ou extra voix manquant : l'erreur sera rendue au premier appel
@@ -234,30 +237,40 @@ def detect_language(model: Any, audio: np.ndarray) -> tuple[str, float]:
     return lang, float(prob)
 
 
+def modele_tn(stt: VoixSettings) -> str:
+    """Modèle arabe / tunisien : le converti local s'il existe, sinon le repli téléchargeable."""
+    nom = stt.stt_modele_tn
+    if nom.startswith(("modeles/", "modeles\\")) and not (ROOT_DIR / nom).exists():
+        return stt.stt_modele_tn_repli
+    return nom
+
+
 def run_local_stt(audio: np.ndarray, mode: str, stt: VoixSettings) -> tuple[str, str, str]:
     """Mode automatique (seul mode de l'interface) : la langue est détectée sur l'audio par `large-v3-turbo`.
 
     arabe → modèle tunisien (entraîné sur l'alternance tunisien ↔ français) ; français / anglais → turbo ;
     détection incertaine (< 0,7, phrase mixte) → les deux modèles, on garde la meilleure confiance moyenne.
     """
+    tn = modele_tn(stt)
     if mode == "tn_ar":
-        texte, lang, _ = transcribe_with_model(get_whisper_model(stt.stt_modele_tn), audio, language="ar")
-        return texte, lang, stt.stt_modele_tn
+        texte, lang, _ = transcribe_with_model(get_whisper_model(tn), audio, language="ar")
+        return texte, lang, tn
     model_fr = get_whisper_model(stt.stt_modele_fr_en)
     if mode == "fr_en":
         texte, lang, _ = transcribe_with_model(model_fr, audio, language=None)
         return texte, lang, stt.stt_modele_fr_en
     lang, prob = detect_language(model_fr, audio)
+    if lang in ("ar", "aeb"):  # arabe ou tunisien, même mêlé de français : le modèle tunisien seul (alternance apprise)
+        texte, _, _ = transcribe_with_model(get_whisper_model(tn), audio, language="ar")
+        return texte, "ar", tn
     if prob >= SEUIL_DETECTION:
-        if lang in ("ar", "aeb"):
-            texte, _, _ = transcribe_with_model(get_whisper_model(stt.stt_modele_tn), audio, language="ar")
-            return texte, "ar", stt.stt_modele_tn
         texte, _, _ = transcribe_with_model(model_fr, audio, language=lang if lang in ("fr", "en") else None)
         return texte, lang, stt.stt_modele_fr_en
-    tn = transcribe_with_model(get_whisper_model(stt.stt_modele_tn), audio, language="ar")
-    fr = transcribe_with_model(model_fr, audio, language=None)
-    if tn[2] >= fr[2]:
-        return tn[0], "ar", f"{stt.stt_modele_tn} (mixte, {prob:.2f})"
+    # incertain : les deux ; le modèle français / anglais est borné à fr ou en (une dictée mixte sortait en polonais)
+    ar = transcribe_with_model(get_whisper_model(tn), audio, language="ar")
+    fr = transcribe_with_model(model_fr, audio, language=lang if lang in ("fr", "en") else "fr")
+    if ar[2] >= fr[2]:
+        return ar[0], "ar", f"{tn} (mixte, {prob:.2f})"
     return fr[0], fr[1], f"{stt.stt_modele_fr_en} (mixte, {prob:.2f})"
 
 
