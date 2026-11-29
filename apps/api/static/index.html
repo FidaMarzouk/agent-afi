@@ -55,10 +55,15 @@
           <button class="btn ghost icon" type="button" id="joindre" data-i18n-label="joindre">📎</button>
           <input type="file" id="file" accept=".pdf,.docx,.xlsx" hidden>
           <label for="saisie" class="sr" data-i18n="votre_question">Votre question</label>
-          <textarea id="saisie" rows="1" data-i18n-ph="placeholder" placeholder="Posez votre question (français, arabe, anglais, tunisien)…"></textarea>
+          <textarea id="saisie" rows="1" dir="auto" data-i18n-ph="placeholder" placeholder="Posez votre question (français, arabe, anglais, tunisien)…"></textarea>
           <select id="voixlang" class="voixlang" aria-label="Langue de la dictée">
             <option value="fr-FR">fr</option><option value="ar-TN">ar</option><option value="en-US">en</option>
           </select>
+          <div class="voixmodes" id="voixmodes" role="group" aria-label="Langue vocale" hidden>
+            <button class="btn ghost" type="button" data-vmode="auto" aria-pressed="true">Auto</button>
+            <button class="btn ghost" type="button" data-vmode="fr_en" aria-pressed="false">FR-EN</button>
+            <button class="btn ghost" type="button" data-vmode="tn_ar" aria-pressed="false" lang="ar">عربي-تونسي</button>
+          </div>
           <button class="btn ghost icon" type="button" id="micro" aria-pressed="false" data-i18n-label="micro">🎤</button>
           <button class="btn primary" type="submit" id="envoyer" data-i18n="envoyer">Envoyer</button>
         </div>

@@ -69,7 +69,9 @@ body {
 .top-right { margin-inline-start: auto; display: flex; gap: 12px; align-items: center; }
 .user { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
 .user select, .voixlang { font: inherit; padding: 6px; border-radius: var(--radius-sm); border: 1px solid var(--n3); background: rgba(255,255,255,.9); color: var(--text); max-width: 280px; }
-.langs { display: flex; gap: 2px; }
+.langs, .voixmodes { display: flex; gap: 2px; align-items: center; }
+.voixmodes[hidden], .voixlang[hidden] { display: none; }
+.voixmodes .btn { padding: 5px 8px; font-size: 12px; white-space: nowrap; }
 
 .fil { flex: 1; overflow-y: auto; padding: 24px 20px; }
 .fil > * { max-width: 860px; margin-inline: auto; }
@@ -154,6 +156,8 @@ summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--bleu-
   .user span { display: none; }
   .fil, .saisie { padding-inline: 12px; }
   .voixlang { display: none; }
+  .box { flex-wrap: wrap; }
+  .voixmodes .btn { padding: 4px 6px; font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 [dir="rtl"] .top .only-mobile.logo-pill { order: 99; }

@@ -7,3 +7,6 @@ var/
 
 # Données internes AFI réelles (confidentialité à confirmer) : jamais dans git
 data/corpus/afi/
+
+# Modèles locaux convertis (voix locale) : jamais dans git
+modeles/

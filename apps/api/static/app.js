@@ -12,6 +12,8 @@ const I18N = {
     deposer: "Déposez un PDF, DOCX ou XLSX", votre_question: "Votre question",
     placeholder: "Posez votre question (français, arabe, anglais, tunisien)…", envoyer: "Envoyer",
     note: "Dictée : reconnaissance vocale du navigateur (démo uniquement, l'audio part vers un service externe). Réponses à vérifier : « Projet à valider ».",
+    note_local: "Dictée : transcription vocale locale sur ce poste (l'audio ne quitte pas la machine). Réponses à vérifier : « Projet à valider ».",
+    voix_traitement: "Transcription locale en cours…", voix_nomic: "Microphone inaccessible ou refusé.",
     menu: "Ouvrir les conversations", joindre: "Joindre un fichier", micro: "Dicter la question",
     sources: "Sources", calculs: "Calculs pas à pas", elements: "Détail étiqueté", manque: "Informations manquantes",
     avert: "Avertissements", valid: "Validation requise (N2)", approuver: "Approuver", rejeter: "Rejeter",
@@ -42,6 +44,8 @@ const I18N = {
     deposer: "أفلت ملف PDF أو DOCX أو XLSX", votre_question: "سؤالك",
     placeholder: "اكتب سؤالك (بالعربية أو الفرنسية أو الإنجليزية أو التونسية)…", envoyer: "إرسال",
     note: "الإملاء الصوتي عبر المتصفح للعرض فقط (يُرسل الصوت إلى خدمة خارجية). الأجوبة تحتاج إلى تحقق: «مشروع للمصادقة».",
+    note_local: "الإملاء الصوتي: تفريغ محلي على الجهاز (لا يغادر الصوت الحاسوب). الأجوبة تحتاج إلى تحقق: «مشروع للمصادقة».",
+    voix_traitement: "جاري التفريغ الصوتي المحلي…", voix_nomic: "الميكروفون غير متاح أو مرفوض.",
     menu: "فتح المحادثات", joindre: "إرفاق ملف", micro: "إملاء السؤال",
     sources: "المصادر", calculs: "الحسابات خطوة بخطوة", elements: "تفاصيل مصنفة", manque: "معلومات ناقصة",
     avert: "تنبيهات", valid: "مصادقة مطلوبة (N2)", approuver: "مصادقة", rejeter: "رفض",
@@ -84,6 +88,8 @@ const state = {
   users: [],
   convs: [],  // conversations de l'utilisateur connecté seulement (clé par compte)
   current: null,
+  voix: { stt_provider: "navigateur", max_secondes: 30 },
+  voixMode: "auto",
 };
 const t = (k) => I18N[state.lang][k] ?? I18N.fr[k] ?? k;
 
@@ -146,7 +152,11 @@ function applyLang() {
   document.querySelectorAll("[data-i18n-ph]").forEach((n) => { n.placeholder = t(n.dataset.i18nPh); });
   document.querySelectorAll("[data-i18n-label]").forEach((n) => { n.setAttribute("aria-label", t(n.dataset.i18nLabel)); n.title = t(n.dataset.i18nLabel); });
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
-  $("#voixlang").value = state.lang === "ar" ? "ar-TN" : "fr-FR";
+  if (state.voix?.stt_provider === "local") {
+    const noteEl = document.querySelector("[data-i18n='note']");
+    if (noteEl) noteEl.textContent = t("note_local");
+  }
+  if ($("#voixlang")) $("#voixlang").value = state.lang === "ar" ? "ar-TN" : "fr-FR";
   document.querySelectorAll("#login-user option").forEach((o) => { const u = state.users.find((x) => x.id === o.value); if (u) o.textContent = userLabel(u); });
   renderMoi();
   if (state.info) $("#modele").textContent = modelLabel();
@@ -410,8 +420,98 @@ async function doLogin(e) {
   } catch { $("#login-erreur").textContent = t("erreur_login"); }
 }
 
-// ------------------------------------------------------------------ dictée (Web Speech API)
+// ------------------------------------------------------------------ dictée (navigateur ou locale WAV 16 kHz)
+function encodeWav16k(chunks, srcRate) {
+  const total = chunks.reduce((a, c) => a + c.length, 0);
+  const merged = new Float32Array(total);
+  let off = 0;
+  for (const c of chunks) { merged.set(c, off); off += c.length; }
+  const ratio = srcRate / 16000;
+  const outLen = Math.max(1, Math.round(total / ratio));
+  const buf = new ArrayBuffer(44 + outLen * 2);
+  const v = new DataView(buf);
+  const str = (p, s) => { for (let i = 0; i < s.length; i++) v.setUint8(p + i, s.charCodeAt(i)); };
+  str(0, "RIFF"); v.setUint32(4, 36 + outLen * 2, true); str(8, "WAVE");
+  str(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 16000, true); v.setUint32(28, 32000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  str(36, "data"); v.setUint32(40, outLen * 2, true);
+  for (let i = 0; i < outLen; i++) {
+    const pos = i * ratio;
+    const idx = Math.floor(pos);
+    const frac = pos - idx;
+    const s0 = merged[idx] || 0;
+    const s1 = merged[Math.min(idx + 1, total - 1)] || s0;
+    const s = Math.max(-1, Math.min(1, s0 + (s1 - s0) * frac));
+    v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+  }
+  return new Blob([buf], { type: "audio/wav" });
+}
+
+function setupLocalVoice(maxSec) {
+  const mic = $("#micro");
+  if (!navigator.mediaDevices?.getUserMedia) { mic.disabled = true; mic.title = t("novoice"); return; }
+  let recState = null;
+  const stopAndSend = async () => {
+    if (!recState) return;
+    const { ctx, proc, src, stream, chunks, timer } = recState;
+    recState = null;
+    clearTimeout(timer);
+    proc.disconnect(); src.disconnect();
+    stream.getTracks().forEach((tr) => tr.stop());
+    const rate = ctx.sampleRate || 16000;
+    await ctx.close().catch(() => {});
+    mic.setAttribute("aria-pressed", "false");
+    mic.disabled = true;
+    toast(t("voix_traitement"));
+    try {
+      const fd = new FormData();
+      if (chunks.reduce((a, c) => a + c.length, 0) < 800) { mic.disabled = false; return; }
+      fd.append("fichier", encodeWav16k(chunks, rate), "question.wav");
+      fd.append("mode", state.voixMode || "auto");
+      const r = await api("/api/upload/voix", fd, true);
+      const before = $("#saisie").value;
+      $("#saisie").value = (before ? before + " " : "") + (r.texte || ""); // affiché avant l'envoi, jamais envoyé seul
+      $("#saisie").dispatchEvent(new Event("input"));
+    } catch (e) {
+      toast(`${t("erreur")} : ${e.message}`);
+    }
+    mic.disabled = false;
+    $("#saisie").focus();
+  };
+  mic.addEventListener("click", async () => {
+    if (recState) { await stopAndSend(); return; }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AC();
+      const src = ctx.createMediaStreamSource(stream);
+      const proc = ctx.createScriptProcessor(4096, 1, 1);
+      const chunks = [];
+      const zero = ctx.createGain();
+      zero.gain.value = 0;
+      proc.onaudioprocess = (ev) => { chunks.push(new Float32Array(ev.inputBuffer.getChannelData(0))); };
+      src.connect(proc); proc.connect(zero); zero.connect(ctx.destination);
+      const timer = setTimeout(() => { stopAndSend(); }, (maxSec || 30) * 1000);
+      recState = { ctx, proc, src, stream, chunks, timer };
+      mic.setAttribute("aria-pressed", "true");
+    } catch {
+      toast(t("voix_nomic"));
+    }
+  });
+}
+
 function setupVoice() {
+  if (state.voix?.stt_provider === "local") {
+    if ($("#voixlang")) $("#voixlang").hidden = true;
+    if ($("#voixmodes")) $("#voixmodes").hidden = false;
+    document.querySelectorAll("[data-vmode]").forEach((b) => b.addEventListener("click", () => {
+      state.voixMode = b.dataset.vmode;
+      document.querySelectorAll("[data-vmode]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    }));
+    applyLang();
+    setupLocalVoice(state.voix.max_secondes || 30);
+    return;
+  }
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const mic = $("#micro");
   if (!SR) { mic.disabled = true; mic.title = t("novoice"); return; }
@@ -462,9 +562,10 @@ async function init() {
   document.addEventListener("dragleave", () => { if (--depth <= 0) { depth = 0; drop.hidden = true; } });
   document.addEventListener("dragover", (e) => e.preventDefault());
   document.addEventListener("drop", (e) => { e.preventDefault(); depth = 0; drop.hidden = true; upload(e.dataTransfer.files[0]); });
-  setupVoice();
 
   try {
+    state.voix = await api("/api/voix/config").catch(() => ({ stt_provider: "navigateur", max_secondes: 30 }));
+    setupVoice();
     state.users = await api("/api/users");
     $("#login-form").addEventListener("submit", doLogin);
     $("#deconnexion").addEventListener("click", async () => { await api("/api/logout", {}).catch(() => {}); showLogin(); });

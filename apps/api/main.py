@@ -278,5 +278,7 @@ def journal(limit: int = Query(50, ge=1, le=200), session: Session = Depends(get
 
 # ---------------------------------------------------------------------- fichiers (dépôt en discussion, téléchargement)
 from apps.api.fichiers import router as fichiers_router  # noqa: E402  (après current_user / get_session)
+from apps.api.routes_voix import router as voix_router  # noqa: E402
 
 app.include_router(fichiers_router)
+app.include_router(voix_router)
