@@ -33,6 +33,7 @@ from core.llm import ETAT_LLM, prechauffer_llm_en_fond  # noqa: E402
 
 app.router.on_startup.append(prechauffer_llm_en_fond)  # modèle local chargé au démarrage (keep_alive long)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
+app.mount("/v2", StaticFiles(directory=Path(__file__).parents[1] / "web" / "dist", html=True, check_dir=False), name="v2")  # nouvelle interface (build Vite)
 COOKIE = "afi_session"
 SESSIONS = Sessions()
 LIMITES = RateLimiter()
@@ -122,8 +123,18 @@ def _limite(cle: str, limite: int) -> None:
 
 
 # ---------------------------------------------------------------------- pages et informations
+V2_INDEX = Path(__file__).parents[1] / "web" / "dist" / "index.html"
+
+
 @app.get("/", include_in_schema=False)
 def index() -> FileResponse:
+    """Nouvelle interface (build Vite d'apps/web) ; l'ancienne si le build manque."""
+    return FileResponse(V2_INDEX if V2_INDEX.exists() else STATIC / "index.html")
+
+
+@app.get("/v1", include_in_schema=False)
+def index_v1() -> FileResponse:
+    """Ancienne interface, gardée en secours."""
     return FileResponse(STATIC / "index.html")
 
 

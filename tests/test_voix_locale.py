@@ -137,7 +137,7 @@ def test_transcribe_limite_de_debit(raw, monkeypatch):
 
 def test_ui_francaise_langue_automatique(raw):
     """Remarque du jury : interface en français, pas de choix de langue (ni interface, ni dictée)."""
-    html = raw.get("/").text
+    html = raw.get("/v1").text  # ancienne interface, gardée en secours sur /v1
     assert 'id="saisie"' in html and 'dir="auto"' in html
     assert 'data-lang=' not in html and 'id="voixlang"' not in html and 'data-vmode=' not in html
 

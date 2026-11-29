@@ -40,3 +40,16 @@ def test_base_jointe_en_ipv4():
 
     assert "@127.0.0.1:" in Settings().database_url
     assert "@localhost:" not in (ROOT_DIR / ".env.example").read_text(encoding="utf-8")
+
+
+def test_nouvelle_interface_sur_racine_et_ancienne_sur_v1():
+    from apps.api.main import V2_INDEX
+
+    c = TestClient(app)
+    racine, v1 = c.get("/"), c.get("/v1")
+    assert racine.status_code == v1.status_code == 200
+    assert 'id="saisie"' in v1.text  # ancienne interface (secours)
+    if V2_INDEX.exists():
+        assert 'id="root"' in racine.text and "/v2/assets/" in racine.text
+        assert c.get(racine.text.split('src="')[1].split('"')[0]).status_code == 200  # script du build servi
+    assert "default-src 'self'" in racine.headers["content-security-policy"]
