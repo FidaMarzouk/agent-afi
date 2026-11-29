@@ -9,8 +9,9 @@ from decimal import Decimal
 
 from agents.base import SousAgent
 from agents.orchestrator import cadre
-from agents.orchestrator.chat import ChatOut, _dt, _prefix, _src
-from core.schemas import A_CONFIRMER, Element, Etiquette
+from agents.orchestrator import cadre_routes as cr
+from agents.orchestrator.chat import _OPERATIONS, ChatOut, _dt, _prefix, _src
+from core.schemas import A_CONFIRMER, MENTION_PROJET, Element, Etiquette
 
 
 class PassationAgent(SousAgent):
@@ -21,7 +22,7 @@ class PassationAgent(SousAgent):
     delegation = ("Confier au sous-agent Passation : seuils de la procédure simplifiée, procédure, commission, quorum, "
                   "dossier et cahier des charges, critères, délais de passation, PV d'ouverture, tableau comparatif et contrôles "
                   "arithmétiques des offres, offres anormalement basses, suivi des plis et éclaircissements, préparation d'un marché.")
-    outils = ("compute_alerts", "escalate_alert", "report_error", "rag_search", "get_article", "search_plan", "compare_offers", "track_offers", "classify_purchase", "check_threshold", "identify_commission", "check_quorum",
+    outils = ("suivi_controle", "suivi_contractualisation", "compute_alerts", "escalate_alert", "report_error", "rag_search", "get_article", "search_plan", "compare_offers", "track_offers", "classify_purchase", "check_threshold", "identify_commission", "check_quorum",
               "check_dossier", "check_criteria_freeze", "compute_deadline", "list_deadlines", "search_markets", "get_market",
               "extract_fields", "draft_minutes", "draft_report", "export_file", "generer_fichier", "request_validation",
               "lister_fichiers", "decrire_fichier", "chercher_dans_fichier", "calculer_tableau")
@@ -171,3 +172,65 @@ class PassationAgent(SousAgent):
         dem += [f"| {x.get('id')} ({x.get('date_demande')}) | {x.get('candidat') or '—'} | {x.get('objet', '')} | "
                 f"{'répondue le ' + x['date_reponse'] if x['date_reponse'] else 'en attente'} |" for x in dd["demandes"]]
         out.reponse = d["resultat"] + "\n\n" + "\n".join(lignes) + ("\n\n" + "\n".join(dem) if dd["demandes"] else "")
+
+    # ---------------- ajoutées par l'équipe (lots 0 à 6), déplacées depuis l'orchestrateur
+    def pv(self, session, p, out: ChatOut, marche_id: str, lang: str = "fr") -> None:
+        """Projet de PV d'ouverture (outil draft_minutes) : brouillon marqué « Projet à valider », jamais signé."""
+        r = self.call(session, p, out, "draft_minutes", {"marche_id": marche_id})
+        out.intention, out.agent, out.etiquette = "brouillon_pv", "passation", Etiquette.interne
+        if r.statut != "ok":
+            out.reponse = f"{cadre.tr('Calcul impossible', lang)} : {r.message}"
+            return
+        doc = (r.donnees or {}).get("document") or {}
+        lignes = [cr.t("pv_tete", lang, titre=doc.get("titre", "PV"), n=(r.donnees or {}).get("document_id"))]
+        for s in doc.get("sections") or []:
+            contenu = ((s.get("paragraphes") or [None])[0]) if isinstance(s, dict) else None
+            lignes.append(f"- {s.get('titre', '') if isinstance(s, dict) else s}" + (f" : {contenu}" if isinstance(contenu, str) and len(contenu) < 160 else ""))
+        out.reponse = "\n".join(lignes)  # le contenu du brouillon reste dans la langue du modèle de PV
+        out.avertissements += doc.get("avertissements") or []
+        out.avertissements.append(cr.t("pv_signe", lang))
+
+
+    def commission(self, session, p, out: ChatOut, low: str, lang: str) -> None:
+        """Commission compétente : règle paramétrée (identify_commission), jamais devinée par la recherche."""
+        operation = next((op for op, rx in _OPERATIONS if re.search(rx, low)), "ouverture")
+        procedure = "simplifiee" if re.search(r"simplifi|مبسط|مبسّط", low) else \
+            "autre" if re.search(r"appel d.offres|طلب عروض|tender", low) else None
+        out.intention, out.agent, out.etiquette = "commission", "passation", Etiquette.legale
+        lignes = []
+        for proc in ([procedure] if procedure else ["simplifiee", "autre"]):  # procédure = choix humain : les deux cas
+            r = self.call(session, p, out, "identify_commission", {"procedure": proc, "operation": operation})
+            d = r.donnees if isinstance(r.donnees, dict) else {}
+            info = d.get("donnees") or {}
+            out.avertissements += [w for w in d.get("avertissements") or [] if w not in out.avertissements]
+            if info.get("denomination"):
+                art = (d.get("sources") or [{}])[0].get("article", A_CONFIRMER)
+                cas = "" if procedure else cr.t("proc_simpl" if proc == "simplifiee" else "proc_autres", lang)
+                lignes.append(f"{cas}{cr.lib(info['denomination'], lang)} (art. {art}).")
+            else:
+                out.informations_manquantes += d.get("informations_manquantes") or []
+        out.reponse = " ".join(lignes) or cr.t("comm_conf", lang)
+        if not procedure and lignes:
+            out.informations_manquantes.append(cr.t("proc_manque", lang))
+
+
+    # ---------------- BF10 / BF11 : suivi des étapes humaines, rapprochées aux pièces
+    def suivi_etapes(self, session, p, out: ChatOut, ctx: dict, outil: str) -> None:
+        out.intention, out.agent, out.etiquette = outil, "passation", Etiquette.interne
+        r = self.call(session, p, out, outil, {"marche_id": ctx["marche_id"]})
+        if r.statut != "ok":
+            out.reponse = r.message
+            return
+        d = r.donnees
+        self._absorber(out, d, "Suivi")
+        dd = d["donnees"]
+        if "etapes" in dd:
+            t = ["| Étape | Faite | Date | Pièce |", "|---|---|---|---|"]
+            t += [f"| {e['libelle']} | {'oui' if e['faite'] else 'NON'} | {e['date'] or '—'} | {e['piece'] or '—'} |" for e in dd["etapes"]]
+        else:
+            t = ["| Date | Étape | Pièce | Détail |", "|---|---|---|---|"]
+            t += [f"| {e.get('date')} | {e['type'].replace('_', ' ')} | {e.get('piece') or '⚠️ absente'} | "
+                  f"{e.get('manque') or e.get('objet') or e.get('sens') or e.get('commission') or ''} |" for e in dd["chronologie"]]
+            if dd.get("echeance_avis"):
+                t.append(f"\nAvis attendu au plus tard le **{dd['echeance_avis']}** (art. 72).")
+        out.reponse = d["resultat"] + "\n\n" + "\n".join(t)

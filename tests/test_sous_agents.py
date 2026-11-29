@@ -94,3 +94,19 @@ def test_internal_data_never_sent_to_external_llm(session, principal, monkeypatc
     out = engine(llm).answer(session, principal("agent_marches"), ChatIn(message="Travaux 350 000 DT TTC : procédure simplifiée ?"))
     assert out.agent == "passation" and "ne doit jamais" not in out.reponse
     assert any("ConfidentialityError" in w for w in out.avertissements)
+
+
+def test_team_answers_go_through_sub_agents(session, principal):
+    """PV, pénalités, échéances, commission : traités par le sous-agent compétent, outils sous SON nom."""
+    e, p = engine(), principal("agent_marches")
+    cases = [("Prépare le PV d'ouverture du marché M-FICTIF-2026-001", "passation"),
+             ("Calcule les pénalités du marché M-FICTIF-2025-003", "execution"),
+             ("Quelles sont les échéances du règlement définitif du marché M-FICTIF-2024-004 ?", "execution"),
+             ("Quelle commission ouvre les offres en procédure simplifiée ?", "passation")]
+    for msg, agent in cases:
+        out = e.answer(session, p, ChatIn(message=msg))
+        assert out.agent == agent, (msg, out.agent, out.intention)
+        assert all(o["agent"] == agent for o in out.outils), (msg, out.outils)   # échéances : lecture du référentiel, sans outil
+    import agents.orchestrator.chat as chat
+    for name in ("_pv", "_penalites", "_echeances", "_commission"):
+        assert not hasattr(chat.ChatEngine, name)
