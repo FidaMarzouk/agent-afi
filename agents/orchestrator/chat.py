@@ -222,7 +222,7 @@ _OPERATIONS = (("evaluation", r"[ée]valu|تقييم|evaluat"), ("avenant", r"av
 
 # ---------------------------------------------------------------------- relances
 _RELANCE = re.compile(r"^\s*(?:et|pardon|ok|alors|donc|mais|r[ée]sume|mets|fais|refais|il y a|c.est|and|what about|so|"
-                      r"طيب|باهي|و ?إذا|ezzeb|w)\b|\b(?:ça|cela|ce march[ée]|ce brouillon|ce document|ce pv|ce projet|tableau|même|alors|export\w*|word|docx|pdf|excel|en arabe|en anglais|en français|"
+                      r"طيب|باهي|و ?إذا|ezzeb|w)\b|\b(?:ça|cela|ce march[ée]|ce brouillon|ce document|ce pv|ce projet|tableau|même|export\w*|word|docx|pdf|excel|en arabe|en anglais|en français|"
                       r"traduis|corrige|reformule|بالعربية|بالفرنسية)\b", re.I)
 _EXPORT = re.compile(r"\bexport\w*|\bword\b|\.?docx\b|\bpdf\b|\bexcel\b|\bxlsx\b|t[ée]l[ée]charg|صدّر|صدر|نزّل|حمّل", re.I)
 _LANGUE_DEMANDEE = re.compile(r"\b(?:en|in)\s+(arabe|anglais|français|francais|english|arabic|french)\b|(بالعربية|عربي)", re.I)
@@ -352,6 +352,7 @@ class ChatEngine:
                     "français": "fr", "francais": "fr", "french": "fr"}.get(cible.group(1).lower(), lang)
         ctx = conversation_context(inp.historique, inp.message)
         ctx["detail"] = bool(_DETAIL.search(inp.message))
+        ctx["message_original"] = inp.message
         if inp.memoire:  # mémoire structurée de toute la conversation (serveur)
             ctx["memoire"] = inp.memoire
         if inp.conversation_id:  # fichiers joints à CETTE discussion (outils decrire_fichier, chercher_dans_fichier…)
@@ -507,7 +508,8 @@ class ChatEngine:
     @staticmethod
     def _parties(low: str, ctx: dict) -> list[str]:
         parties = []
-        if ctx["montant"] is not None and ctx["nature"]:
+        propre = ctx.get("message_original", low).lower()  # une relance est rattachée à la question précédente
+        if _montant(propre) is not None and ctx["nature"]:  # montant donné dans CE message (pas seulement plus tôt)
             parties.append("eligibilite")
         if _ECHEANCE.search(low) and (_PHASES_RX.search(low) or re.search(r"plis|العروض", low)):
             parties.append("delais")
