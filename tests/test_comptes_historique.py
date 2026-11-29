@@ -85,3 +85,13 @@ def test_conversation_rouverte_avec_contexte_apres_redemarrage(api, official_ses
     assert d["messages"][1]["donnees"]["affichage"]["reponse"]  # réponse complète pour l'affichage
     r = api.post("/api/chat", json={"conversation_id": cid, "message": "Et s'il fait exactement 200 000 DT ?"}).json()
     assert r["intention"] == "procedure_seuils"  # relance comprise grâce à l'historique du serveur
+
+
+def test_s06_pas_de_depot_dans_la_conversation_d_un_autre_compte(api):
+    _login(api, "agent_marches")
+    cid = _conv(api)
+    _login(api, "acheteur")
+    r = api.post("/api/upload/discussion", files={"fichier": ("piege.csv", b"a,b\n1,2\n", "text/csv")}, data={"conversation_id": cid})
+    assert r.status_code == 404
+    _login(api, "agent_marches")
+    assert api.get(f"/api/discussions/{cid}/fichiers").json() in ([], {"fichiers": []})

@@ -694,3 +694,18 @@ Vérification : 347 tests (dont 5 dans `tests/test_sous_agents.py`).
   sur les questions longues. Tests : 386 réussis.
 - **Non fait** : suppression des anciennes captures `var/captures/apres/` (refusée par la protection de Claude Code,
   à faire à la main) ; audit au lecteur d'écran réel.
+
+### CP2, lot 5 : audit et durcissement de sécurité (29/11/2026, nuit, branche `lot5-securite`)
+
+- **Démarche** : découverte sur le code réel, modèle de menaces STRIDE, revue de code en deux passes (la mienne et un
+  agent de revue en lecture seule, requêtes non destructives sur 127.0.0.1). Rapports : `security/` (12 fichiers).
+- **Élevée, corrigée** : S-00, la base PostgreSQL de démo écoutait sur `0.0.0.0:5432` (conteneur créé avant la règle
+  `127.0.0.1`) ; conteneur recréé, volume conservé, données vérifiées ; test du `docker-compose.yml`.
+- **Corrigée aussi** : S-06, dépôt de fichier dans la conversation d'un autre compte (exigence « pas d'IDOR » du lot 3).
+- **En attente de Sifu** (mode nuit : seules les critiques et élevées sont corrigées) : 4 moyennes, dénis de service
+  par fichier ODS/XLSX, corps `chunked` ou audio piégé (S-01 à S-04), et 6 faibles ou informations ; plan dans
+  `security/REMEDIATION_PLAN.md`.
+- **Outils** : installation de `bandit`, `semgrep`, `pip-audit` refusée par le contrôle de permissions de Claude Code
+  (non contourné) ; `gitleaks` absent. Faits à la place : SBOM CycloneDX (`uv export`, 119 composants), recherche de
+  motifs de secrets dans les fichiers et l'historique (0), en-tête `Permissions-Policy` ajouté.
+- **Tests** : 90 tests de sécurité réussis ; suite complète 390 réussis.

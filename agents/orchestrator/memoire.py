@@ -56,7 +56,7 @@ def messages(session: Session, conversation_id: str) -> list[ConversationMessage
                                 .order_by(ConversationMessage.id)))
 
 
-def resume(session: Session, conversation_id: str, msgs: list[ConversationMessage]) -> dict[str, Any]:
+def resume(session: Session, conversation_id: str, msgs: list[ConversationMessage], p: Principal) -> dict[str, Any]:
     articles, outils, refus, validations = [], Counter(), [], []
     for m in msgs:
         if m.role != "assistant":
@@ -72,7 +72,8 @@ def resume(session: Session, conversation_id: str, msgs: list[ConversationMessag
         validations += d.get("validations", [])
     anciennes = [m.contenu[:150] for m in msgs[:-DERNIERS_ECHANGES] if m.role == "user"]
     fichiers = [{"fichier_id": f.id, "nom": f.nom} for f in session.scalars(
-        select(ConversationFile).where(ConversationFile.conversation_id == conversation_id))]
+        select(ConversationFile).where(ConversationFile.conversation_id == conversation_id,
+                                       ConversationFile.user_id == p.user_id))]  # S-06 : ses propres fichiers seulement
     # les premières questions posent souvent le sujet : on garde les 2 premières et les 8 plus récentes
     anciennes = anciennes if len(anciennes) <= 10 else anciennes[:2] + anciennes[-8:]
     return {"echanges": len(msgs), "questions_anterieures": anciennes, "articles_cites": articles[-15:],
@@ -92,7 +93,7 @@ def preparer(session: Session, p: Principal, inp):
         hist = [T(role=m.role, contenu=m.contenu[:8000]) for m in msgs]
     else:  # conversation inconnue du serveur : on ne reprend que les questions de l'utilisateur
         hist = [h for h in inp.historique if h.role == "user"]
-    return inp.model_copy(update={"historique": hist, "memoire": resume(session, inp.conversation_id, msgs) if msgs else None})
+    return inp.model_copy(update={"historique": hist, "memoire": resume(session, inp.conversation_id, msgs, p) if msgs else None})
 
 
 def enregistrer(session: Session, p: Principal, conversation_id: str | None, question: str, out) -> None:
