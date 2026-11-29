@@ -135,11 +135,11 @@ def test_transcribe_limite_de_debit(raw, monkeypatch):
     get_settings.cache_clear()
 
 
-def test_ui_contient_auto_dir_et_boutons_voix(raw):
+def test_ui_francaise_langue_automatique(raw):
+    """Remarque du jury : interface en français, pas de choix de langue (ni interface, ni dictée)."""
     html = raw.get("/").text
     assert 'id="saisie"' in html and 'dir="auto"' in html
-    assert 'data-lang="fr"' in html and 'data-lang="ar"' in html
-    assert 'data-vmode="auto"' in html and 'data-vmode="fr_en"' in html and 'data-vmode="tn_ar"' in html
+    assert 'data-lang=' not in html and 'id="voixlang"' not in html and 'data-vmode=' not in html
 
 
 def test_transcribe_mode_invalide_refuse(raw):
@@ -155,3 +155,41 @@ def test_resolve_model_local_manquant():
     with pytest.raises(HTTPException) as exc:
         resolve_model("modeles/inexistant_int8")
     assert exc.value.status_code == 503
+
+
+class _Seg:
+    def __init__(self, text, lp):
+        self.text, self.avg_logprob = text, lp
+
+
+class _FauxWhisper:
+    """Modèle factice : langue détectée, probabilité et confiance réglables."""
+
+    def __init__(self, nom, lang="fr", prob=0.99, lp=-0.3):
+        self.nom, self.lang, self.prob, self.lp, self.appels = nom, lang, prob, lp, 0
+
+    def detect_language(self, audio, vad_filter=False):
+        return self.lang, self.prob, []
+
+    def transcribe(self, audio, language=None, task="transcribe", beam_size=1, vad_filter=True, initial_prompt=None, hotwords=None):
+        self.appels += 1
+        return iter([_Seg(f"texte {self.nom}", self.lp)]), type("I", (), {"language": language or self.lang})()
+
+
+@pytest.mark.parametrize("lang,prob,lp_tn,lp_fr,attendu,appels_tn", [
+    ("fr", 0.95, -0.2, -0.3, "turbo", 0),     # français sûr : turbo seul
+    ("ar", 0.95, -0.9, -0.1, "tn", 1),        # arabe sûr : modèle tunisien seul
+    ("ar", 0.55, -0.2, -0.6, "tn", 1),        # mixte : les deux, le tunisien a la meilleure confiance
+    ("fr", 0.55, -0.8, -0.3, "turbo", 1),     # mixte : les deux, turbo l'emporte
+])
+def test_routage_automatique_de_la_voix(monkeypatch, lang, prob, lp_tn, lp_fr, attendu, appels_tn):
+    import numpy as np
+
+    from apps.api import voix_engine
+
+    turbo, tn = _FauxWhisper("turbo", lang, prob, lp_fr), _FauxWhisper("tn", lang, prob, lp_tn)
+    monkeypatch.setattr(voix_engine, "get_whisper_model", lambda nom: tn if "tn" in nom else turbo)
+    stt = voix_engine.VoixSettings(stt_provider="local", stt_modele_tn="modeles/whisper-tn-int8", stt_modele_fr_en="large-v3-turbo")
+    texte, _, modele = voix_engine.run_local_stt(np.zeros(16000, dtype=np.float32), "auto", stt)
+    assert texte == f"texte {attendu}" and tn.appels == appels_tn
+    assert ("mixte" in modele) == (prob < voix_engine.SEUIL_DETECTION)

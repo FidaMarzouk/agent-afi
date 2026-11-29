@@ -86,6 +86,7 @@ Installer `uv sync --extra openai`. Le `.env` réel est dans `agent-afi/` (ignor
 | 8 | Orchestrateur + Passation, parcours CLI | ✅ fait : sous-agents réels (`agents/base.py`, `agents/*/agent.py`), délégation `confier_*` |
 | 9 | Exécution + Direction | ✅ fait (pénalités, paiements, avenants, garanties, KPI K01–K10) |
 | 10 | API, tests E2E, démo | à faire |
+| CP2-1 | Voix locale (Amen) intégrée, interface en français, langue automatique | ✅ fait : `small` + small tunisien sur processeur, 3 s par phrase ; arabe et tunisien à tester au micro |
 
 Décisions validées par l'équipe (2026-11-28) : données réelles fournies plus tard (corpus fictif en attendant) ;
 jours ouvrables lundi–vendredi, jours fériés fictifs en attendant la liste officielle ; formule de pénalités, liste

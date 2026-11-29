@@ -56,6 +56,11 @@ def _isolated_settings(request, monkeypatch, tmp_path):
     for var in ("LLM_PROVIDER", "LLM_MODEL", "LLM_API_KEY", "LLM_BASE_URL", "EMBEDDING_PROVIDER", "RERANKER_PROVIDER"):
         monkeypatch.delenv(var, raising=False)
     monkeypatch.setitem(Settings.model_config, "env_file", None)
+    from apps.api.voix_engine import VoixSettings, reset_stt_cache  # voix : jamais de vrai modèle en test
+
+    monkeypatch.setitem(VoixSettings.model_config, "env_file", None)
+    monkeypatch.setenv("STT_PROVIDER", "fake")
+    reset_stt_cache()
     monkeypatch.setenv("STORAGE_DIR", str(tmp_path / "files"))
     monkeypatch.setenv("INBOX_DIR", str(tmp_path / "inbox"))
     for var in ("RATE_LIMIT_CHAT_MIN", "RATE_LIMIT_UPLOAD_MIN", "RATE_LIMIT_LOGIN_MIN"):  # limites : test dédié

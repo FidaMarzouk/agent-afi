@@ -39,9 +39,11 @@ _MODELS: dict[str, Any] = {}
 class VoixSettings(BaseSettings):
     model_config = SettingsConfigDict(env_file=ROOT_DIR / ".env", env_file_encoding="utf-8", extra="ignore")
 
-    stt_provider: str = Field(default="navigateur")
-    stt_modele_tn: str = Field(default="modeles/whisper-tn-int8")
-    stt_modele_fr_en: str = Field(default="large-v3-turbo")
+    # Choix du 29/11 (mesures sur ce PC, processeur int8, docs/rapport_voix.md) : les modèles « small » tiennent
+    # la cible de 6 s ; large-v3-turbo (14 s) et whisper-tn-int8 (plus lent) restent réglables dans .env.
+    stt_provider: str = Field(default="local")
+    stt_modele_tn: str = Field(default="TheBiggyBang/whisper-small-tunisian-derja-ct2")
+    stt_modele_fr_en: str = Field(default="small")  # sert aussi à détecter la langue
     stt_max_secondes: int = Field(default=30, ge=1, le=120)
 
 
@@ -79,6 +81,24 @@ def get_whisper_model(name_or_path: str):
             model = WhisperModel(resolved, device="cpu", compute_type="int8", cpu_threads=threads)
             _MODELS[resolved] = model
         return model
+
+
+def prechauffer(stt: VoixSettings | None = None) -> threading.Thread | None:
+    """Charge les modèles vocaux en arrière-plan au démarrage (mode local) : le premier appel ne paie plus ~6 s."""
+    stt = stt or get_stt_settings()
+    if stt.stt_provider != "local":
+        return None
+
+    def _charger() -> None:
+        for nom in (stt.stt_modele_fr_en, stt.stt_modele_tn):
+            try:
+                get_whisper_model(nom)
+            except Exception:  # modèle absent ou extra voix manquant : l'erreur sera rendue au premier appel
+                pass
+
+    th = threading.Thread(target=_charger, name="prechauffage-voix", daemon=True)
+    th.start()
+    return th
 
 
 def _is_wav(data: bytes) -> bool:
@@ -175,40 +195,64 @@ def validate_and_decode_audio(data: bytes, max_secondes: int, *, decode_samples:
     raise HTTPException(400, "Format audio non supporté (WAV PCM attendu).")
 
 
-def transcribe_with_model(model: Any, audio: np.ndarray, *, language: str | None) -> tuple[str, str]:
+SEUIL_DETECTION = 0.7  # en dessous : phrase mixte probable, on transcrit avec les deux modèles
+
+
+def transcribe_with_model(model: Any, audio: np.ndarray, *, language: str | None) -> tuple[str, str, float]:
+    """Retourne (texte, langue, confiance moyenne `avg_logprob` des segments)."""
     kwargs: dict[str, Any] = {
         "language": language,
         "task": "transcribe",
         "beam_size": 1,
         "vad_filter": True,
-        "initial_prompt": INITIAL_PROMPT,
     }
+    # hotwords seuls si possible : l'initial_prompt faisait perdre la partie anglaise d'une phrase mixte (mesuré
+    # le 29/11 : « contrôle le cahier… » + « What quorum… » -> seule la partie française), à WER égal.
     if "hotwords" in inspect.signature(model.transcribe).parameters:
         kwargs["hotwords"] = HOTWORDS
+    else:
+        kwargs["initial_prompt"] = INITIAL_PROMPT
     segments, info = model.transcribe(audio, **kwargs)
-    texte = " ".join(s.text.strip() for s in segments if s.text and s.text.strip()).strip()
+    segs = [s for s in segments if s.text and s.text.strip()]
+    texte = " ".join(s.text.strip() for s in segs).strip()
+    conf = sum(s.avg_logprob for s in segs) / len(segs) if segs else -99.0
     detected = getattr(info, "language", None) or language or "fr"
-    return texte, detected
+    return texte, detected, conf
+
+
+def detect_language(model: Any, audio: np.ndarray) -> tuple[str, float]:
+    """Détection seule (pas de transcription) ; repli : (« fr », 0) si la version ne la propose pas."""
+    if not hasattr(model, "detect_language"):
+        return "fr", 0.0
+    lang, prob, _ = model.detect_language(audio, vad_filter=True)
+    return lang, float(prob)
 
 
 def run_local_stt(audio: np.ndarray, mode: str, stt: VoixSettings) -> tuple[str, str, str]:
+    """Mode automatique (seul mode de l'interface) : la langue est détectée sur l'audio par `large-v3-turbo`.
+
+    arabe → modèle tunisien (entraîné sur l'alternance tunisien ↔ français) ; français / anglais → turbo ;
+    détection incertaine (< 0,7, phrase mixte) → les deux modèles, on garde la meilleure confiance moyenne.
+    """
     if mode == "tn_ar":
-        model = get_whisper_model(stt.stt_modele_tn)
-        texte, lang = transcribe_with_model(model, audio, language="ar")
+        texte, lang, _ = transcribe_with_model(get_whisper_model(stt.stt_modele_tn), audio, language="ar")
         return texte, lang, stt.stt_modele_tn
-
-    if mode == "fr_en":
-        model = get_whisper_model(stt.stt_modele_fr_en)
-        texte, lang = transcribe_with_model(model, audio, language=None)
-        return texte, lang, stt.stt_modele_fr_en
-
     model_fr = get_whisper_model(stt.stt_modele_fr_en)
-    texte_fr, lang_det = transcribe_with_model(model_fr, audio, language=None)
-    if lang_det in ("ar", "aeb"):
-        model_tn = get_whisper_model(stt.stt_modele_tn)
-        texte_tn, lang_tn = transcribe_with_model(model_tn, audio, language="ar")
-        return texte_tn, lang_tn, stt.stt_modele_tn
-    return texte_fr, lang_det, stt.stt_modele_fr_en
+    if mode == "fr_en":
+        texte, lang, _ = transcribe_with_model(model_fr, audio, language=None)
+        return texte, lang, stt.stt_modele_fr_en
+    lang, prob = detect_language(model_fr, audio)
+    if prob >= SEUIL_DETECTION:
+        if lang in ("ar", "aeb"):
+            texte, _, _ = transcribe_with_model(get_whisper_model(stt.stt_modele_tn), audio, language="ar")
+            return texte, "ar", stt.stt_modele_tn
+        texte, _, _ = transcribe_with_model(model_fr, audio, language=lang if lang in ("fr", "en") else None)
+        return texte, lang, stt.stt_modele_fr_en
+    tn = transcribe_with_model(get_whisper_model(stt.stt_modele_tn), audio, language="ar")
+    fr = transcribe_with_model(model_fr, audio, language=None)
+    if tn[2] >= fr[2]:
+        return tn[0], "ar", f"{stt.stt_modele_tn} (mixte, {prob:.2f})"
+    return fr[0], fr[1], f"{stt.stt_modele_fr_en} (mixte, {prob:.2f})"
 
 
 def run_fake_stt(mode: str) -> tuple[str, str, str]:

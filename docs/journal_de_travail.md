@@ -625,3 +625,27 @@ Vérification : 347 tests (dont 5 dans `tests/test_sous_agents.py`).
 - **Dépendances** : extra optionnel `voix` (`faster-whisper`, `ctranslate2`, `transformers`, `torch` CPU) dans `pyproject.toml` + `uv.lock`, import paresseux pour garder le reste du projet fonctionnel sans l'extra.
 - **Évaluation et demandes au socle** : 40 phrases FICTIVES dans `data/eval/voix/phrases_eval.yaml` + `evaluer_voix.py`, mesures préliminaires et remarque de licence consignées dans `docs/rapport_voix.md` ; propositions pour `rag/lexique_tunisien.yaml`, `agents/orchestrator/chat.py` et la limite 512 Ko de `/api/transcribe` documentées dans `docs/DEMANDES_DE_CHANGEMENT.md`.
 - **Tests** : `tests/test_voix_locale.py` (13 tests avec `STT_PROVIDER=fake`, sans réseau), suite complète `uv run pytest -q` et `uv run afi verifier-base` verts.
+
+### CP2, lot 1 : voix d'Amen intégrée, interface en français, langue automatique (29/11/2026, nuit, branche `integration-voix`)
+
+- **Fusion de `origin/amen`** : fichiers ajoutés (`apps/api/routes_voix.py`, `apps/api/voix_engine.py`,
+  `data/eval/voix/`, `tests/test_voix_locale.py`, `docs/rapport_voix.md`), points d'extension (une ligne
+  `include_router` dans `apps/api/main.py`, extra `voix`, `.env.example`, `.gitignore`), interface : ajouts plus
+  3 lignes remplacées. Conflits : `pyproject.toml` (extras `ml` et `voix` gardés tous les deux), `uv.lock` (version de
+  `main`, puis `uv lock`).
+- **Remarque du jury appliquée** : interface entièrement en français ; bouton FR / ع, liste `#voixlang` et boutons
+  Auto / FR-EN / عربي-تونسي supprimés ; saisie et bulles en `dir="auto"` ; la réponse suit la langue du message.
+  Test adapté : `test_ui_contient_auto_dir_et_boutons_voix` devient `test_ui_francaise_langue_automatique` (il vérifiait
+  les éléments supprimés ; il vérifie maintenant leur absence et `dir="auto"`). `scripts/capture_ui.py` : le paramètre
+  `?lang=` est désormais sans effet (questions arabes posées dans l'interface française), rien d'autre à changer.
+- **Voix automatique** : détection de la langue sur l'audio ; arabe → modèle tunisien ; français / anglais → `small` ;
+  détection < 0,7 → les deux modèles, meilleure confiance moyenne gardée. `hotwords` seuls (l'`initial_prompt`
+  coupait la partie anglaise d'une phrase mixte). Modèles préchauffés au démarrage. `STT_PROVIDER=local` par défaut.
+- **Mesures (processeur, audio synthétique fr / en)** : `large-v3-turbo` WER 4,7 % (fr) mais 14 s par phrase, hors
+  cible ; `small` WER 6,8 à 7,5 % (fr), 2,3 % (en), 2,8 à 3,5 s ; chaîne complète sur 10 s d'audio : 3,0 à 3,4 s
+  (cible 6 s). Petit modèle tunisien : français pris pour de l'arabe (WER 50 %). Détail : `docs/rapport_voix.md`.
+- **Non mesuré** : arabe, tunisien et alternance (aucun enregistrement humain, aucune voix arabe de synthèse) ;
+  liste de tests au micro pour Sifu dans `docs/RAPPORT_NUIT.md`. Conversion de `whisper-tn-int8` : téléchargement
+  du modèle source (6,2 Go) en cours, mesure de vitesse ajoutée au rapport si elle aboutit.
+- **Tests** : 371 réussis (dont 4 nouveaux cas de routage) ; `tests/conftest.py` isole aussi les réglages voix
+  (`STT_PROVIDER=fake`, `.env` ignoré).

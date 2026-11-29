@@ -83,7 +83,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* stockage indisponible */ } },
 };
 const state = {
-  lang: ["fr", "ar"].includes(new URLSearchParams(location.search).get("lang")) ? new URLSearchParams(location.search).get("lang") : store.get("afi.lang", "fr"),
+  lang: "fr",  // interface entièrement en français (remarque du jury) ; la réponse suit la langue du message
   me: null,  // utilisateur connecté (session côté serveur)
   users: [],
   convs: [],  // conversations de l'utilisateur connecté seulement (clé par compte)
@@ -151,12 +151,10 @@ function applyLang() {
   document.querySelectorAll("[data-i18n]").forEach((n) => { n.textContent = t(n.dataset.i18n); });
   document.querySelectorAll("[data-i18n-ph]").forEach((n) => { n.placeholder = t(n.dataset.i18nPh); });
   document.querySelectorAll("[data-i18n-label]").forEach((n) => { n.setAttribute("aria-label", t(n.dataset.i18nLabel)); n.title = t(n.dataset.i18nLabel); });
-  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
   if (state.voix?.stt_provider === "local") {
     const noteEl = document.querySelector("[data-i18n='note']");
     if (noteEl) noteEl.textContent = t("note_local");
   }
-  if ($("#voixlang")) $("#voixlang").value = state.lang === "ar" ? "ar-TN" : "fr-FR";
   document.querySelectorAll("#login-user option").forEach((o) => { const u = state.users.find((x) => x.id === o.value); if (u) o.textContent = userLabel(u); });
   renderMoi();
   if (state.info) $("#modele").textContent = modelLabel();
@@ -275,7 +273,7 @@ function controleBlock(ctrl) {
 
 function botMsg(r) {
   const d = el("div", { class: "msg bot" });
-  const b = el("div", { class: "bulle" });
+  const b = el("div", { class: "bulle", dir: "auto" });
   if (r.erreur) { b.innerHTML = `<p role="alert">${esc(t("erreur"))} : ${esc(r.erreur)}</p>`; d.append(b); return d; }
   if (r.attente) { b.innerHTML = `<p class="ecrit" role="status"><span class="sr">${esc(t("attente"))}</span><i></i><i></i><i></i></p>`; d.append(b); return d; }
   const meta = el("div", { class: "meta" });
@@ -467,7 +465,7 @@ function setupLocalVoice(maxSec) {
       const fd = new FormData();
       if (chunks.reduce((a, c) => a + c.length, 0) < 800) { mic.disabled = false; return; }
       fd.append("fichier", encodeWav16k(chunks, rate), "question.wav");
-      fd.append("mode", state.voixMode || "auto");
+      fd.append("mode", "auto");  // seul mode : langue détectée sur l'audio
       const r = await api("/api/upload/voix", fd, true);
       const before = $("#saisie").value;
       $("#saisie").value = (before ? before + " " : "") + (r.texte || ""); // affiché avant l'envoi, jamais envoyé seul
@@ -502,12 +500,6 @@ function setupLocalVoice(maxSec) {
 
 function setupVoice() {
   if (state.voix?.stt_provider === "local") {
-    if ($("#voixlang")) $("#voixlang").hidden = true;
-    if ($("#voixmodes")) $("#voixmodes").hidden = false;
-    document.querySelectorAll("[data-vmode]").forEach((b) => b.addEventListener("click", () => {
-      state.voixMode = b.dataset.vmode;
-      document.querySelectorAll("[data-vmode]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    }));
     applyLang();
     setupLocalVoice(state.voix.max_secondes || 30);
     return;
@@ -519,7 +511,7 @@ function setupVoice() {
   mic.addEventListener("click", () => {
     if (rec) { rec.stop(); return; }
     rec = new SR();
-    rec.lang = $("#voixlang").value;
+    rec.lang = "fr-FR";  // repli navigateur (STT_PROVIDER=navigateur dans .env seulement)
     rec.interimResults = true;
     const before = $("#saisie").value;
     rec.onresult = (ev) => {
@@ -536,9 +528,6 @@ function setupVoice() {
 // ------------------------------------------------------------------ démarrage
 async function init() {
   applyLang();
-  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
-    state.lang = b.dataset.lang; store.set("afi.lang", state.lang); applyLang();
-  }));
   const nouvelle = () => { state.current = null; renderFil(); renderConvs(); $("#saisie").focus(); };
   $("#nouvelle").addEventListener("click", nouvelle);
   document.addEventListener("keydown", (e) => {

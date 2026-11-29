@@ -12,6 +12,7 @@ from apps.api.main import _limite, current_user, get_session
 from apps.api.voix_engine import (
     MODES_VALIDES,
     get_stt_settings,
+    prechauffer,
     reset_stt_cache,
     run_fake_stt,
     run_local_stt,
@@ -21,7 +22,7 @@ from core.config import get_settings
 from core.context import Principal
 from security.audit import audit
 
-router = APIRouter()
+router = APIRouter(on_startup=[lambda: prechauffer()])
 
 __all__ = ["router", "get_stt_settings", "reset_stt_cache"]
 

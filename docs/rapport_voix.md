@@ -51,3 +51,40 @@ Le jeu d'évaluation complet de 40 phrases FICTIVES (10 `fr`, 10 `ar`, 10 `tn`, 
    - `large-v3-turbo` est validé sur `FR-EN` (`0,0 %` WER/CER sur le test synthétique, `1 Go` RAM).
    - Pour l'arabe/tunisien sur CPU `int8`, `whisper-tn-int8` (`~18 s` pour `7 s` d'audio, `1,68 Go` RAM) vs `small-tunisian-derja-ct2` (`3,56 s`, `413 Mo` RAM) devront être tranchés après mesure des 10 phrases `tn` et 10 phrases `ar` lues par l'équipe : si `whisper-tn-int8` dépasse ~15–20 s par question en démo CPU et que `small-derja-ct2` reste lisible sur le lexique AFI, basculer `STT_MODELE_TN=TheBiggyBang/whisper-small-tunisian-derja-ct2` ; sinon présenter `whisper-tn-int8` comme démonstration souveraine « en cours d'optimisation » avec ces chiffres mesurés.
 3. **Remarque mémoire :** charger simultanément `whisper-tn-int8` (`1,68 Go`) et `large-v3-turbo` (`1,00 Go`) consomme `~2,7 Go` de RAM (dans la limite des `15,75 Go` disponibles, tout en laissant les `4 Go` de VRAM GPU libres pour Ollama).
+
+
+---
+
+## 4. Mesures sur le PC de démo et choix final (Sifu, nuit du 29/11, lot 1 de `PROMPT_CP2.md`)
+
+> Processeur seul (`int8`, 16 cœurs logiques), la carte graphique de 4 Go reste à Ollama. Audio **synthétique**
+> (voix Windows Hortense fr-FR et Zira en-US, 16 kHz mono) pour les 10 phrases `fr` et les 10 phrases `en` de
+> `phrases_eval.yaml` : aucune voix humaine enregistrée, et aucune voix de synthèse arabe sur ce PC.
+> Fichiers et script de mesure : `var/voix_synth/` (hors dépôt).
+
+| Modèle | Langue | WER | CER | Temps moyen par phrase (≈ 5 s d'audio) | Mémoire |
+|---|---|---|---|---|---|
+| `large-v3-turbo` | fr | 4,7 % | 3,4 % | **14,3 s** (détection 7 s + transcription 7 s) | ~1,0 Go |
+| `large-v3-turbo` | en | 1,4 % | 2,0 % | **14,4 s** | ~1,0 Go |
+| `small` (multilingue) | fr | 7,5 % (6,8 % avec `hotwords`) | 4,4 % | **2,8 s** | ~0,4 Go |
+| `small` (multilingue) | en | 2,3 % | 2,3 % | **3,5 s** | ~0,4 Go |
+| `whisper-small-tunisian-derja-ct2` | fr | 50,3 % (le français est détecté comme de l'arabe, 9 fois sur 10) | 49,8 % | 3,6 à 5,6 s | ~0,45 Go |
+| `whisper-small-tunisian-derja-ct2` | en | 2,3 % | 2,3 % | 3,6 s | ~0,45 Go |
+
+- **Cible (6 s pour 10 s d'audio) :** `large-v3-turbo` la manque sur ce processeur (l'encodeur coûte environ 7 s par
+  passage, plus de threads n'y change presque rien : 7,5 s à 16 threads, 9,6 s à 4). `small` la tient : chaîne
+  complète « détection + transcription » mesurée sur 8 à 12 s d'audio : **3,0 à 3,4 s**.
+- **Choix (défauts de `apps/api/voix_engine.py` et `.env.example`) :** `STT_PROVIDER=local` ;
+  détection de la langue et français / anglais : `small` ; arabe et tunisien : `whisper-small-tunisian-derja-ct2`
+  (repli prévu par la consigne, ~3,6 s). `large-v3-turbo` et `modeles/whisper-tn-int8` restent réglables dans `.env`
+  (meilleure qualité attendue, mais 14 s ou plus par phrase sur ce processeur).
+- **Mode automatique seul** (remarque du jury) : la langue est détectée sur l'audio ; arabe → modèle tunisien ;
+  français / anglais → `small` ; détection incertaine (< 0,7, phrase mixte) → les deux modèles, on garde la meilleure
+  confiance moyenne (`avg_logprob`) ; surcoût : une transcription de plus (~3 s). Test : `test_routage_automatique_de_la_voix`.
+- **Termes métier :** `hotwords` seuls. Avec `initial_prompt`, la partie anglaise d'une phrase mixte français + anglais
+  disparaissait (« contrôle le cahier des charges… What quorum… » → seule la partie française) ; les `hotwords` la
+  gardent, à WER égal.
+- **Préchauffage :** les deux modèles sont chargés au démarrage du serveur (le premier appel prenait 9,3 s au lieu de 2,8 s).
+- **Non mesuré, à faire au micro par l'équipe :** arabe standard, tunisien et phrases à alternance (AR+FR, TN+FR,
+  FR+EN) : pas d'enregistrement humain ni de voix arabe de synthèse sur ce PC. Liste des tests manuels :
+  `docs/RAPPORT_NUIT.md`.
