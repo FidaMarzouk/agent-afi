@@ -10,7 +10,7 @@ const I18N = {
     accueil: "Comment puis-je aider sur vos marchés ?",
     accueil2: "Passation, exécution, délais, textes et pilotage. L'agent prépare ; une personne habilitée décide.",
     deposer: "Déposez un PDF, DOCX ou XLSX", votre_question: "Votre question",
-    placeholder: "Posez votre question (français, arabe, anglais, tunisien)…", envoyer: "Envoyer",
+    placeholder: "Posez votre question…", envoyer: "Envoyer",
     note: "Dictée : reconnaissance vocale du navigateur (démo uniquement, l'audio part vers un service externe). Réponses à vérifier : « Projet à valider ».",
     note_local: "Dictée : transcription vocale locale sur ce poste (l'audio ne quitte pas la machine). Réponses à vérifier : « Projet à valider ».",
     voix_traitement: "Transcription locale en cours…", voix_nomic: "Microphone inaccessible ou refusé.",
@@ -28,7 +28,14 @@ const I18N = {
     novoice: "La dictée n'est pas disponible dans ce navigateur.",
     deconnexion: "Se déconnecter", connexion: "Connexion", compte: "Compte (FICTIF)", motdepasse: "Mot de passe",
     seconnecter: "Se connecter", erreur_login: "Identifiant ou mot de passe incorrect.",
-    raccourci: "Ctrl+K : nouvelle conversation", rechercher: "Rechercher dans les conversations",
+    raccourci: "commandes et recherche", rechercher: "Rechercher dans les conversations",
+    replier: "Masquer ou afficher l'historique", theme: "Thème clair ou sombre", attente_s: "Préparation de la réponse",
+    delai: "Délai dépassé : pas de réponse du serveur après 90 s. Réessayez.", reseau: "Serveur injoignable : vérifiez qu'il est démarré.",
+    mic_rec: "Enregistrement : cliquez à nouveau sur le micro pour arrêter (30 s maximum).", mic_trans: "Transcription en cours…",
+    mic_relire: "Texte dicté ajouté : relisez-le, puis Envoyer.", mic_vide: "Aucune parole détectée.",
+    c_nouvelle: "Nouvelle conversation", c_chercher: "Rechercher dans l'historique", c_theme: "Changer de thème",
+    c_replier: "Masquer ou afficher l'historique", c_micro: "Dicter une question", c_deco: "Se déconnecter",
+    c_ouvrir: "Ouvrir", c_aucun: "Aucun résultat",
     copier: "Copier", copie: "Copié", toast_n2: "Validation humaine requise (N2) : voir la carte dans la conversation.",
     tag_legale: "légale", tag_contractuelle: "contractuelle", tag_interne: "interne", tag_recommandation: "recommandation",
     chip_agent: "agent", chip_langue: "langue", llm: "LLM", projet: "Projet à valider", lien: "lien", art: "art.", version: "version", page: "p.",
@@ -79,7 +86,11 @@ const USERS_AR = {  // utilisateurs FICTIFS : libellés de l'interface arabe
 };
 const userLabel = (u) => (state.lang === "ar" ? USERS_AR[u.id] || u.libelle : `${u.libelle}${u.roles.length ? "" : " — aucun rôle"}`);
 const etatLLM = () => state.etat || state.info?.etat_llm || "…";
-const modelLabel = () => (state.info ? (etatLLM().startsWith("LLM") ? `${etatLLM()} · ${state.info.llm_model}` : etatLLM()) : "…");
+const modelLabel = () => {
+  const e = etatLLM();
+  $("#modele").dataset.etat = e.startsWith("LLM") ? "actif" : e.startsWith("mode secours") ? "secours" : "";
+  return state.info ? (e.startsWith("LLM") ? `${e} · ${state.info.llm_model}` : e) : "…";
+};
 const tag = (k) => (I18N[state.lang]["tag_" + k] ?? k);
 
 const store = {
@@ -196,7 +207,7 @@ async function loadConvs() {
 }
 async function ouvrir(c) {
   state.current = c;
-  $("#side").classList.remove("open");
+  if ($("#side").classList.contains("open")) tiroir(false);
   if (!c.messages) {
     try {
       const d = await api(`/api/conversations/${encodeURIComponent(c.id)}`);
@@ -269,7 +280,9 @@ function renderFil() {
   const msgs = state.current?.messages || [];
   $("#vide").hidden = msgs.length > 0;
   msgs.forEach((m) => fil.append(m.role === "user" ? userMsg(m.contenu) : botMsg(m.data)));
-  fil.scrollTop = fil.scrollHeight;
+  const dernier = fil.querySelector(".msg:last-of-type");
+  if (dernier && dernier.classList.contains("bot")) dernier.scrollIntoView({ block: "start" });  // la réponse d'abord
+  else fil.scrollTop = fil.scrollHeight;
 }
 function userMsg(text) {
   const d = el("div", { class: "msg user" });
@@ -340,7 +353,12 @@ function botMsg(r) {
   const d = el("div", { class: "msg bot" });
   const b = el("div", { class: "bulle", dir: "auto" });
   if (r.erreur) { b.innerHTML = `<p role="alert">${esc(t("erreur"))} : ${esc(r.erreur)}</p>`; d.append(b); return d; }
-  if (r.attente) { b.innerHTML = `<p class="ecrit" role="status"><span class="sr">${esc(t("attente"))}</span><i></i><i></i><i></i></p>`; d.append(b); return d; }
+  if (r.attente) {
+    b.innerHTML = `<div class="squelette" role="status"><i></i><i></i><i></i><small>${esc(t("attente_s"))} <span class="compteur">0</span> s</small></div>`;
+    const debut = Date.now();
+    const iv = setInterval(() => { const c = b.querySelector(".compteur"); if (!c) return clearInterval(iv); c.textContent = Math.round((Date.now() - debut) / 1000); }, 1000);
+    d.append(b); return d;
+  }
   const meta = el("div", { class: "meta" });
   if (r.etiquette && !r.hors_sujet) meta.innerHTML += `<span class="tag ${esc(r.etiquette)}">${esc(tag(r.etiquette))}</span>`;
   if (r.agent) meta.innerHTML += `<span class="chip">${esc(t("chip_agent"))} : ${esc(r.agent)}</span>`;
@@ -348,6 +366,7 @@ function botMsg(r) {
   if (r.duree_ms != null) meta.innerHTML += `<span class="chip">${(r.duree_ms / 1000).toFixed(1)} s</span>`;
   if (r.chemin && r.chemin !== "deterministe") {  // badge : état réel du dernier passage par le moteur
     state.etat = r.chemin === "llm" ? "LLM local actif" : "mode secours";
+    if (r.chemin !== "llm") d.classList.add("secours");
     if (r.chemin !== "llm") meta.innerHTML += `<span class="chip" title="${esc(r.chemin)}">mode secours</span>`;
     if (state.info) $("#modele").textContent = modelLabel();
   }
@@ -388,8 +407,9 @@ function botMsg(r) {
 }
 
 let toastTimer = null;
-function toast(msg) {
+function toast(msg, type = "") {
   const n = $("#toast");
+  n.className = `toast ${type}`;
   n.textContent = msg;
   n.hidden = false;
   clearTimeout(toastTimer);
@@ -398,11 +418,20 @@ function toast(msg) {
 
 // ------------------------------------------------------------------ échanges avec l'API
 async function api(url, body, isForm = false, method = "POST") {
-  const res = await fetch(url, body === undefined ? {} : {
-    method,
-    headers: isForm || body === null ? {} : { "Content-Type": "application/json" },
-    body: body === null ? undefined : isForm ? body : JSON.stringify(body),
-  });
+  const ctl = new AbortController();
+  const minuteur = setTimeout(() => ctl.abort(), 90000);
+  let res;
+  try {
+    res = await fetch(url, body === undefined ? { signal: ctl.signal } : {
+      method, signal: ctl.signal,
+      headers: isForm || body === null ? {} : { "Content-Type": "application/json" },
+      body: body === null ? undefined : isForm ? body : JSON.stringify(body),
+    });
+  } catch (e) {
+    throw new Error(e.name === "AbortError" ? t("delai") : t("reseau"));
+  } finally {
+    clearTimeout(minuteur);
+  }
   const data = await res.json().catch(() => ({}));
   if (res.status === 401 && url !== "/api/login") showLogin();
   if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : `HTTP ${res.status}`);
@@ -515,34 +544,49 @@ function encodeWav16k(chunks, srcRate) {
   return new Blob([buf], { type: "audio/wav" });
 }
 
+function micUI(etat) {  // null | "rec" | "trans"
+  const box = $("#micetat");
+  box.hidden = !etat;
+  $(".box").classList.toggle("enregistre", etat === "rec");
+  $("#micrec").hidden = etat !== "rec";
+  $("#micspin").hidden = etat !== "trans";
+  $("#micduree").hidden = etat !== "rec";
+  box.querySelector(".niveau").hidden = etat !== "rec";
+  $("#mictexte").textContent = etat === "rec" ? t("mic_rec") : etat === "trans" ? t("mic_trans") : "";
+  if (etat === "rec") { $("#micduree").textContent = "0:00"; $("#micniveau").style.width = "0"; }
+}
+
 function setupLocalVoice(maxSec) {
   const mic = $("#micro");
   if (!navigator.mediaDevices?.getUserMedia) { mic.disabled = true; mic.title = t("novoice"); return; }
   let recState = null;
   const stopAndSend = async () => {
     if (!recState) return;
-    const { ctx, proc, src, stream, chunks, timer } = recState;
+    const { ctx, proc, src, stream, chunks, timer, tick } = recState;
     recState = null;
     clearTimeout(timer);
+    clearInterval(tick);
     proc.disconnect(); src.disconnect();
     stream.getTracks().forEach((tr) => tr.stop());
     const rate = ctx.sampleRate || 16000;
     await ctx.close().catch(() => {});
     mic.setAttribute("aria-pressed", "false");
     mic.disabled = true;
-    toast(t("voix_traitement"));
+    micUI("trans");
     try {
       const fd = new FormData();
-      if (chunks.reduce((a, c) => a + c.length, 0) < 800) { mic.disabled = false; return; }
+      if (chunks.reduce((a, c) => a + c.length, 0) < 800) { mic.disabled = false; micUI(null); toast(t("mic_vide")); return; }
       fd.append("fichier", encodeWav16k(chunks, rate), "question.wav");
       fd.append("mode", "auto");  // seul mode : langue détectée sur l'audio
       const r = await api("/api/upload/voix", fd, true);
       const before = $("#saisie").value;
       $("#saisie").value = (before ? before + " " : "") + (r.texte || ""); // affiché avant l'envoi, jamais envoyé seul
       $("#saisie").dispatchEvent(new Event("input"));
+      toast(r.texte ? t("mic_relire") : t("mic_vide"));
     } catch (e) {
-      toast(`${t("erreur")} : ${e.message}`);
+      toast(`${t("erreur")} : ${e.message}`, "erreur");
     }
+    micUI(null);
     mic.disabled = false;
     $("#saisie").focus();
   };
@@ -559,8 +603,22 @@ function setupLocalVoice(maxSec) {
       zero.gain.value = 0;
       proc.onaudioprocess = (ev) => { chunks.push(new Float32Array(ev.inputBuffer.getChannelData(0))); };
       src.connect(proc); proc.connect(zero); zero.connect(ctx.destination);
+      const ana = ctx.createAnalyser();
+      ana.fftSize = 512;
+      src.connect(ana);
+      const buf = new Uint8Array(ana.fftSize);
+      const t0 = Date.now();
+      const tick = setInterval(() => {  // durée et niveau sonore pendant l'enregistrement
+        ana.getByteTimeDomainData(buf);
+        let crete = 0;
+        for (const v of buf) crete = Math.max(crete, Math.abs(v - 128));
+        $("#micniveau").style.width = `${Math.min(100, Math.round(crete / 1.28))}%`;
+        const s = Math.floor((Date.now() - t0) / 1000);
+        $("#micduree").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      }, 100);
       const timer = setTimeout(() => { stopAndSend(); }, (maxSec || 30) * 1000);
-      recState = { ctx, proc, src, stream, chunks, timer };
+      recState = { ctx, proc, src, stream, chunks, timer, tick };
+      micUI("rec");
       mic.setAttribute("aria-pressed", "true");
     } catch {
       toast(t("voix_nomic"));
@@ -595,19 +653,96 @@ function setupVoice() {
   });
 }
 
+// ------------------------------------------------------------------ thème, barre latérale, palette (lot 4)
+function appliquerTheme(th) {
+  if (th) document.documentElement.dataset.theme = th; else delete document.documentElement.dataset.theme;
+  const sombre = th ? th === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  $("#theme").setAttribute("aria-pressed", String(sombre));
+}
+function basculerTheme() {
+  const sombre = $("#theme").getAttribute("aria-pressed") === "true";
+  const th = sombre ? "light" : "dark";
+  store.set("afi.theme", th);
+  appliquerTheme(th);
+}
+function replier(force) {
+  const ferme = force ?? !$(".app").classList.contains("side-fermee");
+  $(".app").classList.toggle("side-fermee", ferme);
+  $("#replier").setAttribute("aria-expanded", String(!ferme));
+  store.set("afi.side_fermee", ferme);
+}
+function tiroir(ouvert) {
+  $("#side").classList.toggle("open", ouvert);
+  $("#voile").classList.toggle("visible", ouvert);
+  $("#menu").setAttribute("aria-expanded", String(ouvert));
+  if (ouvert) $("#nouvelle").focus();
+}
+const COMMANDES = () => [
+  { label: t("c_nouvelle"), kbd: "", run: () => { state.current = null; renderFil(); renderConvs(); $("#saisie").focus(); } },
+  { label: t("c_chercher"), kbd: "", run: () => { if (innerWidth <= 900) tiroir(true); else replier(false); $("#recherche").focus(); } },
+  { label: t("c_micro"), kbd: "", run: () => $("#micro").click() },
+  { label: t("c_theme"), kbd: "", run: basculerTheme },
+  { label: t("c_replier"), kbd: "", run: () => replier() },
+  { label: t("c_deco"), kbd: "", run: () => $("#deconnexion").click() },
+];
+let palSel = 0, palItems = [], palRetour = null;
+function paletteRendu() {
+  const q = $("#palette-saisie").value.trim().toLowerCase();
+  const flou = (s) => { let i = 0; for (const ch of s.toLowerCase()) if (ch === q[i]) i++; return i === q.length; };  // recherche floue
+  const convs = state.convs.filter((c) => c.titre).map((c) => ({ label: c.titre, kbd: t("c_ouvrir"), run: () => ouvrir(c) }));
+  palItems = [...COMMANDES(), ...convs].filter((x) => !q || flou(x.label)).slice(0, 12);
+  palSel = Math.min(palSel, Math.max(0, palItems.length - 1));
+  const ul = $("#palette-liste");
+  ul.innerHTML = "";
+  if (!palItems.length) { const li = el("li", { class: "vide-pal", role: "option", "aria-disabled": "true" }); li.textContent = t("c_aucun"); ul.append(li); return; }
+  palItems.forEach((x, i) => {
+    const li = el("li", { role: "option", id: `pal-${i}`, "aria-selected": String(i === palSel) });
+    const s = el("span"); s.textContent = x.label;
+    li.append(s);
+    if (x.kbd) { const k = el("kbd"); k.textContent = x.kbd; li.append(k); }
+    li.addEventListener("click", () => { palSel = i; paletteExec(); });
+    ul.append(li);
+  });
+  $("#palette-saisie").setAttribute("aria-activedescendant", `pal-${palSel}`);
+  ul.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
+}
+function paletteOuvrir() {
+  if (!state.me) return;
+  palRetour = document.activeElement;
+  $("#palette-fond").hidden = false;
+  $("#palette-saisie").value = "";
+  palSel = 0;
+  paletteRendu();
+  $("#palette-saisie").focus();
+}
+function paletteFermer() { $("#palette-fond").hidden = true; palRetour?.focus?.(); }
+function paletteExec() { const x = palItems[palSel]; paletteFermer(); x?.run(); }
+
 // ------------------------------------------------------------------ démarrage
 async function init() {
+  appliquerTheme(store.get("afi.theme", null));
+  if (store.get("afi.side_fermee", false) && innerWidth > 900) replier(true);
+  $("#theme").addEventListener("click", basculerTheme);
+  $("#replier").addEventListener("click", () => replier());
+  $("#voile").addEventListener("click", () => tiroir(false));
+  $("#palette-saisie").addEventListener("input", () => { palSel = 0; paletteRendu(); });
+  $("#palette-saisie").addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); palSel = (palSel + 1) % Math.max(1, palItems.length); paletteRendu(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); palSel = (palSel - 1 + palItems.length) % Math.max(1, palItems.length); paletteRendu(); }
+    else if (e.key === "Enter") { e.preventDefault(); paletteExec(); }
+    else if (e.key === "Escape") { e.preventDefault(); paletteFermer(); }
+    else if (e.key === "Tab") e.preventDefault();  // focus gardé dans la palette (fenêtre modale)
+  });
+  $("#palette-fond").addEventListener("click", (e) => { if (e.target === $("#palette-fond")) paletteFermer(); });
   applyLang();
   const nouvelle = () => { state.current = null; renderFil(); renderConvs(); $("#saisie").focus(); };
   $("#nouvelle").addEventListener("click", nouvelle);
   document.addEventListener("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); nouvelle(); }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("#palette-fond").hidden ? paletteOuvrir() : paletteFermer(); }
+    else if (e.key === "Escape" && $("#side").classList.contains("open")) tiroir(false);
   });
   $("#recherche").addEventListener("input", rechercher);
-  $("#menu").addEventListener("click", () => {
-    const open = $("#side").classList.toggle("open");
-    $("#menu").setAttribute("aria-expanded", String(open));
-  });
+  $("#menu").addEventListener("click", () => tiroir(!$("#side").classList.contains("open")));
   $("#form").addEventListener("submit", (e) => { e.preventDefault(); send($("#saisie").value); });
   $("#saisie").addEventListener("keydown", (e) => {
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); send($("#saisie").value); }
