@@ -145,7 +145,7 @@ delais:
     declencheur: "constatation des droits ou régularisation du dossier"
     piece: "constatation des droits"
     duree: 30
-    variante: {condition: cas_particulier, duree: 45, statut: a_confirmer, note: "cas particulier prévu par le texte, non décrit"}
+    variante: {condition: cas_particulier, duree: 45, statut: texte, note: "projets de bâtiments civils réalisés par le maître d'ouvrage délégué (art. 103)"}
     unite: a_confirmer
     sens: apres
     borne: maximum

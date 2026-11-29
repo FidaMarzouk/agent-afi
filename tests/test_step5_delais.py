@@ -108,7 +108,8 @@ def test_d08_trigger_unknown_and_d11_special_case(run):
     assert d08["statut"] == "a_confirmer" and d08["parametres"]["declencheur"]["valeur"] == "a_confirmer"
     d11 = deadline(run, "D11", M_EXEC, date_declencheur="2026-11-02", piece_declencheur="Constatation FICTIVE",
                    hypothese=HYP_CAL, cas_particulier=True)
-    assert d11["statut"] == "a_confirmer" and any("Cas particulier" in w for w in d11["avertissements"])
+    # art. 103 publié : 45 jours pour les bâtiments civils réalisés par le maître d'ouvrage délégué
+    assert d11["echeance"] == "2026-12-17" and any("bâtiments civils" in w for w in d11["avertissements"])
     d11n = deadline(run, "D11", M_EXEC, date_declencheur="2026-11-02", piece_declencheur="Constatation FICTIVE",
                     hypothese=HYP_CAL)
     assert d11n["echeance"] == "2026-12-02"

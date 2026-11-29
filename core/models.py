@@ -397,3 +397,20 @@ class ConversationMessage(Base):
     contenu: Mapped[str] = mapped_column(Text)
     donnees: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+# ============================================================================ Exécution : décomptes et paiements
+class PaymentEvent(Base):
+    """Étape de traitement d'un décompte (suivi seulement : l'agent ne paie ni n'ordonnance jamais)."""
+
+    __tablename__ = "payment_events"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    market_id: Mapped[str] = mapped_column(ForeignKey("markets.id"), index=True)
+    decompte: Mapped[str] = mapped_column(String(60))
+    etape: Mapped[str] = mapped_column(String(30))  # terme_ou_demande | livraison | constatation | motifs_notifies | regularisation | mandatement | ordre_paiement_recu | paiement
+    date_etape: Mapped[date] = mapped_column(Date)
+    montant: Mapped[Decimal | None] = mapped_column(Numeric(14, 3))
+    piece: Mapped[str] = mapped_column(String(300))
+    saisi_par: Mapped[str] = mapped_column(String(64))
+    validation_id: Mapped[str | None] = mapped_column(String(36))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
