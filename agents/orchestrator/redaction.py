@@ -38,7 +38,9 @@ def _nombres(texte: str) -> set[str]:
     out = set()
     for m in _NOMBRE.finditer(texte.translate(_CHIFFRES_AR)):
         n = re.sub(r"[   ]", "", m.group(0))
-        n = re.sub(r"[.,](?=\d{3}(?:\D|$))", "", n).replace(",", ".")
+        if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", n) and not re.fullmatch(r"\d{1,3}[.,]\d{3}", n.replace(",", ".")) or                 re.fullmatch(r"\d{1,3}(?:,\d{3})+", n):  # 1.234.567 ou 1,234 : séparateurs de milliers
+            n = re.sub(r"[.,]", "", n)
+        n = n.replace(",", ".")  # sinon décimale : « 4800.000 » DT (millimes) = 4800, jamais 4 800 000
         out.add(n.rstrip("0").rstrip(".") if "." in n else n)
     return out
 

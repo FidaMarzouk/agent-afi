@@ -408,7 +408,8 @@ class ChatEngine:
         from agents.orchestrator.redaction import rediger
         from core.llm import ensure_llm_may_receive
 
-        if not out.reponse.strip() or (out.intention == "juridique" and not out.sources):
+        if not out.reponse.strip() or (out.intention == "juridique" and not out.sources) or out.intention == "plusieurs_demandes":
+            # réponse en plusieurs parties : la reformulation déformait le sens d'un délai (29/11) ; brouillon déjà traduit
             return  # rien à rédiger, ou « source insuffisante » : le LLM n'a rien à reformuler (règle 4)
         try:  # le brouillon peut citer le plan ou la clause AFI (`interne`) : moteur local seulement (règle 10)
             ensure_llm_may_receive("interne")

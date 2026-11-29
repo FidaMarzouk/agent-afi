@@ -78,3 +78,10 @@ def test_reformulation_arabe_acceptee_chiffres_toujours_stricts():
     texte, chemin = rediger(FakeChatModel(responses=[faux]), out, "صفقة أشغال 350 ألف دينار؟", [], "arabe", 5)
     assert texte is None and "chiffres non sourcés" in chemin
     assert verifier_redaction("taux de 5 %", "pénalité 0,05 par jour") == []  # 5 % = 0,05
+
+
+def test_millimes_pas_confondus_avec_des_milliers():
+    """Mesuré le 29/11 : « 4800.000 DT » (millimes) traduit « 4800000 دينار » était accepté."""
+    assert verifier_redaction("4800000 دينار", "Pénalités 4800.000 DT") == ["4800000"]
+    assert verifier_redaction("4800 دينار", "Pénalités 4800.000 DT") == []
+    assert verifier_redaction("350 ألف دينار", "350 000 DT") == []
