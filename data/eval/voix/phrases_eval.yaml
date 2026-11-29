@@ -1,0 +1,211 @@
+# Jeu d'évaluation vocale FICTIF (section C4) : 10 phrases courtes par langue.
+# À lire par des membres de l'équipe avec leur accord ; enregistrer en WAV 16 kHz mono dans data/eval/voix/audio/<id>.wav.
+
+phrases:
+  # ---- Français (10)
+  - id: fr_01
+    langue: fr
+    mode: fr_en
+    fichier: audio/fr_01.wav
+    texte_attendu: "Un marché de travaux de 350 000 DT relève-t-il de la procédure simplifiée ?"
+  - id: fr_02
+    langue: fr
+    mode: fr_en
+    fichier: audio/fr_02.wav
+    texte_attendu: "Quels sont les délais de publication d'un appel d'offres selon l'article 53 ?"
+  - id: fr_03
+    langue: fr
+    mode: fr_en
+    fichier: audio/fr_03.wav
+    texte_attendu: "Contrôle le cahier des charges du marché fictif et liste les anomalies."
+  - id: fr_04
+    langue: fr
+    mode: fr_en
+    fichier: audio/fr_04.wav
+    texte_attendu: "Quel est le quorum exigé pour la commission d'ouverture des offres ?"
+  - id: fr_05
+    langue: fr
+    mode: fr_en
+    fichier: audio/fr_05.wav
+    texte_attendu: "Calcule les pénalités de retard applicables à ce décompte provisoire."
+  - id: fr_06
+    langue: fr
+    mode: fr_en
+    fichier: audio/fr_06.wav
+    texte_attendu: "L'AFI souhaite acquérir 50 ordinateurs dans le secteur informatique."
+  - id: fr_07
+    langue: fr
+    mode: fr_en
+    fichier: audio/fr_07.wav
+    texte_attendu: "Le marché est réalisé à 40 pour cent pour 65 pour cent du délai écoulé."
+  - id: fr_08
+    langue: fr
+    mode: fr_en
+    fichier: audio/fr_08.wav
+    texte_attendu: "Quelles sont les échéances de l'article 104 après la réception définitive ?"
+  - id: fr_09
+    langue: fr
+    mode: fr_en
+    fichier: audio/fr_09.wav
+    texte_attendu: "Présente les marchés les plus critiques pour la Direction Générale."
+  - id: fr_10
+    langue: fr
+    mode: fr_en
+    fichier: audio/fr_10.wav
+    texte_attendu: "Peut-on ajouter un critère d'évaluation après l'ouverture des offres ?"
+
+  # ---- Arabe standard (10)
+  - id: ar_01
+    langue: ar
+    mode: tn_ar
+    fichier: audio/ar_01.wav
+    texte_attendu: "هل تخضع صفقة الأشغال بقيمة 350 ألف دينار للإجراءات المبسطة؟"
+  - id: ar_02
+    langue: ar
+    mode: tn_ar
+    fichier: audio/ar_02.wav
+    texte_attendu: "ما هي آجال نشر طلب عروض حسب الفصل 53 من الأمر 1039؟"
+  - id: ar_03
+    langue: ar
+    mode: tn_ar
+    fichier: audio/ar_03.wav
+    texte_attendu: "تثبت من كراس الشروط واذكر النقائص الموجودة في الملف."
+  - id: ar_04
+    langue: ar
+    mode: tn_ar
+    fichier: audio/ar_04.wav
+    texte_attendu: "ما هو النصاب القانوني لاجتماع لجنة فتح العروض؟"
+  - id: ar_05
+    langue: ar
+    mode: tn_ar
+    fichier: audio/ar_05.wav
+    texte_attendu: "احسب خطايا التأخير التقديرية لهذا الكشف الوقتي."
+  - id: ar_06
+    langue: ar
+    mode: tn_ar
+    fichier: audio/ar_06.wav
+    texte_attendu: "الوكالة تريد اقتناء خمسين حاسوبا، ما هي المعطيات المطلوبة؟"
+  - id: ar_07
+    langue: ar
+    mode: tn_ar
+    fichier: audio/ar_07.wav
+    texte_attendu: "نسبة الإنجاز أربعون بالمائة مقابل انقضاء خمسة وستين بالمائة من الأجل."
+  - id: ar_08
+    langue: ar
+    mode: tn_ar
+    fichier: audio/ar_08.wav
+    texte_attendu: "ما هي آجال الختم النهائي بعد القبول النهائي حسب الفصل 104؟"
+  - id: ar_09
+    langue: ar
+    mode: tn_ar
+    fichier: audio/ar_09.wav
+    texte_attendu: "اعرض على الإدارة العامة الصفقات الأكثر حرجية في المخطط التقديري."
+  - id: ar_10
+    langue: ar
+    mode: tn_ar
+    fichier: audio/ar_10.wav
+    texte_attendu: "هل يمكن تعديل مقاييس الفرز بعد فتح العروض؟"
+
+  # ---- Tunisien (10, avec alternance codique FR/AR réaliste)
+  - id: tn_01
+    langue: tn
+    mode: tn_ar
+    fichier: audio/tn_01.wav
+    texte_attendu: "عندي مارشي متاع أشغال بـ 350 ألف دينار، ينجم يمشي بالإجراءات المبسطة؟"
+  - id: tn_02
+    langue: tn
+    mode: tn_ar
+    fichier: audio/tn_02.wav
+    texte_attendu: "قداش الأجل باش نهبطو طلب عروض متاع الـ AFI؟"
+  - id: tn_03
+    langue: tn
+    mode: tn_ar
+    fichier: audio/tn_03.wav
+    texte_attendu: "شوفلي كراس الشروط متاع المارشي هذا وقولي شنوة ناقص في الدوسي."
+  - id: tn_04
+    langue: tn
+    mode: tn_ar
+    fichier: audio/tn_04.wav
+    texte_attendu: "لجنة فتح العروض تنجم تجتمع كان موش الأعضاء الكل حاضرين؟"
+  - id: tn_05
+    langue: tn
+    mode: tn_ar
+    fichier: audio/tn_05.wav
+    texte_attendu: "احسبلي خطايا التأخير على الديكونت هذا من غير ما تصادق عليه."
+  - id: tn_06
+    langue: tn
+    mode: tn_ar
+    fichier: audio/tn_06.wav
+    texte_attendu: "نحب نحضر صفقة متاع خمسين بيسي للوكالة، شنوة يلزمني نحدد؟"
+  - id: tn_07
+    langue: tn
+    mode: tn_ar
+    fichier: audio/tn_07.wav
+    texte_attendu: "المارشي واصل 40 بالمية أما 65 بالمية من الأجل تعدى، شنوة الوضع؟"
+  - id: tn_08
+    langue: tn
+    mode: tn_ar
+    fichier: audio/tn_08.wav
+    texte_attendu: "بعد القبول النهائي قداش عندو المقاول باش يقدم الختم النهائي؟"
+  - id: tn_09
+    langue: tn
+    mode: tn_ar
+    fichier: audio/tn_09.wav
+    texte_attendu: "وريني المارشيات اللي فيها تأخير برشا للإدارة العامة."
+  - id: tn_10
+    langue: tn
+    mode: tn_ar
+    fichier: audio/tn_10.wav
+    texte_attendu: "بالنسبة لنفس المارشي شنوة المراحل الجاية اللي مازالت؟"
+
+  # ---- Anglais (10)
+  - id: en_01
+    langue: en
+    mode: fr_en
+    fichier: audio/en_01.wav
+    texte_attendu: "Does a 350,000 DT works contract fall under the simplified procedure?"
+  - id: en_02
+    langue: en
+    mode: fr_en
+    fichier: audio/en_02.wav
+    texte_attendu: "What is the publication deadline for a call for tenders under article 53?"
+  - id: en_03
+    langue: en
+    mode: fr_en
+    fichier: audio/en_03.wav
+    texte_attendu: "Check the tender specifications file and list all missing documents."
+  - id: en_04
+    langue: en
+    mode: fr_en
+    fichier: audio/en_04.wav
+    texte_attendu: "What quorum is required for the bid opening committee?"
+  - id: en_05
+    langue: en
+    mode: fr_en
+    fichier: audio/en_05.wav
+    texte_attendu: "Compute the indicative delay penalties for this payment statement."
+  - id: en_06
+    langue: en
+    mode: fr_en
+    fichier: audio/en_06.wav
+    texte_attendu: "AFI wants to purchase 50 computers, what details are missing?"
+  - id: en_07
+    langue: en
+    mode: fr_en
+    fichier: audio/en_07.wav
+    texte_attendu: "Physical progress is 40 percent while 65 percent of the contract period has elapsed."
+  - id: en_08
+    langue: en
+    mode: fr_en
+    fichier: audio/en_08.wav
+    texte_attendu: "What are the deadlines under article 104 after final acceptance?"
+  - id: en_09
+    langue: en
+    mode: fr_en
+    fichier: audio/en_09.wav
+    texte_attendu: "Show the most critical contracts and a summary for General Management."
+  - id: en_10
+    langue: en
+    mode: fr_en
+    fichier: audio/en_10.wav
+    texte_attendu: "What are the next steps and upcoming deadlines for this same contract?"

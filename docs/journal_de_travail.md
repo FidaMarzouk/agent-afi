@@ -616,3 +616,12 @@ Vérification : 347 tests (dont 5 dans `tests/test_sous_agents.py`).
 | 8 | Orchestrateur + Passation | Parcours complet en CLI |
 | 9 | Exécution + Direction | Pénalités, art. 104, indicateurs |
 | 10 | API + démo | Scénario de démonstration |
+
+### Voix locale : infrastructure STT et évaluation (`amen-voix-locale`, 29/11/2026)
+
+- **Branche** : `amen-voix-locale` (sans modifier le socle ; `STT_PROVIDER=navigateur` conservé par défaut).
+- **Modèles** : conversion locale de `oddadmix/Whisperv3-tunisian-codeswitch` en CTranslate2 `int8` dans `modeles/whisper-tn-int8` (`1 486,73 Mio`, `preprocessor_config.json` 128 bandes copié, `modeles/` ignoré par git) ; routage vers `large-v3-turbo` pour `FR-EN` et `whisper-tn-int8` (`language="ar"`) pour `عربي-تونسي`, sur CPU `int8`.
+- **Serveur et UI** : `apps/api/voix_engine.py` + `apps/api/routes_voix.py` (`GET /api/voix/config`, `POST /api/transcribe`, `POST /api/upload/voix`, branché par `include_router` dans `apps/api/main.py`) — authentification obligatoire, limite de débit, validation par le contenu, zéro écriture disque, journal d'audit sans audio ; ajouts minimes dans `apps/api/static/` (`dir="auto"` sur `#saisie`, 3 boutons `Auto / FR-EN / عربي-تونسي` et capture WAV 16 kHz mono via `AudioContext` uniquement quand `STT_PROVIDER=local`, `FR / ع` conservé).
+- **Dépendances** : extra optionnel `voix` (`faster-whisper`, `ctranslate2`, `transformers`, `torch` CPU) dans `pyproject.toml` + `uv.lock`, import paresseux pour garder le reste du projet fonctionnel sans l'extra.
+- **Évaluation et demandes au socle** : 40 phrases FICTIVES dans `data/eval/voix/phrases_eval.yaml` + `evaluer_voix.py`, mesures préliminaires et remarque de licence consignées dans `docs/rapport_voix.md` ; propositions pour `rag/lexique_tunisien.yaml`, `agents/orchestrator/chat.py` et la limite 512 Ko de `/api/transcribe` documentées dans `docs/DEMANDES_DE_CHANGEMENT.md`.
+- **Tests** : `tests/test_voix_locale.py` (13 tests avec `STT_PROVIDER=fake`, sans réseau), suite complète `uv run pytest -q` et `uv run afi verifier-base` verts.
