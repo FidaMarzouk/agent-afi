@@ -295,6 +295,8 @@ class ExportOut(BaseModel):
     empreinte: str
     mention: str
     avertissements: list[str]
+    fichier_id: int | None = None
+    telechargement: str | None = None  # lien réservé au demandeur (/api/fichiers/generes/<id>)
 
 
 def _export(ctx: CallContext, inp: ExportIn) -> dict:
@@ -305,8 +307,16 @@ def _export(ctx: CallContext, inp: ExportIn) -> dict:
     doc = drafting.DraftDocument.model_validate(g.contenu)
     if doc.mention != MENTION_PROJET:
         raise ToolRefused("Export refusé : la mention « Projet à valider » est obligatoire.")
-    return export.export(doc, inp.format, get_settings().storage_dir / "exports",
-                         f"{doc.type}_{g.market_id or 'general'}_{g.id}")
+    res = export.export(doc, inp.format, get_settings().storage_dir / "exports", f"{doc.type}_{g.market_id or 'general'}_{g.id}")
+    from pathlib import Path
+
+    from core.models import GeneratedFile
+
+    f = GeneratedFile(user_id=ctx.principal.user_id, jeu=f"brouillon:{doc.type}", format=inp.format, nom=Path(res["chemin"]).name,
+                      filtres={"document_id": g.id}, chemin=res["chemin"], empreinte=res["empreinte"], lignes=0)
+    ctx.session.add(f)
+    ctx.session.flush()
+    return {**res, "fichier_id": f.id, "telechargement": f"/api/fichiers/generes/{f.id}"}
 
 
 def register(reg: ToolRegistry) -> None:

@@ -222,14 +222,28 @@ _OPERATIONS = (("evaluation", r"[ée]valu|تقييم|evaluat"), ("avenant", r"av
 
 # ---------------------------------------------------------------------- relances
 _RELANCE = re.compile(r"^\s*(?:et|pardon|ok|alors|donc|mais|r[ée]sume|mets|fais|refais|il y a|c.est|and|what about|so|"
-                      r"طيب|باهي|و ?إذا|ezzeb|w)\b|\b(?:ça|cela|ce march[ée]|tableau|même)\b", re.I)
+                      r"طيب|باهي|و ?إذا|ezzeb|w)\b|\b(?:ça|cela|ce march[ée]|ce brouillon|ce document|ce pv|ce projet|tableau|même|alors|export\w*|word|docx|pdf|excel|en arabe|en anglais|en français|"
+                      r"traduis|corrige|reformule|بالعربية|بالفرنسية)\b", re.I)
+_EXPORT = re.compile(r"\bexport\w*|\bword\b|\.?docx\b|\bpdf\b|\bexcel\b|\bxlsx\b|t[ée]l[ée]charg|صدّر|صدر|نزّل|حمّل", re.I)
+_LANGUE_DEMANDEE = re.compile(r"\b(?:en|in)\s+(arabe|anglais|français|francais|english|arabic|french)\b|(بالعربية|عربي)", re.I)
+_HORS_EVIDENT = re.compile(r"m[ée]t[ée]o|weather|foot|match|recette|blague|joke|film|musique|horoscope|طقس|كورة|نكتة", re.I)
+
+
+def _document_precedent(historique: list[Tour]) -> int | None:
+    """Numéro du dernier brouillon produit dans la conversation (« document n° 12 »)."""
+    for h in reversed(historique):
+        if h.role == "assistant" and (m := re.search(r"(?:document n°|document no\.|وثيقة عدد)\s*(\d+)", h.contenu)):
+            return int(m.group(1))
+    return None
+
+
 _TABLEAU = re.compile(r"tableau|r[ée]sum|table\b|جدول", re.I)
 
 
 def relance_de(historique: list[Tour], message: str) -> str | None:
     """Question précédente de l'utilisateur si le message est une relance courte, sinon None."""
     prec = next((h.contenu for h in reversed(historique) if h.role == "user" and _DOMAINE.search(h.contenu)), None)
-    if not prec or len(message.split()) > 15 or not _RELANCE.search(message):
+    if not prec or len(message.split()) > 15 or not _RELANCE.search(message) or _HORS_EVIDENT.search(message):
         return None
     return prec
 
@@ -333,6 +347,9 @@ class ChatEngine:
     def answer(self, session: Session, p: Principal, inp: ChatIn) -> ChatOut:
         t0 = time.monotonic()
         lang = detect_lang(inp.message)
+        if inp.historique and (cible := _LANGUE_DEMANDEE.search(inp.message)):  # « et en arabe ? » : langue demandée
+            lang = {"arabe": "ar", "عربي": "ar", "بالعربية": "ar", "arabic": "ar", "anglais": "en", "english": "en",
+                    "français": "fr", "francais": "fr", "french": "fr"}.get(cible.group(1).lower(), lang)
         ctx = conversation_context(inp.historique, inp.message)
         ctx["detail"] = bool(_DETAIL.search(inp.message))
         if inp.memoire:  # mémoire structurée de toute la conversation (serveur)
@@ -358,6 +375,8 @@ class ChatEngine:
             out.etiquette = Etiquette.interne
         elif action:
             self._n3(session, p, out, action, lang)
+        elif _EXPORT.search(inp.message) and (doc_id := _document_precedent(inp.historique)) is not None:
+            self._exporter(session, p, out, doc_id, inp.message, lang)
         elif route_inp is inp and out_of_scope(inp.message) and not (ctx["marche_id"] and re.search(r"même|meme|same|نفس", inp.message, re.I)):
             # Une seule phrase courte : ni liste de capacités, ni article, ni source (CLAUDE.md, « Style des réponses »).
             out.intention, out.hors_sujet, out.reponse = "hors_sujet", True, cadre.HORS_SUJET.get(lang, cadre.HORS_SUJET["fr"])
@@ -472,6 +491,18 @@ class ChatEngine:
         return self._legal(session, p, out, msg, lang, ctx["detail"])
 
     # ---------------- questions à plusieurs demandes (CP3)
+    def _exporter(self, session, p, out: ChatOut, doc_id: int, msg: str, lang: str) -> None:
+        """Export du dernier brouillon de la conversation (outil export_file) ; lien de téléchargement affiché."""
+        fmt = "pdf" if re.search(r"pdf", msg, re.I) else "xlsx" if re.search(r"excel|xlsx|tableur", msg, re.I) else "docx"
+        r = self._call(session, p, out, "export_file", {"document_id": doc_id, "format": fmt}, "passation")
+        out.intention, out.agent, out.etiquette = "export", "passation", Etiquette.interne
+        if r.statut != "ok":
+            out.reponse = f"{A_CONFIRMER} : {r.message}"
+            return
+        d = r.donnees or {}
+        out.reponse = cr.t("export", lang, fmt=fmt.upper(), lien=d.get("telechargement", ""), n=doc_id)
+        out.avertissements += d.get("avertissements") or []
+
     @staticmethod
     def _parties(low: str, ctx: dict) -> list[str]:
         parties = []
