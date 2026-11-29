@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@fontsource-variable/lexend";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/noto-kufi-arabic";
 
@@ -7,7 +8,7 @@
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @theme {
-  --font-sans: "Inter Variable", "Noto Kufi Arabic Variable", system-ui, sans-serif;
+  --font-sans: "Lexend Variable", "Inter Variable", "Noto Kufi Arabic Variable", system-ui, sans-serif;
   --color-bleu: #0A6FA9; --color-bleu-fonce: #17598B; --color-bleu-clair: #04B4E3; --color-bleu-moyen: #2C89AA;
   --color-vert: #008D36; --color-orange: #E94E1B; --color-orange-brule: #CE651B; --color-jaune: #FFED00;
   --color-bg: var(--bg); --color-surface: var(--surface); --color-surface-2: var(--surface-2); --color-surface-3: var(--surface-3);
@@ -74,4 +75,16 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); 
   background: radial-gradient(40% 60% at 25% 50%, rgba(4, 180, 227, .22), transparent 70%),
     radial-gradient(35% 55% at 60% 40%, rgba(10, 111, 169, .18), transparent 70%),
     radial-gradient(25% 45% at 85% 60%, rgba(0, 141, 54, .12), transparent 70%);
+}
+
+/* Panneau de marque (connexion) : bleus foncés de la charte pour garder le texte blanc AA (≥ 5:1) */
+.afi-panneau {
+  background: radial-gradient(60% 50% at 85% 15%, rgba(4, 180, 227, .35), transparent 70%),
+    radial-gradient(50% 40% at 10% 95%, rgba(0, 141, 54, .30), transparent 70%),
+    linear-gradient(160deg, #17598B 0%, #0A6FA9 100%);
+}
+:root[data-theme="dark"] .afi-panneau {
+  background: radial-gradient(60% 50% at 85% 15%, rgba(4, 180, 227, .18), transparent 70%),
+    radial-gradient(50% 40% at 10% 95%, rgba(0, 141, 54, .22), transparent 70%),
+    linear-gradient(160deg, #0b2f4a 0%, #0c4163 100%);
 }

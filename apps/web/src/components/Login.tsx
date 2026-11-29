@@ -1,5 +1,12 @@
 import { useEffect, useState } from "react";
-import { Loader2 } from "lucide-react";
+import { BarChart3, Eye, EyeOff, Gavel, Landmark, Loader2, Lock, LogIn, ShieldCheck, User as UserIcon, Wrench } from "lucide-react";
+import { Tricolore } from "./Tricolore";
+
+const PANNEAUX = [
+  { titre: "Passation", texte: "Procédure, seuils, délais, dossier et commission.", pastille: "bg-bleu-fonce", icon: <Gavel aria-hidden className="size-5" /> },
+  { titre: "Exécution", texte: "Avancement, pénalités, avenants, garanties et paiements.", pastille: "bg-vert", icon: <Wrench aria-hidden className="size-5" /> },
+  { titre: "Direction générale", texte: "Indicateurs et marchés critiques, en lecture seule.", pastille: "bg-orange-brule", icon: <BarChart3 aria-hidden className="size-5" /> },
+];
 import { motion } from "framer-motion";
 import { api, type Me, type User } from "../api";
 
@@ -9,6 +16,7 @@ export function Login({ onLogged }: { onLogged: (m: Me) => void }) {
   const [mdp, setMdp] = useState("");
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
+  const [voir, setVoir] = useState(false);
   useEffect(() => { api<User[]>("/api/users").then((u) => { setUsers(u); setUid(u[0]?.id ?? ""); }).catch((e) => setErr(e.message)); }, []);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true); setErr("");
@@ -16,25 +24,63 @@ export function Login({ onLogged }: { onLogged: (m: Me) => void }) {
     catch (e) { setErr((e as Error).message); setBusy(false); }
   };
   return (
-    <main className="afi-fond flex min-h-full items-center justify-center p-4">
-      <motion.form initial={{ opacity: 0, y: 12, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
-        onSubmit={submit} className="verre w-full max-w-sm rounded-2xl p-7">
-        <img src="/static/brand/logo-afi.png" alt="Agence Foncière Industrielle" className="mx-auto h-20 w-auto rounded-xl bg-white p-1.5" />
-        <h1 className="mt-5 text-center text-xl font-semibold">Agent des marchés publics</h1>
-        <p className="mt-1 text-center text-sm text-muted">Connexion · comptes de démonstration <span className="font-medium">FICTIFS</span></p>
-        <label htmlFor="login-user" className="mt-5 block text-sm font-medium">Compte</label>
-        <select id="login-user" value={uid} onChange={(e) => setUid(e.target.value)} required
-          className="mt-1 w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm focus:border-accent focus:outline-none">
-          {users.map((u) => <option key={u.id} value={u.id}>{u.libelle}{u.roles.length ? "" : " (aucun rôle)"}</option>)}
-        </select>
-        <label htmlFor="login-mdp" className="mt-3 block text-sm font-medium">Mot de passe</label>
-        <input id="login-mdp" type="password" autoComplete="current-password" required value={mdp} onChange={(e) => setMdp(e.target.value)}
-          className="mt-1 w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm focus:border-accent focus:outline-none" />
-        {err && <p role="alert" className="mt-3 text-sm text-danger">{err}</p>}
-        <button disabled={busy || !uid} className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-accent-ink hover:opacity-90 disabled:opacity-50">
-          {busy && <Loader2 aria-hidden className="size-4 animate-spin" />} Se connecter
-        </button>
-      </motion.form>
+    <main className="grid min-h-full lg:grid-cols-[46fr_54fr]">
+      <section className="afi-panneau flex flex-col gap-6 px-6 py-7 sm:gap-8 text-white sm:px-10 lg:px-14 lg:py-12">
+        <div className="flex items-center gap-3">
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-white/20 bg-white/10"><Landmark aria-hidden className="size-5" /></span>
+          <div className="leading-tight">
+            <p className="text-xs font-semibold tracking-[.25em] text-white/85 uppercase">Agence Foncière Industrielle</p>
+            <p className="text-sm text-white/95">Ministère de l'Industrie, des Mines et de l'Énergie</p>
+          </div>
+        </div>
+        <div className="lg:mt-auto">
+          <h1 className="text-3xl font-bold tracking-tight lg:text-5xl">Agent des marchés publics</h1>
+          <Tricolore className="mt-4" />
+          <p className="mt-4 max-w-md text-base text-white/95 lg:text-lg">Passation, exécution et pilotage des marchés de l'AFI. L'agent prépare ; une personne habilitée décide.</p>
+        </div>
+        <ul className="hidden max-w-md gap-3 sm:grid lg:mb-auto">
+          {PANNEAUX.map((c, i) => (
+            <motion.li key={c.titre} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.08 * i, ease: [0.2, 0.8, 0.2, 1] }}
+              className="flex gap-3.5 rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
+              <span className={`grid size-10 shrink-0 place-items-center rounded-xl text-white ${c.pastille}`}>{c.icon}</span>
+              <div><h2 className="font-semibold">{c.titre}</h2><p className="mt-0.5 text-sm text-white/90">{c.texte}</p></div>
+            </motion.li>
+          ))}
+        </ul>
+      </section>
+      <div className="flex flex-col items-center justify-center gap-6 bg-bg px-4 py-10">
+        <motion.form initial={{ opacity: 0, y: 12, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
+          onSubmit={submit} className="w-full max-w-md rounded-3xl border border-line bg-surface p-8 shadow-xl sm:p-10">
+          <img src="/static/brand/logo-afi.png" alt="Agence Foncière Industrielle" className="h-16 w-auto rounded-lg bg-white p-1" />
+          <h2 className="mt-6 text-3xl font-bold text-bleu-fonce dark:text-ink">Connexion</h2>
+          <p className="mt-1.5 text-sm text-muted">Comptes de démonstration <span className="font-medium">FICTIFS</span>.</p>
+          <label htmlFor="login-user" className="mt-7 block text-sm font-semibold">Compte</label>
+          <div className="relative mt-1.5">
+            <UserIcon aria-hidden className="pointer-events-none absolute start-3.5 top-1/2 size-[18px] -translate-y-1/2 text-muted" />
+            <select id="login-user" value={uid} onChange={(e) => setUid(e.target.value)} required
+              className="w-full appearance-none rounded-xl border border-line-strong bg-surface py-3 ps-11 pe-3 text-sm focus:border-accent focus:ring-2 focus:ring-accent/30 focus:outline-none">
+              {users.map((u) => <option key={u.id} value={u.id}>{u.libelle}{u.roles.length ? "" : " (aucun rôle)"}</option>)}
+            </select>
+          </div>
+          <label htmlFor="login-mdp" className="mt-5 block text-sm font-semibold">Mot de passe</label>
+          <div className="relative mt-1.5">
+            <Lock aria-hidden className="pointer-events-none absolute start-3.5 top-1/2 size-[18px] -translate-y-1/2 text-muted" />
+            <input id="login-mdp" type={voir ? "text" : "password"} autoComplete="current-password" required value={mdp} onChange={(e) => setMdp(e.target.value)}
+              className="w-full rounded-xl border border-line-strong bg-surface-2 py-3 ps-11 pe-11 text-sm focus:border-accent focus:ring-2 focus:ring-accent/30 focus:outline-none" />
+            <button type="button" onClick={() => setVoir(!voir)} aria-label={voir ? "Masquer le mot de passe" : "Afficher le mot de passe"} aria-pressed={voir}
+              className="absolute end-1.5 top-1/2 -translate-y-1/2 rounded-lg p-2 text-muted hover:text-ink">
+              {voir ? <EyeOff aria-hidden className="size-[18px]" /> : <Eye aria-hidden className="size-[18px]" />}
+            </button>
+          </div>
+          {err && <p role="alert" className="mt-3 text-sm text-danger">{err}</p>}
+          <button type="submit" disabled={busy || !uid} className="mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-3 py-3 font-semibold text-accent-ink hover:opacity-90 disabled:opacity-50">
+            {busy ? <Loader2 aria-hidden className="size-[18px] animate-spin" /> : <LogIn aria-hidden className="size-[18px]" />} Se connecter
+          </button>
+        </motion.form>
+        <p className="flex max-w-md items-start gap-2 text-xs text-muted">
+          <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-ok" /> Session protégée : cookie HttpOnly, nombre d'essais limité. Prototype : données fictives et textes publics uniquement.
+        </p>
+      </div>
     </main>
   );
 }
