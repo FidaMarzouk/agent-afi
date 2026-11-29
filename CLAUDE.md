@@ -83,8 +83,8 @@ Installer `uv sync --extra openai`. Le `.env` réel est dans `agent-afi/` (ignor
 | 5 | Délais D01–D15 | ✅ fait |
 | 6 | RAG | ✅ fait, corpus RÉEL intégré (décrets 2014-1039 et 2018-416, FAQ ONMP) ; pgvector à vérifier sous Docker |
 | 7 | Fichiers : import, extraction, brouillons, export | ✅ fait |
-| 8 | Orchestrateur + Passation, parcours CLI | à faire |
-| 9 | Exécution + Direction | à faire |
+| 8 | Orchestrateur + Passation, parcours CLI | ✅ fait : sous-agents réels (`agents/base.py`, `agents/*/agent.py`), délégation `confier_*` |
+| 9 | Exécution + Direction | ✅ fait (pénalités, paiements, avenants, garanties, KPI K01–K10) |
 | 10 | API, tests E2E, démo | à faire |
 
 Décisions validées par l'équipe (2026-11-28) : données réelles fournies plus tard (corpus fictif en attendant) ;

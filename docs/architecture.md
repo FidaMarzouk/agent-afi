@@ -128,6 +128,15 @@ sequenceDiagram
 
 Les sous-agents sont **appelés comme des outils** par l'orchestrateur.
 
+**Implémentation (29/11/2026).** `agents/base.py` définit `SousAgent` ; `agents/passation/agent.py` (22 outils),
+`agents/execution/agent.py` (20 outils) et `agents/direction/agent.py` (11 outils, lecture seule) portent chacun leur
+mission, leurs outils et leurs traitements. Avec un LLM, l'orchestrateur ne voit que `confier_passation`,
+`confier_execution`, `confier_direction` et cinq outils de consultation (`rag_search`, `get_article`, fichiers de la
+discussion) ; tout autre outil métier appelé directement est refusé (« passer par le sous-agent compétent »). Chaque
+sous-agent a sa propre boucle LLM avec ses seuls outils ; un outil hors périmètre est refusé **et journalisé**, et le
+garde-fou est appelé sous le nom du sous-agent (droits agent + utilisateur vérifiés par le code). Sans LLM, le routage
+déterministe délègue de la même façon. Tests : `tests/test_sous_agents.py`.
+
 ### 3.2 Sous-agent Passation (phases 1 à 8)
 
 | Mission | Exemples de demandes |
