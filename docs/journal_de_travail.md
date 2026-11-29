@@ -767,3 +767,17 @@ constats de complétude, données FICTIVES `contrat.suivi`. Raccordement à la b
   arabe par le navigateur local ; travaux d'Iheb fusionnés.
 - **B** : voix réelle de Sifu ; `whisper-tn-int8` pour l'arabe et le tunisien ; `detect_lang` sur phrases mixtes.
 - **Interface v2** (`ui-next`) sur `/`, ancienne sur `/v1` ; PDF scanné signalé clairement (pas d'OCR local).
+
+### CP3 (29/11, pendant la présentation au jury, copie `agent-afi-fix`, branche `correctifs-cp3`)
+
+- **Branche d'Iheb `suivi-bf10-bf11-doc`** fusionnée : BF10 (suivi des transmissions au contrôle : dossiers incomplets,
+  réserves, avis, art. 72, D06) et BF11 (approbation, signature, notification, cautionnement définitif), rapprochés aux
+  pièces, en lecture seule ; architecture : PV, pénalités, échéances et commission dans les sous-agents (gardée), avec le
+  contenu traduit du matin ; 2 documents de soutenance.
+- **Relances selon la conversation** (« ce brouillon », « et en arabe ? », « fais-en un tableau ») ; vrais hors-sujet
+  toujours refusés ; **export** du brouillon en DOCX ou PDF avec lien de téléchargement réservé au demandeur.
+- **Questions à plusieurs demandes** : chaque outil, chaque partie ; montant en lettres (arabe, tunisien) ;
+  procédure proposée par l'art. 50, « à valider par l'AFI » ; composition des commissions sur demande.
+- **Contrôle de la rédaction LLM** : nombres stricts (milliers en lettres, taux, millimes distincts des milliers),
+  reformulation arabe acceptée. Mode secours : plan de test 46 % → 31 %, série arabe 88 % → 29 %.
+- Tests : 443 réussis, garde-fous 40/40, parcours v2 19/19 et v1 15/15 (serveur de test 8002, base copiée `afi_fix`).
