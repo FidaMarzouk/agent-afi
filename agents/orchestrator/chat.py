@@ -366,7 +366,11 @@ class ChatEngine:
             return self._article(session, p, out, m.group(1), lang)
         r = self._call(session, p, out, "rag_search", {"question": question}, "orchestrateur")
         d = r.donnees if r.statut == "ok" else {}
-        passages = (d or {}).get("passages", [])[:5]
+        tous = (d or {}).get("passages", [])
+        internes = [ps for ps in tous if ps.get("type_source") == "interne_afi"]
+        passages = tous[:5] + [ps for ps in internes[:1] if ps not in tous[:5]]  # la règle interne AFI n'est jamais coupée
+        if internes and _AFI.search(question):  # question sur la règle de l'AFI : sa clause d'abord, les textes ensuite
+            passages = [internes[0]] + [ps for ps in passages if ps is not internes[0]]
         if not passages or not d.get("suffisant"):
             out.reponse = cadre.tx("sans_source", lang)
             out.avertissements.append("Sans source suffisante, aucune réponse juridique n'est donnée (règle 4).")
@@ -376,9 +380,10 @@ class ChatEngine:
             extrait = re.sub(r"\s+", " ", ps["texte"])[:280]
             out.elements.append(Element(texte=extrait, etiquette=ps["etiquette"], sources=[_src(ps)]))
         top = passages[0]
+        out.etiquette = Etiquette(top["etiquette"])  # clause AFI citée en tête : `interne`, pas `legale`
         x = re.sub(r"^Article \S+\s+(?:Art\.|Article)\s+\S+\s*[-–.]*\s*", "", " ".join(top["texte"].split()))[:240]
         note = cadre.NOTE_ORIGINAL[kl] if not is_arabic(x) else ""
-        lignes = [_prefix(lang) + cadre.tx("selon", lang, a=top.get("article") or A_CONFIRMER, ref=top["reference"],
+        lignes = [_prefix(lang) + cadre.tx("selon" if top.get("article") else "selon_doc", lang, a=top.get("article"), ref=top["reference"],
                                            version=top["version"], note=note, x=x).replace(" _()_", "")]
         if detail:
             lignes += ["", cadre.tx("passages", lang)]
@@ -583,6 +588,7 @@ class ChatEngine:
             out.avertissements.append("Aucune source retrouvée : cette réponse n'a pas de valeur juridique (règle 4).")
 
 
+_AFI = re.compile(r"\bafi\b|agence fonci|الوكالة|clause (?:type )?(?:de l.)?afi|بند الوكالة", re.I)
 _PLAN = re.compile(r"plan (?:annuel |pr[ée]visionnel)|programme pr[ée]visionnel|procurement plan|annual plan|"
                    r"الخطة التقديرية|المخطط التقديري|البرنامج التقديري|برنامج الشراءات|plan 20\d\d|خطة 20\d\d", re.I)
 _PLAN_TX = {

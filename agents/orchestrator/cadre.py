@@ -96,6 +96,8 @@ TX = {  # phrases du cadre, par langue de cadre
     "selon": {"fr": "Selon l'art. {a} du {ref} ({version}) : « {x}… »",
               "en": "Under art. {a} of the {ref} ({version}) _({note})_: « {x}… »",
               "ar": "حسب الفصل {a} من {ref} ({version}) _({note})_: « {x}… »"},
+    "selon_doc": {"fr": "Selon {ref} ({version}) : « {x}… »", "en": "Under {ref} ({version}) _({note})_: « {x}… »",
+                  "ar": "حسب {ref} ({version}) _({note})_: « {x}… »"},
     "autres": {"fr": "{n} autre(s) passage(s) dans le détail.", "en": "{n} more passage(s) in the details.",
                "ar": "{n} مقاطع أخرى في التفاصيل."},
     "passages": {"fr": "Passages pertinents :", "en": "Relevant passages:", "ar": "المقاطع ذات الصلة:"},

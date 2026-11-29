@@ -81,7 +81,7 @@ Installer `uv sync --extra openai`. Le `.env` réel est dans `agent-afi/` (ignor
 | 3 | Registre d'outils, droits, garde-fou, journal | ✅ fait |
 | 4 | Règles : seuils, commissions, quorum, gel des critères | ✅ fait |
 | 5 | Délais D01–D15 | ✅ fait |
-| 6 | RAG | ✅ fait ; base complète sous PostgreSQL + pgvector (29/11) : 272 documents, 5 382 passages (collecte HAICOP, décrets, FAQ ONMP, clause AFI `interne`), plan 2026 (31 lignes `interne`) ; `verifier-base` 0 erreur ; embeddings `fake` (BGE-M3 en attente d'accord) |
+| 6 | RAG | ✅ fait ; base complète sous PostgreSQL + pgvector (29/11) : 272 documents, 5 382 passages (collecte HAICOP, décrets, FAQ ONMP, clause AFI `interne`), plan 2026 (31 lignes `interne`) ; `verifier-base` 0 erreur ; vecteurs BGE-M3 sur processeur (indexation 1 h 33), reranker `fake` (BGE : 4 à 5 min par question sur processeur, à réactiver sur GPU) ; évaluation 13/14 |
 | 7 | Fichiers : import, extraction, brouillons, export | ✅ fait |
 | 8 | Orchestrateur + Passation, parcours CLI | à faire |
 | 9 | Exécution + Direction | à faire |
