@@ -132,6 +132,7 @@ def health() -> dict:
     s = get_settings()
     return {
         "statut": "ok",
+        "pret": {"llm", "rag", "voix"} <= ETAT_LLM["prechauffage"],  # modèles chargés : la démo peut commencer
         "env": s.app_env,
         "llm_provider": s.llm_provider,
         "avertissement": "Prototype hackathon : textes publics et données fictives uniquement.",

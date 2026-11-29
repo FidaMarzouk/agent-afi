@@ -87,14 +87,20 @@ def prechauffer(stt: VoixSettings | None = None) -> threading.Thread | None:
     """Charge les modèles vocaux en arrière-plan au démarrage (mode local) : le premier appel ne paie plus ~6 s."""
     stt = stt or get_stt_settings()
     if stt.stt_provider != "local":
+        from core.llm import ETAT_LLM
+
+        ETAT_LLM["prechauffage"].add("voix")
         return None
 
     def _charger() -> None:
+        from core.llm import ETAT_LLM
+
         for nom in (stt.stt_modele_fr_en, stt.stt_modele_tn):
             try:
                 get_whisper_model(nom)
             except Exception:  # modèle absent ou extra voix manquant : l'erreur sera rendue au premier appel
                 pass
+        ETAT_LLM["prechauffage"].add("voix")
 
     th = threading.Thread(target=_charger, name="prechauffage-voix", daemon=True)
     th.start()

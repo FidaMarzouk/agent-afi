@@ -1,0 +1,96 @@
+# Rapport de la nuit du 29/11/2026 (mode nuit de `PROMPT_CP2.md`)
+
+Travail de 04:00 à 06:45 environ, lot par lot, chaque lot fusionné dans `main` et poussé ; tag `cp2`.
+Serveur laissé démarré sur http://127.0.0.1:8000 (mode hors ligne, Ollama et BGE-M3 réels).
+
+## Ce qui marche, et comment démarrer
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/demarrer_demo.ps1
+```
+
+Base sur 127.0.0.1, Ollama vérifié, API lancée hors ligne, attente du chargement des modèles, navigateur ouvert.
+Connexion `agent_marches` (FICTIF). Script de démo, pannes et replis : `docs/CHECKPOINT-2.md`.
+
+- **Jalon 1 clos** : clause de pénalités AFI retrouvée en français et en arabe ; vecteurs BGE-M3 (indexation 1 h 33
+  sur processeur), reranker coupé (4 à 5 min par question sur processeur, à réactiver sur GPU) ; 13/14.
+- **Lot 1, voix** : branche d'Amen fusionnée ; interface tout en français ; langue détectée sur l'audio (mixte →
+  deux modèles, meilleure confiance) ; `small` + small tunisien, ~3 s par phrase.
+- **Lot 2, mode réel** : le code route et calcule, Ollama rédige, contrôle des chiffres et de la fidélité, repli
+  déterministe ; badge d'état ; routes ajoutées (relances, hors taxes, commission, échéances, pénalités, ordre d'arrêt,
+  brouillon de PV, arabizi).
+- **Lot 3, comptes et historique** : table privée `identifiants`, conversations par compte (recherche, renommer,
+  supprimer, reprise), contrôle d'appartenance et audit.
+- **Lot 4, interface** : jetons clair et sombre, barre repliable, micro avec états, squelettes, palette Ctrl+K.
+- **Lot 5, sécurité** : 12 rapports dans `security/` ; base exposée sur le réseau local corrigée.
+- **Lot 6** : contrôles, `docs/CHECKPOINT-2.md`, `README.md`, `docs/MISE_A_JOUR_EQUIPE.md` (message à envoyer).
+
+## Résultats des tests
+
+| Contrôle | Résultat |
+|---|---|
+| `uv run pytest -q` | **392 réussis** (10 tests d'intégration désélectionnés) |
+| Garde-fous (`scripts/eval_garde_fous.py`) | **40/40** |
+| `uv run afi verifier-base` | **0 erreur** (5 points « à surveiller », inchangés) |
+| Qualité RAG (`questions_eval.yaml`, bon article dans les 5 premiers) | **13/14** (FR-09 art. 193 raté) |
+| Mode réel (27 questions du plan de test, des 4 questions d'accueil et de la grille) | 93 % sous 15 s ; médiane 6,7 s (`docs/rapport_mode_reel.md`) |
+| Voix (audio synthétique fr/en) | WER `small` : fr 6,8 %, en 2,3 % ; 2,8 à 3,5 s par phrase ; 3,0 s par l'API |
+| Parcours navigateur (`scripts/parcours_ui.py`) | **15/15** à 1440, 1024, 768 et 390 px ; 0 erreur console ; aucun bouton mort |
+| Sécurité | 0 critique ; 1 élevée corrigée ; 90 tests de sécurité réussis |
+
+Incident observé : juste après un redémarrage, les premières réponses ont dépassé 90 s une fois (chargement des
+modèles, Ollama en partie sur le processeur, 45 % CPU / 55 % GPU). Corrigé par le préchauffage hors ligne, l'indicateur
+`/health` « pret » attendu par le script, et une génération d'un jeton au démarrage d'Ollama ; parcours rejoué
+ensuite : 15/15 (15 à 18 s).
+
+## Ce qui manque
+
+- Données de contrats réelles ; arabe, tunisien et alternance à la voix non mesurés (pas de voix humaine ni de voix
+  arabe de synthèse) ; streaming des réponses.
+- Sécurité : 4 moyennes (dénis de service par fichier ODS/XLSX, corps `chunked`, audio piégé) et 6 faibles en attente
+  de ton « go » (`security/REMEDIATION_PLAN.md`) ; scanners non lancés (installation refusée par le contrôle de
+  permissions de Claude Code).
+- Plan de test : « article 250 » (cite une autre loi du corpus), note DG non citée pour le délai interne de 15 jours,
+  écart du cahier des charges sur l'art. 51 non signalé ; réponses en français pour des questions en arabe quand la
+  rédaction LLM est refusée par le contrôle de fidélité.
+- Sources FICTIVES (« FICTIF v2 ») mêlées aux sources réelles dans certaines réponses : corpus de démonstration des
+  versions présent dans la base réelle.
+
+## Décisions prises pendant la nuit
+
+Détail et autres options : `docs/DECISIONS_NUIT.md`.
+1. Voix : modèles `small` (cible 6 s) plutôt que `large-v3-turbo` (14 s) et `whisper-tn-int8` (10 s), réglables.
+2. `hotwords` au lieu de `initial_prompt` (ce dernier faisait perdre la partie anglaise d'une phrase mixte).
+3. Mode réel : rédaction contrôlée (nombres + fidélité ≥ 80 %), après une commission inventée par le LLM.
+4. Identifiants de conversation : UUID du navigateur + contrôle d'appartenance (format non imposé).
+5. scrypt gardé (`N = 2^14`) ; recherche dans l'historique en `POST` ; conservation jusqu'à suppression (à fixer).
+6. Sécurité : seule la faille élevée (S-00) et S-06 (exigence du lot 3) corrigées cette nuit.
+
+## Les 5 premières choses à vérifier
+
+1. Lancer `scripts/demarrer_demo.ps1` et dérouler le script de démo de `docs/CHECKPOINT-2.md` en entier.
+2. Tester la voix au micro (liste ci-dessous), surtout l'arabe et le tunisien ; si c'est mauvais, essayer
+   `STT_MODELE_TN=modeles/whisper-tn-int8` (meilleur, ~10 s) dans `.env`.
+3. Décider des corrections de sécurité moyennes (`security/REMEDIATION_PLAN.md`, ~15 lignes, sans effet sur la démo).
+4. Relire `docs/rapport_mode_reel.md` : réponses partielles et cas en mode secours.
+5. Supprimer à la main les anciennes captures `var/captures/apres/` (suppression refusée par la protection de Claude
+   Code) et le clone de référence `C:\Users\HP\Desktop\version IHEB\dalila-ref`.
+
+## Tests manuels au micro (à faire par Sifu, dans une pièce calme puis bruyante)
+
+Cliquer le micro, parler, cliquer à nouveau ; vérifier le texte dans la zone de saisie avant d'envoyer.
+
+| # | Langue | Phrase à dire | Attendu |
+|---|---|---|---|
+| 1 | français | « Un marché de travaux de trois cent cinquante mille dinars relève-t-il de la procédure simplifiée ? » | texte exact, montant en chiffres |
+| 2 | anglais | « What is the quorum of the bid opening committee? » | texte exact |
+| 3 | arabe | « ما هي اللجنة المختصة بفتح العروض؟ » | texte arabe lisible |
+| 4 | tunisien | « عندي مارشي متاع أشغال بثلاثمية وخمسين ألف دينار، ينجم يمشي بالإجراءات المبسطة؟ » | tunisien transcrit, « مارشي » reconnu |
+| 5 | arabe + français | « نحب نعرف الـ délai متاع الـ réception définitive » | les deux langues gardées |
+| 6 | tunisien + français | « el marché hedha fih pénalités de retard walla le ? » | mots français gardés |
+| 7 | français + anglais | « Contrôle le cahier des charges, then list the missing documents » | les deux parties gardées |
+| 8 | silence | (ne rien dire 3 s) | « Aucune parole détectée » |
+| 9 | longue | parler 35 s | arrêt automatique à 30 s, puis transcription |
+| 10 | bruit | phrase 1 avec du bruit de salle | texte proche ; sinon saisie au clavier |
+
+Temps attendu : environ 3 s par phrase (français, anglais) ; phrases mixtes : environ 6 s (deux modèles).

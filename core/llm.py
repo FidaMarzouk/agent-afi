@@ -110,7 +110,7 @@ def ensure_llm_may_receive(confidentialite: str, fictif: bool = False, settings:
         )
 
 
-ETAT_LLM = {"etat": "inconnu"}  # « LLM local actif » ou « mode secours » : badge de l'interface (/api/info)
+ETAT_LLM: dict = {"etat": "inconnu", "prechauffage": set()}  # tâches de préchauffage terminées : llm, rag, voix  # « LLM local actif » ou « mode secours » : badge de l'interface (/api/info)
 
 
 def prechauffer_llm(s: Settings | None = None) -> None:
@@ -118,17 +118,20 @@ def prechauffer_llm(s: Settings | None = None) -> None:
     s = s or get_settings()
     if s.llm_provider == "fake":
         ETAT_LLM["etat"] = "mode secours (routage déterministe)"
+        ETAT_LLM["prechauffage"].add("llm")
         return
     import httpx
 
     base = (s.llm_base_url or "").removesuffix("/").removesuffix("/v1")
     try:
         if engine_is_local(s) and ":11434" in base:  # Ollama : API native pour keep_alive
-            httpx.post(f"{base}/api/generate", json={"model": s.llm_model, "prompt": "", "keep_alive": "6h"},
+            httpx.post(f"{base}/api/generate", json={"model": s.llm_model, "prompt": "Bonjour", "keep_alive": "6h",
+                                                          "stream": False, "options": {"num_predict": 1}},
                        timeout=120).raise_for_status()
         ETAT_LLM["etat"] = "LLM local actif" if engine_is_local(s) else "LLM externe actif"
     except Exception:
         ETAT_LLM["etat"] = "mode secours"
+    ETAT_LLM["prechauffage"].add("llm")
 
 
 def _prechauffer_recherche() -> None:
@@ -139,6 +142,7 @@ def _prechauffer_recherche() -> None:
         get_embedder().embed(["préchauffage"])
     except Exception:  # extra ml absent : la recherche le signalera à la première question
         pass
+    ETAT_LLM["prechauffage"].add("rag")
 
 
 def prechauffer_llm_en_fond() -> None:
