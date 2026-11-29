@@ -720,3 +720,6 @@ Vérification : 347 tests (dont 5 dans `tests/test_sous_agents.py`).
   chargement) ; corrigé et rejoué.
 - **Documents** : `docs/CHECKPOINT-2.md` (fait, manque, risques et replis, script de 3 minutes, commande unique,
   vidéo de secours), `README.md`, `docs/MISE_A_JOUR_EQUIPE.md` (message à envoyer), `docs/RAPPORT_NUIT.md`.
+- **Correctif après le tag `cp2`** : la base liée à 127.0.0.1 (S-00) rendait `localhost` lent (60 s par connexion,
+  IPv6 essayé d'abord) : premières réponses > 90 s après chaque redémarrage. `DATABASE_URL` passée en `127.0.0.1`
+  partout ; test `test_base_jointe_en_ipv4` ; parcours 15/15 juste après redémarrage. Tag `cp2.1`.

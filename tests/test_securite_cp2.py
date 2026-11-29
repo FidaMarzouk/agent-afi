@@ -32,3 +32,11 @@ def test_aucun_secret_ni_donnee_interne_dans_le_depot():
         if f.is_file() and f.suffix in {".py", ".md", ".yaml", ".yml", ".toml", ".js", ".html", ".json", ".example"} \
                 and not any(x in f.parts for x in (".venv", "var", "node_modules", ".git", "modeles", "data")):
             assert not motif.search(f.read_text(encoding="utf-8", errors="ignore")), f
+
+
+def test_base_jointe_en_ipv4():
+    """Régression du 29/11 : avec la base liée à 127.0.0.1, « localhost » coûtait 60 s par connexion (::1 d'abord)."""
+    from core.config import Settings
+
+    assert "@127.0.0.1:" in Settings().database_url
+    assert "@localhost:" not in (ROOT_DIR / ".env.example").read_text(encoding="utf-8")
