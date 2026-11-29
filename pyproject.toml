@@ -35,6 +35,13 @@ anthropic = ["langchain-anthropic==1.7.13"]
 openai = ["langchain-openai==1.8.5"]
 # Embeddings BGE-M3 et reranker bge-reranker-v2-m3 (lourd : torch).
 ml = ["sentence-transformers==6.3.0", "torch==2.15.0"]
+# Voix locale (Whisper CTranslate2 int8 + conversion CPU).
+voix = [
+    "faster-whisper==1.2.1",
+    "ctranslate2==4.9.1",
+    "transformers==5.24.1",
+    "torch==2.15.0",
+]
 
 [dependency-groups]
 dev = ["pytest==9.2.0", "httpx==0.29.0"]
