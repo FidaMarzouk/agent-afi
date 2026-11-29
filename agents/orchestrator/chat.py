@@ -85,9 +85,18 @@ _ARABIZI = {"enti", "inti", "ena", "ana", "chnowa", "chnoua", "chnia", "chniya",
             "esned", "asned", "emdhi", "khallas", "na77i", "nahhi", "a3lem", "sadda9", "ensa", "taw"}
 
 
+_TN_MIXTE = re.compile(r"متاع|نحب|نحبّ|فيه|ولا لا|شنوة|شنية|باش|برشا|موش|هذا|هاذا|عندي|ينجم|نجم|توا|كيفاش")
+
+
 def detect_lang(text: str) -> str:
     """fr | ar | en | tn (tunisien en arabe) | arabizi (tunisien en lettres latines)."""
     base = detect_language(text)
+    lettres_ar = len(re.findall(r"[؀-ۿ]", text))
+    lettres_lat = len(re.findall(r"[A-Za-zÀ-ÿ]", text))
+    if base in ("fr", "en", "tn") and lettres_ar and lettres_ar >= 0.25 * (lettres_ar + lettres_lat):
+        # phrase arabe ou tunisienne mêlée de mots français (voix réelle du 29/11 : « نحب نعرف ال délai متاع … ») :
+        # l'écriture arabe porte la phrase ; mots outils tunisiens -> tn
+        return "tn" if _TN_MIXTE.search(text) or set(_TASHKIL.sub("", text).split()) & _TN_AR else "ar"
     if base == "tn":
         return "tn" if is_arabic(text) else "arabizi"
     if base == "ar":
@@ -98,6 +107,10 @@ def detect_lang(text: str) -> str:
         words = set(re.findall(r"[a-z0-9àâçéèêëîïôûùüÿœ']+", text.lower()))
         en, fr, tn = len(words & _EN), len(words & _FR), len(words & _ARABIZI)
         if tn and tn >= en and tn >= fr:
+            return "arabizi"
+        # tunisien en lettres latines mêlé de termes français (« el marché hedha fih pénalités … walla le ») :
+        # deux marqueurs tunisiens au moins, ou un chiffre-lettre (3, 7, 9 dans un mot)
+        if tn >= 2 or re.search(r"[a-z][379][a-z]|\b[379][a-z]{2,}", text.lower()) and tn >= 1:
             return "arabizi"
         if en and en > fr:
             return "en"

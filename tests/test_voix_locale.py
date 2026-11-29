@@ -179,7 +179,8 @@ class _FauxWhisper:
 @pytest.mark.parametrize("lang,prob,lp_tn,lp_fr,attendu,appels_tn", [
     ("fr", 0.95, -0.2, -0.3, "turbo", 0),     # français sûr : turbo seul
     ("ar", 0.95, -0.9, -0.1, "tn", 1),        # arabe sûr : modèle tunisien seul
-    ("ar", 0.55, -0.2, -0.6, "tn", 1),        # mixte : les deux, le tunisien a la meilleure confiance
+    ("ar", 0.55, -0.2, -0.6, "tn", 1),        # arabe même incertain (mêlé de français) : le tunisien seul (voix réelle du 29/11)
+    ("pl", 0.47, -0.2, -0.6, "tn", 1),        # incertain non arabe (dictée mixte lue « pl ») : les deux, le tunisien gagne
     ("fr", 0.55, -0.8, -0.3, "turbo", 1),     # mixte : les deux, turbo l'emporte
 ])
 def test_routage_automatique_de_la_voix(monkeypatch, lang, prob, lp_tn, lp_fr, attendu, appels_tn):
@@ -188,8 +189,34 @@ def test_routage_automatique_de_la_voix(monkeypatch, lang, prob, lp_tn, lp_fr, a
     from apps.api import voix_engine
 
     turbo, tn = _FauxWhisper("turbo", lang, prob, lp_fr), _FauxWhisper("tn", lang, prob, lp_tn)
-    monkeypatch.setattr(voix_engine, "get_whisper_model", lambda nom: tn if "tn" in nom else turbo)
+    monkeypatch.setattr(voix_engine, "get_whisper_model", lambda nom: tn if ("tn" in nom or "tunisian" in nom) else turbo)
     stt = voix_engine.VoixSettings(stt_provider="local", stt_modele_tn="modeles/whisper-tn-int8", stt_modele_fr_en="large-v3-turbo")
     texte, _, modele = voix_engine.run_local_stt(np.zeros(16000, dtype=np.float32), "auto", stt)
     assert texte == f"texte {attendu}" and tn.appels == appels_tn
-    assert ("mixte" in modele) == (prob < voix_engine.SEUIL_DETECTION)
+    assert ("mixte" in modele) == (prob < voix_engine.SEUIL_DETECTION and lang != "ar")
+
+
+def test_modele_tunisien_converti_sinon_repli(tmp_path, monkeypatch):
+    from apps.api import voix_engine
+
+    stt = voix_engine.VoixSettings(stt_provider="local", stt_modele_tn="modeles/absent-int8")
+    assert voix_engine.modele_tn(stt) == stt.stt_modele_tn_repli
+    monkeypatch.setattr(voix_engine, "ROOT_DIR", tmp_path)
+    (tmp_path / "modeles" / "tn").mkdir(parents=True)
+    assert voix_engine.modele_tn(voix_engine.VoixSettings(stt_modele_tn="modeles/tn")) == "modeles/tn"
+
+
+@pytest.mark.parametrize("texte,langue", [  # transcriptions réelles du 29/11 (voix de Sifu)
+    ("نحب نعرف ال délai متاع ال réception définitive", "tn"),
+    ("الmarché هذا فيه pénalité de retard ولا لا", "tn"),
+    ("ما هي اللجنة المختصة بفتح العروض", "ar"),
+    ("عندي marché متاع أشغال بثلاثمية وخمسين ألف دينار ينجم يمشي بالإجراءات المبسطة", "tn"),
+    ("el marché hedha fih pénalités de retard walla le ?", "arabizi"),
+    ("contrôle le cahier des charges then list the missing documents", "fr"),
+    ("What is the quorum of the bid opening committee?", "en"),
+    ("Un marché de travaux de 350 000 dinars relève-t-il de la procédure simplifiée ?", "fr"),
+])
+def test_detection_de_langue_sur_phrases_dictees(texte, langue):
+    from agents.orchestrator.chat import detect_lang
+
+    assert detect_lang(texte) == langue
