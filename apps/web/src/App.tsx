@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { BarChart3, FileText, Scale, Gavel, LogOut, Menu, MessageSquare, Moon, PanelLeftClose, PanelLeftOpen, Plus, Sun, Wrench } from "lucide-react";
+import { BarChart3, FileText, Gavel, LogOut, Menu, MessageSquare, Moon, PanelLeftClose, PanelLeftOpen, Plus, Sun, Wrench } from "lucide-react";
 import { api, setOnUnauthorized, type Conv, type Me, type Reponse } from "./api";
 import { currentTheme, toggleTheme } from "./theme";
 import { Attente, BotMessage } from "./components/Message";
@@ -170,10 +170,10 @@ export default function App() {
         </button>
         <img src="/static/brand/logo-afi.png" alt="AFI" className="h-10 w-auto rounded-lg bg-white p-0.5 lg:h-14" />
         <span aria-hidden className="mx-1.5 hidden h-11 w-px bg-line sm:block" />
-        <span aria-hidden className="hidden size-11 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-bleu to-bleu-fonce text-white shadow-sm md:grid"><Scale className="size-5" /></span>
+        <img src={`${import.meta.env.BASE_URL}brand/mondher.svg`} alt="" aria-hidden className="hidden size-11 shrink-0 rounded-2xl shadow-sm md:block" />
         <div className="hidden min-w-0 sm:block">
-          <h1 className="truncate text-base font-bold tracking-wider text-bleu-fonce uppercase lg:text-2xl dark:text-ink">Agent des marchés publics</h1>
-          <div className="mt-0.5 flex items-center gap-2"><Tricolore /><p className="hidden truncate text-xs text-muted lg:block lg:text-sm">Passation, exécution et pilotage des marchés de l'AFI</p></div>
+          <h1 className="truncate text-base font-bold tracking-wide text-bleu-fonce lg:text-2xl dark:text-ink">Mondher <span lang="ar" dir="rtl" className="font-semibold">· منذر</span></h1>
+          <div className="mt-0.5 flex items-center gap-2"><Tricolore /><p className="hidden truncate text-xs text-muted lg:block lg:text-sm">Agent des marchés publics de l'AFI</p></div>
         </div>
         <span className="rounded border border-line px-1.5 py-0.5 text-[11px] font-medium tracking-wide text-muted" title="Prototype : données fictives et textes publics uniquement">FICTIF</span>
         <div className="ms-auto hidden border-e border-line pe-3 text-end leading-tight xl:block">
@@ -212,9 +212,9 @@ export default function App() {
             {!current?.messages?.length ? (
               <section className="mx-auto max-w-4xl space-y-4 px-4 py-8 md:py-10">
                 <div className="halo flex items-start gap-3">
-                  <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-bleu to-bleu-fonce text-white shadow-sm"><Scale className="size-5" /></span>
+                  <img src={`${import.meta.env.BASE_URL}brand/mondher.svg`} alt="" aria-hidden className="size-11 shrink-0 rounded-2xl shadow-sm" />
                   <div className="rounded-2xl border border-line bg-surface px-5 py-4 shadow-sm">
-                    <h2 className="text-lg font-semibold text-bleu-fonce md:text-xl dark:text-ink">Comment puis-je aider sur vos marchés ?</h2>
+                    <h2 className="text-lg font-semibold text-bleu-fonce md:text-xl dark:text-ink">Bonjour, je suis Mondher <span lang="ar" dir="rtl">(منذر)</span>. Comment puis-je aider sur vos marchés ?</h2>
                     <p className="mt-1 text-[15px] text-muted">Passation, exécution, délais, textes et pilotage. Chaque réponse cite sa source ; l'agent prépare, une personne habilitée décide.</p>
                   </div>
                 </div>

@@ -25,7 +25,7 @@ def ask(client, message, user="agent_marches", historique=()):
 
 
 def test_page_et_info(client):
-    assert "Agent IA AFI" in client.get("/").text
+    assert "Mondher" in client.get("/").text  # nom de l assistant (onglet de la nouvelle interface)
     assert client.get("/api/info").json()["donnees"] == "FICTIVES"
     assert any(u["id"] == "dg" for u in client.get("/api/users").json())
 

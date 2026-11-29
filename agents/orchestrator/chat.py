@@ -244,6 +244,20 @@ _LISTE_MARCHES = re.compile(r"\bcsv\b|excel|xlsx|tableur|spreadsheet|\bfichier\b
 _MARCHES_PLURIEL = re.compile(r"(?:tous|toutes|les|des|all|every|each|chaque|كل)\b.{0,40}?(?:march[ée]s?|markets?|contracts?)|"
                               r"march[ée]s|markets|الصفقات|المارشيات", re.I)
 _KPI = re.compile(r"indicateurs?|\bkpis?\b|tableau de bord|pilotage|steering|indicators?|مؤشر|المؤشرات|مؤشرات|لوحة القيادة", re.I)
+_QUI = re.compile(r"qui es[- ]tu|tu es qui|t.es qui|qui [êe]tes[- ]vous|comment tu t.appelles|ton nom|votre nom|"
+                  r"who are you|what is your name|what.s your name|your name|presente[- ]toi|présente[- ]toi|"
+                  r"من أنت|من انت|ما اسمك|ما هو اسمك|شكون انت|شكون إنت|شنوة اسمك|شنية اسمك|chkoun enti|chkoun inti|chnoua esmek|chnia esmek", re.I)
+PRESENTATION = {
+    "fr": "Je suis Mondher (منذر), l'assistant des marchés publics de l'AFI : je prépare, je cherche les textes et je calcule ; "
+          "une personne habilitée décide.",
+    "en": "I am Mondher (منذر), the AFI public procurement assistant: I prepare, find the legal texts and compute; "
+          "an authorised person decides.",
+    "ar": "أنا منذر (Mondher)، مساعد الصفقات العمومية للوكالة العقارية الصناعية: أُعِدّ وأبحث في النصوص وأحتسب، "
+          "والقرار لشخص مؤهل.",
+    "tn": "أنا منذر (Mondher)، المساعد متاع الصفقات العمومية للـAFI: نحضّر ونلوّج في النصوص ونحسب، والقرار لشخص مؤهل.",
+    "arabizi": "Ana Mondher (منذر), l'assistant mta3 les marchés publics mta3 l'AFI : nhadher, nlawej fel textes w n7seb ; "
+               "el décision l'chakhs habilité.",
+}
 _TABLEAU = re.compile(r"tableau|r[ée]sum|table\b|جدول", re.I)
 
 
@@ -383,6 +397,9 @@ class ChatEngine:
             out.etiquette = Etiquette.interne
         elif action:
             self._n3(session, p, out, action, lang)
+        elif _QUI.search(inp.message):
+            out.intention, out.etiquette = "presentation", Etiquette.interne
+            out.reponse = PRESENTATION.get(lang, PRESENTATION["fr"])
         elif _EXPORT.search(inp.message) and (doc_id := _document_precedent(inp.historique)) is not None:
             self._exporter(session, p, out, doc_id, inp.message, lang)
         elif route_inp is inp and out_of_scope(inp.message) and not (ctx["marche_id"] and re.search(r"même|meme|same|نفس", inp.message, re.I)):

@@ -34,7 +34,11 @@ export function Login({ onLogged }: { onLogged: (m: Me) => void }) {
           </div>
         </div>
         <div className="lg:mt-auto">
-          <h1 className="text-3xl font-bold tracking-tight lg:text-5xl">Agent des marchés publics</h1>
+          <div className="flex items-center gap-4">
+            <img src={`${import.meta.env.BASE_URL}brand/mondher.svg`} alt="" aria-hidden className="size-14 shrink-0 rounded-2xl shadow-md lg:size-16" />
+            <h1 className="text-3xl font-bold tracking-tight lg:text-5xl">Mondher <span lang="ar" dir="rtl" className="font-semibold">· منذر</span></h1>
+          </div>
+          <p className="mt-2 text-lg font-medium text-white/95">Agent des marchés publics de l'AFI</p>
           <Tricolore className="mt-4" />
           <p className="mt-4 max-w-md text-base text-white/95 lg:text-lg">Passation, exécution et pilotage des marchés de l'AFI. L'agent prépare ; une personne habilitée décide.</p>
         </div>
