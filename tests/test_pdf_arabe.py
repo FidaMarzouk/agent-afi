@@ -29,3 +29,15 @@ def test_pv_en_francais_inchange():
     data, warns = to_pdf(_pv("Procès-verbal d'ouverture des offres", "La commission s'est réunie."))
     assert data.startswith(b"%PDF") and not warns
     assert "Proc" in "".join(p.extract_text() or "" for p in PdfReader(io.BytesIO(data)).pages)
+
+
+def test_pdf_scanne_message_clair():
+    """Pas d'OCR local branché (limite connue) : la réponse le dit clairement au lieu de rien."""
+    from fpdf import FPDF
+
+    from tools.documents.readers import read_pdf
+
+    pdf = FPDF()
+    pdf.add_page()  # page sans texte : comme un scan
+    r = read_pdf(bytes(pdf.output()))
+    assert r.ocr_requis and r.avertissements[0].startswith("PDF scanné : texte non lisible")

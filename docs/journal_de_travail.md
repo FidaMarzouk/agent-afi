@@ -751,3 +751,11 @@ Vérification : 374 tests (dont 10 dans `tests/test_alertes.py`).
   sources repliables, tableaux, cartes N2, liens des brouillons, bouton « Détails », état du modèle, thèmes, Ctrl+K.
 - **Commandes** : `cd apps/web && npm install && npm run build` ; dev : `npm run dev` (proxy `/api` vers :8000,
   ouvrir `http://localhost:5173/v2/`). Parcours : `python scripts/parcours_v2.py http://127.0.0.1:8000/v2/ 1440`.
+
+### Matin du 29/11 : blocs A, B, D et intégration de l'interface v2 (08:20 à 09:35)
+
+- **A** : corpus FICTIF exclu du mode réel (`RAG_CORPUS_FICTIF`, tests seulement) ; routes du CP2 traduites
+  (`agents/orchestrator/cadre_routes.py`) ; « article N » sans autre texte = décret ; délai D15 sans note DG ; export PDF
+  arabe par le navigateur local ; travaux d'Iheb fusionnés.
+- **B** : voix réelle de Sifu ; `whisper-tn-int8` pour l'arabe et le tunisien ; `detect_lang` sur phrases mixtes.
+- **Interface v2** (`ui-next`) sur `/`, ancienne sur `/v1` ; PDF scanné signalé clairement (pas d'OCR local).
