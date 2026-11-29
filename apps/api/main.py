@@ -9,7 +9,6 @@ import threading
 from collections.abc import Iterator
 from pathlib import Path
 
-import yaml
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, Request, Response, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -20,7 +19,6 @@ from sqlalchemy.orm import Session
 from agents.orchestrator.chat import ChatEngine, ChatIn, ChatOut, validation_card
 from core.config import get_settings
 from core.context import Principal, UnknownUserError, load_principal
-from core.fixtures import FIXTURES_DIR
 from core.models import AuditLog, Chunk, Validation
 from core.schemas import MENTION_PROJET
 from security.auth import RateLimiter, Sessions, verify_password
@@ -122,10 +120,6 @@ def _limite(cle: str, limite: int) -> None:
         raise HTTPException(429, "Trop de requêtes : réessayez dans une minute.")
 
 
-def _comptes() -> list[dict]:
-    return yaml.safe_load((FIXTURES_DIR / "users.yaml").read_text(encoding="utf-8"))
-
-
 # ---------------------------------------------------------------------- pages et informations
 @app.get("/", include_in_schema=False)
 def index() -> FileResponse:
@@ -151,9 +145,12 @@ def info() -> dict:
 
 
 @app.get("/api/users")
-def users() -> list[dict]:
-    """Comptes FICTIFS proposés à l'écran de connexion (jamais les empreintes)."""
-    return [{"id": u["id"], "libelle": u["libelle"], "roles": u["roles"]} for u in _comptes()]
+def users(session: Session = Depends(get_session)) -> list[dict]:
+    """Comptes FICTIFS actifs proposés à l'écran de connexion (jamais les empreintes)."""
+    from core.models import Identifiant, User
+
+    q = select(User).join(Identifiant, Identifiant.user_id == User.id).where(User.actif.is_(True)).order_by(User.id)
+    return [{"id": u.id, "libelle": u.libelle, "roles": u.roles} for u in session.scalars(q)]
 
 
 # ---------------------------------------------------------------------- connexion
@@ -167,8 +164,10 @@ def login(inp: LoginIn, request: Request, response: Response, session: Session =
     s = get_settings()
     _limite(f"login:{request.client.host if request.client else '?'}", s.rate_limit_login_min)
     _limite(f"login-compte:{inp.user_id}", s.rate_limit_login_min)  # aussi par compte : derrière un proxy, l'adresse est partagée
-    compte = next((u for u in _comptes() if u["id"] == inp.user_id), None)
-    ok = verify_password(inp.mot_de_passe, compte.get("mot_de_passe") if compte else None)  # temps constant
+    from core.models import Identifiant, User
+
+    ident, u = session.get(Identifiant, inp.user_id), session.get(User, inp.user_id)
+    ok = verify_password(inp.mot_de_passe, ident.empreinte if ident and u and u.actif else None)  # temps constant
     if not ok:
         raise HTTPException(401, "Identifiant ou mot de passe incorrect.")
     p = _principal(session, inp.user_id)

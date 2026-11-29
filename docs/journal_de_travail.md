@@ -664,3 +664,18 @@ Vérification : 347 tests (dont 5 dans `tests/test_sous_agents.py`).
   sujet déterministes ; garde-fous 40/40 ; questions_eval 13/14. Streaming non fait.
 - **Badge** : « LLM local actif » ou « mode secours » (jamais « fake »), mis à jour à chaque réponse.
 - **Restent KO ou partiels** : arabizi, brouillon de PV demandé en conversation, « article 250 », note DG non citée.
+
+### CP2, lot 3 : comptes en base privée et historique par utilisateur (29/11/2026, nuit, branche `lot3-comptes-historique`)
+
+- **Existant réutilisé** : tables `conversations` / `conversation_messages` et routes de lecture et suppression
+  d'Iheb (mémoire côté serveur, commit `16987f6`). Aucune branche ou PR d'un collègue en cours sur ce sujet.
+- **Ajouts** : table privée `identifiants` (empreinte scrypt, création par l'administrateur `afi creer-compte`,
+  connexion lue en base) ; renommage (`PATCH`), recherche dans le titre et le contenu (`POST
+  /api/conversations/recherche`) ; audit des créations, renommages, suppressions et tentatives sur la conversation
+  d'un autre compte ; réponse complète gardée pour rouvrir une conversation à l'identique.
+- **Interface** : historique lu sur le serveur (plus dans le navigateur), groupé (Aujourd'hui, Hier, 7 derniers jours,
+  Plus ancien), recherche, renommer, supprimer (confirmation), reprise d'une conversation avec son contexte.
+- **Tests** : `tests/test_comptes_historique.py` (A ne lit, ne renomme, ne supprime ni n'écrit dans la conversation
+  de B ; anonyme refusé ; persistance après perte des sessions ; relance comprise dans une conversation rouverte).
+  Suite complète : 386 réussis. Décisions : `docs/DECISIONS_NUIT.md` (n° 4 à 7). Base PostgreSQL : `afi init-db`
+  relancé pour créer `identifiants` (10 comptes FICTIFS).

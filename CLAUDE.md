@@ -88,6 +88,7 @@ Installer `uv sync --extra openai`. Le `.env` réel est dans `agent-afi/` (ignor
 | 10 | API, tests E2E, démo | à faire |
 | CP2-1 | Voix locale (Amen) intégrée, interface en français, langue automatique | ✅ fait : `small` + small tunisien sur processeur, 3 s par phrase ; arabe et tunisien à tester au micro |
 | CP2-2 | Mode réel : Ollama rédige, le code route et contrôle, repli déterministe | ✅ fait : 93 % des réponses sous 15 s, garde-fous 40/40, 13/14 ; streaming non fait |
+| CP2-3 | Comptes en base privée, historique par utilisateur (liste, recherche, renommer, supprimer, reprise) | ✅ fait : contrôle d'appartenance testé, audit |
 
 Décisions validées par l'équipe (2026-11-28) : données réelles fournies plus tard (corpus fictif en attendant) ;
 jours ouvrables lundi–vendredi, jours fériés fictifs en attendant la liste officielle ; formule de pénalités, liste
