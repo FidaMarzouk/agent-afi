@@ -60,6 +60,7 @@ def _isolated_settings(request, monkeypatch, tmp_path):
 
     monkeypatch.setitem(VoixSettings.model_config, "env_file", None)
     monkeypatch.setenv("STT_PROVIDER", "fake")
+    monkeypatch.setenv("LLM_MODE", "agents")  # tests du chemin outils ; le mode rédaction : tests/test_mode_reel.py
     reset_stt_cache()
     monkeypatch.setenv("STORAGE_DIR", str(tmp_path / "files"))
     monkeypatch.setenv("INBOX_DIR", str(tmp_path / "inbox"))

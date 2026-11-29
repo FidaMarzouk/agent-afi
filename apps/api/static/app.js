@@ -75,7 +75,8 @@ const USERS_AR = {  // utilisateurs FICTIFS : libellés de l'interface arabe
   admin_juridique: "المسؤول القانوني (وهمي)", juriste_2: "المسؤول القانوني الثاني (وهمي)", invite: "مستخدم دون صلاحيات (وهمي، لاختبارات الرفض)",
 };
 const userLabel = (u) => (state.lang === "ar" ? USERS_AR[u.id] || u.libelle : `${u.libelle}${u.roles.length ? "" : " — aucun rôle"}`);
-const modelLabel = () => (state.info ? `${t("llm")} : ${state.info.llm_provider} · ${state.info.llm_model}` : "…");
+const etatLLM = () => state.etat || state.info?.etat_llm || "…";
+const modelLabel = () => (state.info ? (etatLLM().startsWith("LLM") ? `${etatLLM()} · ${state.info.llm_model}` : etatLLM()) : "…");
 const tag = (k) => (I18N[state.lang]["tag_" + k] ?? k);
 
 const store = {
@@ -281,6 +282,11 @@ function botMsg(r) {
   if (r.agent) meta.innerHTML += `<span class="chip">${esc(t("chip_agent"))} : ${esc(r.agent)}</span>`;
   if (r.langue) meta.innerHTML += `<span class="chip">${esc(t("chip_langue"))} : ${esc(r.langue)}</span>`;
   if (r.duree_ms != null) meta.innerHTML += `<span class="chip">${(r.duree_ms / 1000).toFixed(1)} s</span>`;
+  if (r.chemin && r.chemin !== "deterministe") {  // badge : état réel du dernier passage par le moteur
+    state.etat = r.chemin === "llm" ? "LLM local actif" : "mode secours";
+    if (r.chemin !== "llm") meta.innerHTML += `<span class="chip" title="${esc(r.chemin)}">mode secours</span>`;
+    if (state.info) $("#modele").textContent = modelLabel();
+  }
   b.append(meta);
   const cp = el("button", { class: "btn ghost copier", type: "button" });
   cp.textContent = t("copier");

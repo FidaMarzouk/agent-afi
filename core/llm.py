@@ -68,7 +68,8 @@ def get_chat_model(settings: Settings | None = None) -> BaseChatModel:
         raise LLMConfigError("LLM_API_KEY est requis : renseignez-la dans .env (voir .env.example).")
     from langchain.chat_models import init_chat_model
 
-    kwargs: dict[str, Any] = {"temperature": s.llm_temperature, "api_key": s.llm_api_key.get_secret_value()}
+    kwargs: dict[str, Any] = {"temperature": s.llm_temperature, "api_key": s.llm_api_key.get_secret_value(),
+                              "max_tokens": s.llm_max_tokens, "timeout": s.llm_timeout_s + 5}
     if s.llm_base_url:
         kwargs["base_url"] = s.llm_base_url
     try:
@@ -107,3 +108,41 @@ def ensure_llm_may_receive(confidentialite: str, fictif: bool = False, settings:
             f"Confidentialité '{confidentialite}' non autorisée vers le moteur '{s.llm_provider}' "
             f"(autorisées : {', '.join(s.llm_allowed_confidentiality)})."
         )
+
+
+ETAT_LLM = {"etat": "inconnu"}  # « LLM local actif » ou « mode secours » : badge de l'interface (/api/info)
+
+
+def prechauffer_llm(s: Settings | None = None) -> None:
+    """Charge le modèle Ollama et le garde en mémoire (keep_alive long) ; met à jour l'état affiché."""
+    s = s or get_settings()
+    if s.llm_provider == "fake":
+        ETAT_LLM["etat"] = "mode secours (routage déterministe)"
+        return
+    import httpx
+
+    base = (s.llm_base_url or "").removesuffix("/").removesuffix("/v1")
+    try:
+        if engine_is_local(s) and ":11434" in base:  # Ollama : API native pour keep_alive
+            httpx.post(f"{base}/api/generate", json={"model": s.llm_model, "prompt": "", "keep_alive": "6h"},
+                       timeout=120).raise_for_status()
+        ETAT_LLM["etat"] = "LLM local actif" if engine_is_local(s) else "LLM externe actif"
+    except Exception:
+        ETAT_LLM["etat"] = "mode secours"
+
+
+def _prechauffer_recherche() -> None:
+    """Charge le modèle de vecteurs (BGE-M3 : ~20 s) avant la première question."""
+    try:
+        from rag.embeddings import get_embedder
+
+        get_embedder().embed(["préchauffage"])
+    except Exception:  # extra ml absent : la recherche le signalera à la première question
+        pass
+
+
+def prechauffer_llm_en_fond() -> None:
+    import threading
+
+    threading.Thread(target=prechauffer_llm, name="prechauffage-llm", daemon=True).start()
+    threading.Thread(target=_prechauffer_recherche, name="prechauffage-rag", daemon=True).start()

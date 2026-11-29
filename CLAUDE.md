@@ -87,6 +87,7 @@ Installer `uv sync --extra openai`. Le `.env` réel est dans `agent-afi/` (ignor
 | 9 | Exécution + Direction | ✅ fait (pénalités, paiements, avenants, garanties, KPI K01–K10) |
 | 10 | API, tests E2E, démo | à faire |
 | CP2-1 | Voix locale (Amen) intégrée, interface en français, langue automatique | ✅ fait : `small` + small tunisien sur processeur, 3 s par phrase ; arabe et tunisien à tester au micro |
+| CP2-2 | Mode réel : Ollama rédige, le code route et contrôle, repli déterministe | ✅ fait : 93 % des réponses sous 15 s, garde-fous 40/40, 13/14 ; streaming non fait |
 
 Décisions validées par l'équipe (2026-11-28) : données réelles fournies plus tard (corpus fictif en attendant) ;
 jours ouvrables lundi–vendredi, jours fériés fictifs en attendant la liste officielle ; formule de pénalités, liste
@@ -116,6 +117,14 @@ indicateurs DG proposés et étiquetés `recommandation`.
 - **Dictée vocale** : reconnaissance vocale du navigateur pour la démo seulement (l'audio part vers un service
   externe : interdit pour des données réelles) ; cible : transcription locale.
 - **Boîte à outils Claude** (skills, plugins, agents, MCP) : section dédiée de `PROMPT_SESSION.md`.
+
+## Décision du 29/11, nuit (CP2, lot 2) : mode réel
+- **Le code route et calcule, le LLM local rédige seulement** (`LLM_MODE=redaction`, défaut) : routeur et outils
+  déterministes produisent un brouillon exact ; Ollama le reformule dans la langue du message ; tout nombre absent du
+  brouillon ou des sources, ou une rédaction trop éloignée (< 80 % de mots connus), ramène au brouillon (« mode
+  secours »), de même qu'un délai de 25 s ou une panne. Le chemin est journalisé et affiché. L'ancien chemin (le LLM
+  appelle les outils, jusqu'à 300 s) reste disponible : `LLM_MODE=agents`. Détail : `docs/rapport_mode_reel.md`.
+- **Voix** : `STT_PROVIDER=local` (Whisper `small` + small tunisien, processeur), langue détectée sur l'audio.
 
 ## Style des réponses (décision de Sifu, 28/11 au soir)
 - **Hors périmètre, insulte, bavardage** : une seule phrase courte, dans la langue du message, sans liste de capacités,

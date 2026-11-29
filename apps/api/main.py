@@ -31,6 +31,9 @@ STATIC = Path(__file__).parent / "static"
 FORMATS = {".pdf", ".docx", ".xlsx"}
 
 app = FastAPI(title="Agent IA AFI (core)", version="0.2.0")
+from core.llm import ETAT_LLM, prechauffer_llm_en_fond  # noqa: E402
+
+app.router.on_startup.append(prechauffer_llm_en_fond)  # modèle local chargé au démarrage (keep_alive long)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 COOKIE = "afi_session"
 SESSIONS = Sessions()
@@ -143,7 +146,7 @@ def health() -> dict:
 @app.get("/api/info")
 def info() -> dict:
     s = get_settings()
-    return {"llm_provider": s.llm_provider, "llm_model": s.llm_model or "routage par mots-clés",
+    return {"llm_provider": s.llm_provider, "llm_model": s.llm_model or "routage par mots-clés", "etat_llm": ETAT_LLM["etat"],
             "donnees": "FICTIVES", "mention": MENTION_PROJET}
 
 
