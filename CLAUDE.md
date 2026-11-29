@@ -91,6 +91,7 @@ Installer `uv sync --extra openai`. Le `.env` réel est dans `agent-afi/` (ignor
 | CP2-3 | Comptes en base privée, historique par utilisateur (liste, recherche, renommer, supprimer, reprise) | ✅ fait : contrôle d'appartenance testé, audit |
 | CP2-4 | Interface : jetons clair/sombre, barre repliable, micro avec états, squelettes, palette Ctrl+K | ✅ fait : parcours navigateur 15/15 (3 largeurs), 0 erreur console |
 | CP2-5 | Audit de sécurité (12 rapports dans `security/`) | ✅ fait : 0 critique ; 1 élevée corrigée (base exposée) ; 4 moyennes en attente de Sifu ; scanners non installés (permission) |
+| CP2-6 | Gel et checkpoint : contrôles, démo en une commande, `docs/CHECKPOINT-2.md` | ✅ fait (tag `cp2`) |
 
 Décisions validées par l'équipe (2026-11-28) : données réelles fournies plus tard (corpus fictif en attendant) ;
 jours ouvrables lundi–vendredi, jours fériés fictifs en attendant la liste officielle ; formule de pénalités, liste

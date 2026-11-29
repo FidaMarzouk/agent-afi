@@ -709,3 +709,14 @@ Vérification : 347 tests (dont 5 dans `tests/test_sous_agents.py`).
   (non contourné) ; `gitleaks` absent. Faits à la place : SBOM CycloneDX (`uv export`, 119 composants), recherche de
   motifs de secrets dans les fichiers et l'historique (0), en-tête `Permissions-Policy` ajouté.
 - **Tests** : 90 tests de sécurité réussis ; suite complète 390 réussis.
+
+### CP2, lot 6 : contrôles et checkpoint (29/11/2026, ~06:40, avant le gel de 08:30)
+
+- **Corrections avant le gel** : brouillon de PV demandé en conversation (`draft_minutes`), arabizi « chkoun ya7el el
+  offres » (commission) ; préchauffage : indicateur `/health` « pret », génération d'un jeton par Ollama, modèles
+  chargés hors ligne (`HF_HUB_OFFLINE=1`) ; script de démarrage `scripts/demarrer_demo.ps1`.
+- **Contrôles** : 392 tests, garde-fous 40/40, `verifier-base` 0 erreur, 13/14, voix 3 s par l'API, parcours
+  navigateur 15/15 aux 4 largeurs. Incident : premières réponses > 90 s juste après un redémarrage (modèles en
+  chargement) ; corrigé et rejoué.
+- **Documents** : `docs/CHECKPOINT-2.md` (fait, manque, risques et replis, script de 3 minutes, commande unique,
+  vidéo de secours), `README.md`, `docs/MISE_A_JOUR_EQUIPE.md` (message à envoyer), `docs/RAPPORT_NUIT.md`.
