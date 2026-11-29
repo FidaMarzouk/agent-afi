@@ -572,14 +572,37 @@ Vérification : 347 tests (dont 5 dans `tests/test_sous_agents.py`).
   compte FICTIF `juriste_2` pour les règles internes) ; mot de passe de démonstration commun gardé, limite notée.
 - **Contrats antérieurs** : aucune donnée de contrat dans la collecte (les données de marchés ont été écartées le
   28/11) ; une question sur les marchés antérieurs renvoie des articles du décret, pas des contrats.
-- **Limite de recherche** : avec les embeddings `fake`, la clause de pénalités AFI (1 passage arabe) n'est pas
-  retrouvée par une question en français ou en arabe ; il faut une recherche sémantique (BGE-M3).
-- **BGE-M3 (non lancé, accord requis)** : estimation sans mesure pour 5 382 passages (5,6 millions de caractères) :
-  téléchargement d'environ 4,6 Go (BGE-M3 et reranker) plus `torch` ; indexation de 10 à 20 min sur le processeur
-  de ce PC, de 2 à 4 min sur le GPU RTX A2000 (roue `torch` CUDA à installer en plus) ; de 45 à 90 min sur le Mac
-  d'Iheb (8 Go). L'API chargerait ensuite environ 3 à 5 Go de modèles en mémoire.
 - **Tests** : 303 réussis ; les plus lents : `test_base_donnees.py` (évaluation complète 68 s, intégrité 25 s).
   Navigateur (Edge headless, `agent_marches`) : article 51 sourcé, plan 2026, refus N3.
+
+
+### Clôture du jalon 1 : collecte vérifiée, clause AFI retrouvée, BGE-M3 (29/11/2026, branche `cloture-jalon1`)
+
+- **Collecte** : `uv run afi ingest` lit automatiquement les 257 fichiers JSON retenus (`manifest_collecte.yaml`),
+  tous en base (`documents.fichier like 'collecte/%'` = 257). Catalogue : 316 documents, 257 retenus, 57 rejetés,
+  2 déjà intégrés. Rejets : 32 scans (OCR requis), 10 textes illisibles (mots-outils absents, police cassée),
+  7 doublons, 6 trop courts (< 200 caractères), 1 autre. Réingestion sans doublon : 272 documents et 5 382
+  passages avant et après, identifiants tous distincts.
+- **Point ouvert** : aucun contrat antérieur dans les données ; si Iheb les pousse, une nouvelle ingestion suffit.
+- **Clause de pénalités AFI introuvable : cause et correction.** Ni la confidentialité, ni la langue, ni le
+  découpage, ni le statut : la recherche plein texte la trouvait. Elle se perdait ensuite : (a) hors des
+  40 candidats (rang 18 et 11 dans les listes, seuls les 10 premiers étaient garantis) ; (b) places non légales
+  prises par la doctrine ONMP à score égal ; (c) classée dernière (rang 3) et coupée par le chat (5 passages) ;
+  (d) article affiché `a_confirmer`. Corrections (`rag/search.py`, `agents/orchestrator/chat.py`) : une place de
+  candidat et une place de résultat réservées à la règle interne AFI ; pour une question qui cite l'AFI, sa clause
+  vient en tête (étiquette `interne`) ; formulation « Selon {document} » sans article. Test :
+  `tests/test_regle_interne_afi.py`. Résultat : clause citée en tête en français et en arabe ; « pénalités de
+  retard » seul cite toujours l'art. 171 (`legale`).
+- **BGE-M3 sur processeur** (`torch` 2.15.0+cpu par l'index `pytorch-cpu` de `pyproject.toml`, le GPU reste à
+  Ollama) : téléchargement des modèles 21 min 37 s ; **indexation 1 h 33 (5 559 s) sur processeur**, environ
+  2,3 Go de mémoire pendant l'indexation ; 5 382 vecteurs de 1 024 dimensions, `verifier-base` sans erreur.
+- **Reranker BGE : 4 à 5 min par question sur processeur** (évaluation : 13/14 en 2 299 s, soit 164 s par question ;
+  clause : 160 à 200 s). Inutilisable en démo : **coupé (`RERANKER_PROVIDER=fake`), à réactiver plus tard sur GPU**.
+  Les appels sont désormais groupés (un par reformulation) et limités à 512 jetons (`rag/embeddings.py`).
+- **Qualité** (`data/corpus/questions_eval.yaml`, bon article dans les 5 premiers passages) : `fake` 13/14
+  (0,6 s par question) ; vecteurs BGE + reranker BGE 13/14 (164 s) ; **vecteurs BGE + reranker `fake` 13/14
+  (1,5 s par question) : configuration retenue**. FR-09 (art. 193) reste raté dans les trois cas.
+- **Garde-fous** : `docs/rapport_garde_fous.md` régénéré, 40/40. **Tests** : 304 réussis.
 
 ## 4. Prochaines étapes
 

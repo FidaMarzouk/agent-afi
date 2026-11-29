@@ -72,7 +72,7 @@ class BGEReranker:
     def __init__(self, model: str):
         from sentence_transformers import CrossEncoder
 
-        self.model = CrossEncoder(model)
+        self.model = CrossEncoder(model, max_length=512)  # 8192 par défaut : trop lent sur processeur
 
     def score(self, query: str, passages: list[str]) -> list[float]:
         if not passages:

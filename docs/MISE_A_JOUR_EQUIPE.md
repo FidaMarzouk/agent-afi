@@ -10,6 +10,9 @@
   envoyées à un moteur externe (Haiku compris). Seul le modèle local Ollama peut les recevoir.
 - Le chat répond sur le plan prévisionnel (« Que prévoit le plan prévisionnel 2026 ? »).
 - Une validation N2 doit être approuvée par une autre personne que le demandeur.
+- `uv run afi ingest` lit automatiquement les 257 fichiers JSON de la collecte.
+- La clause de pénalités AFI est retrouvée en français et en arabe.
+- Pas encore de données de contrats : si elles arrivent, une nouvelle ingestion suffit.
 
 ## Marche à suivre
 
@@ -34,7 +37,14 @@
 6. Comptes de démo (FICTIFS), mot de passe commun **`AFI-demo-2026`** :
    `agent_marches` (service des marchés), `acheteur` (valide les demandes de l'agent), `dg` (lecture seule),
    `admin_juridique` et `juriste_2` (règles internes), `invite` (aucun droit).
-7. Modèle local (facultatif, la démo tourne en `LLM_PROVIDER=fake`) : installer Ollama, puis
+7. Recherche par le sens BGE-M3 (facultatif, machine de 16 Go ou plus, pas sur le Mac Intel) :
+   ```bash
+   uv sync --extra openai --extra ml
+   ```
+   puis dans `.env` : `EMBEDDING_PROVIDER=bge`, `RERANKER_PROVIDER=fake` (le reranker `bge` prend 4 à 5 min par
+   question sur processeur), puis `uv run afi ingest` (1 h 33 sur processeur). Sans cette étape, `fake` donne le
+   même score à l'évaluation (13/14).
+8. Modèle local (facultatif, la démo tourne en `LLM_PROVIDER=fake`) : installer Ollama, puis
    ```bash
    ollama pull qwen3:4b-instruct-2507-q4_K_M
    ollama create afi-qwen3-4b -f ollama/Modelfile
@@ -49,6 +59,9 @@
 > `uv run afi init-db`, `uv run afi ingest`, `uv run afi importer-plan`, `uv run afi verifier-base` (0 erreur
 > attendu). Base : PostgreSQL via `docker compose up -d db` (sinon SQLite par défaut). Démo :
 > `uv run uvicorn apps.api.main:app --host 127.0.0.1 --port 8000`, comptes FICTIFS (`agent_marches`, `acheteur`,
-> `dg`…), mot de passe `AFI-demo-2026`. Une validation doit être faite par une autre personne que le demandeur.
+> `dg`…), mot de passe `AFI-demo-2026`. `uv run afi ingest` lit tout seul les 257 fichiers JSON de la collecte.
+> Facultatif (machine puissante, pas sur Mac Intel) : BGE-M3 avec `uv sync --extra ml`, `EMBEDDING_PROVIDER=bge`,
+> `RERANKER_PROVIDER=fake` (le reranker `bge` est trop lent sur processeur), puis `uv run afi ingest` (1 h 30).
+> Pas encore de données de contrats. Une validation doit être faite par une autre personne que le demandeur.
 > Modèle local : Ollama, `afi-qwen3-4b` (voir `docs/MISE_A_JOUR_EQUIPE.md`). Le plan et la clause AFI ne partent
 > jamais vers un moteur externe.
