@@ -51,9 +51,9 @@ T = {
                      "ar": "إذن بالإيقاف (أو بالاستئناف) مؤرخ ومصادق عليه من شخص مؤهل"},
     "pv_tete": {"fr": "**{titre}** (Projet à valider, document n° {n})", "en": "**{titre}** (Draft to be validated, document no. {n})",
                 "ar": "**{titre}** (مشروع للمصادقة، وثيقة عدد {n})"},
-    "art_absent": {"fr": "Article {n} non trouvé dans le décret n° 2014-1039 : source insuffisante, je ne cite pas d'autre texte.",
-                   "en": "Article {n} not found in Decree No. 2014-1039: insufficient source, I do not cite another text.",
-                   "ar": "الفصل {n} غير موجود في الأمر عدد 2014-1039: المصدر غير كاف، ولا أستشهد بنص آخر."},
+    "art_absent": {"fr": "Source insuffisante : article {n} non trouvé dans le décret n° 2014-1039 ; je ne cite pas d'autre texte.",
+                   "en": "Insufficient source: article {n} not found in Decree No. 2014-1039; I do not cite another text.",
+                   "ar": "مصدر غير كاف: الفصل {n} غير موجود في الأمر عدد 2014-1039، ولا أستشهد بنص آخر."},
     "d15": {"fr": "Non prévu par le décret : c'est une règle interne de l'AFI (délai D15), inactive tant que la note de la "
                   "Direction générale n'est pas fournie. Note de la Direction générale : non fournie.",
             "en": "Not set by the decree: it is an AFI internal rule (deadline D15), inactive until the Directorate General "
