@@ -422,10 +422,26 @@ class ChatEngine:
             return self._echeances(session, p, out, low, ctx, lang)
         if ctx["marche_id"] and _MARCHE.search(msg):
             return self.passation.fiche_marche(session, p, out, ctx["marche_id"])
+        if re.search(r"rapport d.[ée]valuation|تقرير التقييم|evaluation report", low) and re.search(r"d[ée]lai|أجل|deadline|\b15\b", low)                 and not self._note_dg_d15(session, p):
+            out.intention, out.agent, out.etiquette = "delai_interne", "passation", Etiquette.interne
+            out.reponse = cr.t("d15", lang)
+            out.informations_manquantes.append(cr.t("d15_manque", lang))
+            return
         if _COMMISSION.search(low) and not re.search(r"\bart(?:icle|\.)?\s*\d|الفصل|quorum|نصاب", low):
             hist = " ".join(h.contenu.lower() for h in inp.historique if h.role == "user")
             return self._commission(session, p, out, f"{low} {hist}", lang)
         return self._legal(session, p, out, msg, lang, ctx["detail"])
+
+    @staticmethod
+    def _note_dg_d15(session, p) -> bool:
+        """Une note de la DG sur le délai du rapport d'évaluation est-elle lisible dans le corpus (règle interne D15) ?"""
+        from datetime import date
+
+        from core.models import Chunk
+        from rag.search import prefilter
+
+        conds = prefilter(session, p, date.today(), types=["interne_afi"])
+        return bool(session.query(Chunk.id).filter(*conds, Chunk.texte.ilike("%valuation%")).first())
 
     def _signalement(self, session, p, out: ChatOut, inp: ChatIn) -> None:
         """Signalement d'une réponse erronée : la réponse précédente est conservée avec le signalement (§ XI)."""

@@ -54,6 +54,15 @@ T = {
     "art_absent": {"fr": "Article {n} non trouvé dans le décret n° 2014-1039 : source insuffisante, je ne cite pas d'autre texte.",
                    "en": "Article {n} not found in Decree No. 2014-1039: insufficient source, I do not cite another text.",
                    "ar": "الفصل {n} غير موجود في الأمر عدد 2014-1039: المصدر غير كاف، ولا أستشهد بنص آخر."},
+    "d15": {"fr": "Non prévu par le décret : c'est une règle interne de l'AFI (délai D15), inactive tant que la note de la "
+                  "Direction générale n'est pas fournie. Note de la Direction générale : non fournie.",
+            "en": "Not set by the decree: it is an AFI internal rule (deadline D15), inactive until the Directorate General "
+                  "note is provided. Directorate General note: not provided.",
+            "ar": "غير منصوص عليه في الأمر: هي قاعدة داخلية للوكالة (الأجل D15)، غير مفعلة ما لم تقدَّم مذكرة الإدارة العامة. "
+                  "مذكرة الإدارة العامة: غير مقدمة."},
+    "d15_manque": {"fr": "non fourni : note de la Direction générale (référence et date)",
+                   "en": "not provided: Directorate General note (reference and date)",
+                   "ar": "غير مقدم: مذكرة الإدارة العامة (المرجع والتاريخ)"},
     "pv_signe": {"fr": "Brouillon à compléter et à signer par les membres de la commission ; l'agent ne signe pas.",
                  "en": "Draft to be completed and signed by the committee members; the agent does not sign.",
                  "ar": "مسودة يكملها ويمضيها أعضاء اللجنة؛ المساعد لا يمضي."},

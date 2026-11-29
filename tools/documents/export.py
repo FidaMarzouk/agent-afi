@@ -55,7 +55,72 @@ def _latin1(text: str, lost: list[str]) -> str:
         return out.encode("latin-1", "replace").decode("latin-1")
 
 
+_ARABE = re.compile("[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]")
+NAVIGATEURS = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+               r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+               r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+               "/usr/bin/chromium", "/usr/bin/google-chrome", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"]
+
+
+def _navigateur() -> str | None:
+    import glob
+    import os
+
+    candidats = [os.environ.get("PDF_NAVIGATEUR", "")] + NAVIGATEURS + sorted(
+        glob.glob(os.path.expanduser("~/AppData/Local/ms-playwright/chromium-*/chrome-win*/chrome.exe")))
+    return next((c for c in candidats if c and Path(c).exists()), None)
+
+
+def _html(doc: DraftDocument) -> str:
+    """Brouillon HTML autonome : chaque bloc en dir="auto" (arabe à droite, lettres liées par le moteur du navigateur)."""
+    from html import escape as e
+
+    rtl = bool(_ARABE.search(doc.titre + " ".join(s.titre for s in doc.sections)))
+    parts = [f'<!doctype html><html lang="{"ar" if rtl else "fr"}" dir="{"rtl" if rtl else "ltr"}"><head><meta charset="utf-8">',
+             "<style>body{font:11pt Arial,'Segoe UI',Tahoma,sans-serif;margin:18mm}h1{font-size:15pt}h2{font-size:12pt;margin-top:14px}"
+             ".projet{color:#b00000;font-weight:bold;text-align:center}table{border-collapse:collapse;width:100%}"
+             "td,th{border:1px solid #999;padding:3px 6px;text-align:start}</style></head><body>",
+             f'<p class="projet">{e(MENTION_PROJET)} - données FICTIVES</p><h1 dir="auto">{e(doc.titre)}</h1>']
+    for s in doc.sections:
+        parts.append(f'<h2 dir="auto">{e(s.titre)}</h2>')
+        parts += [f'<p dir="auto">{e(x)}</p>' for x in s.paragraphes]
+        if s.tableau:
+            parts.append("<table><tr>" + "".join(f'<th dir="auto">{e(h)}</th>' for h in s.tableau.entetes) + "</tr>")
+            parts += ["<tr>" + "".join(f'<td dir="auto">{e(c)}</td>' for c in row) + "</tr>" for row in s.tableau.lignes]
+            parts.append("</table>")
+    parts.append(f'<p class="projet">{e(MENTION_PROJET)}</p></body></html>')
+    return "".join(parts)
+
+
+def _pdf_navigateur(doc: DraftDocument, delai_s: int = 40) -> bytes | None:
+    """PDF par impression du brouillon HTML (navigateur local sans fenêtre, rien n'est envoyé au réseau)."""
+    import subprocess
+    import tempfile
+
+    exe = _navigateur()
+    if not exe:
+        return None
+    with tempfile.TemporaryDirectory() as d:
+        src, out = Path(d) / "brouillon.html", Path(d) / "brouillon.pdf"
+        src.write_text(_html(doc), encoding="utf-8")
+        try:
+            subprocess.run([exe, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", f"--user-data-dir={d}",
+                            f"--print-to-pdf={out}", src.as_uri()], timeout=delai_s, capture_output=True)
+        except (subprocess.TimeoutExpired, OSError):
+            return None
+        return out.read_bytes() if out.exists() and out.stat().st_size > 0 else None
+
+
 def to_pdf(doc: DraftDocument) -> tuple[bytes, list[str]]:
+    texte = doc.titre + " ".join(s.titre + " ".join(s.paragraphes) + (" ".join(" ".join(r) for r in s.tableau.lignes) if s.tableau else "")
+                                 for s in doc.sections)
+    if _ARABE.search(texte):  # arabe : droite à gauche et lettres liées (fpdf2 sans moteur de mise en forme ne le fait pas)
+        if (data := _pdf_navigateur(doc)) is not None:
+            return data, []
+    return _to_pdf_fpdf(doc)
+
+
+def _to_pdf_fpdf(doc: DraftDocument) -> tuple[bytes, list[str]]:
     from fpdf import FPDF
 
     lost: list[str] = []
