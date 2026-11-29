@@ -121,6 +121,7 @@ body {
 .tag.interne { border-color: var(--orange-brule); } .tag.recommandation { border-color: var(--vert); }
 .chip { color: var(--muted); }
 .copier { position: absolute; top: 8px; inset-inline-end: 8px; font-size: 12px; padding: 4px 8px; }
+.copier.signaler { inset-inline-end: 72px; }
 .md table { border-collapse: collapse; margin: 8px 0; font-size: 14px; display: block; overflow-x: auto; background: var(--surface); border-radius: var(--radius-sm); }
 .md th, .md td { border: 1px solid var(--border); padding: 4px 8px; text-align: start; }
 .md th { background: var(--surface-3); color: var(--titre); }

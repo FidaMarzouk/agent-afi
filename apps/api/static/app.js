@@ -36,7 +36,7 @@ const I18N = {
     c_nouvelle: "Nouvelle conversation", c_chercher: "Rechercher dans l'historique", c_theme: "Changer de thème",
     c_replier: "Masquer ou afficher l'historique", c_micro: "Dicter une question", c_deco: "Se déconnecter",
     c_ouvrir: "Ouvrir", c_aucun: "Aucun résultat",
-    copier: "Copier", copie: "Copié", toast_n2: "Validation humaine requise (N2) : voir la carte dans la conversation.",
+    copier: "Copier", copie: "Copié", signaler: "Signaler", signaler_q: "Qu'est-ce qui est erroné dans cette réponse ?", signale: "Signalement enregistré : il sera examiné par un administrateur juridique.", toast_n2: "Validation humaine requise (N2) : voir la carte dans la conversation.",
     tag_legale: "légale", tag_contractuelle: "contractuelle", tag_interne: "interne", tag_recommandation: "recommandation",
     chip_agent: "agent", chip_langue: "langue", llm: "LLM", projet: "Projet à valider", lien: "lien", art: "art.", version: "version", page: "p.",
     sugg: [
@@ -67,7 +67,7 @@ const I18N = {
     deconnexion: "تسجيل الخروج", connexion: "تسجيل الدخول", compte: "الحساب (وهمي)", motdepasse: "كلمة المرور",
     seconnecter: "دخول", erreur_login: "المعرف أو كلمة المرور غير صحيحة.",
     raccourci: "Ctrl+K: محادثة جديدة", rechercher: "البحث في المحادثات",
-    copier: "نسخ", copie: "تم النسخ", toast_n2: "مصادقة بشرية مطلوبة (N2): انظر البطاقة في المحادثة.",
+    copier: "نسخ", copie: "تم النسخ", signaler: "إبلاغ عن خطأ", signaler_q: "ما الخطأ في هذه الإجابة؟", signale: "تم تسجيل البلاغ وسيتولى مراجعته مسؤول قانوني.", toast_n2: "مصادقة بشرية مطلوبة (N2): انظر البطاقة في المحادثة.",
     sugg: [
       "صفقة أشغال بقيمة 350 ألف دينار، هل تخضع للإجراءات المبسطة؟",
       "الوكالة تريد اقتناء 50 حاسوبا. ساعدني في إعداد هذه الصفقة.",
@@ -377,6 +377,17 @@ function botMsg(r) {
     try { await navigator.clipboard.writeText(r.reponse || ""); cp.textContent = t("copie"); setTimeout(() => { cp.textContent = t("copier"); }, 1500); } catch { /* presse-papiers refusé */ }
   });
   b.append(cp);
+  const sg = el("button", { class: "btn ghost copier signaler", type: "button" });
+  sg.textContent = t("signaler");
+  sg.addEventListener("click", async () => {
+    const description = (window.prompt(t("signaler_q")) || "").trim();
+    if (description.length < 5) return;
+    try {
+      await api("/api/signalements", { description, reponse: r.reponse || "", question: r.question || "", conversation_id: r.conversation_id || null });
+      toast(t("signale"));
+    } catch (e) { toast(`${t("erreur")} : ${e.message}`); }
+  });
+  b.append(sg);
   b.append(el("div", { class: "md", dir: "auto" }, markdown(r.reponse)));
   if ((r.informations_manquantes || []).length)
     b.append(el("div", { class: "box-miss" }, `<strong>${esc(t("manque"))}</strong><ul>${r.informations_manquantes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`));
@@ -454,7 +465,7 @@ async function send(text) {
   $("#fil").append(wait);
   try {
     const r = await api("/api/chat", { conversation_id: c.id, historique, message: text });
-    c.messages.push({ role: "assistant", data: r });
+    c.messages.push({ role: "assistant", data: { ...r, question: text } });
     if ((r.validations || []).length) toast(t("toast_n2"));
   } catch (e) {
     c.messages.push({ role: "assistant", data: { erreur: e.message } });

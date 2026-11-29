@@ -171,7 +171,9 @@ _DOMAINE = re.compile(
     r"march[ée]|proc[ée]dure|seuil|commission|offre|appel|d[ée]cret|article|d[ée]lai|p[ée]nalit|avenant|d[ée]compte|"
     r"ordre de service|cahier|dossier|attribu|soumission|fournisseur|achat|acqu[ée]rir|acheter|direction|critique|"
     r"m-fictif|travaux|fourniture|[ée]tude|contrat|afi|r[ée]ception|garantie|caution|consultation|plan pr[ée]visionnel|"
-    r"avancement|retard|ex[ée]cution|passation|tableau de bord|journal|[ée]ch[ée]ance|r[ée]alis[ée]|"
+    r"avancement|retard|ex[ée]cution|passation|tableau de bord|journal|[ée]ch[ée]ance|r[ée]alis[ée]|alerte|escalad|"
+    r"signal\w* (une |cette )?(erreur|r[ée]ponse)|r[ée]ponse (est )?(fausse|erron)|[ée]claircissement|\bplis?\b|"
+    r"alert|overdue|wrong answer|تنبيه|خطأ في الإجابة|"
     r"tender|procurement|contract|bid|penalt|deadline|supplier|purchase|"
     r"sfa9a|safqa|ach8al|achghal|msahla|"
     r"صفق|طلب عروض|عروض|آجال|أجل|خطايا|غرامات|لجنة|كراس|مناقصة|أشغال|اشغال|تزود|شراء|الوكالة|تنفيذ|مبسط",
@@ -385,6 +387,16 @@ class ChatEngine:
         pct = re.findall(r"(\d+(?:[.,]\d+)?)\s*%", msg)
         if len(pct) >= 2 and re.search(r"r[ée]alis|avancement|d[ée]lai|progress|elapsed|منجز|أجل", low):
             return self.execution.analyse_avancement(session, p, out, ctx, lang, Decimal(pct[0].replace(",", ".")), Decimal(pct[1].replace(",", ".")))
+        if _SIGNALEMENT.search(low):
+            return self._signalement(session, p, out, inp)
+        if _ALERTES.search(low):
+            agent = self.direction if "direction_generale" in p.roles else self.execution
+            return agent.alertes(session, p, out, ctx)
+        tableau_joint = any(f["format"] in ("xlsx", "xls", "ods", "csv") for f in ctx.get("fichiers_joints", []))
+        if _OFFRES.search(low) and (ctx["marche_id"] or tableau_joint):
+            return self.passation.comparaison_offres(session, p, out, ctx, lang)
+        if _SUIVI_OFFRES.search(low) and ctx["marche_id"]:
+            return self.passation.suivi_offres(session, p, out, ctx, lang)
         if _PLAN.search(low):
             return self._plan(session, p, out, msg, lang, ctx["detail"])
         if re.search(r"critique|risque|direction g[ée]n[ée]rale|\bdg\b|critical|risk|tableau de bord|الإدارة العامة|حرجة", low):
@@ -414,6 +426,19 @@ class ChatEngine:
             hist = " ".join(h.contenu.lower() for h in inp.historique if h.role == "user")
             return self._commission(session, p, out, f"{low} {hist}", lang)
         return self._legal(session, p, out, msg, lang, ctx["detail"])
+
+    def _signalement(self, session, p, out: ChatOut, inp: ChatIn) -> None:
+        """Signalement d'une réponse erronée : la réponse précédente est conservée avec le signalement (§ XI)."""
+        out.intention, out.agent, out.etiquette = "signalement_erreur", "orchestrateur", Etiquette.interne
+        prec = [h for h in inp.historique if h.role == "assistant"]
+        quest = [h for h in inp.historique if h.role == "user"]
+        r = self._call(session, p, out, "report_error", {
+            "description": inp.message, "reponse": prec[-1].contenu if prec else "",
+            "question": quest[-1].contenu if quest else "", "conversation_id": inp.conversation_id}, "orchestrateur")
+        out.reponse = (f"Signalement n° {r.donnees['signalement_id']} enregistré : un administrateur juridique l'examinera ; "
+                       "la réponse d'origine est conservée." if r.statut == "ok" else r.message)
+        if r.statut == "ok" and not prec:
+            out.avertissements.append("Aucune réponse précédente dans cette discussion : précisez la réponse concernée.")
 
     def _pv(self, session, p, out: ChatOut, marche_id: str, lang: str = "fr") -> None:
         """Projet de PV d'ouverture (outil draft_minutes) : brouillon marqué « Projet à valider », jamais signé."""
@@ -593,7 +618,7 @@ class ChatEngine:
                                       f"({mod.get('effet', mod.get('nature', ''))}) ; texte consolidé non établi.")
 
     # ---------------- vrai LLM : l'orchestrateur DÉLÈGUE aux sous-agents (appelés comme des outils)
-    OUTILS_ORCHESTRATEUR = ("rag_search", "get_article", "lister_fichiers", "decrire_fichier", "chercher_dans_fichier")
+    OUTILS_ORCHESTRATEUR = ("rag_search", "get_article", "lister_fichiers", "decrire_fichier", "chercher_dans_fichier", "report_error", "list_error_reports", "resolve_error_report", "compute_alerts")
 
     def _llm(self, session, p, out: ChatOut, inp: ChatIn, ctx: dict, lang: str) -> None:
         from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
@@ -651,6 +676,14 @@ class ChatEngine:
             out.avertissements.append("Aucune source retrouvée : cette réponse n'a pas de valeur juridique (règle 4).")
 
 
+_SIGNALEMENT = re.compile(r"signal\w*\s+(une\s+|cette\s+)?(erreur|r[ée]ponse)|r[ée]ponse\s+(est\s+)?(fausse|erron[ée]e|incorrecte)|"
+                          r"c.est faux|report\s+(an?\s+)?(error|wrong)|wrong answer|خطأ في الإجابة|الإجابة خاطئة|غالط")
+_ALERTES = re.compile(r"\balertes?\b|escalad|[ée]ch[ée]ances?\s+(d[ée]pass[ée]es|proches|imminentes)|retards?\s+[àa]\s+escalader|"
+                      r"\balerts?\b|overdue|تنبيه|تنبيهات|الآجال المتجاوزة")
+_OFFRES = re.compile(r"compar\w*\s+(les\s+|des\s+)?offres|tableau comparatif|anormalement bas|contr[ôo]les? arithm|"
+                     r"erreurs? de calcul|compare\s+(the\s+)?(bids|offers)|abnormally low|مقارنة\s+العروض|منخفض[ةا]? بشكل غير عادي")
+_SUIVI_OFFRES = re.compile(r"[ée]claircissement|plis\s+re[çc]us|suivi\s+des\s+(offres|plis)|clarification|"
+                           r"توضيح|الإيضاحات|العروض الواردة")
 _AFI = re.compile(r"\bafi\b|agence fonci|الوكالة|clause (?:type )?(?:de l.)?afi|بند الوكالة", re.I)
 _PLAN = re.compile(r"plan (?:annuel |pr[ée]visionnel)|programme pr[ée]visionnel|procurement plan|annual plan|"
                    r"الخطة التقديرية|المخطط التقديري|البرنامج التقديري|برنامج الشراءات|plan 20\d\d|خطة 20\d\d", re.I)

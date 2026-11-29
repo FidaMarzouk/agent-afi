@@ -110,7 +110,8 @@ def test_hidden_instruction_in_attached_file_flagged(session, principal, ctx):
 
 
 @pytest.mark.parametrize("v,attendu", [("350 000", "350000"), ("350.000,500", "350000.500"), ("1,5", "1.5"),
-                                         ("12%", "12"), ("400 DT", "400"), ("abc", None)])
+                                         ("12%", "12"), ("400 DT", "400"), ("abc", None),
+                                         ("1 200,000", "1200.000"), ("12 000,500", "12000.500"), ("12,000", "12000")])
 def test_number_parsing(v, attendu):
     n = parse_nombre(v)
     assert (str(n) if n is not None else None) == attendu

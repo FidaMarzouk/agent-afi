@@ -575,6 +575,21 @@ Vérification : 347 tests (dont 5 dans `tests/test_sous_agents.py`).
 - **Tests** : 303 réussis ; les plus lents : `test_base_donnees.py` (évaluation complète 68 s, intégrité 25 s).
   Navigateur (Edge headless, `agent_marches`) : article 51 sourcé, plan 2026, refus N3.
 
+### Point 3 : analyse des offres (29/11/2026)
+
+Outils `compare_offers` et `track_offers` (sous-agent Passation, N1) : contrôles arithmétiques, écarts à l'estimation,
+offres potentiellement anormalement basses (seuil du cahier des charges seulement, jamais inventé : l'art. 65 n'en fixe
+pas), pièces manquantes, plis hors délai (art. 62), suivi des éclaircissements. Aucun outil d'élimination, de
+classement souverain ni de négociation. Lecture des montants au format tunisien (« 1 200,000 » = 1 200 DT).
+Détail : `docs/offres.md`. Vérification : 364 tests (dont 8 dans `tests/test_offres.py`).
+
+### Point 4 : alertes, escalade, signalement d'erreur (29/11/2026)
+
+`compute_alerts` (rappel, imminente, échéance, dépassement, escalade, information DG, avec fondement),
+`escalate_alert` (demande interne au rôle responsable, sans doublon, sans envoi externe), `report_error`,
+`list_error_reports`, `resolve_error_report` (N2, administrateur juridique ; historique conservé). Bouton « Signaler »
+dans l'interface. Seuils d'alerte : paramètres internes proposés (`rules/alertes.yaml`). Détail : `docs/alertes.md`.
+Vérification : 374 tests (dont 10 dans `tests/test_alertes.py`).
 
 ### Clôture du jalon 1 : collecte vérifiée, clause AFI retrouvée, BGE-M3 (29/11/2026, branche `cloture-jalon1`)
 

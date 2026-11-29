@@ -31,6 +31,37 @@
         - {code: C1, libelle: "Méthodologie proposée", ponderation: 40, seuil: null}
         - {code: C2, libelle: "Références du bureau", ponderation: 20, seuil: null}
         - {code: C3, libelle: "Offre financière", ponderation: 40, seuil: null}
+      pieces_exigees: ["offre financière signée", "attestation fiscale", "certificat de non faillite"]
+      seuil_offre_basse: {ecart_estimation_pct: 30, source: "Cahier des charges FICTIF M-FICTIF-2026-002, art. 14 (FICTIF)"}
+    offres_recues:            # FICTIF : plis enregistrés à l'ouverture (montants TTC)
+      - soumissionnaire: "Bureau Alpha FICTIF"
+        date_depot: "2026-11-09"
+        rabais_pct: "2"
+        montant_lu: "137200.000"
+        pieces_fournies: ["offre financière signée", "attestation fiscale", "certificat de non faillite"]
+        lignes:
+          - {designation: "Audit de l'existant", quantite: "1", prix_unitaire: "40000.000", montant_lu: "40000.000"}
+          - {designation: "Schéma directeur", quantite: "1", prix_unitaire: "70000.000", montant_lu: "70000.000"}
+          - {designation: "Accompagnement (jours)", quantite: "20", prix_unitaire: "1500.000", montant_lu: "30000.000"}
+      - soumissionnaire: "Bureau Beta FICTIF"
+        date_depot: "2026-11-10"
+        montant_lu: "147600.000"
+        pieces_fournies: ["offre financière signée", "attestation fiscale", "certificat de non faillite"]
+        lignes:
+          - {designation: "Audit de l'existant", quantite: "1", prix_unitaire: "38600.000", montant_lu: "38600.000"}
+          - {designation: "Schéma directeur", quantite: "1", prix_unitaire: "55000.000", montant_lu: "55000.000"}
+          - {designation: "Accompagnement (jours)", quantite: "10", prix_unitaire: "4500.000", montant_lu: "54000.000"}
+      - soumissionnaire: "Gamma Conseil FICTIF"
+        date_depot: "2026-11-08"
+        montant_lu: "81000.000"
+        pieces_fournies: ["offre financière signée", "attestation fiscale"]
+      - soumissionnaire: "Delta Études FICTIF"
+        date_depot: "2026-11-11"
+        montant_lu: "129000.000"
+        pieces_fournies: ["offre financière signée", "attestation fiscale", "certificat de non faillite"]
+    eclaircissements:         # FICTIF
+      - {id: E1, type: demande_eclaircissement, date_demande: "2026-10-28", candidat: "Bureau Beta FICTIF", objet: "Format attendu du schéma directeur", date_reponse: "2026-10-31"}
+      - {id: E2, type: demande_precisions_offre, date_demande: "2026-11-20", candidat: "Gamma Conseil FICTIF", objet: "Justification des prix (offre basse, art. 65)", date_reponse: null}
 
 - id: M-FICTIF-2025-003
   objet: "FICTIF - Travaux de réseaux d'assainissement d'une zone industrielle fictive"

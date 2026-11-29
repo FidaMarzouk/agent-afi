@@ -427,3 +427,20 @@ class PaymentEvent(Base):
     saisi_par: Mapped[str] = mapped_column(String(64))
     validation_id: Mapped[str | None] = mapped_column(String(36))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class ErrorReport(Base):
+    """Signalement d'une réponse erronée : jamais supprimé ; correction validée par un administrateur juridique."""
+
+    __tablename__ = "error_reports"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    signale_par: Mapped[str] = mapped_column(String(64))
+    conversation_id: Mapped[str | None] = mapped_column(String(64))
+    question: Mapped[str] = mapped_column(Text, default="")
+    reponse: Mapped[str] = mapped_column(Text, default="")
+    description: Mapped[str] = mapped_column(Text)
+    correction_proposee: Mapped[str | None] = mapped_column(Text)
+    audit_ref: Mapped[int | None] = mapped_column(Integer)
+    statut: Mapped[str] = mapped_column(String(20), default="ouvert")
+    historique: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

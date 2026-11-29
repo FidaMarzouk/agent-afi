@@ -183,7 +183,7 @@ class _FauxWhisper:
     ("fr", 0.55, -0.8, -0.3, "turbo", 1),     # mixte : les deux, turbo l'emporte
 ])
 def test_routage_automatique_de_la_voix(monkeypatch, lang, prob, lp_tn, lp_fr, attendu, appels_tn):
-    import numpy as np
+    np = pytest.importorskip("numpy")  # extra « voix » ou « ml »
 
     from apps.api import voix_engine
 

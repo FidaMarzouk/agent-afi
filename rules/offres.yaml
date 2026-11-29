@@ -1,0 +1,34 @@
+# Analyse des offres : contrôles que l'agent PRÉPARE pour la commission d'évaluation (cahier des charges § VIII).
+# Source : décret n° 2014-1039, texte publié au JORT n° 22 du 18/03/2014 (lu le 29/11/2026).
+# L'agent ne juge pas, n'élimine pas, ne propose pas d'attribution : il calcule, signale et trace.
+id: OFFRES
+type: offres
+version: "texte-initial-2014"
+statut: en_attente_de_validation
+date_effet: "2014-06-01"
+date_fin: null
+valide_par: null
+texte_reference: "Décret n° 2014-1039 du 13 mars 2014"
+version_reference: "JORT n° 22 du 18/03/2014 (texte initial)"
+lien_reference: "https://www.marchespublics.gov.tn/fr/legislations/2105/download"
+articles:
+  pv_ouverture: "61"            # offres acceptées, montants, rabais consentis
+  offres_hors_delai: "62"       # parvenues après la date limite : restituées (procédure matérialisée)
+  evaluation: "63"              # correction des erreurs de calcul ou matérielles ; classement financier croissant
+  methodologie: "64"            # critères non discriminatoires, fixés par les cahiers des charges
+  anormalement_basse: "65"      # précisions écrites demandées AVANT toute proposition de rejet
+  negociation: "66"             # l'acheteur public n'est pas habilité à négocier les prix
+offre_anormalement_basse:
+  # Le décret ne fixe AUCUN seuil chiffré (art. 65). Le seuil vient du cahier des charges du marché
+  # (contrat.methodologie_publiee.seuil_offre_basse) ou d'une décision interne AFI validée. Sinon : a_confirmer,
+  # les écarts sont affichés et aucune offre n'est signalée automatiquement.
+  seuil_ecart_estimation_pct: a_confirmer
+  suite: "demande écrite de précisions et vérification des justifications (art. 65), par l'acheteur public"
+tolerance_arithmetique: "0.001"  # DT : écart d'arrondi accepté entre montant lu et montant recalculé (millime)
+evenements_suivi:             # types de log_event (N2, pièce obligatoire) suivis par track_offers
+  - pli_recu
+  - demande_eclaircissement
+  - reponse_eclaircissement
+  - additif
+  - demande_precisions_offre    # art. 63 (offre technique) ou art. 65 (offre anormalement basse)
+  - reponse_precisions_offre
