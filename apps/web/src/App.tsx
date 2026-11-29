@@ -11,12 +11,12 @@ import { Palette, type Cmd } from "./components/Palette";
 import { Markdown } from "./markdown";
 
 const CAS = [
-  { agent: "Passation", icon: <Gavel aria-hidden className="size-4" />, questions: [
+  { agent: "Passation", bord: "border-s-bleu", icon: <Gavel aria-hidden className="size-4" />, questions: [
     "Un marché de travaux de 350 000 DT relève-t-il de la procédure simplifiée ?",
     "L'AFI souhaite acquérir 50 ordinateurs. Aide-moi à préparer ce marché."] },
-  { agent: "Exécution", icon: <Wrench aria-hidden className="size-4" />, questions: [
+  { agent: "Exécution", bord: "border-s-vert", icon: <Wrench aria-hidden className="size-4" />, questions: [
     "Le marché est réalisé à 40 % alors que 65 % du délai est écoulé. Analyse la situation."] },
-  { agent: "Direction Générale", icon: <BarChart3 aria-hidden className="size-4" />, questions: [
+  { agent: "Direction Générale", bord: "border-s-orange", icon: <BarChart3 aria-hidden className="size-4" />, questions: [
     "Présente les marchés les plus critiques pour la Direction Générale."] },
 ];
 
@@ -162,7 +162,7 @@ export default function App() {
   return (
     <div className="flex h-full flex-col">
       <a href="#saisie" className="sr-only focus:not-sr-only focus:fixed focus:start-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2">Aller à la saisie</a>
-      <header className="flex h-14 shrink-0 items-center gap-2 border-b border-line bg-surface px-3">
+      <header className="translucide relative z-10 flex h-14 shrink-0 items-center gap-2 border-b border-line px-3">
         <button className="rounded-lg p-2 text-muted hover:bg-surface-3 lg:hidden" aria-label="Ouvrir les conversations" aria-expanded={drawer} onClick={() => setDrawer(true)}><Menu aria-hidden className="size-5" /></button>
         <button className="hidden rounded-lg p-2 text-muted hover:bg-surface-3 lg:block" aria-label={collapsed ? "Déplier la barre latérale" : "Replier la barre latérale"} aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)}>
           {collapsed ? <PanelLeftOpen aria-hidden className="size-5" /> : <PanelLeftClose aria-hidden className="size-5" />}
@@ -184,7 +184,7 @@ export default function App() {
       </header>
       <div className="flex min-h-0 flex-1">
         <motion.aside initial={false} animate={{ width: collapsed ? 0 : 280 }} transition={{ type: "spring", stiffness: 400, damping: 40 }}
-          className="hidden shrink-0 overflow-hidden border-e border-line bg-surface-2 lg:block" aria-label="Historique" inert={collapsed}>
+          className="translucide hidden shrink-0 overflow-hidden border-e border-line lg:block" aria-label="Historique" inert={collapsed}>
           <div className="h-full w-[280px]">{!drawer && side}</div>
         </motion.aside>
         <AnimatePresence>
@@ -193,7 +193,7 @@ export default function App() {
               <div className="absolute inset-0 bg-black/40" onClick={() => setDrawer(false)} aria-hidden />
               <motion.aside role="dialog" aria-modal="true" aria-label="Historique" initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }}
                 transition={{ type: "spring", stiffness: 400, damping: 40 }} onKeyDown={(e) => e.key === "Escape" && setDrawer(false)}
-                className="absolute inset-y-0 start-0 w-[min(300px,85vw)] bg-surface-2 shadow-xl">{side}</motion.aside>
+                className="translucide absolute inset-y-0 start-0 w-[min(300px,85vw)] shadow-xl">{side}</motion.aside>
             </motion.div>
           )}
         </AnimatePresence>
@@ -201,19 +201,19 @@ export default function App() {
           <div ref={fil} className="flex-1 overflow-y-auto" aria-live="polite">
             {!current?.messages?.length ? (
               <section className="mx-auto max-w-3xl px-4 py-10 md:py-16">
-                <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Comment puis-je aider sur vos marchés ?</h2>
+                <h2 className="halo text-2xl font-semibold tracking-tight md:text-3xl">Comment puis-je aider sur vos marchés ?</h2>
                 <p className="mt-2 max-w-xl text-muted">Passation, exécution, délais, textes et pilotage. L'agent prépare ; une personne habilitée décide.</p>
                 <div className="mt-8 grid gap-4 md:grid-cols-3">
-                  {CAS.map((g) => (
-                    <div key={g.agent}>
+                  {CAS.map((g, gi) => (
+                    <motion.div key={g.agent} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.06 * gi, ease: [0.2, 0.8, 0.2, 1] }}>
                       <h3 className="mb-2 flex items-center gap-2 text-xs font-semibold tracking-wide text-muted uppercase"><span className="text-accent">{g.icon}</span>{g.agent}</h3>
                       <ul className="space-y-2">
                         {g.questions.map((q) => (
                           <li key={q}><button disabled={busy} onClick={() => send(q)}
-                            className="w-full rounded-xl border border-line bg-surface p-3 text-start text-sm transition-[border-color,transform] hover:border-accent active:scale-[.99] disabled:opacity-50">{q}</button></li>
+                            className={`w-full rounded-xl border border-s-4 border-line ${g.bord} bg-surface p-3 text-start text-sm shadow-sm transition-[transform,box-shadow,border-color] duration-200 ease-out-soft hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 disabled:opacity-50 motion-reduce:hover:translate-y-0`}>{q}</button></li>
                         ))}
                       </ul>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
               </section>
@@ -222,9 +222,10 @@ export default function App() {
                 {current.messages.map((m, i) => {
                   const last = i === current.messages!.length - 1;
                   return m.role === "user" ? (
-                    <div key={i} className="flex justify-end" data-last={last && !busy ? "" : undefined}>
+                    <motion.div key={i} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
+                      className="flex justify-end" data-last={last && !busy ? "" : undefined}>
                       <div dir="auto" className="max-w-[85%] rounded-2xl bg-accent-soft px-4 py-2.5 text-ink"><Markdown src={m.contenu} /></div>
-                    </div>
+                    </motion.div>
                   ) : <div key={i} data-last={last ? "" : undefined}><BotMessage r={m.data} me={me} /></div>;
                 })}
                 {busy && <div data-last=""><Attente /></div>}

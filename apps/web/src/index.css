@@ -49,3 +49,29 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Identité visuelle : fond de connexion, verre, halo, surfaces translucides (le texte reste sur surface ≥ 78 % opaque : AA) */
+.afi-fond {
+  background: radial-gradient(55% 45% at 12% 8%, rgba(4, 180, 227, .45), transparent 70%),
+    radial-gradient(45% 40% at 92% 90%, rgba(0, 141, 54, .30), transparent 70%),
+    linear-gradient(135deg, #0A6FA9 0%, #2C89AA 55%, #04B4E3 100%);
+}
+:root[data-theme="dark"] .afi-fond {
+  background: radial-gradient(55% 45% at 12% 8%, rgba(4, 180, 227, .25), transparent 70%),
+    radial-gradient(45% 40% at 92% 90%, rgba(0, 141, 54, .22), transparent 70%),
+    linear-gradient(135deg, #082338 0%, #0b3550 55%, #0a4a60 100%);
+}
+.verre {
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, .55); box-shadow: 0 24px 60px rgba(6, 30, 50, .28);
+}
+:root[data-theme="dark"] .verre { border-color: rgba(255, 255, 255, .12); box-shadow: 0 24px 60px rgba(0, 0, 0, .5); }
+.translucide { background: color-mix(in srgb, var(--surface) 82%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.halo { position: relative; isolation: isolate; }
+.halo::before {
+  content: ""; position: absolute; inset: -60px -40px auto -40px; height: 220px; z-index: -1; pointer-events: none; filter: blur(40px);
+  background: radial-gradient(40% 60% at 25% 50%, rgba(4, 180, 227, .22), transparent 70%),
+    radial-gradient(35% 55% at 60% 40%, rgba(10, 111, 169, .18), transparent 70%),
+    radial-gradient(25% 45% at 85% 60%, rgba(0, 141, 54, .12), transparent 70%);
+}

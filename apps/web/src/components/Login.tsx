@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
+import { motion } from "framer-motion";
 import { api, type Me, type User } from "../api";
 
 export function Login({ onLogged }: { onLogged: (m: Me) => void }) {
@@ -15,11 +16,12 @@ export function Login({ onLogged }: { onLogged: (m: Me) => void }) {
     catch (e) { setErr((e as Error).message); setBusy(false); }
   };
   return (
-    <main className="flex min-h-full items-center justify-center p-4">
-      <form onSubmit={submit} className="w-full max-w-sm rounded-2xl border border-line bg-surface p-6 shadow-sm">
-        <img src="/static/brand/logo-afi.png" alt="Agence Foncière Industrielle" className="h-12 w-auto rounded-lg bg-white p-1" />
-        <h1 className="mt-5 text-xl font-semibold">Agent des marchés publics</h1>
-        <p className="mt-1 text-sm text-muted">Connexion · comptes de démonstration <span className="font-medium">FICTIFS</span></p>
+    <main className="afi-fond flex min-h-full items-center justify-center p-4">
+      <motion.form initial={{ opacity: 0, y: 12, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
+        onSubmit={submit} className="verre w-full max-w-sm rounded-2xl p-7">
+        <img src="/static/brand/logo-afi.png" alt="Agence Foncière Industrielle" className="mx-auto h-20 w-auto rounded-xl bg-white p-1.5" />
+        <h1 className="mt-5 text-center text-xl font-semibold">Agent des marchés publics</h1>
+        <p className="mt-1 text-center text-sm text-muted">Connexion · comptes de démonstration <span className="font-medium">FICTIFS</span></p>
         <label htmlFor="login-user" className="mt-5 block text-sm font-medium">Compte</label>
         <select id="login-user" value={uid} onChange={(e) => setUid(e.target.value)} required
           className="mt-1 w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm focus:border-accent focus:outline-none">
@@ -32,7 +34,7 @@ export function Login({ onLogged }: { onLogged: (m: Me) => void }) {
         <button disabled={busy || !uid} className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-accent-ink hover:opacity-90 disabled:opacity-50">
           {busy && <Loader2 aria-hidden className="size-4 animate-spin" />} Se connecter
         </button>
-      </form>
+      </motion.form>
     </main>
   );
 }
