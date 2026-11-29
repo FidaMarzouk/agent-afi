@@ -679,3 +679,18 @@ Vérification : 347 tests (dont 5 dans `tests/test_sous_agents.py`).
   de B ; anonyme refusé ; persistance après perte des sessions ; relance comprise dans une conversation rouverte).
   Suite complète : 386 réussis. Décisions : `docs/DECISIONS_NUIT.md` (n° 4 à 7). Base PostgreSQL : `afi init-db`
   relancé pour créer `identifiants` (10 comptes FICTIFS).
+
+### CP2, lot 4 : interface (29/11/2026, nuit, branche `lot4-interface`)
+
+- **Références** : directive design appliquée (`docs/design/AUDIT_UI.md`, point par point) ; interface Dalila étudiée
+  en lecture seule, hors dépôt (`docs/design/REFERENCES_DALILA.md` : React + Tailwind, rien de son contenu repris).
+- **Livré** : jetons de design (couleurs sémantiques clair et sombre, espacements 4/8, rayons, ombres d'élévation),
+  bouton de thème ; barre latérale repliable et tiroir mobile avec voile ; micro avec durée, niveau sonore, arrêt et
+  « transcription en cours » ; squelette et compteur de secondes pendant la réponse ; délai de 90 s côté navigateur ;
+  toasts typés ; bulle « mode secours » ; palette Ctrl+K (recherche floue, commandes, conversations) ; la vue se
+  place au début de la réponse. Verre décoratif retiré.
+- **Vérifié** : `scripts/parcours_ui.py` 15/15 à 1440, 1024 et 390 px (0 erreur console, aucun bouton mort) ;
+  captures clair et sombre aux 4 largeurs, 0 erreur console. Rédaction LLM raccourcie (3 phrases) : 34 s → 9 à 14 s
+  sur les questions longues. Tests : 386 réussis.
+- **Non fait** : suppression des anciennes captures `var/captures/apres/` (refusée par la protection de Claude Code,
+  à faire à la main) ; audit au lecteur d'écran réel.

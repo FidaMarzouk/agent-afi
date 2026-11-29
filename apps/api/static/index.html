@@ -18,20 +18,23 @@
         </div>
       </div>
       <button class="btn primary new" id="nouvelle" type="button" data-i18n="nouvelle">Nouvelle conversation</button>
-      <span class="raccourci" data-i18n="raccourci">Ctrl+K : nouvelle conversation</span>
+      <span class="raccourci"><kbd>Ctrl</kbd>+<kbd>K</kbd> <span data-i18n="raccourci">commandes et recherche</span></span>
       <h2 class="side-title" data-i18n="historique">Conversations</h2>
       <label for="recherche" class="sr" data-i18n="rechercher">Rechercher dans les conversations</label>
       <input type="search" id="recherche" class="search" data-i18n-ph="rechercher" placeholder="Rechercher dans les conversations">
       <ul class="convs" id="convs"></ul>
     </aside>
+    <div class="voile" id="voile" aria-hidden="true"></div>
 
     <main class="main glass">
       <header class="top">
         <span class="logo-pill only-mobile"><img src="/static/brand/logo-afi.png" alt="AFI"></span>
         <button class="btn ghost icon only-mobile" id="menu" type="button" aria-controls="side" aria-expanded="false" data-i18n-label="menu">☰</button>
+        <button class="btn ghost icon" id="replier" type="button" aria-controls="side" aria-expanded="true" data-i18n-label="replier">⇤</button>
         <div class="model" id="modele" title="Moteur LLM utilisé">…</div>
         <div class="top-right">
           <span class="user" id="moi"></span>
+          <button class="btn ghost icon" type="button" id="theme" aria-pressed="false" data-i18n-label="theme">◐</button>
           <button class="btn ghost" type="button" id="deconnexion" data-i18n="deconnexion">Se déconnecter</button>
         </div>
       </header>
@@ -51,9 +54,14 @@
           <button class="btn ghost icon" type="button" id="joindre" data-i18n-label="joindre">📎</button>
           <input type="file" id="file" accept=".pdf,.docx,.xlsx" hidden>
           <label for="saisie" class="sr" data-i18n="votre_question">Votre question</label>
-          <textarea id="saisie" rows="1" dir="auto" data-i18n-ph="placeholder" placeholder="Posez votre question (français, arabe, anglais, tunisien)…"></textarea>
+          <textarea id="saisie" rows="1" dir="auto" data-i18n-ph="placeholder" placeholder="Posez votre question…"></textarea>
           <button class="btn ghost icon" type="button" id="micro" aria-pressed="false" data-i18n-label="micro">🎤</button>
           <button class="btn primary" type="submit" id="envoyer" data-i18n="envoyer">Envoyer</button>
+        </div>
+        <div class="micetat" id="micetat" role="status" aria-live="polite" hidden>
+          <span class="rec" id="micrec" aria-hidden="true"></span><span class="spin" id="micspin" aria-hidden="true" hidden></span>
+          <span id="micduree">0:00</span><span class="niveau" aria-hidden="true"><i id="micniveau"></i></span>
+          <span id="mictexte"></span>
         </div>
         <p class="note muted" data-i18n="note">Dictée : reconnaissance vocale du navigateur (démo uniquement, l'audio part vers un service externe). Réponses à vérifier : « Projet à valider ».</p>
       </form>
@@ -71,7 +79,15 @@
       <button class="btn primary" type="submit" data-i18n="seconnecter">Se connecter</button>
     </form>
   </div>
-  <div class="toast glass" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="palette-fond" id="palette-fond" hidden>
+    <div class="palette" role="dialog" aria-modal="true" aria-labelledby="palette-titre">
+      <h2 class="sr" id="palette-titre">Palette de commandes</h2>
+      <input id="palette-saisie" type="text" role="combobox" aria-expanded="true" aria-controls="palette-liste" aria-autocomplete="list"
+             placeholder="Commande ou conversation…" aria-label="Commande ou conversation">
+      <ul id="palette-liste" role="listbox"></ul>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <script src="/static/app.js"></script>
 </body>
 </html>
