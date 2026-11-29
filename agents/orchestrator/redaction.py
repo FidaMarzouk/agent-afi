@@ -43,27 +43,71 @@ def _nombres(texte: str) -> set[str]:
     return out
 
 
+_MILLIERS = re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:ألف|الف|آلاف|الاف|mille|k\b)", re.I)
+
+
+def _avec_milliers(texte: str) -> str:
+    """« 200 ألف » / « 200 mille » -> « 200000 » (même nombre écrit autrement)."""
+    return _MILLIERS.sub(lambda m: str(int(float(m.group(1).replace(",", ".")) * 1000)), texte.translate(_CHIFFRES_AR))
+
+
 def verifier_redaction(texte: str, materiau: str) -> list[str]:
-    """Nombres de la rédaction absents du matériau (brouillon, sources, question, historique) : liste vide = OK."""
-    autorises = _nombres(materiau)
-    return sorted(n for n in _nombres(texte) if n not in autorises)
+    """Nombres (articles, montants, délais, taux) de la rédaction absents du matériau : liste vide = OK.
+
+    Strict : chaque nombre doit exister dans le brouillon, les sources, la question ou l'historique ; seules les écritures
+    équivalentes sont admises (« 200 ألف » = 200 000 ; 5 % = 0,05).
+    """
+    autorises = _nombres(_avec_milliers(materiau))
+    taux = set()
+    for n in autorises:
+        try:
+            taux |= {f"{float(n) / 100:g}", f"{float(n) * 100:g}"}
+        except ValueError:
+            pass
+    return sorted(n for n in _nombres(_avec_milliers(texte)) if n not in autorises and n not in taux)
 
 
 _MOT = re.compile(r"[^\W\d_]{5,}", re.U)
-SEUIL_FIDELITE = 0.8  # part minimale des mots porteurs (5 lettres ou plus) de la rédaction présents dans le matériau
+SEUIL_FIDELITE = 0.8  # même écriture que le brouillon (latine) : part minimale des mots porteurs déjà présents
+SEUIL_FIDELITE_AR = 0.6  # arabe : préfixes et formes plus variables ; les nombres restent contrôlés strictement
+_AR = re.compile(r"[\u0600-\u06FF]")
+_PREFIXES_AR = ("وال", "بال", "فال", "كال", "لل", "ال", "و", "ف", "ب", "ل")
 
 
 def _racine(mot: str) -> str:
-    return mot.lower()[:6]  # tolère accords et conjugaisons (« relève » / « relèvent »)
+    mot = mot.lower()
+    if _AR.match(mot):
+        for p in _PREFIXES_AR:
+            if mot.startswith(p) and len(mot) - len(p) >= 3:
+                mot = mot[len(p):]
+                break
+        return mot[:4]
+    return mot[:6]  # tolère accords et conjugaisons (« relève » / « relèvent »)
+
+
+def _arabe(texte: str) -> bool:
+    lettres = re.findall(r"[^\W\d_]", texte)
+    return bool(lettres) and sum(bool(_AR.match(c)) for c in lettres) >= 0.5 * len(lettres)
 
 
 def fidelite(texte: str, materiau_: str) -> float:
-    """Part des mots porteurs de la rédaction déjà présents dans le matériau (1.0 = rien d'ajouté)."""
+    """Part des mots porteurs de la rédaction déjà présents dans le matériau (1.0 = rien d'ajouté).
+
+    Une traduction (rédaction en arabe d'un brouillon en lettres latines, ou l'inverse) n'est pas comparée mot à mot :
+    seuls les nombres le sont (verifier_redaction), et le brouillon reste la seule matière.
+    """
     mots = [_racine(m) for m in _MOT.findall(texte)]
     if not mots:
         return 1.0
     connus = {_racine(m) for m in _MOT.findall(materiau_)}
     return sum(m in connus for m in mots) / len(mots)
+
+
+def seuil_fidelite(texte: str, brouillon: str) -> float | None:
+    """Seuil applicable ; None = traduction (écritures différentes) : pas de comparaison mot à mot."""
+    if _arabe(texte) != _arabe(brouillon):
+        return None
+    return SEUIL_FIDELITE_AR if _arabe(texte) else SEUIL_FIDELITE
 
 
 def materiau(out: Any, question: str, historique: list[Any]) -> str:
@@ -98,7 +142,8 @@ def rediger(llm: Any, out: Any, question: str, historique: list[Any], langue: st
     hors = verifier_redaction(texte, mat)
     if hors:
         return None, f"secours (chiffres non sourcés : {', '.join(hors[:5])})"
-    f = fidelite(texte, mat)
-    if f < SEUIL_FIDELITE:  # mesuré le 29/11 : brouillon « source insuffisante », rédaction inventant une commission
+    seuil = seuil_fidelite(texte, out.reponse)
+    f = fidelite(texte, mat) if seuil is not None else 1.0
+    if seuil is not None and f < seuil:  # mesuré le 29/11 : brouillon « source insuffisante », rédaction inventant une commission
         return None, f"secours (rédaction trop éloignée du brouillon : {f:.0%} de mots connus)"
     return texte, "llm"

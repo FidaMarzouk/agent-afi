@@ -66,3 +66,15 @@ def test_redaction_inventee_rejetee():
     assert texte is None and chemin.startswith("secours (rédaction trop éloignée")
     llm = FakeChatModel(responses=["Selon l'art. 58, la commission d'ouverture des offres siège valablement si la majorité des membres est présente."])
     assert rediger(llm, out, "Quelle commission ouvre les offres ?", [], "français", 5)[1] == "llm"
+
+
+def test_reformulation_arabe_acceptee_chiffres_toujours_stricts():
+    """CP3 : une bonne reformulation en arabe passe ; un chiffre ou un article ajouté reste refusé."""
+    out = _out("Oui : 350 000 DT TTC de travaux entre dans la fourchette de la procédure simplifiée (200 000 à 500 000 DT TTC). "
+               "Le choix appartient à l'acheteur public.")
+    bon = "نعم، صفقة أشغال بقيمة 350 ألف دينار تدخل في مجال الإجراءات المبسطة (من 200 ألف إلى 500 ألف دينار)، والاختيار للمشتري العمومي."
+    assert rediger(FakeChatModel(responses=[bon]), out, "صفقة أشغال 350 ألف دينار؟", [], "arabe", 5)[1] == "llm"
+    faux = "نعم، حسب الفصل 77 السقف هو 600 ألف دينار."
+    texte, chemin = rediger(FakeChatModel(responses=[faux]), out, "صفقة أشغال 350 ألف دينار؟", [], "arabe", 5)
+    assert texte is None and "chiffres non sourcés" in chemin
+    assert verifier_redaction("taux de 5 %", "pénalité 0,05 par jour") == []  # 5 % = 0,05
