@@ -188,6 +188,7 @@ _DOMAINE = re.compile(
     r"signal\w* (une |cette )?(erreur|r[ée]ponse)|r[ée]ponse (est )?(fausse|erron)|[ée]claircissement|\bplis?\b|"
     r"alert|overdue|wrong answer|تنبيه|خطأ في الإجابة|"
     r"tender|procurement|contract|bid|penalt|deadline|supplier|purchase|indicat|kpi|pilotage|steering|"
+    r"\bmarkets?\b|award|committee|dashboard|"
     r"مؤشر|المؤشرات|مؤشرات|الإدارة العامة|الادارة العامة|المدير العام|القيادة|لوحة القيادة|"
     r"sfa9a|safqa|ach8al|achghal|msahla|"
     r"صفق|طلب عروض|عروض|آجال|أجل|خطايا|غرامات|لجنة|كراس|مناقصة|أشغال|اشغال|تزود|شراء|الوكالة|تنفيذ|مبسط",
@@ -238,6 +239,10 @@ def _document_precedent(historique: list[Tour]) -> int | None:
     return None
 
 
+_LISTE_MARCHES = re.compile(r"\bcsv\b|excel|xlsx|tableur|spreadsheet|\bfichier\b|\bfile\b|\bliste\b|\blist\b|export\w*|"
+                            r"r[ée]f[ée]rences|references|ملف|قائمة", re.I)
+_MARCHES_PLURIEL = re.compile(r"(?:tous|toutes|les|des|all|every|each|chaque|كل)\b.{0,40}?(?:march[ée]s?|markets?|contracts?)|"
+                              r"march[ée]s|markets|الصفقات|المارشيات", re.I)
 _KPI = re.compile(r"indicateurs?|\bkpis?\b|tableau de bord|pilotage|steering|indicators?|مؤشر|المؤشرات|مؤشرات|لوحة القيادة", re.I)
 _TABLEAU = re.compile(r"tableau|r[ée]sum|table\b|جدول", re.I)
 
@@ -461,6 +466,8 @@ class ChatEngine:
             return self.passation.suivi_offres(session, p, out, ctx, lang)
         if _PLAN.search(low):
             return self._plan(session, p, out, msg, lang, ctx["detail"])
+        if _LISTE_MARCHES.search(low) and _MARCHES_PLURIEL.search(low) and not ctx["marche_id"]:
+            return self._liste_marches(session, p, out, ctx.get("message_original", low).lower(), lang)
         if _KPI.search(low):  # indicateurs de pilotage : compute_kpi (K01 à K10), pas le classement des marchés critiques
             return self.direction.indicateurs(session, p, out, lang)
         if re.search(r"critique|risque|direction g[ée]n[ée]rale|\bdg\b|critical|risk|tableau de bord|الإدارة العامة|حرجة", low):
@@ -497,6 +504,20 @@ class ChatEngine:
         return self._legal(session, p, out, msg, lang, ctx["detail"])
 
     # ---------------- questions à plusieurs demandes (CP3)
+    def _liste_marches(self, session, p, out: ChatOut, low: str, lang: str) -> None:
+        """Références des marchés visibles par le rôle (filtre de lecture) dans un fichier CSV ou Excel, marqué FICTIF."""
+        fmt = "xlsx" if re.search(r"excel|xlsx|tableur|spreadsheet", low) else "csv"
+        r = self.passation.call(session, p, out, "generer_fichier", {
+            "jeu": "marches", "format": fmt, "colonnes": ["id", "objet", "phase", "montant_estime_ttc"],
+            "titre": "Références des marchés (données FICTIVES)"})
+        out.intention, out.agent, out.etiquette = "liste_marches", "passation", Etiquette.interne
+        if r.statut != "ok":
+            out.reponse = f"{A_CONFIRMER} : {r.message}"
+            return
+        d = r.donnees or {}
+        out.reponse = cr.t("liste_marches", lang, n=d.get("lignes", 0), fmt=fmt.upper(), lien=d.get("telechargement", ""))
+        out.avertissements += [w for w in d.get("avertissements") or [] if w not in out.avertissements]
+
     def _exporter(self, session, p, out: ChatOut, doc_id: int, msg: str, lang: str) -> None:
         """Export du dernier brouillon de la conversation (outil export_file) ; lien de téléchargement affiché."""
         fmt = "pdf" if re.search(r"pdf", msg, re.I) else "xlsx" if re.search(r"excel|xlsx|tableur", msg, re.I) else "docx"
