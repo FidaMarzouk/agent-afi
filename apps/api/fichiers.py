@@ -8,6 +8,7 @@ from pathlib import Path
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from apps.api.main import _limite, current_user, get_session
@@ -53,11 +54,45 @@ def telecharger(fichier_id: int, session: Session = Depends(get_session), p: Pri
 
 
 # ---------------------------------------------------------------------- conversations (mémoire côté serveur)
+def _liste(convs) -> list[dict]:
+    return [{"conversation_id": c.id, "titre": c.titre, "maj": c.updated_at.isoformat()} for c in convs]
+
+
 @router.get("/api/conversations")
 def conversations(session: Session = Depends(get_session), p: Principal = Depends(current_user)) -> list[dict]:
     from agents.orchestrator import memoire
 
-    return [{"conversation_id": c.id, "titre": c.titre, "maj": str(c.updated_at)} for c in memoire.lister(session, p)]
+    return _liste(memoire.lister(session, p))
+
+
+class RechercheIn(BaseModel):
+    q: str = Field("", max_length=100)
+
+
+@router.post("/api/conversations/recherche")
+def rechercher(inp: RechercheIn, session: Session = Depends(get_session), p: Principal = Depends(current_user)) -> list[dict]:
+    """Recherche dans ses propres conversations (POST : le texte cherché n'apparaît pas dans les journaux d'accès)."""
+    from agents.orchestrator import memoire
+
+    return _liste(memoire.lister(session, p, inp.q))
+
+
+class RenommerIn(BaseModel):
+    titre: str = Field(min_length=1, max_length=120)
+
+
+@router.patch("/api/conversations/{conversation_id}")
+def renommer_conversation(conversation_id: str, inp: RenommerIn, session: Session = Depends(get_session),
+                          p: Principal = Depends(current_user)) -> dict:
+    from agents.orchestrator import memoire
+
+    try:
+        ok = memoire.renommer(session, p, conversation_id, inp.titre)
+    except memoire.ConversationInterdite:
+        ok = False
+    if not ok:
+        raise HTTPException(404, "Conversation introuvable.")
+    return {"conversation_id": conversation_id, "titre": inp.titre.strip()[:120]}
 
 
 @router.get("/api/conversations/{conversation_id}")

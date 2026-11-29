@@ -21,6 +21,9 @@ const I18N = {
     autre: "Votre demande attend la validation d'une autre personne habilitée (séparation des tâches).", refus: "Action réservée (N3) : refusée",
     prep: "Préparation proposée", outils: "Outils appelés", attente: "L'agent analyse…", erreur: "Erreur",
     nouvelleconv: "Nouvelle conversation", import: "Fichier importé", horssujet: "Hors périmètre",
+    g_auj: "Aujourd'hui", g_hier: "Hier", g_sem: "7 derniers jours", g_old: "Plus ancien", renommer: "Renommer",
+    supprimer: "Supprimer", confirm_suppr: "Supprimer définitivement cette conversation ?", aucune_conv: "Aucune conversation",
+    conv_suppr: "Conversation supprimée", conv_renommee: "Conversation renommée", nouveau_titre: "Nouveau titre",
     approuvee: "Approuvée et exécutée.", rejetee: "Rejetée : rien n'a été modifié.", controle: "Contrôle du dossier",
     novoice: "La dictée n'est pas disponible dans ce navigateur.",
     deconnexion: "Se déconnecter", connexion: "Connexion", compte: "Compte (FICTIF)", motdepasse: "Mot de passe",
@@ -170,32 +173,93 @@ function applyLang() {
   renderConvs();
 }
 
+// Conversations conservées côté serveur (base privée, par compte) : liste, reprise, renommage, suppression.
 function conv() {
   if (!state.current) {
-    state.current = { id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), titre: "", messages: [] };
+    state.current = { id: crypto.randomUUID(), titre: "", maj: new Date().toISOString(), messages: [] };
     state.convs.unshift(state.current);
   }
   return state.current;
 }
-const convKey = () => `afi.convs.${state.me?.id}`;
-function save() { if (state.me) store.set(convKey(), state.convs.slice(0, 30)); renderConvs(); }
-function loadConvs() {
-  state.convs = state.me ? store.get(convKey(), []) : [];
-  state.current = state.convs[0] || null;
+function save() { if (state.current) state.current.maj = new Date().toISOString(); renderConvs(); }
+async function loadConvs() {
+  state.convs = [];
+  state.current = null;
+  state.trouves = null;
   renderFil();
   renderConvs();
+  if (!state.me) return;
+  try {
+    state.convs = (await api("/api/conversations")).map((c) => ({ id: c.conversation_id, titre: c.titre, maj: c.maj, messages: null }));
+  } catch (e) { toast(`${t("erreur")} : ${e.message}`); }
+  renderConvs();
+}
+async function ouvrir(c) {
+  state.current = c;
+  $("#side").classList.remove("open");
+  if (!c.messages) {
+    try {
+      const d = await api(`/api/conversations/${encodeURIComponent(c.id)}`);
+      c.messages = d.messages.map((m) => (m.role === "user" ? { role: "user", contenu: m.contenu }
+        : { role: "assistant", data: (m.donnees && m.donnees.affichage) || { reponse: m.contenu, etiquette: "interne" } }));
+    } catch (e) { c.messages = []; toast(`${t("erreur")} : ${e.message}`); }
+  }
+  renderFil();
+  renderConvs();
+}
+function groupe(iso) {
+  const d = new Date(iso), j = new Date(); j.setHours(0, 0, 0, 0);
+  const ecart = (j - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 86400000;
+  return ecart <= 0 ? "g_auj" : ecart === 1 ? "g_hier" : ecart <= 7 ? "g_sem" : "g_old";
+}
+async function renommer(c) {
+  const titre = (prompt(t("nouveau_titre"), c.titre || "") || "").trim();
+  if (!titre || titre === c.titre) return;
+  try { await api(`/api/conversations/${encodeURIComponent(c.id)}`, { titre }, false, "PATCH"); c.titre = titre; toast(t("conv_renommee")); }
+  catch (e) { toast(`${t("erreur")} : ${e.message}`); }
+  renderConvs();
+}
+async function supprimer(c) {
+  if (!confirm(t("confirm_suppr"))) return;
+  try {
+    if (c.messages === null || c.messages.length) await api(`/api/conversations/${encodeURIComponent(c.id)}`, null, false, "DELETE");
+    state.convs = state.convs.filter((x) => x !== c);
+    if (state.current === c) { state.current = null; renderFil(); }
+    toast(t("conv_suppr"));
+  } catch (e) { toast(`${t("erreur")} : ${e.message}`); }
+  renderConvs();
+}
+let rechercheTimer = null;
+function rechercher() {
+  clearTimeout(rechercheTimer);
+  const q = ($("#recherche")?.value || "").trim();
+  if (!q) { state.trouves = null; renderConvs(); return; }
+  rechercheTimer = setTimeout(async () => {
+    try { state.trouves = new Set((await api("/api/conversations/recherche", { q })).map((c) => c.conversation_id)); }
+    catch { state.trouves = null; }
+    renderConvs();
+  }, 250);
 }
 function renderConvs() {
   const ul = $("#convs");
   ul.innerHTML = "";
-  const q = ($("#recherche")?.value || "").trim().toLowerCase();
-  state.convs.filter((c) => !q || (c.titre || "").toLowerCase().includes(q)
-    || c.messages.some((m) => (m.contenu || m.data?.reponse || "").toLowerCase().includes(q))).forEach((c) => {
-    const li = el("li");
-    const b = el("button", { type: "button", "aria-current": String(c === state.current) });
+  const liste = state.convs.filter((c) => !state.trouves || state.trouves.has(c.id));
+  if (!liste.length) { const li = el("li", { class: "vide-liste" }); li.textContent = t("aucune_conv"); ul.append(li); return; }
+  let g = null;
+  liste.forEach((c) => {
+    const gg = groupe(c.maj || new Date().toISOString());
+    if (gg !== g) { g = gg; const h = el("li", { class: "groupe", role: "presentation" }); h.textContent = t(g); ul.append(h); }
+    const li = el("li", { class: "conv" });
+    const b = el("button", { type: "button", class: "conv-titre", "aria-current": String(c === state.current) });
     b.textContent = c.titre || t("nouvelleconv");
-    b.addEventListener("click", () => { state.current = c; renderFil(); renderConvs(); $("#side").classList.remove("open"); });
-    li.append(b);
+    b.addEventListener("click", () => ouvrir(c));
+    const rn = el("button", { type: "button", class: "btn ghost icon mini", "aria-label": `${t("renommer")} : ${c.titre || ""}`, title: t("renommer") });
+    rn.textContent = "✎";
+    rn.addEventListener("click", () => renommer(c));
+    const sp = el("button", { type: "button", class: "btn ghost icon mini", "aria-label": `${t("supprimer")} : ${c.titre || ""}`, title: t("supprimer") });
+    sp.textContent = "🗑";
+    sp.addEventListener("click", () => supprimer(c));
+    li.append(b, rn, sp);
     ul.append(li);
   });
 }
@@ -333,11 +397,11 @@ function toast(msg) {
 }
 
 // ------------------------------------------------------------------ échanges avec l'API
-async function api(url, body, isForm = false) {
+async function api(url, body, isForm = false, method = "POST") {
   const res = await fetch(url, body === undefined ? {} : {
-    method: "POST",
-    headers: isForm ? {} : { "Content-Type": "application/json" },
-    body: isForm ? body : JSON.stringify(body),
+    method,
+    headers: isForm || body === null ? {} : { "Content-Type": "application/json" },
+    body: body === null ? undefined : isForm ? body : JSON.stringify(body),
   });
   const data = await res.json().catch(() => ({}));
   if (res.status === 401 && url !== "/api/login") showLogin();
@@ -539,7 +603,7 @@ async function init() {
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); nouvelle(); }
   });
-  $("#recherche").addEventListener("input", renderConvs);
+  $("#recherche").addEventListener("input", rechercher);
   $("#menu").addEventListener("click", () => {
     const open = $("#side").classList.toggle("open");
     $("#menu").setAttribute("aria-expanded", String(open));

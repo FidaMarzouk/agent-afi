@@ -16,6 +16,7 @@ from sqlalchemy.orm import Session
 
 from core.context import Principal
 from core.models import Conversation, ConversationFile, ConversationMessage, utcnow
+from security.audit import audit
 
 DERNIERS_ECHANGES = 8  # transmis tels quels au LLM ; le reste est résumé
 
@@ -25,14 +26,29 @@ class ConversationInterdite(PermissionError):
 
 
 def _conversation(session: Session, p: Principal, conversation_id: str, creer: bool) -> Conversation | None:
+    # L'interface crée des UUID v4 (crypto.randomUUID) ; la protection repose sur le contrôle d'appartenance ci-dessous,
+    # pas sur le secret de l'identifiant (décision de la nuit du 29/11, docs/DECISIONS_NUIT.md).
     c = session.get(Conversation, conversation_id)
-    if c is not None and c.user_id != p.user_id:
+    if c is not None and c.user_id != p.user_id:  # contrôle d'appartenance (pas d'IDOR) : même réponse qu'absente
+        audit(session, "conversation_refusee", user_id=p.user_id, statut="refuse", contenu={"conversation_id": conversation_id})
+        session.commit()
         raise ConversationInterdite("Conversation introuvable.")
     if c is None and creer:
         c = Conversation(id=conversation_id, user_id=p.user_id)
         session.add(c)
         session.flush()
+        audit(session, "conversation_creee", user_id=p.user_id, statut="ok", contenu={"conversation_id": conversation_id})
     return c
+
+
+def renommer(session: Session, p: Principal, conversation_id: str, titre: str) -> bool:
+    c = _conversation(session, p, conversation_id, creer=False)
+    if c is None:
+        return False
+    c.titre = titre.strip()[:120]
+    audit(session, "conversation_renommee", user_id=p.user_id, statut="ok", contenu={"conversation_id": c.id})
+    session.commit()
+    return True
 
 
 def messages(session: Session, conversation_id: str) -> list[ConversationMessage]:
@@ -87,16 +103,22 @@ def enregistrer(session: Session, p: Principal, conversation_id: str | None, que
         c.titre = question[:80]
     donnees = {"sources": [s.model_dump() for s in out.sources], "outils": [o.get("outil") or o.get("nom") for o in out.outils],
                "intention": out.intention, "refus_n3": out.refus_n3,
-               "validations": [v.get("validation_id") for v in out.validations if isinstance(v, dict)]}
+               "validations": [v.get("validation_id") for v in out.validations if isinstance(v, dict)],
+               "affichage": out.model_dump(mode="json")}  # réponse complète : la conversation se rouvre à l'identique
     session.add(ConversationMessage(conversation_id=c.id, role="user", contenu=question))
     session.add(ConversationMessage(conversation_id=c.id, role="assistant", contenu=out.reponse, donnees=donnees))
     c.updated_at = utcnow()
     session.commit()
 
 
-def lister(session: Session, p: Principal) -> list[Conversation]:
-    return list(session.scalars(select(Conversation).where(Conversation.user_id == p.user_id)
-                                .order_by(Conversation.updated_at.desc())))
+def lister(session: Session, p: Principal, recherche: str = "", limite: int = 200) -> list[Conversation]:
+    """Conversations de l'utilisateur connecté seulement ; recherche dans le titre et les messages."""
+    q = select(Conversation).where(Conversation.user_id == p.user_id)
+    if recherche.strip():
+        motif = f"%{recherche.strip()[:100]}%"
+        dans_messages = select(ConversationMessage.conversation_id).where(ConversationMessage.contenu.ilike(motif))
+        q = q.where(Conversation.titre.ilike(motif) | Conversation.id.in_(dans_messages))
+    return list(session.scalars(q.order_by(Conversation.updated_at.desc()).limit(limite)))
 
 
 def supprimer(session: Session, p: Principal, conversation_id: str) -> bool:
@@ -106,5 +128,6 @@ def supprimer(session: Session, p: Principal, conversation_id: str) -> bool:
     session.execute(delete(ConversationMessage).where(ConversationMessage.conversation_id == c.id))
     session.execute(delete(ConversationFile).where(ConversationFile.conversation_id == c.id))
     session.delete(c)
+    audit(session, "conversation_supprimee", user_id=p.user_id, statut="ok", contenu={"conversation_id": conversation_id})
     session.commit()
     return True

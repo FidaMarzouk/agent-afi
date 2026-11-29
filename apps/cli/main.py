@@ -77,6 +77,38 @@ def verifier_base() -> None:
     raise typer.Exit(code=1 if r.erreurs else 0)
 
 
+@app.command("creer-compte")
+def creer_compte(identifiant: str = typer.Argument(..., help="Identifiant du compte (lettres, chiffres, _)"),
+                 libelle: str = typer.Option(..., help="Libellé affiché"),
+                 role: list[str] = typer.Option(..., help="Rôle (répéter l'option pour plusieurs rôles)"),
+                 direction: list[str] = typer.Option(["*"], help="Direction visible (* = toutes)"),
+                 niveau: str = typer.Option("interne", help="public | interne | confidentiel")) -> None:
+    """Crée un compte (administrateur seulement, sur le poste du serveur) : pas d'inscription publique."""
+    import re
+
+    from core.db import init_db, make_engine, make_session_factory
+    from core.models import Identifiant, User
+    from security.audit import audit
+    from security.auth import hash_password
+
+    if not re.fullmatch(r"[a-z0-9_]{3,40}", identifiant):
+        raise typer.BadParameter("identifiant : 3 à 40 caractères parmi a-z, 0-9, _")
+    mdp = typer.prompt("Mot de passe (12 caractères minimum)", hide_input=True, confirmation_prompt=True)
+    if len(mdp) < 12:
+        raise typer.BadParameter("mot de passe trop court (12 caractères minimum)")
+    engine = make_engine(get_settings().database_url)
+    init_db(engine)
+    with make_session_factory(engine)() as s:
+        if s.get(User, identifiant):
+            raise typer.BadParameter(f"le compte {identifiant} existe déjà")
+        s.add(User(id=identifiant, libelle=libelle, roles=list(role), directions=list(direction), niveau_confidentialite=niveau))
+        s.flush()
+        s.add(Identifiant(user_id=identifiant, empreinte=hash_password(mdp), cree_par="administrateur (CLI)"))
+        audit(s, "compte_cree", user_id="administrateur", statut="ok", contenu={"compte": identifiant, "roles": list(role)})
+        s.commit()
+    console.print(f"Compte {identifiant} créé.")
+
+
 @app.command()
 def version() -> None:
     """Affiche la version."""

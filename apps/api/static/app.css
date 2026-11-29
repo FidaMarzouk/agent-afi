@@ -173,3 +173,13 @@ summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--bleu-
 .login select, .login input { font: inherit; padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--n3); background: #fff; color: var(--text); }
 .login-erreur { min-height: 1.2em; margin: 0; color: #8c2a0b; font-size: 14px; }
 .user { font-size: 13px; color: var(--muted); max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Historique côté serveur (lot 3) : groupes par date, actions par conversation */
+.convs .groupe { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 12px 8px 4px; }
+.convs .conv { display: flex; align-items: center; gap: 2px; }
+.convs .conv .conv-titre { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.convs .conv .mini { padding: 4px 6px; font-size: 12px; opacity: 0; transition: opacity .15s; }
+.convs .conv:hover .mini, .convs .conv:focus-within .mini { opacity: 1; }
+.convs .vide-liste { color: var(--muted); font-size: 13px; padding: 8px; }
+@media (hover: none) { .convs .conv .mini { opacity: 1; } }
+.convs .conv .mini { width: auto; flex: none; }
