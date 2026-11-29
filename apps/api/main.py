@@ -263,7 +263,7 @@ def pending(session: Session = Depends(get_session), p: Principal = Depends(curr
     rows = [v for v in session.scalars(select(Validation).where(Validation.statut == "en_attente"))
             if v.demande_par == p.user_id or set(p.roles) & set(v.roles_validateurs)]  # pas d'aperçu hors de ses droits
     return [{"validation_id": v.id, "outil": v.outil, "apercu": v.apercu, "demande_par": v.demande_par,
-             "peut_valider": bool(set(p.roles) & set(v.roles_validateurs))} for v in rows]
+             "peut_valider": v.demande_par != p.user_id and bool(set(p.roles) & set(v.roles_validateurs))} for v in rows]
 
 
 # ---------------------------------------------------------------------- journal

@@ -78,7 +78,7 @@ class LLMRewriter:
 
         base = self.fallback.rewrite(text)
         try:
-            ensure_llm_may_receive("interne", fictif=self.settings.donnees_fictives, settings=self.settings)
+            ensure_llm_may_receive("interne", settings=self.settings)  # la question peut citer le plan ou un marché réel
             msg = get_chat_model(self.settings).invoke(
                 "Reformule la question suivante (arabe, français ou tunisien) en une requête de recherche documentaire "
                 "en français et une en arabe standard, vocabulaire des marchés publics tunisiens. Réponds UNIQUEMENT "

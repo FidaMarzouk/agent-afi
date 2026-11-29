@@ -25,7 +25,7 @@
 
 ## 1. Idée et principes
 
-**Un agent IA multilingue (arabe, français, tunisien) qui permet aux équipes de l'AFI de réaliser leurs tâches liées aux marchés publics simplement en les lui demandant.**
+**Un agent IA multilingue (arabe, français, anglais, tunisien, arabizi) qui permet aux équipes de l'AFI de réaliser leurs tâches liées aux marchés publics simplement en les lui demandant.**
 
 Un agent central comprend la demande et la confie à un spécialiste :
 
@@ -119,7 +119,7 @@ sequenceDiagram
 
 ### 3.1 Orchestrateur
 
-- Détecte la langue (arabe, français, tunisien, y compris écrit en lettres latines) et répond dans la même
+- Détecte la langue (arabe, français, anglais, tunisien, arabizi = tunisien en lettres latines) et répond dans la même
 - Identifie l'intention, le marché concerné et la **date de référence juridique**
 - Découpe les demandes composées et appelle un ou plusieurs sous-agents
 - Répond directement aux questions juridiques simples via le RAG
@@ -257,7 +257,7 @@ Légende : **O** orchestrateur, **P** Passation, **E** Exécution, **D** Directi
 | `extract_fields` | Dates, montants, clauses, pièces | P E | N1 |
 | `detect_duplicates` | Doublons et versions remplacées | P E Adm | N1 |
 | `compare_documents` | Écarts entre dossier, modèle et contrat | P E | N1 |
-| `translate_text` | Arabe, français, tunisien ; l'original fait foi | O P E D | N1 |
+| `translate_text` | Arabe, français, anglais, tunisien, arabizi ; l'original fait foi | O P E D | N1 |
 | `draft_notice` | Projet d'avis | P | N1 |
 | `draft_letter` | Projet de courrier | P E | N1 |
 | `draft_minutes` | Projet de PV (ouverture, réception) | P E | N1 |
@@ -629,7 +629,7 @@ Couverte par la section 6 : trois catégories de la section VI plus la catégori
 
 | Réf. | Besoin | Agent | Réalisation | Test de conformité |
 |---|---|---|---|---|
-| BF01 | Trilingue | O | Détection de langue, `translate_text` | Jeu trilingue |
+| BF01 | Multilingue (FR, AR, EN, tunisien, arabizi) | O | Détection de langue, `translate_text` | Jeu multilingue |
 | BF02 | Réponse juridique sourcée | O P E | `rag_search`, `verify_citations` | Zéro réponse non sourcée |
 | BF03 | Nature des règles | Tous | Étiquette obligatoire dans le schéma | Étiquette présente |
 | BF04 | Éligibilité art. 50 | P | `classify_purchase`, `check_threshold` | Quatre catégories et bornes |

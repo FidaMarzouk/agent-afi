@@ -3,9 +3,21 @@
 from langchain_core.messages import AIMessage
 
 from agents.orchestrator.chat import ChatEngine, ChatIn, ChatOut
+import pytest
+
+import core.llm
+from core.config import Settings
 from core.llm import FakeChatModel
 from core.models import AuditLog
 from tools.registry import build_registry
+
+
+@pytest.fixture
+def moteur_local(monkeypatch):
+    """Moteur local autorisé à recevoir des données internes (règle 10), comme Ollama sur le poste."""
+    local = Settings(llm_provider="openai", llm_base_url="http://localhost:11434/v1",
+                     llm_allowed_confidentiality=["public", "interne"])
+    monkeypatch.setattr(core.llm, "get_settings", lambda: local)
 
 
 def engine(llm=None):
@@ -44,7 +56,7 @@ def test_deterministic_routing_delegates(session, principal):
         assert all(o["agent"] == agent for o in out.outils), out.outils     # aucun outil appelé par un autre agent
 
 
-def test_llm_orchestrator_delegates_and_sub_agent_uses_only_its_tools(session, principal):
+def test_llm_orchestrator_delegates_and_sub_agent_uses_only_its_tools(session, principal, moteur_local):
     llm = FakeChatModel(responses=[
         AIMessage(content="", tool_calls=[{"name": "confier_passation", "id": "t1",
                                             "args": {"demande": "Travaux 350 000 DT TTC, secteur autre : procédure simplifiée ?"}}]),
@@ -63,7 +75,7 @@ def test_llm_orchestrator_delegates_and_sub_agent_uses_only_its_tools(session, p
     assert any(s.article == "50" for s in out.sources)
 
 
-def test_llm_orchestrator_cannot_call_business_tool_directly(session, principal):
+def test_llm_orchestrator_cannot_call_business_tool_directly(session, principal, moteur_local):
     llm = FakeChatModel(responses=[
         AIMessage(content="", tool_calls=[{"name": "update_market", "id": "t1",
                                             "args": {"marche_id": "M-FICTIF-2026-001", "modifications": {"objet": "x"}}}]),
@@ -72,3 +84,13 @@ def test_llm_orchestrator_cannot_call_business_tool_directly(session, principal)
     out = engine(llm).answer(session, principal("agent_marches"), ChatIn(message="Modifie l'objet du marché M-FICTIF-2026-001"))
     assert not any(o["outil"] == "update_market" for o in out.outils)    # jamais exécuté par l'orchestrateur
     assert out.agent == "orchestrateur"
+
+
+def test_internal_data_never_sent_to_external_llm(session, principal, monkeypatch):
+    """Règle 10 : moteur externe → aucun appel LLM, repli déterministe signalé."""
+    monkeypatch.setattr(core.llm, "get_settings", lambda: Settings(llm_provider="openai",
+                                                                    llm_base_url="https://openrouter.ai/api/v1"))
+    llm = FakeChatModel(responses=["ne doit jamais être lu"])
+    out = engine(llm).answer(session, principal("agent_marches"), ChatIn(message="Travaux 350 000 DT TTC : procédure simplifiée ?"))
+    assert out.agent == "passation" and "ne doit jamais" not in out.reponse
+    assert any("ConfidentialityError" in w for w in out.avertissements)

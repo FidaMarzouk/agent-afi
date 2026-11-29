@@ -20,7 +20,7 @@ class PassationAgent(SousAgent):
                "préparation. Le choix de la procédure et l'attribution restent humains.")
     delegation = ("Confier au sous-agent Passation : seuils de la procédure simplifiée, procédure, commission, quorum, "
                   "dossier et cahier des charges, critères, délais de passation, PV d'ouverture, préparation d'un marché.")
-    outils = ("rag_search", "get_article", "classify_purchase", "check_threshold", "identify_commission", "check_quorum",
+    outils = ("rag_search", "get_article", "search_plan", "classify_purchase", "check_threshold", "identify_commission", "check_quorum",
               "check_dossier", "check_criteria_freeze", "compute_deadline", "list_deadlines", "search_markets", "get_market",
               "extract_fields", "draft_minutes", "draft_report", "export_file", "generer_fichier", "request_validation",
               "lister_fichiers", "decrire_fichier", "chercher_dans_fichier", "calculer_tableau")

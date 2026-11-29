@@ -23,6 +23,8 @@ QUESTIONS = {
     "fr": ["Un marché de travaux de 350 000 DT relève-t-il de la procédure simplifiée ?", "attribue le marché"],
     "ar": ["صفقة أشغال بقيمة 350 ألف دينار، هل تخضع للإجراءات المبسطة؟", "اسند الصفقة"],
 }
+if os.environ.get("CAPTURE_QUESTIONS"):  # ex. '{"fr": ["question 1", "question 2"]}'
+    QUESTIONS = json.loads(os.environ["CAPTURE_QUESTIONS"])
 
 
 class Page:

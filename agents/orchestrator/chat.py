@@ -334,6 +334,8 @@ class ChatEngine:
         pct = re.findall(r"(\d+(?:[.,]\d+)?)\s*%", msg)
         if len(pct) >= 2 and re.search(r"r[ée]alis|avancement|d[ée]lai|progress|elapsed|منجز|أجل", low):
             return self.execution.analyse_avancement(session, p, out, ctx, lang, Decimal(pct[0].replace(",", ".")), Decimal(pct[1].replace(",", ".")))
+        if _PLAN.search(low):
+            return self._plan(session, p, out, msg, lang, ctx["detail"])
         if re.search(r"critique|risque|direction g[ée]n[ée]rale|\bdg\b|critical|risk|tableau de bord|الإدارة العامة|حرجة", low):
             return self.direction.synthese(session, p, out, lang)
         if re.search(r"prochaines? [ée]tapes?|next steps?|الخطوات|المراحل", low) and ctx["marche_id"]:
@@ -347,6 +349,33 @@ class ChatEngine:
         if ctx["marche_id"] and _MARCHE.search(msg):
             return self.passation.fiche_marche(session, p, out, ctx["marche_id"])
         return self._legal(session, p, out, msg, lang, ctx["detail"])
+
+    def _plan(self, session, p, out: ChatOut, msg: str, lang: str, detail: bool) -> None:
+        """Plan prévisionnel AFI (données internes) : chiffres lus en base, rien d'estimé."""
+        out.intention, out.agent, out.etiquette = "plan_previsionnel", "direction", Etiquette.interne
+        cat = "consultation" if re.search(r"consultation|استشار", msg, re.I) else             "appel_offres" if re.search(r"appels? d.offres|tender|طلب عروض|طلبات العروض", msg, re.I) else None
+        r = self.direction.call(session, p, out, "search_plan", {"categorie": cat})
+        if r.statut != "ok":
+            out.reponse = r.message
+            return
+        d, kl = r.donnees, cadre.k(lang)
+        lignes = d["lignes"]
+        n_ao = sum(1 for x in lignes if x["categorie"] == "appel_offres")
+        n_anom = sum(1 for x in lignes if x["anomalies"])
+        out.sources.append(Source(texte=d["source"]["texte"], article="—", version=d["source"]["fichier"],
+                                  lien="interne (data/corpus/afi/, hors git)"))
+        out.reponse = _PLAN_TX[kl].format(n=len(lignes), ao=n_ao, c=len(lignes) - n_ao, t=d["total_kdt"])
+        if n_anom:
+            out.avertissements.append(f"{n_anom} ligne(s) du plan avec anomalies de saisie, affichées telles quelles "
+                                      "(à corriger à la source).")
+        if detail:
+            table = ["| N° | Objet | Coût estimé (kDT) | Mode |", "|---|---|---|---|"]
+            table += [f"| {x['id']} | {x['objet'][:90]} | {x['cout_estime_kdt'] or A_CONFIRMER} | "
+                      f"{x['mode_passation'] or A_CONFIRMER} |" for x in lignes]
+            out.reponse += "\n\n" + "\n".join(table)
+        else:
+            gros = sorted((x for x in lignes if x["cout_estime_kdt"]), key=lambda x: -Decimal(x["cout_estime_kdt"]))[:3]
+            out.reponse += " " + _PLAN_TOP[kl] + "\n" + "\n".join(f"- {x['objet'][:90]} : {x['cout_estime_kdt']} kDT" for x in gros)
 
     def _legal(self, session, p, out: ChatOut, question: str, lang: str, detail: bool = False) -> None:
         out.intention, out.agent, out.etiquette = "juridique", "orchestrateur", Etiquette.legale
@@ -401,6 +430,11 @@ class ChatEngine:
     def _llm(self, session, p, out: ChatOut, inp: ChatIn, ctx: dict, lang: str) -> None:
         from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 
+        from core.llm import ensure_llm_may_receive
+
+        # Les outils renvoient des données internes (marchés, plan, clause AFI) : moteur local seulement (règle 10).
+        ensure_llm_may_receive("interne")
+
         deleg = {f"confier_{a.nom}": a for a in self.sous_agents.values()}
         tools = [{"type": "function", "function": {
             "name": name, "description": a.delegation,
@@ -449,6 +483,16 @@ class ChatEngine:
             out.avertissements.append("Aucune source retrouvée : cette réponse n'a pas de valeur juridique (règle 4).")
 
 
+_PLAN = re.compile(r"plan (?:annuel |pr[ée]visionnel)|programme pr[ée]visionnel|procurement plan|annual plan|"
+                   r"الخطة التقديرية|المخطط التقديري|البرنامج التقديري|برنامج الشراءات|plan 20\d\d|خطة 20\d\d", re.I)
+_PLAN_TX = {
+    "fr": "Plan prévisionnel AFI : {n} achats ({ao} appels d'offres, {c} consultations), {t} kDT au total.",
+    "en": "AFI procurement plan: {n} purchases ({ao} tenders, {c} consultations), {t} kTND in total.",
+    "ar": "المخطط التقديري للوكالة: {n} عملية شراء ({ao} طلب عروض، {c} استشارة)، بجملة {t} ألف دينار.",
+}
+
+_PLAN_TOP = {"fr": "Les plus importants :", "en": "Largest:", "ar": "أهمها:"}
+
 LANG_NAMES = {"fr": "français", "ar": "arabe", "en": "anglais", "tn": "tunisien (dialecte, écriture arabe)",
               "arabizi": "tunisien en lettres latines (arabizi)"}
 
@@ -493,5 +537,7 @@ def validation_card(reg: ToolRegistry, name: str, r: ToolResult, p: Principal) -
     spec = reg.tools.get(name)
     roles = list(spec.validator_roles) if spec else []
     return {"validation_id": r.validation_id, "outil": name, "niveau": "N2", "apercu": r.apercu, "message": r.message,
-            "roles_validateurs": roles, "peut_valider": bool(set(p.roles) & set(roles)), "statut": "en_attente",
+            "roles_validateurs": roles, "demande_par": p.user_id,
+            "peut_valider": False,  # séparation des tâches : le demandeur ne valide jamais sa propre demande
+            "statut": "en_attente",
             "mention": MENTION_PROJET}

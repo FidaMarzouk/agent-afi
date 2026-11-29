@@ -71,6 +71,18 @@ def test_confidential_data_blocked_from_llm():
         ensure_llm_may_receive("confidentiel", fictif=True, settings=Settings(llm_allow_fictif=False))
 
 
+def test_donnees_internes_afi_reservees_au_moteur_local():
+    """Plan prévisionnel et clause AFI (`interne`) : moteur local seulement, même si `interne` est autorisé."""
+    ok = ["public", "interne"]
+    local = Settings(llm_provider="openai", llm_base_url="http://localhost:11434/v1", llm_allowed_confidentiality=ok)
+    ensure_llm_may_receive("interne", settings=local)
+    for url in ("https://openrouter.ai/api/v1", None):
+        externe = Settings(llm_provider="openai", llm_base_url=url, llm_allowed_confidentiality=ok)
+        ensure_llm_may_receive("public", settings=externe)
+        with pytest.raises(ConfidentialityError):
+            ensure_llm_may_receive("interne", settings=externe)
+
+
 def test_network_is_blocked_in_unit_tests():
     with pytest.raises(NetworkBlockedError):
         socket.create_connection(("example.com", 80), timeout=1)
