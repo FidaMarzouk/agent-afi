@@ -70,7 +70,7 @@ Installer `uv sync --extra openai`. Le `.env` réel est dans `agent-afi/` (ignor
 - Mac Intel 2 cœurs / 8 Go, macOS 12, sans Docker (Iheb) : `make test` uniquement.
 - PC Windows 11, 31,7 Go de RAM, GPU RTX A2000 4 Go (Sifu) : Python 3.12, uv 0.11, Docker 29.9 ; pas de `make`
   (utiliser les commandes `uv run …` du Makefile). Docker, PostgreSQL + pgvector et Ollama y tournent.
-  Intégration : `DATABASE_URL=postgresql+psycopg://afi:afi@localhost:5432/afi uv run pytest -q -m integration`
+  Intégration : `DATABASE_URL=postgresql+psycopg://afi:afi@127.0.0.1:5432/afi uv run pytest -q -m integration`
   après `docker compose up -d db` (le service `api` prend le port 8000).
 
 ## Avancement
@@ -81,11 +81,17 @@ Installer `uv sync --extra openai`. Le `.env` réel est dans `agent-afi/` (ignor
 | 3 | Registre d'outils, droits, garde-fou, journal | ✅ fait |
 | 4 | Règles : seuils, commissions, quorum, gel des critères | ✅ fait |
 | 5 | Délais D01–D15 | ✅ fait |
-| 6 | RAG | ✅ fait ; base complète sous PostgreSQL + pgvector (29/11) : 272 documents, 5 382 passages (collecte HAICOP, décrets, FAQ ONMP, clause AFI `interne`), plan 2026 (31 lignes `interne`) ; `verifier-base` 0 erreur ; embeddings `fake` (BGE-M3 en attente d'accord) |
+| 6 | RAG | ✅ fait ; base complète sous PostgreSQL + pgvector (29/11) : 272 documents, 5 382 passages (collecte HAICOP, décrets, FAQ ONMP, clause AFI `interne`), plan 2026 (31 lignes `interne`) ; `verifier-base` 0 erreur ; vecteurs BGE-M3 sur processeur (indexation 1 h 33), reranker `fake` (BGE : 4 à 5 min par question sur processeur, à réactiver sur GPU) ; évaluation 13/14 |
 | 7 | Fichiers : import, extraction, brouillons, export | ✅ fait |
 | 8 | Orchestrateur + Passation, parcours CLI | ✅ fait : sous-agents réels (`agents/base.py`, `agents/*/agent.py`), délégation `confier_*` |
 | 9 | Exécution + Direction | ✅ fait (pénalités, paiements, avenants, garanties, KPI K01–K10) |
 | 10 | API, tests E2E, démo | à faire |
+| CP2-1 | Voix locale (Amen) intégrée, interface en français, langue automatique | ✅ fait : `small` + small tunisien sur processeur, 3 s par phrase ; arabe et tunisien à tester au micro |
+| CP2-2 | Mode réel : Ollama rédige, le code route et contrôle, repli déterministe | ✅ fait : 93 % des réponses sous 15 s, garde-fous 40/40, 13/14 ; streaming non fait |
+| CP2-3 | Comptes en base privée, historique par utilisateur (liste, recherche, renommer, supprimer, reprise) | ✅ fait : contrôle d'appartenance testé, audit |
+| CP2-4 | Interface : jetons clair/sombre, barre repliable, micro avec états, squelettes, palette Ctrl+K | ✅ fait : parcours navigateur 15/15 (3 largeurs), 0 erreur console |
+| CP2-5 | Audit de sécurité (12 rapports dans `security/`) | ✅ fait : 0 critique ; 1 élevée corrigée (base exposée) ; 4 moyennes en attente de Sifu ; scanners non installés (permission) |
+| CP2-6 | Gel et checkpoint : contrôles, démo en une commande, `docs/CHECKPOINT-2.md` | ✅ fait (tag `cp2`) |
 
 Décisions validées par l'équipe (2026-11-28) : données réelles fournies plus tard (corpus fictif en attendant) ;
 jours ouvrables lundi–vendredi, jours fériés fictifs en attendant la liste officielle ; formule de pénalités, liste
@@ -115,6 +121,14 @@ indicateurs DG proposés et étiquetés `recommandation`.
 - **Dictée vocale** : reconnaissance vocale du navigateur pour la démo seulement (l'audio part vers un service
   externe : interdit pour des données réelles) ; cible : transcription locale.
 - **Boîte à outils Claude** (skills, plugins, agents, MCP) : section dédiée de `PROMPT_SESSION.md`.
+
+## Décision du 29/11, nuit (CP2, lot 2) : mode réel
+- **Le code route et calcule, le LLM local rédige seulement** (`LLM_MODE=redaction`, défaut) : routeur et outils
+  déterministes produisent un brouillon exact ; Ollama le reformule dans la langue du message ; tout nombre absent du
+  brouillon ou des sources, ou une rédaction trop éloignée (< 80 % de mots connus), ramène au brouillon (« mode
+  secours »), de même qu'un délai de 25 s ou une panne. Le chemin est journalisé et affiché. L'ancien chemin (le LLM
+  appelle les outils, jusqu'à 300 s) reste disponible : `LLM_MODE=agents`. Détail : `docs/rapport_mode_reel.md`.
+- **Voix** : `STT_PROVIDER=local` (Whisper `small` + small tunisien, processeur), langue détectée sur l'audio.
 
 ## Style des réponses (décision de Sifu, 28/11 au soir)
 - **Hors périmètre, insulte, bavardage** : une seule phrase courte, dans la langue du message, sans liste de capacités,

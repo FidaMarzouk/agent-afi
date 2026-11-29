@@ -25,6 +25,19 @@ class User(Base):
     actif: Mapped[bool] = mapped_column(Boolean, default=True)
 
 
+class Identifiant(Base):
+    """Empreinte du mot de passe d'un compte (scrypt, security/auth.py) : table privée, jamais exposée par l'API.
+
+    Comptes créés par l'administrateur seulement (fixtures FICTIVES ou `afi creer-compte`) : pas d'inscription publique.
+    """
+
+    __tablename__ = "identifiants"
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    empreinte: Mapped[str] = mapped_column(String(200))
+    cree_par: Mapped[str] = mapped_column(String(64), default="fixtures")
+    cree_le: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 class Market(Base):
     __tablename__ = "markets"
     id: Mapped[str] = mapped_column(String(64), primary_key=True)

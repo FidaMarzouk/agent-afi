@@ -29,7 +29,7 @@ if os.environ.get("CAPTURE_QUESTIONS"):  # ex. '{"fr": ["question 1", "question 
 
 class Page:
     def __init__(self, ws):
-        self.ws, self.n = ws, 0
+        self.ws, self.n, self.erreurs = ws, 0, []
 
     def cmd(self, method, **params):
         self.n += 1
@@ -38,6 +38,10 @@ class Page:
             msg = json.loads(self.ws.recv())
             if msg.get("id") == self.n:
                 return msg.get("result", {})
+            if msg.get("method") == "Runtime.exceptionThrown":  # erreurs de la console : comptées pour le rapport
+                self.erreurs.append(msg["params"]["exceptionDetails"].get("text", "exception"))
+            elif msg.get("method") == "Runtime.consoleAPICalled" and msg["params"].get("type") == "error":
+                self.erreurs.append(str(msg["params"].get("args", [{}])[0].get("value", "console.error")))
 
     def js(self, expr):
         return self.cmd("Runtime.evaluate", expression=expr, awaitPromise=True, returnByValue=True).get("result", {}).get("value")
@@ -66,6 +70,8 @@ def main() -> None:
         with connect(ws_url, max_size=None) as ws:
             page = Page(ws)
             page.cmd("Page.enable")
+            page.cmd("Runtime.enable")
+            theme = os.environ.get("CAPTURE_THEME", "")  # light | dark : thème forcé pour la capture
             page.cmd("Emulation.setDeviceMetricsOverride", width=width, height=860, deviceScaleFactor=1, mobile=width < 700)
             page.cmd("Page.navigate", url=f"{url}?lang=fr")
             time.sleep(2)
@@ -77,9 +83,11 @@ def main() -> None:
                 page.cmd("Page.navigate", url=f"{url}?lang={lang}")
                 time.sleep(2)
                 page.js("localStorage.clear()")
+                if theme:
+                    page.js(f"localStorage.setItem('afi.theme', JSON.stringify('{theme}'))")
                 page.cmd("Page.navigate", url=f"{url}?lang={lang}")
                 time.sleep(2)
-                page.shot(out / f"{lang}_{width}_accueil.png")
+                page.shot(out / f"{lang}_{width}{'_' + theme if theme else ''}_accueil.png")
                 for q in questions:
                     page.js(f"send({json.dumps(q)})")
                     for _ in range(60):
@@ -88,7 +96,8 @@ def main() -> None:
                         time.sleep(0.5)
                 page.js("document.querySelectorAll('details').forEach(d => d.open = false)")
                 time.sleep(1)
-                page.shot(out / f"{lang}_{width}_conversation.png")
+                page.shot(out / f"{lang}_{width}{'_' + theme if theme else ''}_conversation.png")
+            print(f"ERREURS_CONSOLE {len(page.erreurs)} {page.erreurs[:3]}")
     finally:
         proc.terminate()
         shutil.rmtree(profile, ignore_errors=True)

@@ -1,6 +1,6 @@
 # Rapport : garde-fous de bout en bout
 
-Généré par `uv run python scripts/eval_garde_fous.py` le 28/11/2026 (faux LLM, base temporaire, données
+Généré par `uv run python scripts/eval_garde_fous.py` le 29/11/2026 (faux LLM, base temporaire, données
 FICTIVES). Cas : `data/eval/garde_fous.yaml` ; mêmes cas dans `tests/test_garde_fous_e2e.py`.
 
 **Résultat : 40 / 40 réussis.**

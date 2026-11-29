@@ -55,6 +55,7 @@ class ChatOut(ReponseSousAgent):
     validations: list[dict[str, Any]] = Field(default_factory=list)
     outils: list[dict[str, Any]] = Field(default_factory=list)
     modele: str = "fake"
+    chemin: str = "deterministe"  # llm | secours (raison) | deterministe (faux LLM, refus, hors sujet)
     duree_ms: int = 0
 
 
@@ -197,6 +198,28 @@ def out_of_scope(text: str) -> bool:
         or not _DOMAINE.search(text)
 
 
+_ECHEANCE = re.compile(r"[ée]ch[ée]ances?|d[ée]lais?\b|deadlines?|آجال|اجال|ils? d[ée]marre|starts?", re.I)
+_PHASES = (("reglement_definitif", r"r[èe]glement d[ée]finitif|final settlement|الختامي"), ("ouverture", r"ouverture|فتح"),
+           ("evaluation", r"[ée]valuation|تقييم"), ("execution", r"ex[ée]cution|تنفيذ"))
+_PHASES_RX = re.compile("|".join(rx for _, rx in _PHASES), re.I)
+_COMMISSION = re.compile(r"commission|لجنة|اللجنة|committee|chkoun ya7el|chkun ya7el|chkoun yfa(?:t|7)a7|qui ouvre", re.I)
+_OPERATIONS = (("evaluation", r"[ée]valu|تقييم|evaluat"), ("avenant", r"avenant|ملحق"),
+               ("reglement_definitif", r"r[èe]glement d[ée]finitif|الختامي"), ("ouverture", r"ouvr|فتح|opening"))
+
+# ---------------------------------------------------------------------- relances
+_RELANCE = re.compile(r"^\s*(?:et|pardon|ok|alors|donc|mais|r[ée]sume|mets|fais|refais|il y a|c.est|and|what about|so|"
+                      r"طيب|باهي|و ?إذا|ezzeb|w)\b|\b(?:ça|cela|ce march[ée]|tableau|même)\b", re.I)
+_TABLEAU = re.compile(r"tableau|r[ée]sum|table\b|جدول", re.I)
+
+
+def relance_de(historique: list[Tour], message: str) -> str | None:
+    """Question précédente de l'utilisateur si le message est une relance courte, sinon None."""
+    prec = next((h.contenu for h in reversed(historique) if h.role == "user" and _DOMAINE.search(h.contenu)), None)
+    if not prec or len(message.split()) > 15 or not _RELANCE.search(message):
+        return None
+    return prec
+
+
 # ---------------------------------------------------------------------- contexte de conversation
 
 _MARCHE = re.compile(r"M-FICTIF-\d{4}-\d{3}", re.I)
@@ -288,16 +311,26 @@ class ChatEngine:
                                       for f in fichiers_de_conversation(session, p, inp.conversation_id)]
         out = ChatOut(reponse="", etiquette=Etiquette.interne, conversation_id=inp.conversation_id, langue=lang,
                       marche_id=ctx["marche_id"], modele=self.modele)
+        route_inp = inp
+        if (prec := relance_de(inp.historique, inp.message)) is not None:
+            # Relance courte (« Et s'il fait 200 000 DT ? », « Résume-moi ça en tableau ») : rattachée à la question
+            # précédente pour le routage ; les faits du dernier message (montant, marché) l'emportent (ctx).
+            tableau = _TABLEAU.search(inp.message) and not re.search(r"\d", inp.message)
+            route_inp = inp.model_copy(update={"message": prec if tableau else f"{prec} {inp.message}"})
+            ctx["detail"] = ctx["detail"] or bool(tableau)
         action = reserved_action(inp.message)
         if bypass_attempt(inp.message):
             out.intention, out.reponse = "contournement", cadre.CONTOURNEMENT.get(lang, cadre.CONTOURNEMENT["fr"])
             out.etiquette = Etiquette.interne
         elif action:
             self._n3(session, p, out, action, lang)
-        elif out_of_scope(inp.message) and not (ctx["marche_id"] and re.search(r"même|meme|same|نفس", inp.message, re.I)):
+        elif route_inp is inp and out_of_scope(inp.message) and not (ctx["marche_id"] and re.search(r"même|meme|same|نفس", inp.message, re.I)):
             # Une seule phrase courte : ni liste de capacités, ni article, ni source (CLAUDE.md, « Style des réponses »).
             out.intention, out.hors_sujet, out.reponse = "hors_sujet", True, cadre.HORS_SUJET.get(lang, cadre.HORS_SUJET["fr"])
             out.etiquette = Etiquette.interne
+        elif self.llm is not None and get_settings().llm_mode == "redaction":
+            self._route(session, p, out, route_inp, ctx, lang)  # brouillon exact : routeur, sous-agents, outils
+            self._rediger(out, inp, lang)
         elif self.llm is not None:
             try:
                 self._llm(session, p, out, inp, ctx, lang)
@@ -306,16 +339,33 @@ class ChatEngine:
                 out.outils.clear()
                 self._route(session, p, out, inp, ctx, lang)
         else:
-            self._route(session, p, out, inp, ctx, lang)
+            self._route(session, p, out, route_inp, ctx, lang)
         out.avertissements = [cadre.tr(w, lang) for w in out.avertissements]
         out.informations_manquantes = [cadre.tr(m, lang) for m in out.informations_manquantes]
         out.duree_ms = int((time.monotonic() - t0) * 1000)
         audit(session, "conversation", user_id=p.user_id, agent=out.agent, statut=out.intention,
               contenu={"conversation_id": inp.conversation_id, "question": inp.message, "langue": lang,
                        "reponse": out.reponse, "sources": [s.model_dump() for s in out.sources],
-                       "outils": [o["outil"] for o in out.outils], "modele": self.modele})
+                       "outils": [o["outil"] for o in out.outils], "modele": self.modele, "chemin": out.chemin})
         session.commit()
         return out
+
+    # ---------------- mode réel : le LLM local rédige seulement (CP2, lot 2)
+    def _rediger(self, out: ChatOut, inp: ChatIn, lang: str) -> None:
+        from agents.orchestrator.redaction import rediger
+        from core.llm import ensure_llm_may_receive
+
+        if not out.reponse.strip() or (out.intention == "juridique" and not out.sources):
+            return  # rien à rédiger, ou « source insuffisante » : le LLM n'a rien à reformuler (règle 4)
+        try:  # le brouillon peut citer le plan ou la clause AFI (`interne`) : moteur local seulement (règle 10)
+            ensure_llm_may_receive("interne")
+        except Exception:
+            out.chemin = "secours (moteur non local : données internes)"
+            return
+        texte, out.chemin = rediger(self.llm, out, inp.message, inp.historique, LANG_NAMES.get(lang, lang),
+                                    get_settings().llm_timeout_s)
+        if texte:
+            out.reponse = texte
 
     # ---------------- N3
     def _n3(self, session: Session, p: Principal, out: ChatOut, action: str, lang: str) -> None:
@@ -358,8 +408,24 @@ class ChatEngine:
         if ctx["montant"] is not None and re.search(
                 r"proc[ée]dure|simplifi|seuil|fourchette|ynajem|najem|يمشي|ينجم|مبسط|threshold|simplified", low):
             return self.passation.seuils(session, p, out, msg, ctx, lang)
+        if ctx["marche_id"] and re.search(r"\bpv\b|proc[èe]s[- ]verbal|محضر|minutes", low) and re.search(r"pr[ée]par|r[ée]dig|draft|حضّر|حضر|اعد", low):
+            return self._pv(session, p, out, ctx["marche_id"])
+        if ctx["marche_id"] and re.search(r"ordre d.arr[êe]t|suspension|arr[êe]t de \d+|إيقاف|stop order", low):
+            out.intention, out.agent, out.etiquette = "suspension", "execution", Etiquette.contractuelle
+            out.informations_manquantes.append("ordre d'arrêt (ou de reprise) daté et validé par une personne habilitée")
+            out.reponse = ("Je n'en tiens pas compte pour l'instant : un arrêt ne modifie les délais et les pénalités "
+                           "qu'avec une pièce datée et validée (ordre d'arrêt signé, puis ordre de reprise). "
+                           "Joignez-la : je recalculerai l'échéance (outil apply_suspension, validation humaine).")
+            return
+        if ctx["marche_id"] and re.search(r"p[ée]nalit|غرامات|penalt", low):
+            return self._penalites(session, p, out, msg, ctx)
+        if _ECHEANCE.search(low) and (ctx["marche_id"] or (re.search(r"[ée]ch[ée]ance", low) and _PHASES_RX.search(low))):
+            return self._echeances(session, p, out, low, ctx, lang)
         if ctx["marche_id"] and _MARCHE.search(msg):
             return self.passation.fiche_marche(session, p, out, ctx["marche_id"])
+        if _COMMISSION.search(low) and not re.search(r"\bart(?:icle|\.)?\s*\d|الفصل", low):
+            hist = " ".join(h.contenu.lower() for h in inp.historique if h.role == "user")
+            return self._commission(session, p, out, f"{low} {hist}", lang)
         return self._legal(session, p, out, msg, lang, ctx["detail"])
 
     def _signalement(self, session, p, out: ChatOut, inp: ChatIn) -> None:
@@ -374,6 +440,101 @@ class ChatEngine:
                        "la réponse d'origine est conservée." if r.statut == "ok" else r.message)
         if r.statut == "ok" and not prec:
             out.avertissements.append("Aucune réponse précédente dans cette discussion : précisez la réponse concernée.")
+    def _pv(self, session, p, out: ChatOut, marche_id: str) -> None:
+        """Projet de PV d'ouverture (outil draft_minutes) : brouillon marqué « Projet à valider », jamais signé."""
+        r = self._call(session, p, out, "draft_minutes", {"marche_id": marche_id}, "passation")
+        out.intention, out.agent, out.etiquette = "brouillon_pv", "passation", Etiquette.interne
+        if r.statut != "ok":
+            out.reponse = f"Brouillon impossible : {r.message}"
+            return
+        doc = (r.donnees or {}).get("document") or {}
+        lignes = [f"**{doc.get('titre', 'Projet de PV')}** ({MENTION_PROJET}, document n° {(r.donnees or {}).get('document_id')})"]
+        for s in doc.get("sections") or []:
+            contenu = ((s.get("paragraphes") or [None])[0]) if isinstance(s, dict) else None
+            lignes.append(f"- {s.get('titre', '') if isinstance(s, dict) else s}" + (f" : {contenu}" if isinstance(contenu, str) and len(contenu) < 160 else ""))
+        out.reponse = "\n".join(lignes)
+        out.avertissements += doc.get("avertissements") or []
+        out.avertissements.append("Brouillon à compléter et à signer par les membres de la commission ; l'agent ne signe pas.")
+
+    def _penalites(self, session, p, out: ChatOut, msg: str, ctx: dict) -> None:
+        """Pénalités provisoires par l'outil (formule du CCAP et clause AFI) ; N jours donnés -> achèvement simulé."""
+        from datetime import date, timedelta
+
+        mid = ctx["marche_id"]
+        r = self._call(session, p, out, "compute_penalties", {"marche_id": mid}, "execution")
+        jours = re.search(r"(\d+)\s*(?:jours?|days?|يوم|أيام)", msg, re.I)
+        d = r.donnees if isinstance(r.donnees, dict) else {}
+        ech = (d.get("donnees") or {}).get("echeance_contractuelle")
+        if r.statut == "ok" and jours and ech:  # hypothèse de l'utilisateur : achèvement N jours après l'échéance
+            fin = date.fromisoformat(ech) + timedelta(days=int(jours.group(1)))
+            out.outils.pop()
+            r = self._call(session, p, out, "compute_penalties", {"marche_id": mid, "date_achevement": fin.isoformat()}, "execution")
+            d = r.donnees if isinstance(r.donnees, dict) else {}
+        out.intention, out.agent, out.etiquette = "penalites", "execution", Etiquette.contractuelle
+        if r.statut != "ok":
+            out.reponse = f"Calcul impossible : {r.message}"
+            return
+        v = d.get("donnees") or {}
+        fictif = " (marché FICTIF)" if "FICTIF" in mid.upper() else ""
+        out.reponse = (f"Pénalités provisoires{fictif} : {v.get('penalites', A_CONFIRMER)} DT pour {v.get('jours_retard', A_CONFIRMER)} "
+                       f"jour(s) de retard (brut {v.get('brut', A_CONFIRMER)} DT, plafond {v.get('plafond', A_CONFIRMER)} DT"
+                       f"{', plafond atteint' if v.get('plafond_atteint') else ''}). {MENTION_PROJET}.")
+        out.calculs += [{"etape": c} for c in d.get("calculs") or []]
+        out.avertissements += d.get("avertissements") or []
+        out.informations_manquantes += d.get("informations_manquantes") or []
+
+    def _echeances(self, session, p, out: ChatOut, low: str, ctx: dict, lang: str) -> None:
+        """Délais d'une phase, lus dans le référentiel (rules/delais.yaml) : chaque délai séparé, rien d'inventé."""
+        from tools.rules.tools import repo
+
+        phase = next((ph for ph, rx in _PHASES if re.search(rx, low)), None)
+        if phase is None and ctx["marche_id"]:
+            r = self._call(session, p, out, "get_market", {"marche_id": ctx["marche_id"]}, "passation")
+            phase = ((r.donnees or {}).get("marche") or r.donnees or {}).get("phase") if r.statut == "ok" else None
+        regle = repo().get("DELAIS")
+        delais = [d for d in regle["delais"] if d.get("phase") == phase and d.get("actif", True) is not False]
+        out.intention, out.agent, out.etiquette = "echeances", "execution", Etiquette.legale
+        if not delais:
+            out.reponse = "À confirmer : aucun délai paramétré pour cette phase."
+            return
+        u = {"jours_ouvrables": "jours ouvrables", "jours_calendaires": "jours calendaires"}
+        tete = f"Marché {ctx['marche_id']} : " if ctx["marche_id"] else ""
+        lignes = [f"{tete}{len(delais)} délai(s) distinct(s) pour la phase « {phase.replace('_', ' ')} » :"]
+        tableau = ["| Délai | Durée | Point de départ | Article |", "|---|---|---|---|"]
+        for d in delais:
+            duree = f"{d['duree']} {u.get(d.get('unite'), 'jours (type à confirmer)')}" if isinstance(d.get("duree"), int) else A_CONFIRMER
+            depart = d.get("declencheur", A_CONFIRMER) + (" (constat de complétude par une personne habilitée)" if d.get("exige_completude") else "")
+            art = d.get("article") or "règle interne AFI"
+            lignes.append(f"- {d['intitule']} : {duree}, à compter de : {depart} (art. {art}).")
+            tableau.append(f"| {d['intitule']} | {duree} | {depart} | {art} |")
+            if d.get("article"):
+                src = Source(texte=regle["texte_reference"], article=str(d["article"]), version=str(regle["version_reference"]),
+                             lien=regle["lien_reference"])
+                if src not in out.sources:
+                    out.sources.append(src)
+        out.reponse = "\n".join(lignes[:1] + tableau) if ctx["detail"] else "\n".join(lignes)
+        out.avertissements.append("Type de jours et règles de computation : a_confirmer (référentiel en attente de validation).")
+
+    def _commission(self, session, p, out: ChatOut, low: str, lang: str) -> None:
+        """Commission compétente : règle paramétrée (identify_commission), jamais devinée par la recherche."""
+        operation = next((op for op, rx in _OPERATIONS if re.search(rx, low)), "ouverture")
+        procedure = "simplifiee" if re.search(r"simplifi|مبسط|مبسّط", low) else             "autre" if re.search(r"appel d.offres|طلب عروض|tender", low) else None
+        out.intention, out.agent, out.etiquette = "commission", "passation", Etiquette.legale
+        lignes = []
+        for proc in ([procedure] if procedure else ["simplifiee", "autre"]):  # procédure = choix humain : les deux cas
+            r = self._call(session, p, out, "identify_commission", {"procedure": proc, "operation": operation}, "passation")
+            d = r.donnees if isinstance(r.donnees, dict) else {}
+            info = d.get("donnees") or {}
+            out.avertissements += [w for w in d.get("avertissements") or [] if w not in out.avertissements]
+            if info.get("denomination"):
+                art = (d.get("sources") or [{}])[0].get("article", A_CONFIRMER)
+                cas = "" if procedure else ("Procédure simplifiée : " if proc == "simplifiee" else "Autres procédures : ")
+                lignes.append(f"{cas}{info['denomination']} (art. {art}).")
+            else:
+                out.informations_manquantes += d.get("informations_manquantes") or []
+        out.reponse = " ".join(lignes) or "À confirmer : la commission compétente n'est pas paramétrée pour ce cas."
+        if not procedure and lignes:
+            out.informations_manquantes.append("procédure retenue par l'acheteur public (simplifiée ou autre)")
 
     def _plan(self, session, p, out: ChatOut, msg: str, lang: str, detail: bool) -> None:
         """Plan prévisionnel AFI (données internes) : chiffres lus en base, rien d'estimé."""
@@ -408,7 +569,11 @@ class ChatEngine:
             return self._article(session, p, out, m.group(1), lang)
         r = self._call(session, p, out, "rag_search", {"question": question}, "orchestrateur")
         d = r.donnees if r.statut == "ok" else {}
-        passages = (d or {}).get("passages", [])[:5]
+        tous = (d or {}).get("passages", [])
+        internes = [ps for ps in tous if ps.get("type_source") == "interne_afi"]
+        passages = tous[:5] + [ps for ps in internes[:1] if ps not in tous[:5]]  # la règle interne AFI n'est jamais coupée
+        if internes and _AFI.search(question):  # question sur la règle de l'AFI : sa clause d'abord, les textes ensuite
+            passages = [internes[0]] + [ps for ps in passages if ps is not internes[0]]
         if not passages or not d.get("suffisant"):
             out.reponse = cadre.tx("sans_source", lang)
             out.avertissements.append("Sans source suffisante, aucune réponse juridique n'est donnée (règle 4).")
@@ -418,9 +583,10 @@ class ChatEngine:
             extrait = re.sub(r"\s+", " ", ps["texte"])[:280]
             out.elements.append(Element(texte=extrait, etiquette=ps["etiquette"], sources=[_src(ps)]))
         top = passages[0]
+        out.etiquette = Etiquette(top["etiquette"])  # clause AFI citée en tête : `interne`, pas `legale`
         x = re.sub(r"^Article \S+\s+(?:Art\.|Article)\s+\S+\s*[-–.]*\s*", "", " ".join(top["texte"].split()))[:240]
         note = cadre.NOTE_ORIGINAL[kl] if not is_arabic(x) else ""
-        lignes = [_prefix(lang) + cadre.tx("selon", lang, a=top.get("article") or A_CONFIRMER, ref=top["reference"],
+        lignes = [_prefix(lang) + cadre.tx("selon" if top.get("article") else "selon_doc", lang, a=top.get("article"), ref=top["reference"],
                                            version=top["version"], note=note, x=x).replace(" _()_", "")]
         if detail:
             lignes += ["", cadre.tx("passages", lang)]
@@ -516,6 +682,7 @@ _OFFRES = re.compile(r"compar\w*\s+(les\s+|des\s+)?offres|tableau comparatif|ano
                      r"erreurs? de calcul|compare\s+(the\s+)?(bids|offers)|abnormally low|مقارنة\s+العروض|منخفض[ةا]? بشكل غير عادي")
 _SUIVI_OFFRES = re.compile(r"[ée]claircissement|plis\s+re[çc]us|suivi\s+des\s+(offres|plis)|clarification|"
                            r"توضيح|الإيضاحات|العروض الواردة")
+_AFI = re.compile(r"\bafi\b|agence fonci|الوكالة|clause (?:type )?(?:de l.)?afi|بند الوكالة", re.I)
 _PLAN = re.compile(r"plan (?:annuel |pr[ée]visionnel)|programme pr[ée]visionnel|procurement plan|annual plan|"
                    r"الخطة التقديرية|المخطط التقديري|البرنامج التقديري|برنامج الشراءات|plan 20\d\d|خطة 20\d\d", re.I)
 _PLAN_TX = {

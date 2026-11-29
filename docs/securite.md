@@ -53,6 +53,9 @@ uv export --frozen --all-extras --no-hashes --no-emit-project -o requirements-au
 uvx pip-audit -r requirements-audit.txt --no-deps --disable-pip
 ```
 
+| **Historique par compte** (CP2) : contrôle d'appartenance sur lecture, renommage, suppression, écriture ; réponse 404 identique pour « absente » et « d'un autre compte » ; tentative auditée | `agents/orchestrator/memoire.py`, `apps/api/fichiers.py` | `tests/test_comptes_historique.py` |
+| **Comptes en base privée** (CP2) : table `identifiants` (empreinte seule), création par l'administrateur (`afi creer-compte`), pas d'inscription publique | `core/models.py`, `apps/cli/main.py` | `tests/test_comptes_historique.py` |
+
 ## 3. Comptes de démonstration
 
 Les 10 comptes de `data/fixtures/users.yaml` sont FICTIFS et partagent le mot de passe de démonstration

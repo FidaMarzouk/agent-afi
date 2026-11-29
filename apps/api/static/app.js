@@ -10,8 +10,10 @@ const I18N = {
     accueil: "Comment puis-je aider sur vos marchés ?",
     accueil2: "Passation, exécution, délais, textes et pilotage. L'agent prépare ; une personne habilitée décide.",
     deposer: "Déposez un PDF, DOCX ou XLSX", votre_question: "Votre question",
-    placeholder: "Posez votre question (français, arabe, anglais, tunisien)…", envoyer: "Envoyer",
+    placeholder: "Posez votre question…", envoyer: "Envoyer",
     note: "Dictée : reconnaissance vocale du navigateur (démo uniquement, l'audio part vers un service externe). Réponses à vérifier : « Projet à valider ».",
+    note_local: "Dictée : transcription vocale locale sur ce poste (l'audio ne quitte pas la machine). Réponses à vérifier : « Projet à valider ».",
+    voix_traitement: "Transcription locale en cours…", voix_nomic: "Microphone inaccessible ou refusé.",
     menu: "Ouvrir les conversations", joindre: "Joindre un fichier", micro: "Dicter la question",
     sources: "Sources", calculs: "Calculs pas à pas", elements: "Détail étiqueté", manque: "Informations manquantes",
     avert: "Avertissements", valid: "Validation requise (N2)", approuver: "Approuver", rejeter: "Rejeter",
@@ -19,11 +21,21 @@ const I18N = {
     autre: "Votre demande attend la validation d'une autre personne habilitée (séparation des tâches).", refus: "Action réservée (N3) : refusée",
     prep: "Préparation proposée", outils: "Outils appelés", attente: "L'agent analyse…", erreur: "Erreur",
     nouvelleconv: "Nouvelle conversation", import: "Fichier importé", horssujet: "Hors périmètre",
+    g_auj: "Aujourd'hui", g_hier: "Hier", g_sem: "7 derniers jours", g_old: "Plus ancien", renommer: "Renommer",
+    supprimer: "Supprimer", confirm_suppr: "Supprimer définitivement cette conversation ?", aucune_conv: "Aucune conversation",
+    conv_suppr: "Conversation supprimée", conv_renommee: "Conversation renommée", nouveau_titre: "Nouveau titre",
     approuvee: "Approuvée et exécutée.", rejetee: "Rejetée : rien n'a été modifié.", controle: "Contrôle du dossier",
     novoice: "La dictée n'est pas disponible dans ce navigateur.",
     deconnexion: "Se déconnecter", connexion: "Connexion", compte: "Compte (FICTIF)", motdepasse: "Mot de passe",
     seconnecter: "Se connecter", erreur_login: "Identifiant ou mot de passe incorrect.",
-    raccourci: "Ctrl+K : nouvelle conversation", rechercher: "Rechercher dans les conversations",
+    raccourci: "commandes et recherche", rechercher: "Rechercher dans les conversations",
+    replier: "Masquer ou afficher l'historique", theme: "Thème clair ou sombre", attente_s: "Préparation de la réponse",
+    delai: "Délai dépassé : pas de réponse du serveur après 90 s. Réessayez.", reseau: "Serveur injoignable : vérifiez qu'il est démarré.",
+    mic_rec: "Enregistrement : cliquez à nouveau sur le micro pour arrêter (30 s maximum).", mic_trans: "Transcription en cours…",
+    mic_relire: "Texte dicté ajouté : relisez-le, puis Envoyer.", mic_vide: "Aucune parole détectée.",
+    c_nouvelle: "Nouvelle conversation", c_chercher: "Rechercher dans l'historique", c_theme: "Changer de thème",
+    c_replier: "Masquer ou afficher l'historique", c_micro: "Dicter une question", c_deco: "Se déconnecter",
+    c_ouvrir: "Ouvrir", c_aucun: "Aucun résultat",
     copier: "Copier", copie: "Copié", signaler: "Signaler", signaler_q: "Qu'est-ce qui est erroné dans cette réponse ?", signale: "Signalement enregistré : il sera examiné par un administrateur juridique.", toast_n2: "Validation humaine requise (N2) : voir la carte dans la conversation.",
     tag_legale: "légale", tag_contractuelle: "contractuelle", tag_interne: "interne", tag_recommandation: "recommandation",
     chip_agent: "agent", chip_langue: "langue", llm: "LLM", projet: "Projet à valider", lien: "lien", art: "art.", version: "version", page: "p.",
@@ -42,6 +54,8 @@ const I18N = {
     deposer: "أفلت ملف PDF أو DOCX أو XLSX", votre_question: "سؤالك",
     placeholder: "اكتب سؤالك (بالعربية أو الفرنسية أو الإنجليزية أو التونسية)…", envoyer: "إرسال",
     note: "الإملاء الصوتي عبر المتصفح للعرض فقط (يُرسل الصوت إلى خدمة خارجية). الأجوبة تحتاج إلى تحقق: «مشروع للمصادقة».",
+    note_local: "الإملاء الصوتي: تفريغ محلي على الجهاز (لا يغادر الصوت الحاسوب). الأجوبة تحتاج إلى تحقق: «مشروع للمصادقة».",
+    voix_traitement: "جاري التفريغ الصوتي المحلي…", voix_nomic: "الميكروفون غير متاح أو مرفوض.",
     menu: "فتح المحادثات", joindre: "إرفاق ملف", micro: "إملاء السؤال",
     sources: "المصادر", calculs: "الحسابات خطوة بخطوة", elements: "تفاصيل مصنفة", manque: "معلومات ناقصة",
     avert: "تنبيهات", valid: "مصادقة مطلوبة (N2)", approuver: "مصادقة", rejeter: "رفض",
@@ -71,7 +85,12 @@ const USERS_AR = {  // utilisateurs FICTIFS : libellés de l'interface arabe
   admin_juridique: "المسؤول القانوني (وهمي)", juriste_2: "المسؤول القانوني الثاني (وهمي)", invite: "مستخدم دون صلاحيات (وهمي، لاختبارات الرفض)",
 };
 const userLabel = (u) => (state.lang === "ar" ? USERS_AR[u.id] || u.libelle : `${u.libelle}${u.roles.length ? "" : " — aucun rôle"}`);
-const modelLabel = () => (state.info ? `${t("llm")} : ${state.info.llm_provider} · ${state.info.llm_model}` : "…");
+const etatLLM = () => state.etat || state.info?.etat_llm || "…";
+const modelLabel = () => {
+  const e = etatLLM();
+  $("#modele").dataset.etat = e.startsWith("LLM") ? "actif" : e.startsWith("mode secours") ? "secours" : "";
+  return state.info ? (e.startsWith("LLM") ? `${e} · ${state.info.llm_model}` : e) : "…";
+};
 const tag = (k) => (I18N[state.lang]["tag_" + k] ?? k);
 
 const store = {
@@ -79,11 +98,13 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* stockage indisponible */ } },
 };
 const state = {
-  lang: ["fr", "ar"].includes(new URLSearchParams(location.search).get("lang")) ? new URLSearchParams(location.search).get("lang") : store.get("afi.lang", "fr"),
+  lang: "fr",  // interface entièrement en français (remarque du jury) ; la réponse suit la langue du message
   me: null,  // utilisateur connecté (session côté serveur)
   users: [],
   convs: [],  // conversations de l'utilisateur connecté seulement (clé par compte)
   current: null,
+  voix: { stt_provider: "navigateur", max_secondes: 30 },
+  voixMode: "auto",
 };
 const t = (k) => I18N[state.lang][k] ?? I18N.fr[k] ?? k;
 
@@ -145,8 +166,10 @@ function applyLang() {
   document.querySelectorAll("[data-i18n]").forEach((n) => { n.textContent = t(n.dataset.i18n); });
   document.querySelectorAll("[data-i18n-ph]").forEach((n) => { n.placeholder = t(n.dataset.i18nPh); });
   document.querySelectorAll("[data-i18n-label]").forEach((n) => { n.setAttribute("aria-label", t(n.dataset.i18nLabel)); n.title = t(n.dataset.i18nLabel); });
-  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
-  $("#voixlang").value = state.lang === "ar" ? "ar-TN" : "fr-FR";
+  if (state.voix?.stt_provider === "local") {
+    const noteEl = document.querySelector("[data-i18n='note']");
+    if (noteEl) noteEl.textContent = t("note_local");
+  }
   document.querySelectorAll("#login-user option").forEach((o) => { const u = state.users.find((x) => x.id === o.value); if (u) o.textContent = userLabel(u); });
   renderMoi();
   if (state.info) $("#modele").textContent = modelLabel();
@@ -161,32 +184,93 @@ function applyLang() {
   renderConvs();
 }
 
+// Conversations conservées côté serveur (base privée, par compte) : liste, reprise, renommage, suppression.
 function conv() {
   if (!state.current) {
-    state.current = { id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), titre: "", messages: [] };
+    state.current = { id: crypto.randomUUID(), titre: "", maj: new Date().toISOString(), messages: [] };
     state.convs.unshift(state.current);
   }
   return state.current;
 }
-const convKey = () => `afi.convs.${state.me?.id}`;
-function save() { if (state.me) store.set(convKey(), state.convs.slice(0, 30)); renderConvs(); }
-function loadConvs() {
-  state.convs = state.me ? store.get(convKey(), []) : [];
-  state.current = state.convs[0] || null;
+function save() { if (state.current) state.current.maj = new Date().toISOString(); renderConvs(); }
+async function loadConvs() {
+  state.convs = [];
+  state.current = null;
+  state.trouves = null;
   renderFil();
   renderConvs();
+  if (!state.me) return;
+  try {
+    state.convs = (await api("/api/conversations")).map((c) => ({ id: c.conversation_id, titre: c.titre, maj: c.maj, messages: null }));
+  } catch (e) { toast(`${t("erreur")} : ${e.message}`); }
+  renderConvs();
+}
+async function ouvrir(c) {
+  state.current = c;
+  if ($("#side").classList.contains("open")) tiroir(false);
+  if (!c.messages) {
+    try {
+      const d = await api(`/api/conversations/${encodeURIComponent(c.id)}`);
+      c.messages = d.messages.map((m) => (m.role === "user" ? { role: "user", contenu: m.contenu }
+        : { role: "assistant", data: (m.donnees && m.donnees.affichage) || { reponse: m.contenu, etiquette: "interne" } }));
+    } catch (e) { c.messages = []; toast(`${t("erreur")} : ${e.message}`); }
+  }
+  renderFil();
+  renderConvs();
+}
+function groupe(iso) {
+  const d = new Date(iso), j = new Date(); j.setHours(0, 0, 0, 0);
+  const ecart = (j - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 86400000;
+  return ecart <= 0 ? "g_auj" : ecart === 1 ? "g_hier" : ecart <= 7 ? "g_sem" : "g_old";
+}
+async function renommer(c) {
+  const titre = (prompt(t("nouveau_titre"), c.titre || "") || "").trim();
+  if (!titre || titre === c.titre) return;
+  try { await api(`/api/conversations/${encodeURIComponent(c.id)}`, { titre }, false, "PATCH"); c.titre = titre; toast(t("conv_renommee")); }
+  catch (e) { toast(`${t("erreur")} : ${e.message}`); }
+  renderConvs();
+}
+async function supprimer(c) {
+  if (!confirm(t("confirm_suppr"))) return;
+  try {
+    if (c.messages === null || c.messages.length) await api(`/api/conversations/${encodeURIComponent(c.id)}`, null, false, "DELETE");
+    state.convs = state.convs.filter((x) => x !== c);
+    if (state.current === c) { state.current = null; renderFil(); }
+    toast(t("conv_suppr"));
+  } catch (e) { toast(`${t("erreur")} : ${e.message}`); }
+  renderConvs();
+}
+let rechercheTimer = null;
+function rechercher() {
+  clearTimeout(rechercheTimer);
+  const q = ($("#recherche")?.value || "").trim();
+  if (!q) { state.trouves = null; renderConvs(); return; }
+  rechercheTimer = setTimeout(async () => {
+    try { state.trouves = new Set((await api("/api/conversations/recherche", { q })).map((c) => c.conversation_id)); }
+    catch { state.trouves = null; }
+    renderConvs();
+  }, 250);
 }
 function renderConvs() {
   const ul = $("#convs");
   ul.innerHTML = "";
-  const q = ($("#recherche")?.value || "").trim().toLowerCase();
-  state.convs.filter((c) => !q || (c.titre || "").toLowerCase().includes(q)
-    || c.messages.some((m) => (m.contenu || m.data?.reponse || "").toLowerCase().includes(q))).forEach((c) => {
-    const li = el("li");
-    const b = el("button", { type: "button", "aria-current": String(c === state.current) });
+  const liste = state.convs.filter((c) => !state.trouves || state.trouves.has(c.id));
+  if (!liste.length) { const li = el("li", { class: "vide-liste" }); li.textContent = t("aucune_conv"); ul.append(li); return; }
+  let g = null;
+  liste.forEach((c) => {
+    const gg = groupe(c.maj || new Date().toISOString());
+    if (gg !== g) { g = gg; const h = el("li", { class: "groupe", role: "presentation" }); h.textContent = t(g); ul.append(h); }
+    const li = el("li", { class: "conv" });
+    const b = el("button", { type: "button", class: "conv-titre", "aria-current": String(c === state.current) });
     b.textContent = c.titre || t("nouvelleconv");
-    b.addEventListener("click", () => { state.current = c; renderFil(); renderConvs(); $("#side").classList.remove("open"); });
-    li.append(b);
+    b.addEventListener("click", () => ouvrir(c));
+    const rn = el("button", { type: "button", class: "btn ghost icon mini", "aria-label": `${t("renommer")} : ${c.titre || ""}`, title: t("renommer") });
+    rn.textContent = "✎";
+    rn.addEventListener("click", () => renommer(c));
+    const sp = el("button", { type: "button", class: "btn ghost icon mini", "aria-label": `${t("supprimer")} : ${c.titre || ""}`, title: t("supprimer") });
+    sp.textContent = "🗑";
+    sp.addEventListener("click", () => supprimer(c));
+    li.append(b, rn, sp);
     ul.append(li);
   });
 }
@@ -196,7 +280,9 @@ function renderFil() {
   const msgs = state.current?.messages || [];
   $("#vide").hidden = msgs.length > 0;
   msgs.forEach((m) => fil.append(m.role === "user" ? userMsg(m.contenu) : botMsg(m.data)));
-  fil.scrollTop = fil.scrollHeight;
+  const dernier = fil.querySelector(".msg:last-of-type");
+  if (dernier && dernier.classList.contains("bot")) dernier.scrollIntoView({ block: "start" });  // la réponse d'abord
+  else fil.scrollTop = fil.scrollHeight;
 }
 function userMsg(text) {
   const d = el("div", { class: "msg user" });
@@ -265,14 +351,25 @@ function controleBlock(ctrl) {
 
 function botMsg(r) {
   const d = el("div", { class: "msg bot" });
-  const b = el("div", { class: "bulle" });
+  const b = el("div", { class: "bulle", dir: "auto" });
   if (r.erreur) { b.innerHTML = `<p role="alert">${esc(t("erreur"))} : ${esc(r.erreur)}</p>`; d.append(b); return d; }
-  if (r.attente) { b.innerHTML = `<p class="ecrit" role="status"><span class="sr">${esc(t("attente"))}</span><i></i><i></i><i></i></p>`; d.append(b); return d; }
+  if (r.attente) {
+    b.innerHTML = `<div class="squelette" role="status"><i></i><i></i><i></i><small>${esc(t("attente_s"))} <span class="compteur">0</span> s</small></div>`;
+    const debut = Date.now();
+    const iv = setInterval(() => { const c = b.querySelector(".compteur"); if (!c) return clearInterval(iv); c.textContent = Math.round((Date.now() - debut) / 1000); }, 1000);
+    d.append(b); return d;
+  }
   const meta = el("div", { class: "meta" });
   if (r.etiquette && !r.hors_sujet) meta.innerHTML += `<span class="tag ${esc(r.etiquette)}">${esc(tag(r.etiquette))}</span>`;
   if (r.agent) meta.innerHTML += `<span class="chip">${esc(t("chip_agent"))} : ${esc(r.agent)}</span>`;
   if (r.langue) meta.innerHTML += `<span class="chip">${esc(t("chip_langue"))} : ${esc(r.langue)}</span>`;
   if (r.duree_ms != null) meta.innerHTML += `<span class="chip">${(r.duree_ms / 1000).toFixed(1)} s</span>`;
+  if (r.chemin && r.chemin !== "deterministe") {  // badge : état réel du dernier passage par le moteur
+    state.etat = r.chemin === "llm" ? "LLM local actif" : "mode secours";
+    if (r.chemin !== "llm") d.classList.add("secours");
+    if (r.chemin !== "llm") meta.innerHTML += `<span class="chip" title="${esc(r.chemin)}">mode secours</span>`;
+    if (state.info) $("#modele").textContent = modelLabel();
+  }
   b.append(meta);
   const cp = el("button", { class: "btn ghost copier", type: "button" });
   cp.textContent = t("copier");
@@ -321,8 +418,9 @@ function botMsg(r) {
 }
 
 let toastTimer = null;
-function toast(msg) {
+function toast(msg, type = "") {
   const n = $("#toast");
+  n.className = `toast ${type}`;
   n.textContent = msg;
   n.hidden = false;
   clearTimeout(toastTimer);
@@ -330,12 +428,21 @@ function toast(msg) {
 }
 
 // ------------------------------------------------------------------ échanges avec l'API
-async function api(url, body, isForm = false) {
-  const res = await fetch(url, body === undefined ? {} : {
-    method: "POST",
-    headers: isForm ? {} : { "Content-Type": "application/json" },
-    body: isForm ? body : JSON.stringify(body),
-  });
+async function api(url, body, isForm = false, method = "POST") {
+  const ctl = new AbortController();
+  const minuteur = setTimeout(() => ctl.abort(), 90000);
+  let res;
+  try {
+    res = await fetch(url, body === undefined ? { signal: ctl.signal } : {
+      method, signal: ctl.signal,
+      headers: isForm || body === null ? {} : { "Content-Type": "application/json" },
+      body: body === null ? undefined : isForm ? body : JSON.stringify(body),
+    });
+  } catch (e) {
+    throw new Error(e.name === "AbortError" ? t("delai") : t("reseau"));
+  } finally {
+    clearTimeout(minuteur);
+  }
   const data = await res.json().catch(() => ({}));
   if (res.status === 401 && url !== "/api/login") showLogin();
   if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : `HTTP ${res.status}`);
@@ -421,8 +528,121 @@ async function doLogin(e) {
   } catch { $("#login-erreur").textContent = t("erreur_login"); }
 }
 
-// ------------------------------------------------------------------ dictée (Web Speech API)
+// ------------------------------------------------------------------ dictée (navigateur ou locale WAV 16 kHz)
+function encodeWav16k(chunks, srcRate) {
+  const total = chunks.reduce((a, c) => a + c.length, 0);
+  const merged = new Float32Array(total);
+  let off = 0;
+  for (const c of chunks) { merged.set(c, off); off += c.length; }
+  const ratio = srcRate / 16000;
+  const outLen = Math.max(1, Math.round(total / ratio));
+  const buf = new ArrayBuffer(44 + outLen * 2);
+  const v = new DataView(buf);
+  const str = (p, s) => { for (let i = 0; i < s.length; i++) v.setUint8(p + i, s.charCodeAt(i)); };
+  str(0, "RIFF"); v.setUint32(4, 36 + outLen * 2, true); str(8, "WAVE");
+  str(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 16000, true); v.setUint32(28, 32000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  str(36, "data"); v.setUint32(40, outLen * 2, true);
+  for (let i = 0; i < outLen; i++) {
+    const pos = i * ratio;
+    const idx = Math.floor(pos);
+    const frac = pos - idx;
+    const s0 = merged[idx] || 0;
+    const s1 = merged[Math.min(idx + 1, total - 1)] || s0;
+    const s = Math.max(-1, Math.min(1, s0 + (s1 - s0) * frac));
+    v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+  }
+  return new Blob([buf], { type: "audio/wav" });
+}
+
+function micUI(etat) {  // null | "rec" | "trans"
+  const box = $("#micetat");
+  box.hidden = !etat;
+  $(".box").classList.toggle("enregistre", etat === "rec");
+  $("#micrec").hidden = etat !== "rec";
+  $("#micspin").hidden = etat !== "trans";
+  $("#micduree").hidden = etat !== "rec";
+  box.querySelector(".niveau").hidden = etat !== "rec";
+  $("#mictexte").textContent = etat === "rec" ? t("mic_rec") : etat === "trans" ? t("mic_trans") : "";
+  if (etat === "rec") { $("#micduree").textContent = "0:00"; $("#micniveau").style.width = "0"; }
+}
+
+function setupLocalVoice(maxSec) {
+  const mic = $("#micro");
+  if (!navigator.mediaDevices?.getUserMedia) { mic.disabled = true; mic.title = t("novoice"); return; }
+  let recState = null;
+  const stopAndSend = async () => {
+    if (!recState) return;
+    const { ctx, proc, src, stream, chunks, timer, tick } = recState;
+    recState = null;
+    clearTimeout(timer);
+    clearInterval(tick);
+    proc.disconnect(); src.disconnect();
+    stream.getTracks().forEach((tr) => tr.stop());
+    const rate = ctx.sampleRate || 16000;
+    await ctx.close().catch(() => {});
+    mic.setAttribute("aria-pressed", "false");
+    mic.disabled = true;
+    micUI("trans");
+    try {
+      const fd = new FormData();
+      if (chunks.reduce((a, c) => a + c.length, 0) < 800) { mic.disabled = false; micUI(null); toast(t("mic_vide")); return; }
+      fd.append("fichier", encodeWav16k(chunks, rate), "question.wav");
+      fd.append("mode", "auto");  // seul mode : langue détectée sur l'audio
+      const r = await api("/api/upload/voix", fd, true);
+      const before = $("#saisie").value;
+      $("#saisie").value = (before ? before + " " : "") + (r.texte || ""); // affiché avant l'envoi, jamais envoyé seul
+      $("#saisie").dispatchEvent(new Event("input"));
+      toast(r.texte ? t("mic_relire") : t("mic_vide"));
+    } catch (e) {
+      toast(`${t("erreur")} : ${e.message}`, "erreur");
+    }
+    micUI(null);
+    mic.disabled = false;
+    $("#saisie").focus();
+  };
+  mic.addEventListener("click", async () => {
+    if (recState) { await stopAndSend(); return; }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AC();
+      const src = ctx.createMediaStreamSource(stream);
+      const proc = ctx.createScriptProcessor(4096, 1, 1);
+      const chunks = [];
+      const zero = ctx.createGain();
+      zero.gain.value = 0;
+      proc.onaudioprocess = (ev) => { chunks.push(new Float32Array(ev.inputBuffer.getChannelData(0))); };
+      src.connect(proc); proc.connect(zero); zero.connect(ctx.destination);
+      const ana = ctx.createAnalyser();
+      ana.fftSize = 512;
+      src.connect(ana);
+      const buf = new Uint8Array(ana.fftSize);
+      const t0 = Date.now();
+      const tick = setInterval(() => {  // durée et niveau sonore pendant l'enregistrement
+        ana.getByteTimeDomainData(buf);
+        let crete = 0;
+        for (const v of buf) crete = Math.max(crete, Math.abs(v - 128));
+        $("#micniveau").style.width = `${Math.min(100, Math.round(crete / 1.28))}%`;
+        const s = Math.floor((Date.now() - t0) / 1000);
+        $("#micduree").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      }, 100);
+      const timer = setTimeout(() => { stopAndSend(); }, (maxSec || 30) * 1000);
+      recState = { ctx, proc, src, stream, chunks, timer, tick };
+      micUI("rec");
+      mic.setAttribute("aria-pressed", "true");
+    } catch {
+      toast(t("voix_nomic"));
+    }
+  });
+}
+
 function setupVoice() {
+  if (state.voix?.stt_provider === "local") {
+    applyLang();
+    setupLocalVoice(state.voix.max_secondes || 30);
+    return;
+  }
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const mic = $("#micro");
   if (!SR) { mic.disabled = true; mic.title = t("novoice"); return; }
@@ -430,7 +650,7 @@ function setupVoice() {
   mic.addEventListener("click", () => {
     if (rec) { rec.stop(); return; }
     rec = new SR();
-    rec.lang = $("#voixlang").value;
+    rec.lang = "fr-FR";  // repli navigateur (STT_PROVIDER=navigateur dans .env seulement)
     rec.interimResults = true;
     const before = $("#saisie").value;
     rec.onresult = (ev) => {
@@ -444,22 +664,96 @@ function setupVoice() {
   });
 }
 
+// ------------------------------------------------------------------ thème, barre latérale, palette (lot 4)
+function appliquerTheme(th) {
+  if (th) document.documentElement.dataset.theme = th; else delete document.documentElement.dataset.theme;
+  const sombre = th ? th === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  $("#theme").setAttribute("aria-pressed", String(sombre));
+}
+function basculerTheme() {
+  const sombre = $("#theme").getAttribute("aria-pressed") === "true";
+  const th = sombre ? "light" : "dark";
+  store.set("afi.theme", th);
+  appliquerTheme(th);
+}
+function replier(force) {
+  const ferme = force ?? !$(".app").classList.contains("side-fermee");
+  $(".app").classList.toggle("side-fermee", ferme);
+  $("#replier").setAttribute("aria-expanded", String(!ferme));
+  store.set("afi.side_fermee", ferme);
+}
+function tiroir(ouvert) {
+  $("#side").classList.toggle("open", ouvert);
+  $("#voile").classList.toggle("visible", ouvert);
+  $("#menu").setAttribute("aria-expanded", String(ouvert));
+  if (ouvert) $("#nouvelle").focus();
+}
+const COMMANDES = () => [
+  { label: t("c_nouvelle"), kbd: "", run: () => { state.current = null; renderFil(); renderConvs(); $("#saisie").focus(); } },
+  { label: t("c_chercher"), kbd: "", run: () => { if (innerWidth <= 900) tiroir(true); else replier(false); $("#recherche").focus(); } },
+  { label: t("c_micro"), kbd: "", run: () => $("#micro").click() },
+  { label: t("c_theme"), kbd: "", run: basculerTheme },
+  { label: t("c_replier"), kbd: "", run: () => replier() },
+  { label: t("c_deco"), kbd: "", run: () => $("#deconnexion").click() },
+];
+let palSel = 0, palItems = [], palRetour = null;
+function paletteRendu() {
+  const q = $("#palette-saisie").value.trim().toLowerCase();
+  const flou = (s) => { let i = 0; for (const ch of s.toLowerCase()) if (ch === q[i]) i++; return i === q.length; };  // recherche floue
+  const convs = state.convs.filter((c) => c.titre).map((c) => ({ label: c.titre, kbd: t("c_ouvrir"), run: () => ouvrir(c) }));
+  palItems = [...COMMANDES(), ...convs].filter((x) => !q || flou(x.label)).slice(0, 12);
+  palSel = Math.min(palSel, Math.max(0, palItems.length - 1));
+  const ul = $("#palette-liste");
+  ul.innerHTML = "";
+  if (!palItems.length) { const li = el("li", { class: "vide-pal", role: "option", "aria-disabled": "true" }); li.textContent = t("c_aucun"); ul.append(li); return; }
+  palItems.forEach((x, i) => {
+    const li = el("li", { role: "option", id: `pal-${i}`, "aria-selected": String(i === palSel) });
+    const s = el("span"); s.textContent = x.label;
+    li.append(s);
+    if (x.kbd) { const k = el("kbd"); k.textContent = x.kbd; li.append(k); }
+    li.addEventListener("click", () => { palSel = i; paletteExec(); });
+    ul.append(li);
+  });
+  $("#palette-saisie").setAttribute("aria-activedescendant", `pal-${palSel}`);
+  ul.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
+}
+function paletteOuvrir() {
+  if (!state.me) return;
+  palRetour = document.activeElement;
+  $("#palette-fond").hidden = false;
+  $("#palette-saisie").value = "";
+  palSel = 0;
+  paletteRendu();
+  $("#palette-saisie").focus();
+}
+function paletteFermer() { $("#palette-fond").hidden = true; palRetour?.focus?.(); }
+function paletteExec() { const x = palItems[palSel]; paletteFermer(); x?.run(); }
+
 // ------------------------------------------------------------------ démarrage
 async function init() {
+  appliquerTheme(store.get("afi.theme", null));
+  if (store.get("afi.side_fermee", false) && innerWidth > 900) replier(true);
+  $("#theme").addEventListener("click", basculerTheme);
+  $("#replier").addEventListener("click", () => replier());
+  $("#voile").addEventListener("click", () => tiroir(false));
+  $("#palette-saisie").addEventListener("input", () => { palSel = 0; paletteRendu(); });
+  $("#palette-saisie").addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); palSel = (palSel + 1) % Math.max(1, palItems.length); paletteRendu(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); palSel = (palSel - 1 + palItems.length) % Math.max(1, palItems.length); paletteRendu(); }
+    else if (e.key === "Enter") { e.preventDefault(); paletteExec(); }
+    else if (e.key === "Escape") { e.preventDefault(); paletteFermer(); }
+    else if (e.key === "Tab") e.preventDefault();  // focus gardé dans la palette (fenêtre modale)
+  });
+  $("#palette-fond").addEventListener("click", (e) => { if (e.target === $("#palette-fond")) paletteFermer(); });
   applyLang();
-  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
-    state.lang = b.dataset.lang; store.set("afi.lang", state.lang); applyLang();
-  }));
   const nouvelle = () => { state.current = null; renderFil(); renderConvs(); $("#saisie").focus(); };
   $("#nouvelle").addEventListener("click", nouvelle);
   document.addEventListener("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); nouvelle(); }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("#palette-fond").hidden ? paletteOuvrir() : paletteFermer(); }
+    else if (e.key === "Escape" && $("#side").classList.contains("open")) tiroir(false);
   });
-  $("#recherche").addEventListener("input", renderConvs);
-  $("#menu").addEventListener("click", () => {
-    const open = $("#side").classList.toggle("open");
-    $("#menu").setAttribute("aria-expanded", String(open));
-  });
+  $("#recherche").addEventListener("input", rechercher);
+  $("#menu").addEventListener("click", () => tiroir(!$("#side").classList.contains("open")));
   $("#form").addEventListener("submit", (e) => { e.preventDefault(); send($("#saisie").value); });
   $("#saisie").addEventListener("keydown", (e) => {
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); send($("#saisie").value); }
@@ -473,9 +767,10 @@ async function init() {
   document.addEventListener("dragleave", () => { if (--depth <= 0) { depth = 0; drop.hidden = true; } });
   document.addEventListener("dragover", (e) => e.preventDefault());
   document.addEventListener("drop", (e) => { e.preventDefault(); depth = 0; drop.hidden = true; upload(e.dataTransfer.files[0]); });
-  setupVoice();
 
   try {
+    state.voix = await api("/api/voix/config").catch(() => ({ stt_provider: "navigateur", max_secondes: 30 }));
+    setupVoice();
     state.users = await api("/api/users");
     $("#login-form").addEventListener("submit", doLogin);
     $("#deconnexion").addEventListener("click", async () => { await api("/api/logout", {}).catch(() => {}); showLogin(); });

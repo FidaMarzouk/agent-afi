@@ -294,6 +294,12 @@ class SearchEngine:
                     break
                 if cid not in candidates and take(cid):
                     n += 1
+        # Même place réservée à la règle interne AFI dès les candidats (voir l'étape 2 ci-dessous).
+        internes = set(session.scalars(select(Chunk.id).where(Chunk.id.in_(list(fused)), Chunk.type_source == "interne_afi")))
+        for ranking in lists:
+            cid = next((c for c in ranking if c in internes), None)
+            if cid and cid not in candidates:
+                take(cid)
         for cid in sorted(fused, key=fused.get, reverse=True):
             if len(taken) >= 40:
                 break
@@ -306,9 +312,12 @@ class SearchEngine:
         n_orig = max(1, len(set(tokens(q.original))))
         weights = [1.0] + [min(1.0, len(set(tokens(t))) / n_orig) for t, _ in q.variantes[1:]]
         scored = []
-        for cid in candidates:
+        textes = [chunks[cid].texte for cid in candidates]
+        # un seul appel par variante (BGE sur processeur : 1 appel par passage coûtait ~160 s par question)
+        par_variante = [[w * x for x in self.reranker.score(text, textes)] for w, (text, _) in zip(weights, q.variantes)]
+        for i, cid in enumerate(candidates):
             c = chunks[cid]
-            s = max(w * self.reranker.score(text, [c.texte])[0] for w, (text, _) in zip(weights, q.variantes))
+            s = max(v[i] for v in par_variante)
             if s >= self.min_score:
                 # score final : reranking, départagé par la fusion (évite les ex æquo des longs articles)
                 scored.append((c, round(0.7 * s + 0.3 * fused[cid] / top_fused, 4)))
@@ -329,7 +338,10 @@ class SearchEngine:
         unique.sort(key=lambda x: x[1], reverse=True)
         # 2. Hiérarchie : jusqu'à `k_legal` places pour les textes réglementaires, le reste pour les autres sources.
         legal = [x for x in unique if x[0].rang == 1][: self.k_legal]
-        others = [x for x in unique if x[0].rang != 1][: max(0, self.k - len(legal))]
+        # Une place réservée à la règle interne AFI pertinente : sinon la doctrine ONMP, plus abondante, l'évince
+        # à score égal (constaté : la clause de pénalités AFI absente pour « pénalités de retard »).
+        interne = [x for x in unique if x[0].type_source == "interne_afi"][:1]
+        others = interne + [x for x in unique if x[0].rang != 1 and x not in interne][: max(0, self.k - len(legal) - len(interne))]
         selected = sorted(legal + others, key=lambda x: x[1], reverse=True)
 
         out = SearchOut(requete={"original": q.original, "langue": q.langue, "variantes": q.variantes},

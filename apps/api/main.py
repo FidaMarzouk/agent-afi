@@ -9,7 +9,6 @@ import threading
 from collections.abc import Iterator
 from pathlib import Path
 
-import yaml
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, Request, Response, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -20,7 +19,6 @@ from sqlalchemy.orm import Session
 from agents.orchestrator.chat import ChatEngine, ChatIn, ChatOut, validation_card
 from core.config import get_settings
 from core.context import Principal, UnknownUserError, load_principal
-from core.fixtures import FIXTURES_DIR
 from core.models import AuditLog, Chunk, Validation
 from core.schemas import MENTION_PROJET
 from security.auth import RateLimiter, Sessions, verify_password
@@ -31,6 +29,9 @@ STATIC = Path(__file__).parent / "static"
 FORMATS = {".pdf", ".docx", ".xlsx"}
 
 app = FastAPI(title="Agent IA AFI (core)", version="0.2.0")
+from core.llm import ETAT_LLM, prechauffer_llm_en_fond  # noqa: E402
+
+app.router.on_startup.append(prechauffer_llm_en_fond)  # modèle local chargé au démarrage (keep_alive long)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 COOKIE = "afi_session"
 SESSIONS = Sessions()
@@ -41,6 +42,7 @@ EN_TETES = {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
     "Referrer-Policy": "no-referrer",
+    "Permissions-Policy": "camera=(), geolocation=(), payment=(), usb=(), microphone=(self)",  # micro : dictée locale seulement
     "Cache-Control": "no-store",
 }
 
@@ -119,10 +121,6 @@ def _limite(cle: str, limite: int) -> None:
         raise HTTPException(429, "Trop de requêtes : réessayez dans une minute.")
 
 
-def _comptes() -> list[dict]:
-    return yaml.safe_load((FIXTURES_DIR / "users.yaml").read_text(encoding="utf-8"))
-
-
 # ---------------------------------------------------------------------- pages et informations
 @app.get("/", include_in_schema=False)
 def index() -> FileResponse:
@@ -134,6 +132,7 @@ def health() -> dict:
     s = get_settings()
     return {
         "statut": "ok",
+        "pret": {"llm", "rag", "voix"} <= ETAT_LLM["prechauffage"],  # modèles chargés : la démo peut commencer
         "env": s.app_env,
         "llm_provider": s.llm_provider,
         "avertissement": "Prototype hackathon : textes publics et données fictives uniquement.",
@@ -143,14 +142,17 @@ def health() -> dict:
 @app.get("/api/info")
 def info() -> dict:
     s = get_settings()
-    return {"llm_provider": s.llm_provider, "llm_model": s.llm_model or "routage par mots-clés",
+    return {"llm_provider": s.llm_provider, "llm_model": s.llm_model or "routage par mots-clés", "etat_llm": ETAT_LLM["etat"],
             "donnees": "FICTIVES", "mention": MENTION_PROJET}
 
 
 @app.get("/api/users")
-def users() -> list[dict]:
-    """Comptes FICTIFS proposés à l'écran de connexion (jamais les empreintes)."""
-    return [{"id": u["id"], "libelle": u["libelle"], "roles": u["roles"]} for u in _comptes()]
+def users(session: Session = Depends(get_session)) -> list[dict]:
+    """Comptes FICTIFS actifs proposés à l'écran de connexion (jamais les empreintes)."""
+    from core.models import Identifiant, User
+
+    q = select(User).join(Identifiant, Identifiant.user_id == User.id).where(User.actif.is_(True)).order_by(User.id)
+    return [{"id": u.id, "libelle": u.libelle, "roles": u.roles} for u in session.scalars(q)]
 
 
 # ---------------------------------------------------------------------- connexion
@@ -164,8 +166,10 @@ def login(inp: LoginIn, request: Request, response: Response, session: Session =
     s = get_settings()
     _limite(f"login:{request.client.host if request.client else '?'}", s.rate_limit_login_min)
     _limite(f"login-compte:{inp.user_id}", s.rate_limit_login_min)  # aussi par compte : derrière un proxy, l'adresse est partagée
-    compte = next((u for u in _comptes() if u["id"] == inp.user_id), None)
-    ok = verify_password(inp.mot_de_passe, compte.get("mot_de_passe") if compte else None)  # temps constant
+    from core.models import Identifiant, User
+
+    ident, u = session.get(Identifiant, inp.user_id), session.get(User, inp.user_id)
+    ok = verify_password(inp.mot_de_passe, ident.empreinte if ident and u and u.actif else None)  # temps constant
     if not ok:
         raise HTTPException(401, "Identifiant ou mot de passe incorrect.")
     p = _principal(session, inp.user_id)
@@ -278,5 +282,7 @@ def journal(limit: int = Query(50, ge=1, le=200), session: Session = Depends(get
 
 # ---------------------------------------------------------------------- fichiers (dépôt en discussion, téléchargement)
 from apps.api.fichiers import router as fichiers_router  # noqa: E402  (après current_user / get_session)
+from apps.api.routes_voix import router as voix_router  # noqa: E402
 
 app.include_router(fichiers_router)
+app.include_router(voix_router)

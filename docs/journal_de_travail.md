@@ -572,12 +572,6 @@ Vérification : 347 tests (dont 5 dans `tests/test_sous_agents.py`).
   compte FICTIF `juriste_2` pour les règles internes) ; mot de passe de démonstration commun gardé, limite notée.
 - **Contrats antérieurs** : aucune donnée de contrat dans la collecte (les données de marchés ont été écartées le
   28/11) ; une question sur les marchés antérieurs renvoie des articles du décret, pas des contrats.
-- **Limite de recherche** : avec les embeddings `fake`, la clause de pénalités AFI (1 passage arabe) n'est pas
-  retrouvée par une question en français ou en arabe ; il faut une recherche sémantique (BGE-M3).
-- **BGE-M3 (non lancé, accord requis)** : estimation sans mesure pour 5 382 passages (5,6 millions de caractères) :
-  téléchargement d'environ 4,6 Go (BGE-M3 et reranker) plus `torch` ; indexation de 10 à 20 min sur le processeur
-  de ce PC, de 2 à 4 min sur le GPU RTX A2000 (roue `torch` CUDA à installer en plus) ; de 45 à 90 min sur le Mac
-  d'Iheb (8 Go). L'API chargerait ensuite environ 3 à 5 Go de modèles en mémoire.
 - **Tests** : 303 réussis ; les plus lents : `test_base_donnees.py` (évaluation complète 68 s, intégrité 25 s).
   Navigateur (Edge headless, `agent_marches`) : article 51 sourcé, plan 2026, refus N3.
 
@@ -597,6 +591,34 @@ Détail : `docs/offres.md`. Vérification : 364 tests (dont 8 dans `tests/test_o
 dans l'interface. Seuils d'alerte : paramètres internes proposés (`rules/alertes.yaml`). Détail : `docs/alertes.md`.
 Vérification : 374 tests (dont 10 dans `tests/test_alertes.py`).
 
+### Clôture du jalon 1 : collecte vérifiée, clause AFI retrouvée, BGE-M3 (29/11/2026, branche `cloture-jalon1`)
+
+- **Collecte** : `uv run afi ingest` lit automatiquement les 257 fichiers JSON retenus (`manifest_collecte.yaml`),
+  tous en base (`documents.fichier like 'collecte/%'` = 257). Catalogue : 316 documents, 257 retenus, 57 rejetés,
+  2 déjà intégrés. Rejets : 32 scans (OCR requis), 10 textes illisibles (mots-outils absents, police cassée),
+  7 doublons, 6 trop courts (< 200 caractères), 1 autre. Réingestion sans doublon : 272 documents et 5 382
+  passages avant et après, identifiants tous distincts.
+- **Point ouvert** : aucun contrat antérieur dans les données ; si Iheb les pousse, une nouvelle ingestion suffit.
+- **Clause de pénalités AFI introuvable : cause et correction.** Ni la confidentialité, ni la langue, ni le
+  découpage, ni le statut : la recherche plein texte la trouvait. Elle se perdait ensuite : (a) hors des
+  40 candidats (rang 18 et 11 dans les listes, seuls les 10 premiers étaient garantis) ; (b) places non légales
+  prises par la doctrine ONMP à score égal ; (c) classée dernière (rang 3) et coupée par le chat (5 passages) ;
+  (d) article affiché `a_confirmer`. Corrections (`rag/search.py`, `agents/orchestrator/chat.py`) : une place de
+  candidat et une place de résultat réservées à la règle interne AFI ; pour une question qui cite l'AFI, sa clause
+  vient en tête (étiquette `interne`) ; formulation « Selon {document} » sans article. Test :
+  `tests/test_regle_interne_afi.py`. Résultat : clause citée en tête en français et en arabe ; « pénalités de
+  retard » seul cite toujours l'art. 171 (`legale`).
+- **BGE-M3 sur processeur** (`torch` 2.15.0+cpu par l'index `pytorch-cpu` de `pyproject.toml`, le GPU reste à
+  Ollama) : téléchargement des modèles 21 min 37 s ; **indexation 1 h 33 (5 559 s) sur processeur**, environ
+  2,3 Go de mémoire pendant l'indexation ; 5 382 vecteurs de 1 024 dimensions, `verifier-base` sans erreur.
+- **Reranker BGE : 4 à 5 min par question sur processeur** (évaluation : 13/14 en 2 299 s, soit 164 s par question ;
+  clause : 160 à 200 s). Inutilisable en démo : **coupé (`RERANKER_PROVIDER=fake`), à réactiver plus tard sur GPU**.
+  Les appels sont désormais groupés (un par reformulation) et limités à 512 jetons (`rag/embeddings.py`).
+- **Qualité** (`data/corpus/questions_eval.yaml`, bon article dans les 5 premiers passages) : `fake` 13/14
+  (0,6 s par question) ; vecteurs BGE + reranker BGE 13/14 (164 s) ; **vecteurs BGE + reranker `fake` 13/14
+  (1,5 s par question) : configuration retenue**. FR-09 (art. 193) reste raté dans les trois cas.
+- **Garde-fous** : `docs/rapport_garde_fous.md` régénéré, 40/40. **Tests** : 304 réussis.
+
 ## 4. Prochaines étapes
 
 | N° | Étape | Ce que l'équipe pourra en faire |
@@ -609,3 +631,110 @@ Vérification : 374 tests (dont 10 dans `tests/test_alertes.py`).
 | 8 | Orchestrateur + Passation | Parcours complet en CLI |
 | 9 | Exécution + Direction | Pénalités, art. 104, indicateurs |
 | 10 | API + démo | Scénario de démonstration |
+
+### Voix locale : infrastructure STT et évaluation (`amen-voix-locale`, 29/11/2026)
+
+- **Branche** : `amen-voix-locale` (sans modifier le socle ; `STT_PROVIDER=navigateur` conservé par défaut).
+- **Modèles** : conversion locale de `oddadmix/Whisperv3-tunisian-codeswitch` en CTranslate2 `int8` dans `modeles/whisper-tn-int8` (`1 486,73 Mio`, `preprocessor_config.json` 128 bandes copié, `modeles/` ignoré par git) ; routage vers `large-v3-turbo` pour `FR-EN` et `whisper-tn-int8` (`language="ar"`) pour `عربي-تونسي`, sur CPU `int8`.
+- **Serveur et UI** : `apps/api/voix_engine.py` + `apps/api/routes_voix.py` (`GET /api/voix/config`, `POST /api/transcribe`, `POST /api/upload/voix`, branché par `include_router` dans `apps/api/main.py`) — authentification obligatoire, limite de débit, validation par le contenu, zéro écriture disque, journal d'audit sans audio ; ajouts minimes dans `apps/api/static/` (`dir="auto"` sur `#saisie`, 3 boutons `Auto / FR-EN / عربي-تونسي` et capture WAV 16 kHz mono via `AudioContext` uniquement quand `STT_PROVIDER=local`, `FR / ع` conservé).
+- **Dépendances** : extra optionnel `voix` (`faster-whisper`, `ctranslate2`, `transformers`, `torch` CPU) dans `pyproject.toml` + `uv.lock`, import paresseux pour garder le reste du projet fonctionnel sans l'extra.
+- **Évaluation et demandes au socle** : 40 phrases FICTIVES dans `data/eval/voix/phrases_eval.yaml` + `evaluer_voix.py`, mesures préliminaires et remarque de licence consignées dans `docs/rapport_voix.md` ; propositions pour `rag/lexique_tunisien.yaml`, `agents/orchestrator/chat.py` et la limite 512 Ko de `/api/transcribe` documentées dans `docs/DEMANDES_DE_CHANGEMENT.md`.
+- **Tests** : `tests/test_voix_locale.py` (13 tests avec `STT_PROVIDER=fake`, sans réseau), suite complète `uv run pytest -q` et `uv run afi verifier-base` verts.
+
+### CP2, lot 1 : voix d'Amen intégrée, interface en français, langue automatique (29/11/2026, nuit, branche `integration-voix`)
+
+- **Fusion de `origin/amen`** : fichiers ajoutés (`apps/api/routes_voix.py`, `apps/api/voix_engine.py`,
+  `data/eval/voix/`, `tests/test_voix_locale.py`, `docs/rapport_voix.md`), points d'extension (une ligne
+  `include_router` dans `apps/api/main.py`, extra `voix`, `.env.example`, `.gitignore`), interface : ajouts plus
+  3 lignes remplacées. Conflits : `pyproject.toml` (extras `ml` et `voix` gardés tous les deux), `uv.lock` (version de
+  `main`, puis `uv lock`).
+- **Remarque du jury appliquée** : interface entièrement en français ; bouton FR / ع, liste `#voixlang` et boutons
+  Auto / FR-EN / عربي-تونسي supprimés ; saisie et bulles en `dir="auto"` ; la réponse suit la langue du message.
+  Test adapté : `test_ui_contient_auto_dir_et_boutons_voix` devient `test_ui_francaise_langue_automatique` (il vérifiait
+  les éléments supprimés ; il vérifie maintenant leur absence et `dir="auto"`). `scripts/capture_ui.py` : le paramètre
+  `?lang=` est désormais sans effet (questions arabes posées dans l'interface française), rien d'autre à changer.
+- **Voix automatique** : détection de la langue sur l'audio ; arabe → modèle tunisien ; français / anglais → `small` ;
+  détection < 0,7 → les deux modèles, meilleure confiance moyenne gardée. `hotwords` seuls (l'`initial_prompt`
+  coupait la partie anglaise d'une phrase mixte). Modèles préchauffés au démarrage. `STT_PROVIDER=local` par défaut.
+- **Mesures (processeur, audio synthétique fr / en)** : `large-v3-turbo` WER 4,7 % (fr) mais 14 s par phrase, hors
+  cible ; `small` WER 6,8 à 7,5 % (fr), 2,3 % (en), 2,8 à 3,5 s ; chaîne complète sur 10 s d'audio : 3,0 à 3,4 s
+  (cible 6 s). Petit modèle tunisien : français pris pour de l'arabe (WER 50 %). Détail : `docs/rapport_voix.md`.
+- **Non mesuré** : arabe, tunisien et alternance (aucun enregistrement humain, aucune voix arabe de synthèse) ;
+  liste de tests au micro pour Sifu dans `docs/RAPPORT_NUIT.md`. Conversion de `whisper-tn-int8` : téléchargement
+  du modèle source (6,2 Go) en cours, mesure de vitesse ajoutée au rapport si elle aboutit.
+- **Tests** : 371 réussis (dont 4 nouveaux cas de routage) ; `tests/conftest.py` isole aussi les réglages voix
+  (`STT_PROVIDER=fake`, `.env` ignoré).
+
+### CP2, lot 2 : mode réel avec Ollama, qualité et temps de réponse (29/11/2026, nuit, branche `lot2-mode-reel`)
+
+- **Mesure du chemin initial** (le LLM appelait les outils) : remplacé, car trop lent (jusqu'à 300 s mesurées la
+  veille) ; nouvelle formule : le code route et calcule, le LLM local rédige seulement, avec contrôle des nombres
+  et de la fidélité au brouillon, repli déterministe (25 s). Détail et tableau : `docs/rapport_mode_reel.md`.
+- **Constat grave corrigé** : sur une question arabe sans source, le LLM inventait une commission ; désormais pas de
+  rédaction sans source, et une rédaction trop éloignée du brouillon est refusée (test `test_redaction_inventee_rejetee`).
+- **Routage complété** (plan de test du 28/11) : relances (« Et s'il… », « Pardon… », « Résume-moi ça… »), montant hors
+  taxes (TTC demandé), commission compétente (règle paramétrée), échéances du règlement définitif (90 et 20 jours
+  séparés), pénalités pour N jours de retard, ordre d'arrêt (pièce datée demandée). Tests : `tests/test_routage_cp2.py`.
+- **Résultats** : 27 questions, 93 % sous 15 s (médiane 6,7 s) ; 17 rédigées par le LLM, 7 en secours, 3 refus ou hors
+  sujet déterministes ; garde-fous 40/40 ; questions_eval 13/14. Streaming non fait.
+- **Badge** : « LLM local actif » ou « mode secours » (jamais « fake »), mis à jour à chaque réponse.
+- **Restent KO ou partiels** : arabizi, brouillon de PV demandé en conversation, « article 250 », note DG non citée.
+
+### CP2, lot 3 : comptes en base privée et historique par utilisateur (29/11/2026, nuit, branche `lot3-comptes-historique`)
+
+- **Existant réutilisé** : tables `conversations` / `conversation_messages` et routes de lecture et suppression
+  d'Iheb (mémoire côté serveur, commit `16987f6`). Aucune branche ou PR d'un collègue en cours sur ce sujet.
+- **Ajouts** : table privée `identifiants` (empreinte scrypt, création par l'administrateur `afi creer-compte`,
+  connexion lue en base) ; renommage (`PATCH`), recherche dans le titre et le contenu (`POST
+  /api/conversations/recherche`) ; audit des créations, renommages, suppressions et tentatives sur la conversation
+  d'un autre compte ; réponse complète gardée pour rouvrir une conversation à l'identique.
+- **Interface** : historique lu sur le serveur (plus dans le navigateur), groupé (Aujourd'hui, Hier, 7 derniers jours,
+  Plus ancien), recherche, renommer, supprimer (confirmation), reprise d'une conversation avec son contexte.
+- **Tests** : `tests/test_comptes_historique.py` (A ne lit, ne renomme, ne supprime ni n'écrit dans la conversation
+  de B ; anonyme refusé ; persistance après perte des sessions ; relance comprise dans une conversation rouverte).
+  Suite complète : 386 réussis. Décisions : `docs/DECISIONS_NUIT.md` (n° 4 à 7). Base PostgreSQL : `afi init-db`
+  relancé pour créer `identifiants` (10 comptes FICTIFS).
+
+### CP2, lot 4 : interface (29/11/2026, nuit, branche `lot4-interface`)
+
+- **Références** : directive design appliquée (`docs/design/AUDIT_UI.md`, point par point) ; interface Dalila étudiée
+  en lecture seule, hors dépôt (`docs/design/REFERENCES_DALILA.md` : React + Tailwind, rien de son contenu repris).
+- **Livré** : jetons de design (couleurs sémantiques clair et sombre, espacements 4/8, rayons, ombres d'élévation),
+  bouton de thème ; barre latérale repliable et tiroir mobile avec voile ; micro avec durée, niveau sonore, arrêt et
+  « transcription en cours » ; squelette et compteur de secondes pendant la réponse ; délai de 90 s côté navigateur ;
+  toasts typés ; bulle « mode secours » ; palette Ctrl+K (recherche floue, commandes, conversations) ; la vue se
+  place au début de la réponse. Verre décoratif retiré.
+- **Vérifié** : `scripts/parcours_ui.py` 15/15 à 1440, 1024 et 390 px (0 erreur console, aucun bouton mort) ;
+  captures clair et sombre aux 4 largeurs, 0 erreur console. Rédaction LLM raccourcie (3 phrases) : 34 s → 9 à 14 s
+  sur les questions longues. Tests : 386 réussis.
+- **Non fait** : suppression des anciennes captures `var/captures/apres/` (refusée par la protection de Claude Code,
+  à faire à la main) ; audit au lecteur d'écran réel.
+
+### CP2, lot 5 : audit et durcissement de sécurité (29/11/2026, nuit, branche `lot5-securite`)
+
+- **Démarche** : découverte sur le code réel, modèle de menaces STRIDE, revue de code en deux passes (la mienne et un
+  agent de revue en lecture seule, requêtes non destructives sur 127.0.0.1). Rapports : `security/` (12 fichiers).
+- **Élevée, corrigée** : S-00, la base PostgreSQL de démo écoutait sur `0.0.0.0:5432` (conteneur créé avant la règle
+  `127.0.0.1`) ; conteneur recréé, volume conservé, données vérifiées ; test du `docker-compose.yml`.
+- **Corrigée aussi** : S-06, dépôt de fichier dans la conversation d'un autre compte (exigence « pas d'IDOR » du lot 3).
+- **En attente de Sifu** (mode nuit : seules les critiques et élevées sont corrigées) : 4 moyennes, dénis de service
+  par fichier ODS/XLSX, corps `chunked` ou audio piégé (S-01 à S-04), et 6 faibles ou informations ; plan dans
+  `security/REMEDIATION_PLAN.md`.
+- **Outils** : installation de `bandit`, `semgrep`, `pip-audit` refusée par le contrôle de permissions de Claude Code
+  (non contourné) ; `gitleaks` absent. Faits à la place : SBOM CycloneDX (`uv export`, 119 composants), recherche de
+  motifs de secrets dans les fichiers et l'historique (0), en-tête `Permissions-Policy` ajouté.
+- **Tests** : 90 tests de sécurité réussis ; suite complète 390 réussis.
+
+### CP2, lot 6 : contrôles et checkpoint (29/11/2026, ~06:40, avant le gel de 08:30)
+
+- **Corrections avant le gel** : brouillon de PV demandé en conversation (`draft_minutes`), arabizi « chkoun ya7el el
+  offres » (commission) ; préchauffage : indicateur `/health` « pret », génération d'un jeton par Ollama, modèles
+  chargés hors ligne (`HF_HUB_OFFLINE=1`) ; script de démarrage `scripts/demarrer_demo.ps1`.
+- **Contrôles** : 392 tests, garde-fous 40/40, `verifier-base` 0 erreur, 13/14, voix 3 s par l'API, parcours
+  navigateur 15/15 aux 4 largeurs. Incident : premières réponses > 90 s juste après un redémarrage (modèles en
+  chargement) ; corrigé et rejoué.
+- **Documents** : `docs/CHECKPOINT-2.md` (fait, manque, risques et replis, script de 3 minutes, commande unique,
+  vidéo de secours), `README.md`, `docs/MISE_A_JOUR_EQUIPE.md` (message à envoyer), `docs/RAPPORT_NUIT.md`.
+- **Correctif après le tag `cp2`** : la base liée à 127.0.0.1 (S-00) rendait `localhost` lent (60 s par connexion,
+  IPv6 essayé d'abord) : premières réponses > 90 s après chaque redémarrage. `DATABASE_URL` passée en `127.0.0.1`
+  partout ; test `test_base_jointe_en_ipv4` ; parcours 15/15 juste après redémarrage. Tag `cp2.1`.

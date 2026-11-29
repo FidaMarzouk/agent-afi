@@ -907,3 +907,12 @@ Avancer par étapes ; ne passer à la suivante que si la validation réussit.
 | Périmètre trop large | Un parcours complet avant d'élargir |
 | Documents AFI absents | Données fictives clairement signalées |
 | Évolution du décret | Règles et textes versionnés |
+
+
+## Note du 29/11/2026 (CP2, lot 2) : mode réel
+
+Le LLM local n'appelle plus les outils en démo : il était trop lent (jusqu'à 300 s par question avec Qwen3 4B).
+Chaîne retenue : `ChatEngine._route` (routeur déterministe, sous-agents, outils, RAG) produit un brouillon exact ;
+`agents/orchestrator/redaction.py` le fait reformuler par le LLM local (langue du message, réponse d'abord), puis
+contrôle la rédaction (nombres, fidélité au brouillon) ; échec, délai de 25 s ou panne → brouillon affiché.
+Le chemin (`llm`, `secours`, `deterministe`) est journalisé. `LLM_MODE=agents` rétablit l'ancien chemin.
