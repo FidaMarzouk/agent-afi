@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import and_, cast, func, inspect, or_, select
 from sqlalchemy.orm import Session
 
+from core.config import get_settings
 from core.context import Principal
 from core.models import Chunk, ChunkEmbedding
 from core.schemas import Etiquette, Source
@@ -143,6 +144,8 @@ def prefilter(session: Session, p: Principal, date_ref: date, marche_id: str | N
         else or_(Chunk.marche_id.is_(None), Chunk.marche_id.in_(readable or ["__aucun__"])),
     ]
     conds.append(Chunk.statut.in_(NON_APPLICABLE) if inclure_projets else Chunk.statut.notin_(NON_APPLICABLE))
+    if not get_settings().rag_corpus_fictif:  # mode réel : textes FICTIFS de démonstration exclus de la recherche
+        conds.append(or_(Chunk.fictif.is_(False), Chunk.marche_id.isnot(None)))  # pièces d'un marché FICTIF gardées
     if types:
         conds.append(Chunk.type_source.in_(types))
     return conds

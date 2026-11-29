@@ -30,6 +30,9 @@ class Settings(BaseSettings):
     # redaction (défaut, CP2) : le code route et calcule, le LLM rédige seulement la réponse ; agents : le LLM appelle
     # les sous-agents et les outils (jusqu'à 300 s par question avec le modèle local : réservé aux essais).
     llm_mode: str = "redaction"
+    # Corpus FICTIF de démonstration (décret « v2 », FAQ et notes DG fictives) : tests seulement. Les pièces d'un marché
+    # FICTIF (CCAP, rapport) restent visibles pour ce marché.
+    rag_corpus_fictif: bool = False
     llm_timeout_s: float = 25.0  # au-delà : réponse déterministe affichée (mode secours)
     llm_max_tokens: int = 300
     # Niveaux de confidentialité autorisés vers le moteur LLM configuré (règle 10).
