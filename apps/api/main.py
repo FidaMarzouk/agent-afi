@@ -123,8 +123,18 @@ def _limite(cle: str, limite: int) -> None:
 
 
 # ---------------------------------------------------------------------- pages et informations
+V2_INDEX = Path(__file__).parents[1] / "web" / "dist" / "index.html"
+
+
 @app.get("/", include_in_schema=False)
 def index() -> FileResponse:
+    """Nouvelle interface (build Vite d'apps/web) ; l'ancienne si le build manque."""
+    return FileResponse(V2_INDEX if V2_INDEX.exists() else STATIC / "index.html")
+
+
+@app.get("/v1", include_in_schema=False)
+def index_v1() -> FileResponse:
+    """Ancienne interface, gardée en secours."""
     return FileResponse(STATIC / "index.html")
 
 
