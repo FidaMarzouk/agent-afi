@@ -47,7 +47,7 @@ def read_pdf(data: bytes, ocr: OcrEngine | None = None) -> ReadResult:
     texte = "\n\n".join(f"<!-- page: {p['page']} -->\n{p['texte']}" for p in pages)
     if sum(len(p["texte"]) for p in pages) < 20 * max(1, len(pages)):
         res = ReadResult(texte, pages, ocr_requis=True,
-                         avertissements=["PDF sans couche texte exploitable (document scanné ?) : OCR requis, non disponible dans le core."])
+                         avertissements=["PDF scanné : texte non lisible (aucune couche texte ; OCR local non branché, limite connue)."])
         if ocr is not None:
             try:
                 txt, conf = ocr.ocr_pdf(data)

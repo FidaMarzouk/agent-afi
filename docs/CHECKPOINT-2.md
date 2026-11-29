@@ -6,8 +6,24 @@
 powershell -ExecutionPolicy Bypass -File scripts/demarrer_demo.ps1
 ```
 
-Puis http://127.0.0.1:8000, compte `agent_marches` (FICTIF, mot de passe de démo : `docs/securite.md`).
+Puis http://127.0.0.1:8000 (secours : `/v1`), compte `agent_marches` (FICTIF, mot de passe de démo : `docs/securite.md`).
 Attendre « Prêt » dans le terminal : les modèles (Ollama, BGE-M3, Whisper) sont chargés avant la première question.
+
+## Mise à jour du matin (29/11, 08:20 à 09:35, tag `cp2.2`)
+
+- **Interface v2** (branche `ui-next`, React + Vite, build inclus) servie sur `/` ; ancienne interface gardée en
+  secours sur **`/v1`** (si la v2 pose problème en démo : ouvrir http://127.0.0.1:8000/v1). Parcours : v2 19/19,
+  v1 15/15 (1440 et 390 px).
+- **Fiabilité** : le corpus FICTIF de démonstration (décret « v2 », FAQ et notes DG fictives) est exclu de la recherche
+  réelle ; la réponse de secours suit la langue de la question (français, anglais, arabe ; tunisien en arabe, arabizi en
+  français) ; « article 250 » : « Source insuffisante : non trouvé dans le décret » ; délai interne de 15 jours :
+  « Note de la Direction générale : non fournie ».
+- **Voix sur voix réelle** : arabe et tunisien par `whisper-tn-int8` (« ما هي » et « délai » justes ; 7 à 9 s),
+  français et anglais par `small` (3 s) ; détection de langue des phrases mixtes corrigée. Détail : `docs/rapport_voix.md`.
+- **PDF arabe** : droite à gauche et lettres liées (impression du brouillon par le navigateur local) ; PDF français
+  inchangé.
+- **Limite connue** : pas d'OCR local ; un PDF scanné est signalé « PDF scanné : texte non lisible ».
+- Travaux d'Iheb fusionnés : offres (tableau comparatif, offres anormalement basses), alertes et signalements.
 
 ## Ce qui est fait
 

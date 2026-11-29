@@ -114,3 +114,16 @@ Temps attendu : environ 3 s par phrase (français, anglais) ; phrases mixtes : e
      en arabe quand la rédaction est refusée) ;
   5. supprimer à la main `var/captures/apres/` et `C:\Users\HP\Desktop\version IHEB\dalila-ref`.
 - **Gel des fonctionnalités à 08:30** (consigne) : après, corrections seulement.
+
+
+## Matin du 29/11 (08:20 à 09:35, avec Sifu) : blocs A, B et D ; bloc C (interface) fait dans une autre session
+
+- **Bloc A, fiabilité** : corpus FICTIF exclu du mode réel ; secours dans la langue de la question (test par langue) ;
+  « article 250 » et délai interne D15 corrigés ; export PDF arabe ; fusion des travaux d'Iheb (offres, alertes,
+  signalements ; un conflit résolu en gardant les deux côtés).
+- **Bloc B, voix** : dictées réelles de Sifu (gardées le temps de l'évaluation dans `var/eval_voix/`, supprimées) ;
+  `whisper-tn-int8` retenu pour l'arabe et le tunisien ; `detect_lang` corrigé sur les phrases mixtes.
+- **Interface v2** (`ui-next`) sur `/`, ancienne sur `/v1`.
+- **Contrôles finaux** : voir le compte rendu de fin ; tag `cp2.2`.
+- **Non fait** : OCR local (limite connue, message clair) ; comparaison détection par `large-v3-turbo`, VAD désactivé et
+  normalisation du niveau (faute de temps).
