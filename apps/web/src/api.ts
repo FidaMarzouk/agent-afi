@@ -60,3 +60,30 @@ export type Reponse = {
   erreur?: string; question?: string;
 };
 export type Msg = { role: "user"; contenu: string } | { role: "assistant"; data: Reponse };
+
+// ---------------------------------------------------------------- tableaux de bord (GET /api/tableau, /api/marches/:id)
+export type Carte = { code: string; libelle: string; valeur: any; unite: string; formule?: string; question: string };
+export type MarcheResume = {
+  id: string; objet: string; nature?: string | null; phase?: string | null; direction?: string | null; procedure?: string | null;
+  montant_ttc: string; montant_contractuel: boolean; titulaire?: string | null; date_limite_offres?: string | null; date_ordre_service?: string | null;
+};
+export type Avancement = MarcheResume & {
+  avancement_pct: string | null; date_releve: string | null; temps_ecoule_pct: string | null; ecart_pct_points: string | null;
+  echeance: string | null; comparaison_indisponible: string | null; serie: { date: string; pct: string }[];
+};
+export type Alerte = { niveau: string; marche_id: string; code: string; intitule: string; echeance: string; jours_restants: number;
+  responsable_role?: string; information_dg?: boolean };
+export type Decision = { type: string; id: string | number; objet: string; marche_id?: string | null; qui_decide?: string; depuis?: string | null;
+  pour: "action" | "information" };
+export type Paiement = { marche_id: string; decompte: string; etape: string; date: string; montant: string | null;
+  jours_constatation_mandatement: number | null; en_attente_depuis: number | null };
+export type Tableau = {
+  role: string | null; profil: { titre: string; sous_titre: string; blocs: string[] }; date_calcul?: string; cartes: Carte[];
+  donnees: { marches?: MarcheResume[]; indicateurs?: any[]; alertes?: Alerte[]; alertes_compte?: Record<string, number>;
+    decisions?: Decision[]; avancement?: Avancement[]; paiements?: Paiement[] };
+};
+export type FicheMarche = {
+  marche: MarcheResume & { contrat: Record<string, any> }; avancement: Avancement | null; alertes: Alerte[];
+  contractualisation: { etapes?: { etape: string; libelle: string; faite: boolean; date?: string | null; piece?: string | null }[] } | null;
+  controle: { etat?: string; reserves_ouvertes?: number } | null; paiements: Paiement[];
+};

@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { decrire, ResumeDemande } from "./Demande";
 import { motion } from "framer-motion";
 import { AlertTriangle, BookOpen, Check, ChevronDown, Copy, Download, Info, ShieldAlert, ShieldCheck, X } from "lucide-react";
 import { type Me, type Reponse, type Source, type Validation, type ValidationResult } from "../api";
@@ -67,14 +68,14 @@ function ValidationCard({ v, me, onResult }: {
     onResult?.(v, r);
   };
   return (
-    <div role="group" aria-label={`Validation requise (N2) : ${v.outil}`} className="mt-3 rounded-xl border border-orange-brule/60 bg-surface p-3">
+    <div role="group" aria-label={`Validation requise : ${decrire(v.outil, v.apercu).titre}`} className="mt-3 rounded-xl border border-orange-brule/60 bg-surface p-3">
       <div className="flex flex-wrap items-center gap-2">
         <ShieldAlert aria-hidden className="size-4 text-warn" />
-        <h3 className="text-sm font-semibold">Validation humaine requise (N2) · <code className="font-normal">{v.outil}</code></h3>
+        <h3 className="text-sm font-semibold">Validation requise · {decrire(v.outil, v.apercu).titre}</h3>
         {statut === "en_attente" && <Projet />}
       </div>
       <p dir="auto" className="mt-1 text-sm">{v.message}</p>
-      <pre dir="ltr" className="mt-2 max-h-56 overflow-auto rounded-lg bg-surface-3 p-2 text-xs">{JSON.stringify(v.apercu, null, 2)}</pre>
+      <ResumeDemande outil={v.outil} apercu={v.apercu} effet={statut === "en_attente"} />
       {statut === "en_attente" ? (
         <>
           <p role="status" className="mt-2 text-sm font-semibold text-warn">En attente de validation</p>
@@ -83,7 +84,7 @@ function ValidationCard({ v, me, onResult }: {
           ) : (
             <p className="mt-1 text-sm text-muted">
               {mine ? "Votre demande attend la validation d'une autre personne habilitée (séparation des tâches)"
-                : "Votre rôle ne permet pas de valider : une personne habilitée doit le faire"} ({roles.join(", ")}).
+                : "Votre rôle ne permet pas de valider : une personne habilitée doit le faire"}. Elle la retrouvera dans « Validations ».
             </p>
           )}
         </>
@@ -99,7 +100,7 @@ function ValidationCard({ v, me, onResult }: {
         <div className="mt-2 text-sm">
           <strong>Contrôle du dossier</strong> : {controle.donnees?.resultat ?? controle.statut}
           <ul className="list-disc ps-5">{(controle.donnees?.anomalies || []).map((a: any, i: number) =>
-            <li key={i} dir="auto">{a.libelle || a.message || a.code || JSON.stringify(a)}</li>)}</ul>
+            <li key={i} dir="auto">{a.libelle || a.message || a.code || "élément sans libellé"}</li>)}</ul>
         </div>
       )}
     </div>

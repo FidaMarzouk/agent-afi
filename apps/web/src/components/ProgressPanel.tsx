@@ -5,13 +5,15 @@ type Props = {
   busy: boolean;
   onRecord: (message: string) => Promise<boolean>;
   onConsult: (marketId: string) => Promise<boolean>;
+  marcheId?: string;      // marché imposé (fiche marché) : champ en lecture seule
+  defaultOpen?: boolean;
 };
 
 const fieldClass = "mt-1 w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm focus:border-accent focus:outline-none";
 
-export function ProgressPanel({ busy, onRecord, onConsult }: Props) {
-  const [open, setOpen] = useState(false);
-  const [marketId, setMarketId] = useState("");
+export function ProgressPanel({ busy, onRecord, onConsult, marcheId, defaultOpen = false }: Props) {
+  const [open, setOpen] = useState(defaultOpen);
+  const [marketId, setMarketId] = useState(marcheId ?? "");
   const [date, setDate] = useState("");
   const [percentage, setPercentage] = useState("");
   const [source, setSource] = useState("");
@@ -69,7 +71,7 @@ export function ProgressPanel({ busy, onRecord, onConsult }: Props) {
       <button type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}
         className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-start font-semibold text-bleu-fonce hover:bg-surface-3 dark:text-ink">
         <Activity aria-hidden className="size-4 text-vert" />
-        Suivi physique structuré
+        {marcheId ? "Déclarer un relevé d'avancement" : "Suivi physique structuré"}
         <span className="ms-auto text-xs font-normal text-muted">{open ? "Masquer" : "Consulter ou enregistrer"}</span>
       </button>
       {open && (
@@ -79,11 +81,13 @@ export function ProgressPanel({ busy, onRecord, onConsult }: Props) {
             l'accès au marché est contrôlé par le serveur.
           </p>
           <form onSubmit={submit} noValidate>
-            <label htmlFor="progress-market" className="block text-sm font-medium">Référence du marché</label>
-            <input id="progress-market" dir="ltr" required maxLength={64} value={marketId} onChange={(event) => setMarketId(event.target.value)}
-              autoComplete="off" placeholder="Saisir une référence de marché" className={fieldClass} />
+            {!marcheId && <>
+              <label htmlFor="progress-market" className="block text-sm font-medium">Référence du marché</label>
+              <input id="progress-market" dir="ltr" required maxLength={64} value={marketId} onChange={(event) => setMarketId(event.target.value)}
+                autoComplete="off" placeholder="Saisir une référence de marché" className={fieldClass} />
+            </>}
 
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <div className={`${marcheId ? "" : "mt-3 "}grid gap-3 sm:grid-cols-2`}>
               <div>
                 <label htmlFor="progress-date" className="block text-sm font-medium">Date du relevé</label>
                 <input id="progress-date" dir="ltr" type="date" required value={date} onChange={(event) => setDate(event.target.value)}

@@ -249,6 +249,7 @@ _DOMAINE = re.compile(
     r"ordre de service|cahier|dossier|attribu|soumission|fournisseur|achat|acqu[ée]rir|acheter|direction|critique|"
     r"m-fictif|travaux|fourniture|[ée]tude|contrat|afi|r[ée]ception|garantie|caution|consultation|plan pr[ée]visionnel|"
     r"avancement|retard|ex[ée]cution|passation|tableau de bord|journal|[ée]ch[ée]ance|r[ée]alis[ée]|alerte|escalad|"
+    r"indicateur|\bkpi\b|\bk(?:0[1-9]|10)\b|d[ée]cisions?|chantier|"
     r"signal\w* (une |cette )?(erreur|r[ée]ponse)|r[ée]ponse (est )?(fausse|erron)|[ée]claircissement|\bplis?\b|"
     r"alert|overdue|wrong answer|تنبيه|خطأ في الإجابة|"
     r"tender|procurement|contract|bid|penalt|deadline|supplier|purchase|"
@@ -326,7 +327,7 @@ def relance_de(historique: list[Tour], message: str) -> str | None:
 
 # ---------------------------------------------------------------------- contexte de conversation
 
-_MARCHE = re.compile(r"M-FICTIF-\d{4}-\d{3}", re.I)
+_MARCHE = re.compile(r"(?:M-FICTIF|AFI)-\d{4}-\d{3}", re.I)
 _MONTANT = re.compile(r"(\d{1,3}(?:[  .]\d{3})+|\d+(?:[.,]\d+)?)\s*(?:000\s*)?((?:k|mille|alf|ألف|الف)\s*)?(dt|dinars?|tnd|د\.?ت|دينار)", re.I)
 _NATURES = [
     ("travaux", re.compile(r"travaux|works|ach8al|achghal|أشغال|اشغال", re.I)),
@@ -577,6 +578,10 @@ class ChatEngine:
             return self.execution.saisir_releve_physique(session, p, out, msg, ctx)
         if _is_physical_history_request(msg):
             return self.execution.historique_releves_physiques(session, p, out, ctx)
+        from agents.direction import explications  # questions posées depuis un tableau de bord
+
+        if explications.route(self, session, p, out, msg, ctx, lang):
+            return
         if len(parties := self._parties(low, ctx)) >= 2:  # plusieurs demandes : chaque outil, chaque partie
             return self._multi(session, p, out, inp, ctx, lang, parties)
         pct = re.findall(r"(\d+(?:[.,]\d+)?)\s*%", msg)

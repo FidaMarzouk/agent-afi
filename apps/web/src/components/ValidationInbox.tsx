@@ -1,78 +1,52 @@
-import { useCallback, useEffect, useState } from "react";
-import { Check, RefreshCw, ShieldAlert, X } from "lucide-react";
+import React, { useCallback, useEffect, useState } from "react";
+import { Check, Clock, History, Inbox, RefreshCw, Send, X } from "lucide-react";
 import { api, type Me, type Validation, type ValidationInboxItem, type ValidationResult } from "../api";
 import { ValidationDecisionControls } from "./ValidationDecisionControls";
+import { decrire, personne, ResumeDemande } from "./Demande";
 
-function statutLabel(statut: string) {
-  if (statut === "en_attente") return "En attente de validation";
-  if (statut === "executee") return "Approuvée et exécutée";
-  if (statut === "rejetee") return "Refusée, action non exécutée";
-  if (statut === "approuvee") return "Approuvée, exécution non confirmée";
-  return `Statut : ${statut}`;
+const quand = (iso?: string | null) =>
+  iso ? new Date(iso).toLocaleString("fr-FR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+
+function Statut({ statut }: { statut: string }) {
+  const s = {
+    en_attente: { t: "En attente", c: "border-orange-brule/60 text-warn", i: <Clock aria-hidden className="size-3.5" /> },
+    executee: { t: "Approuvée", c: "border-ok/50 text-ok", i: <Check aria-hidden className="size-3.5" /> },
+    approuvee: { t: "Approuvée", c: "border-ok/50 text-ok", i: <Check aria-hidden className="size-3.5" /> },
+    rejetee: { t: "Refusée", c: "border-danger/50 text-danger", i: <X aria-hidden className="size-3.5" /> },
+  }[statut] ?? { t: statut, c: "border-line text-muted", i: null };
+  return <span className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium ${s.c}`}>{s.i}{s.t}</span>;
 }
 
-function marketId(apercu: unknown) {
-  if (!apercu || typeof apercu !== "object") return null;
-  const data = apercu as Record<string, unknown>;
-  const value = data.marche_id ?? data.market_id;
-  return typeof value === "string" ? value : null;
-}
-
-function RequestDetails({ item }: { item: ValidationInboxItem }) {
-  const mid = marketId(item.apercu);
+function Entete({ item, statut }: { item: ValidationInboxItem; statut: string }) {
+  const d = decrire(item.outil, item.apercu);
   return (
     <>
-      <dl className="mt-2 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-2">
-        <div><dt className="inline text-muted">Outil : </dt><dd dir="ltr" className="inline break-all font-medium">{item.outil}</dd></div>
-        {mid && <div><dt className="inline text-muted">Marché : </dt><dd dir="ltr" className="inline font-medium">{mid}</dd></div>}
-        <div><dt className="inline text-muted">Demandeur : </dt><dd dir="ltr" className="inline font-medium">{item.demande_par}</dd></div>
-        {item.created_at && <div><dt className="inline text-muted">Demandée le : </dt>
-          <dd dir="ltr" className="inline">{new Date(item.created_at).toLocaleString("fr-FR")}</dd></div>}
-      </dl>
-      <details className="mt-2 rounded-lg border border-line bg-surface-2">
-        <summary className="cursor-pointer px-3 py-2 text-sm font-medium">Détails de la demande</summary>
-        <pre dir="ltr" className="max-h-64 overflow-auto border-t border-line p-3 text-xs">{JSON.stringify(item.apercu, null, 2)}</pre>
-      </details>
+      <div className="flex flex-wrap items-start gap-2">
+        <h3 className="min-w-0 flex-1 font-semibold">{d.titre}</h3>
+        <Statut statut={statut} />
+      </div>
+      <p className="mt-1 text-sm text-muted">
+        Demandé par <span className="font-medium text-ink">{personne(item.demande_par)}</span>
+        {item.created_at && <> · {quand(item.created_at)}</>}
+        {d.marche && <> · marché <a href={`#/marches/${d.marche}`} className="font-medium text-accent hover:underline">{d.marche}</a></>}
+      </p>
     </>
   );
 }
 
-function ValidationItem({ item, onResult }: {
-  item: ValidationInboxItem;
-  onResult: (item: ValidationInboxItem, result: ValidationResult) => void;
-}) {
+function Decision({ item }: { item: ValidationInboxItem }) {
+  if (item.statut === "en_attente") return <p className="mt-2 text-sm text-warn">En attente d'une autre personne habilitée.</p>;
   return (
-    <article className="rounded-xl border border-line bg-surface p-3 sm:p-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <ShieldAlert aria-hidden className="size-4 shrink-0 text-warn" />
-        <h3 dir="ltr" className="min-w-0 flex-1 break-words text-sm font-semibold">{item.outil}</h3>
-        <span className="rounded-full border border-orange-brule px-2 py-0.5 text-xs font-medium text-warn">À traiter</span>
-      </div>
-      <RequestDetails item={item} />
-      <ValidationDecisionControls validationId={item.validation_id} onResult={(result) => onResult(item, result)} />
-    </article>
+    <div className={`mt-3 rounded-lg border-s-4 p-3 text-sm ${item.statut === "rejetee" ? "border-danger bg-danger/5" : "border-ok bg-ok/5"}`}>
+      <p><span className="font-medium">{item.statut === "rejetee" ? "Refusée" : "Approuvée"}</span>
+        {item.decide_par && <> par {personne(item.decide_par)}</>}{item.decided_at && <> · {quand(item.decided_at)}</>}</p>
+      {item.motif && <p className="mt-1"><span className="text-muted">Motif :</span> {item.motif}</p>}
+      <p className="mt-1 text-muted">{item.statut === "rejetee" ? "Aucune donnée n'a été modifiée." : "La donnée a été enregistrée."}</p>
+    </div>
   );
 }
 
-function OwnRequest({ item }: { item: ValidationInboxItem }) {
-  const terminal = item.statut !== "en_attente";
-  return (
-    <article className="rounded-xl border border-line bg-surface p-3 sm:p-4">
-      <div className="flex flex-wrap items-center gap-2">
-        {item.statut === "executee" ? <Check aria-hidden className="size-4 text-ok" />
-          : item.statut === "rejetee" ? <X aria-hidden className="size-4 text-danger" />
-            : <ShieldAlert aria-hidden className="size-4 text-warn" />}
-        <h3 dir="ltr" className="min-w-0 flex-1 break-words text-sm font-semibold">{item.outil}</h3>
-        <span className="text-xs font-medium text-muted">{statutLabel(item.statut)}</span>
-      </div>
-      <RequestDetails item={item} />
-      {item.decide_par && <p className="mt-2 text-sm text-muted">Décidée par <bdi dir="ltr">{item.decide_par}</bdi>
-        {item.decided_at ? ` · ${new Date(item.decided_at).toLocaleString("fr-FR")}` : ""}</p>}
-      {item.motif && <p className="mt-1 text-sm"><span className="font-medium">Motif :</span> <bdi dir="auto">{item.motif}</bdi></p>}
-      {!terminal && <p className="mt-2 text-sm text-warn">Votre demande attend une autre personne habilitée.</p>}
-    </article>
-  );
-}
+type Onglet = "a_valider" | "historique" | "mes_demandes";
 
 export function ValidationInbox({ me, onValidationResult }: {
   me: Me;
@@ -81,8 +55,8 @@ export function ValidationInbox({ me, onValidationResult }: {
   const [items, setItems] = useState<ValidationInboxItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [lastDecision, setLastDecision] = useState("");
-  const [lastDecisionResult, setLastDecisionResult] = useState<ValidationResult | null>(null);
+  const [annonce, setAnnonce] = useState<{ ok: boolean; texte: string } | null>(null);
+  const [onglet, setOnglet] = useState<Onglet>("a_valider");
 
   const refresh = useCallback(async () => {
     setError("");
@@ -104,53 +78,63 @@ export function ValidationInbox({ me, onValidationResult }: {
   }, [refresh]);
 
   const onResult = (item: ValidationInboxItem, result: ValidationResult) => {
-    const validation: Validation = {
-      validation_id: item.validation_id, outil: item.outil, apercu: item.apercu,
-      demande_par: item.demande_par, statut: result.statut,
-    };
-    const outcome = result.message || statutLabel(result.statut);
-    setLastDecision(`${item.outil} : ${outcome}`);
-    setLastDecisionResult(result);
+    const validation: Validation = { validation_id: item.validation_id, outil: item.outil, apercu: item.apercu,
+      demande_par: item.demande_par, statut: result.statut };
+    const titre = decrire(item.outil, item.apercu).titre;
+    const ok = result.statut === "executee" || result.statut === "rejetee";
+    setAnnonce({ ok, texte: result.statut === "executee" ? `Approuvée : ${titre}. La donnée est enregistrée.`
+      : result.statut === "rejetee" ? `Refusée : ${titre}. Rien n'a été modifié.`
+        : `${titre} : ${result.message || "l'action n'a pas pu être exécutée."}` });
     onValidationResult?.(validation, result);
     void refresh();
   };
 
-  const actionable = items.filter((item) => item.statut === "en_attente" && item.peut_valider);
-  const mine = items.filter((item) => item.demande_par === me.id);
+  const aValider = items.filter((i) => i.statut === "en_attente" && i.peut_valider);
+  const historique = items.filter((i) => i.decide_par === me.id && i.statut !== "en_attente");
+  const mesDemandes = items.filter((i) => i.demande_par === me.id);
+  const onglets: { id: Onglet; label: string; n: number; icon: React.ReactNode }[] = [
+    { id: "a_valider", label: "À valider", n: aValider.length, icon: <Inbox aria-hidden className="size-4" /> },
+    { id: "historique", label: "Mes décisions", n: historique.length, icon: <History aria-hidden className="size-4" /> },
+    { id: "mes_demandes", label: "Mes demandes", n: mesDemandes.length, icon: <Send aria-hidden className="size-4" /> },
+  ];
+  const vide = { a_valider: "Rien à valider pour le moment.", historique: "Vous n'avez encore approuvé ou refusé aucune demande.",
+    mes_demandes: "Vous n'avez fait aucune demande." }[onglet];
+  const liste = { a_valider: aValider, historique, mes_demandes: mesDemandes }[onglet];
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm text-muted">La liste respecte les habilitations appliquées par le serveur.</p>
-        <button type="button" onClick={() => void refresh()} disabled={loading}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong px-3 py-1.5 text-sm hover:bg-surface-3 disabled:opacity-50">
+    <div className="space-y-4">
+      <p className="max-w-2xl text-sm text-muted">Toute action qui modifie une donnée (relevé de chantier, étape de paiement, prolongation…)
+        attend l'accord d'une <strong>autre</strong> personne habilitée. Vous ne pouvez pas approuver vos propres demandes.</p>
+      <div className="flex flex-wrap items-center gap-2">
+        <div role="tablist" className="inline-flex rounded-xl border border-line bg-surface p-1">
+          {onglets.map((o) => (
+            <button key={o.id} role="tab" aria-selected={onglet === o.id} onClick={() => setOnglet(o.id)}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition ${onglet === o.id ? "bg-accent text-accent-ink" : "text-muted hover:text-ink"}`}>
+              {o.icon}{o.label}
+              <span className={`rounded-full px-1.5 text-xs ${onglet === o.id ? "bg-white/25" : "bg-surface-3"}`}>{o.n}</span>
+            </button>
+          ))}
+        </div>
+        <button type="button" onClick={() => void refresh()} disabled={loading} aria-label="Actualiser"
+          className="ms-auto inline-flex items-center gap-1.5 rounded-lg border border-line-strong px-3 py-1.5 text-sm hover:bg-surface-3 disabled:opacity-50">
           <RefreshCw aria-hidden className={`size-4 ${loading ? "animate-spin" : ""}`} /> Actualiser
         </button>
       </div>
       {error && <p role="alert" className="rounded-lg border border-danger/50 bg-surface p-3 text-sm text-danger">{error}</p>}
-      {lastDecision && <p role="status" dir="auto" className="rounded-lg border border-line bg-surface p-3 text-sm">{lastDecision}</p>}
-      {lastDecisionResult && (lastDecisionResult.resultat || lastDecisionResult.controle) && (
-        <details className="rounded-lg border border-line bg-surface">
-          <summary className="cursor-pointer px-3 py-2 text-sm font-medium">Détails du résultat retourné</summary>
-          <pre dir="ltr" className="max-h-64 overflow-auto border-t border-line p-3 text-xs">
-            {JSON.stringify({ resultat: lastDecisionResult.resultat, controle: lastDecisionResult.controle }, null, 2)}
-          </pre>
-        </details>
-      )}
-      <section aria-labelledby="n2-pending-title" className="space-y-3">
-        <h2 id="n2-pending-title" className="text-base font-semibold">Demandes à valider ({actionable.length})</h2>
-        {!loading && !error && !actionable.length && <p className="rounded-lg border border-dashed border-line-strong p-4 text-sm text-muted">
-          Aucune demande en attente pour vos habilitations.
-        </p>}
-        {actionable.map((item) => <ValidationItem key={item.validation_id} item={item} onResult={onResult} />)}
-      </section>
-      <section aria-labelledby="n2-mine-title" className="space-y-3">
-        <h2 id="n2-mine-title" className="text-base font-semibold">Mes demandes ({mine.length})</h2>
-        {!loading && !error && !mine.length && <p className="rounded-lg border border-dashed border-line-strong p-4 text-sm text-muted">
-          Vous n’avez pas de demande récente à afficher.
-        </p>}
-        {mine.map((item) => <OwnRequest key={item.validation_id} item={item} />)}
-      </section>
+      {annonce && <p role="status" className={`flex items-center gap-2 rounded-lg border p-3 text-sm ${annonce.ok ? "border-ok/40 bg-ok/5" : "border-danger/40 bg-danger/5"}`}>
+        {annonce.ok ? <Check aria-hidden className="size-4 text-ok" /> : <X aria-hidden className="size-4 text-danger" />}{annonce.texte}</p>}
+      {!loading && !error && !liste.length && <p className="rounded-xl border border-dashed border-line-strong p-6 text-center text-sm text-muted">{vide}</p>}
+      <div className="space-y-3">
+        {liste.map((item) => (
+          <article key={item.validation_id} className="rounded-xl border border-line bg-surface p-4">
+            <Entete item={item} statut={item.statut} />
+            <ResumeDemande outil={item.outil} apercu={item.apercu} effet={onglet === "a_valider"} />
+            {onglet === "a_valider"
+              ? <ValidationDecisionControls validationId={item.validation_id} onResult={(r) => onResult(item, r)} />
+              : <Decision item={item} />}
+          </article>
+        ))}
+      </div>
     </div>
   );
 }

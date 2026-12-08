@@ -90,7 +90,7 @@ class ExecutionAgent(SousAgent):
             }[normalized_key]
             fields[normalized_key] = value.strip()
 
-        match = re.search(r"M-FICTIF-\d{4}-\d{3}", msg, re.I)
+        match = re.search(r"(?:M-FICTIF|AFI)-\d{4}-\d{3}", msg, re.I)
         market_id = (match.group(0) if match else None) or ctx.get("marche_id")
         params: dict[str, str] = {}
         if market_id:
