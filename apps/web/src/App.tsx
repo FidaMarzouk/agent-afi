@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { BarChart3, FileText, Scale, Gavel, LogOut, Menu, MessageSquare, Moon, PanelLeftClose, PanelLeftOpen, Plus, Sun, Wrench } from "lucide-react";
-import { api, setOnUnauthorized, type Conv, type Me, type Reponse } from "./api";
+import { BarChart3, ClipboardCheck, FileText, Scale, Gavel, LogOut, Menu, MessageSquare, Moon, PanelLeftClose, PanelLeftOpen, Plus, Sun, Wrench, X } from "lucide-react";
+import { api, setOnUnauthorized, type Conv, type Me, type Reponse, type Validation, type ValidationResult } from "./api";
 import { currentTheme, toggleTheme } from "./theme";
 import { Attente, BotMessage } from "./components/Message";
 import { Composer } from "./components/Composer";
@@ -10,6 +10,8 @@ import { Login } from "./components/Login";
 import { Palette, type Cmd } from "./components/Palette";
 import { Markdown } from "./markdown";
 import { Tricolore } from "./components/Tricolore";
+import { ProgressPanel } from "./components/ProgressPanel";
+import { ValidationInbox } from "./components/ValidationInbox";
 
 const CAS = [
   { agent: "Passation", sous: "Procédure, seuils, dossier et commission", pastille: "bg-bleu", bord: "border-t-bleu", icon: <Gavel aria-hidden className="size-4" />, questions: [
@@ -33,6 +35,7 @@ export default function App() {
   const [drawer, setDrawer] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [palette, setPalette] = useState(false);
+  const [validationsOpen, setValidationsOpen] = useState(false);
   const [theme, setTheme] = useState(currentTheme());
   const [etat, setEtat] = useState<Etat>({ pret: null, etat: "", modele: "" });
   const [voix, setVoix] = useState({ locale: false, max: 30 });
@@ -98,8 +101,8 @@ export default function App() {
     }
   };
 
-  const send = async (text: string) => {
-    if (busy) return;
+  const send = async (text: string): Promise<boolean> => {
+    if (busy) return false;
     const c = ensureConv();
     c.messages ??= [];
     const historique = c.messages.map((m) => ({ role: m.role, contenu: m.role === "user" ? m.contenu : m.data.reponse || "" })).slice(-12);
@@ -114,6 +117,20 @@ export default function App() {
     } catch (e) { c.messages.push({ role: "assistant", data: { erreur: (e as Error).message } }); }
     setBusy(false); touch(c);
     input.current?.focus();
+    const lastMessage = c.messages.at(-1);
+    return lastMessage?.role === "assistant" && !lastMessage.data.erreur;
+  };
+
+  const consulterHistorique = (marketId: string) =>
+    send(`Consulter l'historique des relevés d'avancement physique pour ${marketId}.`);
+
+  const validationResult = (validation: Validation, result: ValidationResult) => {
+    if (validation.outil !== "record_physical_progress" || result.statut !== "executee") return;
+    const preview = validation.apercu;
+    if (preview && typeof preview === "object" && "marche_id" in preview &&
+        typeof preview.marche_id === "string") {
+      void consulterHistorique(preview.marche_id);
+    }
   };
 
   const upload = async (f: File) => {
@@ -188,6 +205,10 @@ export default function App() {
           <button onClick={basculerTheme} aria-label={theme === "dark" ? "Passer au thème clair" : "Passer au thème sombre"} className="rounded-lg p-2 text-muted hover:bg-surface-3">
             {theme === "dark" ? <Sun aria-hidden className="size-5" /> : <Moon aria-hidden className="size-5" />}
           </button>
+          <button onClick={() => setValidationsOpen(true)} aria-label="Ouvrir les validations N2"
+            className="inline-flex items-center gap-1.5 rounded-lg p-2 text-muted hover:bg-surface-3 sm:px-3">
+            <ClipboardCheck aria-hidden className="size-5" /><span className="hidden text-sm sm:inline">Validations N2</span>
+          </button>
           <span className="hidden max-w-40 truncate text-sm text-muted md:inline xl:hidden 2xl:inline" title={me.roles.join(", ")}>{me.id}</span>
           <button onClick={deconnexion} aria-label={`Se déconnecter (${me.id})`} title={`Se déconnecter (${me.id})`} className="rounded-lg p-2 text-muted hover:bg-surface-3"><LogOut aria-hidden className="size-5" /></button>
         </div>
@@ -243,16 +264,42 @@ export default function App() {
                       className="flex justify-end" data-last={last && !busy ? "" : undefined}>
                       <div dir="auto" className="max-w-[85%] rounded-2xl bg-accent-soft px-4 py-2.5 text-ink"><Markdown src={m.contenu} /></div>
                     </motion.div>
-                  ) : <div key={i} data-last={last ? "" : undefined}><BotMessage r={m.data} me={me} /></div>;
+                  ) : <div key={i} data-last={last ? "" : undefined}>
+                    <BotMessage r={m.data} me={me} onValidationResult={validationResult} />
+                  </div>;
                 })}
                 {busy && <div data-last=""><Attente /></div>}
               </div>
             )}
           </div>
+          <div className="mx-auto w-full max-w-3xl px-4 pb-2">
+            <ProgressPanel busy={busy} onRecord={send} onConsult={consulterHistorique} />
+          </div>
           <Composer busy={busy} onSend={send} onFile={upload} maxSec={voix.max} voixLocale={voix.locale} notify={notify} inputRef={input} />
         </main>
       </div>
       <Palette open={palette} onClose={() => setPalette(false)} cmds={cmds} />
+      <AnimatePresence>
+        {validationsOpen && (
+          <motion.div className="fixed inset-0 z-50 bg-black/40" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            onMouseDown={(e) => e.target === e.currentTarget && setValidationsOpen(false)}>
+            <motion.section role="dialog" aria-modal="true" aria-labelledby="validation-inbox-title"
+              initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}
+              transition={{ type: "spring", stiffness: 400, damping: 40 }}
+              className="absolute inset-y-0 end-0 flex w-full max-w-2xl flex-col bg-bg shadow-2xl">
+              <header className="flex shrink-0 items-center gap-3 border-b border-line bg-surface px-4 py-4 sm:px-6">
+                <ClipboardCheck aria-hidden className="size-5 text-accent" />
+                <h2 id="validation-inbox-title" className="min-w-0 flex-1 text-lg font-semibold">Validations N2</h2>
+                <button type="button" aria-label="Fermer les validations" onClick={() => setValidationsOpen(false)}
+                  className="rounded-lg p-2 text-muted hover:bg-surface-3"><X aria-hidden className="size-5" /></button>
+              </header>
+              <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
+                <ValidationInbox me={me} onValidationResult={validationResult} />
+              </div>
+            </motion.section>
+          </motion.div>
+        )}
+      </AnimatePresence>
       <AnimatePresence>
         {toast && (
           <motion.div role="status" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }}

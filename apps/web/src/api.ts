@@ -27,10 +27,33 @@ export type Me = { id: string; roles: string[] };
 export type User = { id: string; libelle: string; roles: string[] };
 export type Conv = { id: string; titre: string; maj: string; messages: Msg[] | null };
 export type Source = { texte: string; article: string; version: string; lien: string; page?: string | number | null };
-export type Validation = { validation_id: string; outil: string; message: string; apercu: unknown; demande_par?: string;
-  roles_validateurs?: string[]; statut?: string };
+export type Validation = { validation_id: string; outil: string; message?: string; apercu: unknown; demande_par?: string;
+  roles_validateurs?: string[]; statut?: string; peut_valider?: boolean; created_at?: string; decide_par?: string;
+  decided_at?: string; motif?: string };
+export type ValidationResult = {
+  validation_id: string; outil: string; statut: string; message?: string; resultat?: unknown;
+  controle?: { statut?: string; message?: string; donnees?: unknown };
+};
+export type ValidationInboxItem = Omit<Validation, "message"> & { demande_par: string; statut: string; peut_valider: boolean };
+export type ProgressEvolutionPoint = {
+  record_id: number; date_releve: string; avancement_pct: number | string; source_information: string;
+  author_information?: string | null; created_at: string; verification_status: string; verification_label: string;
+  calcul_technique_possible?: boolean; fiabilite_source?: "fictive" | "non_verifiee" | null;
+  temps_ecoule_pct?: number | string | null; ecart_avancement_temps_pct_points?: number | string | null;
+  d07_echeance?: string | null; d07_source?: string | null; hypotheses_d07: string[]; ajustements_d07: string[];
+  motif_comparaison_indisponible?: string | null;
+};
+export type ProgressChange = {
+  record_precedent_id: number; record_suivant_id: number; date_precedente: string; date_suivante: string;
+  variation_pct_points: number | string; jours_sans_nouveau_releve: number;
+};
+export type ProgressEvolution = {
+  points: ProgressEvolutionPoint[]; changements: ProgressChange[]; variation_globale_pct_points?: number | string | null;
+  convention: string; limites: string[];
+};
 export type Reponse = {
   reponse?: string; etiquette?: string; agent?: string; langue?: string; duree_ms?: number; chemin?: string; modele?: string;
+  suivi_physique?: ProgressEvolution | null;
   hors_sujet?: boolean; sources?: Source[]; calculs?: any[]; elements?: { texte: string; etiquette: string; sources?: Source[] }[];
   informations_manquantes?: string[]; avertissements?: string[]; validations?: Validation[];
   refus_n3?: { libelle: string; preparation_proposee: string } | null; outils?: { outil: string; agent: string; statut: string; audit_id?: number }[];

@@ -22,7 +22,7 @@ from core.context import Principal, UnknownUserError, load_principal
 from core.models import AuditLog, Chunk, Validation
 from core.schemas import MENTION_PROJET
 from security.auth import RateLimiter, Sessions, verify_password
-from security.guard import CallContext, ValidationDecisionError, approve_validation
+from security.guard import CallContext, ValidationDecisionError, approve_validation, visible_validations
 from tools.registry import build_registry
 
 STATIC = Path(__file__).parent / "static"
@@ -275,10 +275,19 @@ def decide(validation_id: str, inp: DecisionIn, session: Session = Depends(get_s
 
 @app.get("/api/validations")
 def pending(session: Session = Depends(get_session), p: Principal = Depends(current_user)) -> list[dict]:
-    rows = [v for v in session.scalars(select(Validation).where(Validation.statut == "en_attente"))
-            if v.demande_par == p.user_id or set(p.roles) & set(v.roles_validateurs)]  # pas d'aperçu hors de ses droits
-    return [{"validation_id": v.id, "outil": v.outil, "apercu": v.apercu, "demande_par": v.demande_par,
-             "peut_valider": v.demande_par != p.user_id and bool(set(p.roles) & set(v.roles_validateurs))} for v in rows]
+    return [{
+        "validation_id": v.id,
+        "outil": v.outil,
+        "apercu": v.apercu,
+        "demande_par": v.demande_par,
+        "peut_valider": v.statut == "en_attente" and v.demande_par != p.user_id
+        and bool(set(p.roles) & set(v.roles_validateurs)),
+        "statut": v.statut,
+        "created_at": v.created_at.isoformat() if v.created_at else None,
+        "decide_par": v.decide_par if v.demande_par == p.user_id else None,
+        "decided_at": v.decided_at.isoformat() if v.demande_par == p.user_id and v.decided_at else None,
+        "motif": v.motif if v.demande_par == p.user_id else None,
+    } for v in visible_validations(session, p)]
 
 
 # ---------------------------------------------------------------------- journal
