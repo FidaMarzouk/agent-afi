@@ -582,6 +582,10 @@ class ChatEngine:
 
         if explications.route(self, session, p, out, msg, ctx, lang):
             return
+        from agents.orchestrator import fichiers_joints  # question sur un fichier joint à la discussion
+
+        if fichiers_joints.route(self, session, p, out, msg, ctx, lang):
+            return
         if len(parties := self._parties(low, ctx)) >= 2:  # plusieurs demandes : chaque outil, chaque partie
             return self._multi(session, p, out, inp, ctx, lang, parties)
         pct = re.findall(r"(\d+(?:[.,]\d+)?)\s*%", msg)

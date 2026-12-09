@@ -152,12 +152,17 @@ export default function App() {
     if (!c.titre) c.titre = f.name;
     c.messages.push({ role: "user", contenu: `Pièce jointe : ${f.name}` });
     setBusy(true); touch(c);
-    const fd = new FormData(); fd.append("fichier", f);
+    const fd = new FormData(); fd.append("fichier", f); fd.append("conversation_id", c.id);
     try {
-      const r = await api("/api/upload", fd);
-      c.messages.push({ role: "assistant", data: { reponse: `**Fichier importé** : ${r.fichier}\n\n${r.message}`, etiquette: "interne", agent: "passation",
-        validations: r.validation ? [r.validation] : [], outils: [{ outil: "import_file", agent: "passation", statut: r.statut }] } });
-      if (r.validation) notify("Validation humaine requise : voir la carte dans la réponse.");
+      // Pièce jointe de discussion : lue tout de suite, privée à cette conversation, aucune donnée officielle modifiée.
+      const r = await api<{ nom: string; format: string; pages: number; tableaux: { nom: string; colonnes: string[]; lignes: number }[];
+        ocr_requis: boolean; avertissements: string[] }>("/api/upload/discussion", fd);
+      const contenu = [r.pages ? `${r.pages} page${r.pages > 1 ? "s" : ""}` : "", r.tableaux.length ? `${r.tableaux.length} tableau${r.tableaux.length > 1 ? "x" : ""}` : ""].filter(Boolean).join(", ");
+      const exemples = r.tableaux.length ? "« Fais le total de la colonne montant », « Compare les offres »" : "« Quelle est la date limite de remise des offres ? », « Résume ce document »";
+      c.messages.push({ role: "assistant", data: {
+        reponse: `📎 **${r.nom}** est joint à cette conversation${contenu ? ` (${contenu})` : ""}. Je peux maintenant répondre à vos questions sur ce document, par exemple : ${exemples}.`
+          + (r.ocr_requis ? "\n\nCe document semble scanné : son texte n'est pas lisible tel quel." : ""),
+        etiquette: "interne", agent: "orchestrateur" } });
     } catch (e) { c.messages.push({ role: "assistant", data: { erreur: (e as Error).message } }); }
     setBusy(false); touch(c);
   };

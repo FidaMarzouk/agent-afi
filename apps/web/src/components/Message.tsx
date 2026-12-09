@@ -217,11 +217,7 @@ export function BotMessage({ r, me, onValidationResult }: {
           <ul>{r.avertissements.map((x, i) => <li key={i} dir="auto">{x}</li>)}</ul>
         </div>
       )}
-      {!!r.outils?.length && (
-        <Section title="Outils appelés">
-          <ul>{r.outils.map((o, i) => <li key={i}><code dir="ltr">{o.outil}</code> (<bdi dir="auto">{o.agent}</bdi>) : {o.statut}{o.audit_id ? <> · journal #<bdi dir="ltr">{o.audit_id}</bdi></> : ""}</li>)}</ul>
-        </Section>
-      )}
+      {/* Outils appelés : journalisés côté serveur (audit), jamais affichés à l'utilisateur. */}
       {!r.hors_sujet && r.reponse && (
         <p className="mt-3 flex items-center gap-1.5 text-xs text-muted">
           <BookOpen aria-hidden className="size-3.5" /> Projet à valider : l'agent prépare, une personne habilitée décide.

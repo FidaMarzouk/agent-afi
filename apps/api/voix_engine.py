@@ -81,7 +81,11 @@ def get_whisper_model(name_or_path: str):
             except ImportError as exc:
                 raise HTTPException(503, "Extra 'voix' absent : exécutez `uv sync --extra voix`.") from exc
             threads = max(1, min(8, os.cpu_count() or 4))
-            model = WhisperModel(resolved, device="cpu", compute_type="int8", cpu_threads=threads)
+            # Copie locale d'abord : sinon chaque chargement interroge Hugging Face (minutes perdues hors ligne ou réseau lent).
+            try:
+                model = WhisperModel(resolved, device="cpu", compute_type="int8", cpu_threads=threads, local_files_only=True)
+            except Exception:  # premier usage : modèle absent du cache, téléchargé une seule fois
+                model = WhisperModel(resolved, device="cpu", compute_type="int8", cpu_threads=threads)
             _MODELS[resolved] = model
         return model
 
