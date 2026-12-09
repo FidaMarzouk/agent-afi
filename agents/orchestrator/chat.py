@@ -544,6 +544,9 @@ class ChatEngine:
         if not out.reponse.strip() or (out.intention == "juridique" and not out.sources) or out.intention == "plusieurs_demandes":
             # réponse en plusieurs parties : la reformulation déformait le sens d'un délai (29/11) ; brouillon déjà traduit
             return  # rien à rédiger, ou « source insuffisante » : le LLM n'a rien à reformuler (règle 4)
+        if lang in ("fr", "en", "ar") and _langue_brouillon(out.reponse) == lang:
+            out.chemin = "deterministe"  # brouillon déjà dans la langue du message : rien à traduire
+            return
         try:  # le brouillon peut citer le plan ou la clause AFI (`interne`) : moteur local seulement (règle 10)
             ensure_llm_may_receive("interne")
         except Exception:
@@ -880,6 +883,14 @@ _PLAN_TX = {
 }
 
 _PLAN_TOP = {"fr": "Les plus importants :", "en": "Largest:", "ar": "أهمها:"}
+
+def _langue_brouillon(texte: str) -> str:
+    """Langue d'un brouillon produit par le code : ar si écrit en arabe, sinon fr ou en."""
+    propre = re.sub(r"\*\*|[`_#|>-]|AFI-\d{4}-\d+|M-FICTIF-\d{4}-\d+|\d+", " ", texte)[:600]
+    if is_arabic(propre):
+        return "ar"
+    return "en" if detect_lang(propre) == "en" else "fr"
+
 
 LANG_NAMES = {"fr": "français", "ar": "arabe", "en": "anglais", "tn": "tunisien (dialecte, écriture arabe)",
               "arabizi": "tunisien en lettres latines (arabizi)"}

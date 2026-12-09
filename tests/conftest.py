@@ -53,7 +53,8 @@ def _isolated_settings(request, monkeypatch, tmp_path):
     if request.node.get_closest_marker("integration"):
         yield
         return
-    for var in ("LLM_PROVIDER", "LLM_MODEL", "LLM_API_KEY", "LLM_BASE_URL", "EMBEDDING_PROVIDER", "RERANKER_PROVIDER"):
+    for var in ("LLM_PROVIDER", "LLM_MODEL", "LLM_API_KEY", "LLM_BASE_URL", "LLM_ALLOWED_CONFIDENTIALITY", "LLM_ALLOW_FICTIF",
+                "EMBEDDING_PROVIDER", "RERANKER_PROVIDER"):
         monkeypatch.delenv(var, raising=False)
     monkeypatch.setitem(Settings.model_config, "env_file", None)
     from apps.api.voix_engine import VoixSettings, reset_stt_cache  # voix : jamais de vrai modèle en test

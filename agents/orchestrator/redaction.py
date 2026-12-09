@@ -21,7 +21,9 @@ PROMPT_REDACTION = """/no_think
 Tu rédiges la réponse finale de l'assistant des marchés publics de l'Agence Foncière Industrielle (Tunisie).
 Langue de la réponse : {langue} (la langue du message de l'utilisateur).
 Tu reçois un BROUILLON exact, produit par le code (outils, règles, textes). Reformule-le pour l'utilisateur :
-- commence par la réponse ; 3 phrases maximum, sans liste des sources (elles sont affichées à part) ;
+- commence par la réponse ; court, sans liste des sources (elles sont affichées à part) ;
+- garde TOUTES les informations du brouillon : chaque ligne de liste reste une ligne de liste (traduis-la seulement),
+  chaque cas ou condition reste présent ; ne résume pas une liste par son nombre d'éléments ;
 - pas de tableau, sauf si le brouillon en contient un (alors garde-le tel quel) ;
 - reprends tels quels les articles, chiffres, montants, délais, seuils et noms de textes du brouillon ;
 - n'ajoute AUCUN chiffre, article, délai, seuil ou texte absent du brouillon ; ne supprime pas « a_confirmer » ;
@@ -125,6 +127,12 @@ def seuil_fidelite(texte: str, brouillon: str) -> float | None:
     return SEUIL_FIDELITE_AR if _arabe(texte) else SEUIL_FIDELITE
 
 
+def nombres_perdus(texte: str, brouillon: str) -> list[str]:
+    """Complétude : chaque nombre du brouillon (délai, montant, pourcentage, référence de marché, date) doit rester."""
+    gardes = _nombres(_avec_milliers(texte))
+    return sorted({lus[0] for lus in _nombres_lus(_avec_milliers(brouillon)) if not set(lus) & gardes})
+
+
 def materiau(out: Any, question: str, historique: list[Any]) -> str:
     parts = [question, out.reponse, json.dumps([s.model_dump() for s in out.sources], ensure_ascii=False),
              json.dumps(out.calculs, ensure_ascii=False, default=str), " ".join(out.informations_manquantes),
@@ -157,6 +165,9 @@ def rediger(llm: Any, out: Any, question: str, historique: list[Any], langue: st
     hors = verifier_redaction(texte, mat)
     if hors:
         return None, f"secours (chiffres non sourcés : {', '.join(hors[:5])})"
+    perdus = nombres_perdus(texte, out.reponse)
+    if perdus:  # mesuré le 09/12 : liste de marchés réduite au décompte, délai de mandatement omis
+        return None, f"secours (rédaction incomplète : {', '.join(perdus[:5])} manquant)"
     seuil = seuil_fidelite(texte, out.reponse)
     f = fidelite(texte, mat) if seuil is not None else 1.0
     if seuil is not None and f < seuil:  # mesuré le 29/11 : brouillon « source insuffisante », rédaction inventant une commission

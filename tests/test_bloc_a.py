@@ -45,7 +45,7 @@ def test_secours_dans_la_langue_de_la_question(session, monkeypatch, question, l
     assert detect_lang(question) == langue
     llm = FakeChatModel(responses=["Réponse inventée : 999 999 DT, article 777."])
     o = ChatEngine(build_registry(), llm, "test").answer(session, load_principal(session, "agent_marches"), ChatIn(message=question))
-    assert o.chemin.startswith("secours") and "999" not in o.reponse
+    assert (o.chemin.startswith("secours") or o.chemin == "deterministe") and "999" not in o.reponse
     assert bool(AR.search(o.reponse.replace("M-FICTIF-2024-004", ""))) is arabe, o.reponse
     assert mot in o.reponse, o.reponse
 

@@ -55,7 +55,11 @@ def test_moteur_affiche_le_brouillon_en_secours(session, monkeypatch):
     p = load_principal(session, "agent_marches")
     llm = FakeChatModel(responses=["Réponse avec un chiffre inventé : 999 999 DT."])
     o = ChatEngine(build_registry(), llm, "test").answer(session, p, ChatIn(message="Un marché de travaux de 350 000 DT relève-t-il de la procédure simplifiée ?"))
-    assert o.chemin.startswith("secours") and "999" not in o.reponse and o.reponse
+    # question en français : le brouillon est déjà dans la bonne langue, le LLM n'est pas appelé
+    assert o.chemin == "deterministe" and "999" not in o.reponse and o.reponse
+    o = ChatEngine(build_registry(), FakeChatModel(responses=["Answer with an invented figure: 999 999 DT."]), "test").answer(
+        session, p, ChatIn(message="Does a 350 000 DT works contract fall under the simplified procedure? ach8al"))
+    assert "999" not in o.reponse and o.reponse
 
 
 def test_redaction_inventee_rejetee():
@@ -63,9 +67,17 @@ def test_redaction_inventee_rejetee():
     out = _out("Selon l'art. 58, la commission d'ouverture des offres siège valablement si la majorité des membres est présente.")
     llm = FakeChatModel(responses=["La commission départementale d'inspection douanière contrôle l'ouverture des plis."])
     texte, chemin = rediger(llm, out, "Quelle commission ouvre les offres ?", [], "français", 5)
-    assert texte is None and chemin.startswith("secours (rédaction trop éloignée")
+    assert texte is None and chemin.startswith("secours (r")  # rédaction incomplète (art. 58 perdu) ou trop éloignée
     llm = FakeChatModel(responses=["Selon l'art. 58, la commission d'ouverture des offres siège valablement si la majorité des membres est présente."])
     assert rediger(llm, out, "Quelle commission ouvre les offres ?", [], "français", 5)[1] == "llm"
+
+
+def test_redaction_incomplete_rejetee():
+    """Mesuré le 09/12 : une liste de 5 marchés réduite à « 10 marchés en cours », un délai de 30 jours omis."""
+    out = _out("Mandatement dans 30 jours ; paiement dans 15 jours.")
+    llm = FakeChatModel(responses=["Le paiement intervient dans 15 jours."])
+    texte, chemin = rediger(llm, out, "Quel est le délai de paiement ?", [], "anglais", 5)
+    assert texte is None and chemin.startswith("secours (rédaction incomplète")
 
 
 def test_reformulation_arabe_acceptee_chiffres_toujours_stricts():
