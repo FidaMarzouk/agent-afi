@@ -42,6 +42,16 @@ function SourceItem({ s }: { s: Source }) {
   );
 }
 
+function SourceCourte({ s }: { s: Source }) {
+  const url = /^https?:\/\//.test(s.lien || "");
+  const art = s.article && s.article !== "—" && s.article !== "a_confirmer" ? `, art. ${s.article}` : "";
+  const txt = <><BookOpen aria-hidden className="size-3.5 shrink-0" /><bdi dir="auto">{s.texte}{art}</bdi></>;
+  return url
+    ? <a href={s.lien} target="_blank" rel="noopener noreferrer" title={`Version : ${s.version}`}
+        className="inline-flex items-center gap-1 underline decoration-dotted underline-offset-2 hover:text-accent">{txt}</a>
+    : <span className="inline-flex items-center gap-1" title={`Version : ${s.version}`}>{txt}</span>;
+}
+
 const Projet = () => (
   <span className="inline-flex items-center rounded border border-dashed border-orange-brule px-1.5 py-0.5 text-xs font-medium text-warn">Projet à valider</span>
 );
@@ -128,9 +138,19 @@ export function BotMessage({ r, me, onValidationResult }: {
 }) {
   const [details, setDetails] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [ouvert, setOuvert] = useState(false);
   if (r.erreur) return <div role="alert" className="max-w-2xl rounded-2xl border border-danger/50 bg-surface p-4 text-sm text-danger">Erreur : {r.erreur}</div>;
   const secours = !!r.chemin && r.chemin !== "llm" && r.chemin !== "deterministe";
   const liens = liensBrouillons(r);
+  const src0 = r.sources?.[0];
+  const nA = r.avertissements?.length || 0;
+  const nS = r.sources?.length || 0;
+  const plus = [
+    r.calculs?.length ? "calcul" : "",
+    nS > 1 ? `${nS} sources` : "",
+    r.elements?.length ? "passages" : "",
+    nA ? `${nA} avertissement${nA > 1 ? "s" : ""}` : "",
+  ].filter(Boolean);
   const copier = async () => {
     try { await navigator.clipboard.writeText(r.reponse || ""); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* refusé */ }
   };
@@ -163,8 +183,8 @@ export function BotMessage({ r, me, onValidationResult }: {
       <Markdown src={r.reponse || ""} />
       {r.suivi_physique && <ProgressEvolution data={r.suivi_physique} />}
       {!!r.informations_manquantes?.length && (
-        <div className="mt-2 rounded-lg border-s-4 border-bleu-moyen bg-surface-2 px-3 py-2 text-sm"><strong>Informations manquantes</strong>
-          <ul className="list-disc ps-5">{r.informations_manquantes.map((x, i) => <li key={i} dir="auto">{x}</li>)}</ul></div>
+        <p className="mt-2 flex items-start gap-1.5 text-xs text-muted"><Info aria-hidden className="mt-0.5 size-3.5 shrink-0" />
+          <span dir="auto">À confirmer : {r.informations_manquantes.join(" ; ")}</span></p>
       )}
       {r.refus_n3 && (
         <div className="mt-3 rounded-xl border border-danger/50 p-3 text-sm">
@@ -186,43 +206,54 @@ export function BotMessage({ r, me, onValidationResult }: {
           <Projet />
         </div>
       )}
-      {!!r.calculs?.length && (
-        <Section title="Calculs pas à pas" open>
-          {r.calculs.map((c, i) => {
-            const etapes: unknown[] = Array.isArray(c) ? c : c.etapes || [typeof c === "string" ? c : JSON.stringify(c)];
-            return (
-              <div key={i}>{c.titre && <strong>{c.titre}</strong>}
-                <ol className="list-decimal ps-5">{etapes.map((e, k) => <li key={k} dir="auto">{String(e)}</li>)}</ol>
-                {c.resultat && <p>Résultat : <strong>{c.resultat}</strong></p>}</div>
-            );
-          })}
-        </Section>
+      {(src0 || plus.length > 0) && (
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+          {src0 && <SourceCourte s={src0} />}
+          {plus.length > 0 && (
+            <button onClick={() => setOuvert(!ouvert)} aria-expanded={ouvert}
+              className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 hover:bg-surface-3 hover:text-ink">
+              <ChevronDown aria-hidden className={`size-3.5 transition-transform ${ouvert ? "rotate-180" : ""}`} />
+              {ouvert ? "Masquer le détail" : `Détail : ${plus.join(" · ")}`}
+            </button>
+          )}
+        </div>
       )}
-      {!!r.elements?.length && (
-        <Section title="Détail étiqueté">
-          {r.elements.map((e, i) => (
-            <div key={i} className="py-1"><Etiquette k={e.etiquette} /> <span dir="auto">{e.texte}</span>
-              {!!e.sources?.length &&               <ul className="text-muted">{e.sources.map((s, k) => <SourceItem key={k} s={s} />)}</ul>}</div>
-          ))}
-        </Section>
-      )}
-      {!!r.sources?.length && (
-        <Section title={`Sources (${r.sources.length})`}>
-          <ul className="divide-y divide-line">{r.sources.map((s, i) => <SourceItem key={i} s={s} />)}</ul>
-        </Section>
-      )}
-      {!!r.avertissements?.length && (
-        <div className="mt-2 flex gap-2 rounded-lg border-s-4 border-orange-brule bg-surface-2 px-3 py-2 text-sm">
-          <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0 text-warn" />
-          <ul>{r.avertissements.map((x, i) => <li key={i} dir="auto">{x}</li>)}</ul>
+      {ouvert && (
+        <div className="mt-2 space-y-2">
+          {!!r.calculs?.length && (
+            <Section title="Calcul pas à pas" open>
+              {r.calculs.map((c, i) => {
+                const etapes: unknown[] = Array.isArray(c) ? c : c.etapes || [typeof c === "string" ? c : ""];
+                return (
+                  <div key={i}>{c.titre && <strong>{c.titre}</strong>}
+                    <ol className="list-decimal ps-5">{etapes.map((e, k) => <li key={k} dir="auto">{String(e)}</li>)}</ol>
+                    {c.resultat && <p>Résultat : <strong>{c.resultat}</strong></p>}</div>
+                );
+              })}
+            </Section>
+          )}
+          {!!r.sources?.length && (
+            <Section title={`Sources (${r.sources.length})`} open>
+              <ul className="divide-y divide-line">{r.sources.map((s, i) => <SourceItem key={i} s={s} />)}</ul>
+            </Section>
+          )}
+          {!!r.elements?.length && (
+            <Section title="Passages consultés">
+              {r.elements.map((e, i) => (
+                <div key={i} className="py-1"><Etiquette k={e.etiquette} /> <span dir="auto">{e.texte}</span>
+                  {!!e.sources?.length && <ul className="text-muted">{e.sources.map((s, k) => <SourceItem key={k} s={s} />)}</ul>}</div>
+              ))}
+            </Section>
+          )}
+          {!!r.avertissements?.length && (
+            <div className="flex gap-2 rounded-lg border-s-4 border-orange-brule bg-surface-2 px-3 py-2 text-sm">
+              <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0 text-warn" />
+              <ul>{r.avertissements.map((x, i) => <li key={i} dir="auto">{x}</li>)}</ul>
+            </div>
+          )}
         </div>
       )}
       {/* Outils appelés : journalisés côté serveur (audit), jamais affichés à l'utilisateur. */}
-      {!r.hors_sujet && r.reponse && (
-        <p className="mt-3 flex items-center gap-1.5 text-xs text-muted">
-          <BookOpen aria-hidden className="size-3.5" /> Projet à valider : l'agent prépare, une personne habilitée décide.
-        </p>
-      )}
     </motion.article>
   );
 }

@@ -23,9 +23,11 @@ class DirectionAgent(SousAgent):
     outils = ("suivi_controle", "suivi_contractualisation", "compute_alerts", "report_error", "compute_kpi", "list_pending_decisions", "search_plan", "track_offers", "search_markets", "get_market", "list_deadlines", "rag_search",
               "draft_report", "generer_fichier", "lister_fichiers", "decrire_fichier", "calculer_tableau")
 
-    def synthese(self, session, p, out: ChatOut, lang: str) -> None:
+    def synthese(self, session, p, out: ChatOut, lang: str, detail: bool = False) -> None:
         out.intention, out.agent, out.etiquette = "pilotage", "direction", Etiquette.recommandation
         kl = cadre.k(lang)
+        if not detail:
+            return self._synthese_courte(session, p, out, kl)
         rm = self.call(session, p, out, "search_markets", {})
         rd = self.call(session, p, out, "list_deadlines", {"horizon_jours": 15})
         if rm.statut != "ok":
@@ -184,4 +186,76 @@ class DirectionAgent(SousAgent):
             out.avertissements.append(f"Échéances non disponibles : {rd.message}")
         out.reponse = "\n\n".join(sections)
         out.avertissements += deadlines.get("avertissements", []) if deadlines else []
+
+    _COURT = {
+        "fr": {"titre": "**Les {n} marchés à surveiller en priorité :**", "aucun": "Aucun marché ne demande d'attention particulière.",
+               "dep": "{n} échéance(s) dépassée(s), jusqu'à {j} j de retard", "pro": "{n} échéance(s) dans les 15 jours",
+               "exe": "en exécution", "pen": "pénalités à valider",
+               "dec": "Décisions en attente : **{n}**, dont **{m}** pour vous.", "plus": "Détail des indicateurs : demandez « en détail »."},
+        "en": {"titre": "**The {n} contracts to watch first:**", "aucun": "No contract needs particular attention.",
+               "dep": "{n} overdue deadline(s), up to {j} days late", "pro": "{n} deadline(s) within 15 days",
+               "exe": "under execution", "pen": "penalties to validate",
+               "dec": "Pending decisions: **{n}**, **{m}** for you.", "plus": "Indicator details: ask “in detail”."},
+        "ar": {"titre": "**الصفقات {n} التي تستوجب المتابعة أولا:**", "aucun": "لا توجد صفقة تستوجب متابعة خاصة.",
+               "dep": "{n} آجال متجاوزة، بتأخير يصل إلى {j} يوما", "pro": "{n} آجال خلال 15 يوما",
+               "exe": "في طور التنفيذ", "pen": "غرامات في انتظار المصادقة",
+               "dec": "القرارات المعلقة: **{n}**، منها **{m}** من اختصاصك.", "plus": "لتفاصيل المؤشرات: اطلب « بالتفصيل »."},
+    }
+
+    def _synthese_courte(self, session, p, out: ChatOut, kl: str) -> None:
+        from agents.orchestrator.reponses_courtes import court
+
+        """Les 3 marchés à surveiller (mêmes alertes que le tableau de bord), puis les décisions en attente."""
+        tx = self._COURT[kl]
+        rm = self.call(session, p, out, "search_markets", {})
+        if rm.statut != "ok":
+            out.reponse = rm.message
+            return
+        ra = self.call(session, p, out, "compute_alerts", {})
+        alertes = ra.donnees["donnees"]["alertes"] if ra.statut == "ok" else []
+        if ra.statut != "ok":
+            out.avertissements.append(f"Échéances non disponibles : {ra.message}")
+        rows = []
+        for m in rm.donnees["marches"]:
+            a_m = [a for a in alertes if a["marche_id"] == m["id"]]
+            dep = [a for a in a_m if a["niveau"] == "depassement"]
+            pro = [a for a in a_m if a["niveau"] in ("echeance", "imminente")]
+            pen = (m.get("contrat") or {}).get("penalites")
+            pen_nv = bool(pen and not pen.get("valide_par"))
+            score = len(dep) * 3 + len(pro) * 2 + (2 if m["phase"] == "execution" else 0) + (1 if pen_nv else 0)
+            retard = max((-a["jours_restants"] for a in dep), default=0)
+            raisons = []
+            if dep:
+                raisons.append(tx["dep"].format(n=len(dep), j=retard))
+            if pro:
+                raisons.append(tx["pro"].format(n=len(pro)))
+            if pen_nv:
+                raisons.append(tx["pen"])
+            if not raisons and m["phase"] == "execution":
+                raisons.append(tx["exe"])
+            rows.append((score, retard, m, raisons))
+        rows = [r for r in rows if r[0] > 0]
+        rows.sort(key=lambda r: (-r[0], -r[1]))
+        out.calculs.append({"titre": cadre.tx("dg_titre", kl), "etapes": [
+            "indice = 3 × échéances dépassées + 2 × échéances proches + 2 si en exécution + 1 si pénalités non validées",
+            *[f"{m['id']} : indice {s}" for s, _, m, _ in rows[:5]]], "resultat": "classement décroissant"})
+        lignes = [tx["titre"].format(n=min(3, len(rows)))] if rows else [tx["aucun"]]
+        for i, (_, _, m, raisons) in enumerate(rows[:3], 1):
+            objet = court(m.get("objet"), 60)
+            lignes.append(f"{i}. **{m['id']}** · {objet} : {', '.join(raisons)}")
+        rp = self.call(session, p, out, "list_pending_decisions", {})
+        if rp.statut == "ok":
+            d = rp.donnees or {}
+            n = len(d.get("elements") or [])
+            if n:
+                lignes += ["", tx["dec"].format(n=n, m=d.get("a_traiter_par_moi", 0))]
+        lignes += ["", f"_{tx['plus']}_"]
+        out.reponse = "\n".join(lignes)
+        avert = ra.donnees.get("avertissements", []) if ra.statut == "ok" else []
+        if avert and kl != "fr":  # avertissements du référentiel rédigés en français : note équivalente dans la langue
+            avert = ["عتبات التنبيه والتصعيد مقترحة وتحتاج إلى المصادقة؛ والترتيب محسوب من البيانات المتاحة." if kl == "ar"
+                     else "Alert and escalation thresholds are proposed and require validation; the ranking uses available data."]
+        for x in avert:
+            if x not in out.avertissements:
+                out.avertissements.append(x)
 

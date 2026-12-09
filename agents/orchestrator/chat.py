@@ -249,7 +249,7 @@ _DOMAINE = re.compile(
     r"ordre de service|cahier|dossier|attribu|soumission|fournisseur|achat|acqu[ée]rir|acheter|direction|critique|"
     r"m-fictif|travaux|fourniture|[ée]tude|contrat|afi|r[ée]ception|garantie|caution|consultation|plan pr[ée]visionnel|"
     r"avancement|retard|ex[ée]cution|passation|tableau de bord|journal|[ée]ch[ée]ance|r[ée]alis[ée]|alerte|escalad|"
-    r"indicateur|\bkpi\b|\bk(?:0[1-9]|10)\b|d[ée]cisions?|chantier|"
+    r"indicateur|quorum|nisab|lajn|marchet|3orudh|threshold|tender|contracts?|payment|guarantee|\bkpi\b|\bk(?:0[1-9]|10)\b|d[ée]cisions?|chantier|"
     r"signal\w* (une |cette )?(erreur|r[ée]ponse)|r[ée]ponse (est )?(fausse|erron)|[ée]claircissement|\bplis?\b|"
     r"alert|overdue|wrong answer|تنبيه|خطأ في الإجابة|"
     r"tender|procurement|contract|bid|penalt|deadline|supplier|purchase|"
@@ -608,7 +608,7 @@ class ChatEngine:
         if _PLAN.search(low):
             return self._plan(session, p, out, msg, lang, ctx["detail"])
         if re.search(r"critique|risque|direction g[ée]n[ée]rale|\bdg\b|critical|risk|tableau de bord|الإدارة العامة|حرجة", low):
-            return self.direction.synthese(session, p, out, lang)
+            return self.direction.synthese(session, p, out, lang, ctx["detail"])
         if re.search(r"prochaines? [ée]tapes?|next steps?|الخطوات|المراحل", low) and ctx["marche_id"]:
             return self.passation.prochaines_etapes(session, p, out, ctx["marche_id"])
         if re.search(r"acqu[ée]rir|acheter|pr[ée]parer ce march|aide-moi à préparer|prepare this|نحب نشري|(?<!\w)شراء(?!\w)|اقتناء|إعداد هذه الصفقة", low) \
@@ -629,7 +629,11 @@ class ChatEngine:
         if _ECHEANCE.search(low) and (ctx["marche_id"] or (re.search(r"[ée]ch[ée]ance", low) and _PHASES_RX.search(low))):
             return self.execution.echeances(session, p, out, low, ctx, lang)
         if ctx["marche_id"] and _MARCHE.search(msg):
-            return self.passation.fiche_marche(session, p, out, ctx["marche_id"])
+            if ctx["detail"]:
+                return self.passation.fiche_marche(session, p, out, ctx["marche_id"])
+            from agents.orchestrator.reponses_courtes import etat_marche
+
+            return etat_marche(self, session, p, out, ctx["marche_id"], lang)
         if re.search(r"rapport d.[ée]valuation|تقرير التقييم|evaluation report", low) and re.search(r"d[ée]lai|أجل|deadline|\b15\b", low)                 and not self._note_dg_d15(session, p):
             out.intention, out.agent, out.etiquette = "delai_interne", "passation", Etiquette.interne
             out.reponse = cr.t("d15", lang)
@@ -638,6 +642,11 @@ class ChatEngine:
         if _COMMISSION.search(low) and not re.search(r"\bart(?:icle|\.)?\s*\d|الفصل|quorum|نصاب", low):
             hist = " ".join(h.contenu.lower() for h in inp.historique if h.role == "user")
             return self.passation.commission(session, p, out, f"{low} {hist}", lang)
+        from agents.orchestrator import reponses_courtes  # questions fréquentes : référentiel versionné, listes en base
+
+        if not _ARTICLE.search(msg) and (reponses_courtes.regle(out, msg, ctx, lang)
+                                         or reponses_courtes.liste_marches(self, session, p, out, msg, ctx, lang)):
+            return
         return self._legal(session, p, out, msg, lang, ctx["detail"])
 
     # ---------------- questions à plusieurs demandes (CP3)
@@ -765,7 +774,7 @@ class ChatEngine:
             out.elements.append(Element(texte=extrait, etiquette=ps["etiquette"], sources=[_src(ps)]))
         top = passages[0]
         out.etiquette = Etiquette(top["etiquette"])  # clause AFI citée en tête : `interne`, pas `legale`
-        x = re.sub(r"^Article \S+\s+(?:Art\.|Article)\s+\S+\s*[-–.]*\s*", "", " ".join(top["texte"].split()))[:240]
+        x = re.sub(r"^Article \S+\s+(?:Art\.|Article)\s+\S+\s*[-–.]*\s*", "", " ".join(top["texte"].split()))[:200]
         note = cadre.NOTE_ORIGINAL[kl] if not is_arabic(x) else ""
         lignes = [_prefix(lang) + cadre.tx("selon" if top.get("article") else "selon_doc", lang, a=top.get("article"), ref=top["reference"],
                                            version=top["version"], note=note, x=x).replace(" _()_", "")]
@@ -773,8 +782,6 @@ class ChatEngine:
             lignes += ["", cadre.tx("passages", lang)]
             lignes += [f"- **{ps['reference']}, art. {ps.get('article') or A_CONFIRMER}** ({ps['version']}) : "
                        f"{' '.join(ps['texte'].split())[:280]}…" for ps in passages[1:]]
-        elif len(passages) > 1:
-            lignes += ["", cadre.tx("autres", lang, n=len(passages) - 1)]
         out.reponse = "\n".join(lignes)
         out.avertissements += d.get("avertissements", [])
 

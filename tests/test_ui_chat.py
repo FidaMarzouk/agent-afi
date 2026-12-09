@@ -139,7 +139,7 @@ def test_execution_calcul_deterministe(client):
 
 
 def test_direction_generale_lecture_seule(client):
-    r = ask(client, "Présente les marchés les plus critiques pour la Direction Générale.", user="dg")
+    r = ask(client, "Présente en détail les marchés les plus critiques pour la Direction Générale.", user="dg")
     assert r["agent"] == "direction" and "| Marché |" in r["reponse"]
     assert {"search_markets", "list_deadlines", "compute_kpi", "list_pending_decisions"} <= {
         o["outil"] for o in r["outils"]
@@ -380,11 +380,21 @@ def test_suivi_financier_chat_validation_n2(client, official_session):
     assert any(v["validation_id"] == refused_id and v["statut"] == "rejetee" for v in own.json())
 
 
+def test_synthese_dg_courte(client):
+    """Par défaut : 3 marchés au plus, la raison de chacun, les décisions en une ligne ; pas de tableau d'indicateurs."""
+    r = ask(client, "Présente les marchés les plus critiques.", user="dg")
+    assert r["agent"] == "direction" and r["intention"] == "pilotage"
+    assert "à surveiller en priorité" in r["reponse"] and "K01" not in r["reponse"]
+    assert "\n4. " not in r["reponse"]
+    assert len(r["reponse"].split()) < 150
+    assert "compute_alerts" in {o["outil"] for o in r["outils"]}
+
+
 def test_synthese_dg_affiche_decision_en_attente_et_limites(client):
     request = ask(client, _payment_request("DP-FICTIF-PENDING"))
     assert request["validations"][0]["statut"] == "en_attente"
 
-    summary = ask(client, "Présente les marchés les plus critiques pour la Direction Générale.", user="dg",
+    summary = ask(client, "Présente en détail les marchés les plus critiques pour la Direction Générale.", user="dg",
                   conversation_id="dg-summary")
     assert "compute_kpi" in {o["outil"] for o in summary["outils"]}
     assert "list_pending_decisions" in {o["outil"] for o in summary["outils"]}

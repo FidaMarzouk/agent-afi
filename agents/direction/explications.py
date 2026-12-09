@@ -72,9 +72,9 @@ def indicateur(agent, session, p, out, code: str, lang: str) -> None:
     elements = k.get("elements") or []
     if elements:
         lignes.append("**Ce qui compose ce chiffre**")
-        lignes.extend(_element(e) for e in elements[:12])
-        if len(elements) > 12:
-            lignes.append(f"- … et {len(elements) - 12} autre(s).")
+        lignes.extend(_element(e) for e in elements[:5])
+        if len(elements) > 5:
+            lignes.append(f"- … et {len(elements) - 5} autre(s) : détail dans le tableau de bord.")
     else:
         lignes.append("Aucun élément ne compose ce chiffre aujourd'hui dans votre périmètre.")
     out.reponse = "\n\n".join(lignes[:3]) + ("\n\n" + "\n".join(lignes[3:]) if lignes[3:] else "")
@@ -83,6 +83,24 @@ def indicateur(agent, session, p, out, code: str, lang: str) -> None:
     out.elements = [Element(texte=f"Valeur calculée à partir des données de l'AFI ({k['perimetre']}).", etiquette=Etiquette.interne),
                     Element(texte="Définition de l'indicateur proposée par l'agent, à valider par l'AFI.", etiquette=Etiquette.recommandation)]
     out.avertissements.extend(k.get("avertissements") or [])
+
+
+_OUTILS = {"record_physical_progress": "approuver un relevé d'avancement physique",
+           "track_payments": "approuver une étape de paiement", "update_market": "approuver une modification du marché",
+           "import_file": "approuver le rattachement d'un document", "log_event": "approuver un événement du marché",
+           "apply_suspension": "approuver un ordre d'arrêt", "escalate_alert": "approuver une escalade d'alerte",
+           "generer_fichier": "approuver un document généré", "activate_rule": "approuver l'activation d'une règle"}
+_PERSONNES = {"tech_amenagement": "direction technique", "financier": "direction financière", "agent_marches": "service des marchés",
+              "acheteur": "service des marchés", "dg": "direction générale", "membre_commission": "commission des marchés"}
+
+
+def _objet_decision(objet: str | None) -> str:
+    """« record_physical_progress demandé par tech_amenagement » → « Approuver un relevé … (demandé par la direction technique) »."""
+    m = re.match(r"^([a-z_]+) demand[ée] par ([\w.-]+)$", (objet or "").strip())
+    if not m or m.group(1) not in _OUTILS:
+        return objet or A_CONFIRMER
+    qui = _PERSONNES.get(m.group(2), m.group(2))
+    return f"{_OUTILS[m.group(1)][0].upper()}{_OUTILS[m.group(1)][1:]} (demandé par : {qui})"
 
 
 def decisions(agent, session, p, out, lang: str) -> None:
@@ -98,12 +116,14 @@ def decisions(agent, session, p, out, lang: str) -> None:
         return
     tete = f"**{len(items)} décision(s) attendent une personne habilitée**" + (f", dont **{moi} à traiter par vous**." if moi else ".")
     lignes = []
-    for i in items:
+    items = sorted(items, key=lambda i: i.get("pour") != "action")  # les vôtres d'abord
+    for i in items[:5]:
         qui = ", ".join(ROLES.get(x.strip(), x.strip()) for x in str(i.get("qui_decide") or A_CONFIRMER).split(","))
-        quand = f" (depuis le {i['depuis']})" if i.get("depuis") else ""
         marque = " · **à vous**" if i.get("pour") == "action" else ""
-        lignes.append(f"- **{i.get('marche_id') or 'hors marché'}** : {i.get('objet')} → {qui}{quand}{marque}")
-    out.reponse = tete + "\n\n" + "\n".join(lignes) + "\n\nL'agent liste ces décisions ; il ne les prend pas à votre place."
+        lignes.append(f"- **{i.get('marche_id') or 'hors marché'}** : {_objet_decision(i.get('objet'))} → {qui}{marque}")
+    if len(items) > 5:
+        lignes.append(f"- … et {len(items) - 5} autre(s) : page Validations.")
+    out.reponse = tete + "\n\n" + "\n".join(lignes)
     out.avertissements.extend((r.donnees or {}).get("avertissements") or [])
 
 
